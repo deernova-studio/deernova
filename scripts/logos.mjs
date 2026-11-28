@@ -3,13 +3,14 @@ import { createRequire } from 'node:module';
 import { join } from 'node:path';
 import { ROOT, isMain } from './lib/files.mjs';
 
-// Brand logos live in packages/material/logos in two sets: AI logos (models, AI products and platforms) and app logos
-// (companies and everyday apps). logos.json lists them; <set>/ next to it holds three files for each:
+// Logos live in packages/material/logos in three sets: AI logos (models, AI products and platforms), app logos
+// (companies and everyday apps) and file types (PPT, PDF, images…). logos.json lists them; <set>/ next to it holds three files for each:
 //   <id>.svg        one color, currentColor: for UI that follows the text color
 //   <id>-light.svg  for light backgrounds
 //   <id>-dark.svg   for dark backgrounds
 // Drawings come from open-source sets (see `sources` in logos.json): LobeHub Icons (MIT), Simple Icons (CC0) and
-// SVG Logos (CC0). A logo none of them has is traced from a PNG in art/logos/<set>/<id>.png.
+// SVG Logos (CC0). A logo none of them has is traced from a PNG in art/logos/<set>/<id>.png. File types are drawn
+// here (see fileBadge).
 // `node scripts/logos.mjs` regenerates the set folders from those sources.
 export const LOGOS_DIR = 'packages/material/logos';
 export const PNG_DIR = 'art/logos';
@@ -160,9 +161,112 @@ export async function tracePng(file, { threshold = 0.85, colors = 8 } = {}) {
   };
 }
 
+// File-type badges are drawn here, not taken from an icon set. The page has the `file` icon's outline with its
+// top-right corner cut off; a label names the format: up to five letters, or a small glyph for images, video and
+// audio. The color drawing puts the label in white on a plate in the format's color; the one-color drawing writes
+// it straight onto the page. A badge without a label is the plain page, for any other file.
+const PAGE = 'M14 2.75H6A1.75 1.75 0 0 0 4.25 4.5V19.5A1.75 1.75 0 0 0 6 21.25H18A1.75 1.75 0 0 0 19.75 19.5V8.5Z';
+const PLATE = { x: 1.75, y: 10, width: 20.5, height: 9.5, rx: 2 };
+const LABEL = { center: 12, top: 11.75, height: 5.5, maxWidth: 13.5, width: 3.4, gap: 1.15, stroke: 1.6 };
+// Without the plate the label has to stay inside the page outline.
+const PAGE_LABEL = { center: 12, top: 12, height: 5, maxWidth: 10.5, width: 3, gap: 1, stroke: 1.4 };
+// Letters on a unit box (x right, y down); `w` is the advance relative to the others.
+export const LETTERS = {
+  A: ['M0 1L.5 0L1 1', 'M.2 .64H.8'],
+  C: ['M.95 .16C.8 .03 .66 0 .52 0C-.15 0-.15 1 .52 1C.66 1 .8 .97 .95 .84'],
+  D: ['M0 0V1H.38C1.05 1 1.05 0 .38 0Z'],
+  E: ['M1 0H0V1H1', 'M0 .5H.8'],
+  F: ['M1 0H0V1', 'M0 .5H.8'],
+  G: ['M.95 .16C.8 .03 .66 0 .52 0C-.15 0-.15 1 .52 1C.85 1 1 .82 1 .56H.58'],
+  H: ['M0 0V1', 'M1 0V1', 'M0 .5H1'],
+  I: { w: .2, paths: ['M.5 0V1'] },
+  J: ['M.85 0V.66C.85 1.1 .1 1.1 0 .72'],
+  K: ['M0 0V1', 'M1 0L0 .62', 'M.32 .42L1 1'],
+  L: ['M0 0V1H1'],
+  M: { w: 1.2, paths: ['M0 1V0L.5 .62L1 0V1'] },
+  N: ['M0 1V0L1 1V0'],
+  O: { w: 1.1, paths: ['M.5 0C1.17 0 1.17 1 .5 1C-.17 1-.17 0 .5 0Z'] },
+  P: ['M0 1V0H.5C1 0 1 .56 .5 .56H0'],
+  S: ['M.95 .14C.8 .02 .66 0 .5 0C-.05 0-.05 .48 .5 .5C1.05 .52 1.05 1 .5 1C.34 1 .2 .98 .05 .86'],
+  T: ['M0 0H1', 'M.5 0V1'],
+  U: ['M0 0V.6C0 1.13 1 1.13 1 .6V0'],
+  V: ['M0 0L.5 1L1 0'],
+  X: ['M0 0L1 1', 'M1 0L0 1'],
+  Y: ['M0 0L.5 .5L1 0', 'M.5 .5V1'],
+  Z: ['M0 0H1L0 1H1'],
+  '<': { w: .8, paths: ['M1 .1L0 .5L1 .9'] },
+  '/': { w: .6, paths: ['M1 0L0 1'] },
+  '>': { w: .8, paths: ['M0 .1L1 .5L0 .9'] }
+};
+// Glyphs are drawn in a 6×4.5 box and scaled up to the label height, centered on the label.
+const GLYPHS = {
+  image: { paths: ['M0 4.5L2.1 1.6L3.7 3.4L4.6 2.4L6 4.5'], dots: [[4.6, .6]] },
+  video: { paths: ['M1.6 0L5 2.25L1.6 4.5Z'], fill: true },
+  audio: { paths: ['M2.6 3.7V0L5.2 .8'], rings: [[1.6, 3.7, 1]] }
+};
+const round = n => Math.round(n * 100) / 100;
+// Maps an absolute path (M, L, H, V, C, Z) from a unit box onto x, y, w, h.
+export function scalePath(d, x, y, w, h) {
+  const out = [];
+  for (const [, cmd, args] of d.matchAll(/([MLHVCZ])([^MLHVCZ]*)/g)) {
+    const numbers = [...args.matchAll(/-?(?:\d+\.?\d*|\.\d+)/g)].map(match => Number(match[0]));
+    const mapped = numbers.map((n, i) => round(cmd === 'H' ? x + n * w : cmd === 'V' ? y + n * h : i % 2 ? y + n * h : x + n * w));
+    out.push(cmd + mapped.join(' '));
+  }
+  return out.join('');
+}
+
+// The label's marks, in the given paint: stroked letters or a glyph.
+export function labelMarks({ label, glyph }, paint, box = LABEL) {
+  const stroke = `fill="none" stroke="${paint}" stroke-linecap="round" stroke-linejoin="round"`;
+  if (glyph) {
+    const shape = GLYPHS[glyph];
+    if (!shape) throw Error(`No file glyph "${glyph}"`);
+    const k = box.height / 4.5;
+    const x = box.center - 3 * k, y = box.top;
+    const shift = d => scalePath(d, x, y, k, k);
+    const marks = shape.paths.map(d => `<path d="${shift(d)}" ${shape.fill ? `fill="${paint}" stroke="${paint}" stroke-width="1.25" stroke-linejoin="round"` : `${stroke} stroke-width="${box.stroke}"`}/>`);
+    for (const [cx, cy] of shape.dots ?? []) marks.push(`<circle cx="${round(x + cx * k)}" cy="${round(y + cy * k)}" r="${round(.9 * k)}" fill="${paint}"/>`);
+    for (const [cx, cy, r] of shape.rings ?? []) marks.push(`<circle cx="${round(x + cx * k)}" cy="${round(y + cy * k)}" r="${round(r * k)}" fill="${paint}"/>`);
+    return marks.join('');
+  }
+  const letters = [...label].map(char => {
+    const letter = LETTERS[char];
+    if (!letter) throw Error(`No file label letter "${char}"`);
+    return Array.isArray(letter) ? { w: 1, paths: letter } : letter;
+  });
+  // Letters shrink to fit five across; the stroke thins with them.
+  const units = letters.reduce((sum, letter) => sum + letter.w, 0);
+  const scale = Math.min(1, (box.maxWidth - box.gap * (letters.length - 1)) / (units * box.width));
+  const width = box.width * scale;
+  const gap = box.gap * Math.max(scale, .6);
+  const total = units * width + gap * (letters.length - 1);
+  let x = box.center - total / 2;
+  const paths = [];
+  for (const letter of letters) {
+    for (const d of letter.paths) paths.push(scalePath(d, x, box.top, width * letter.w, box.height));
+    x += width * letter.w + gap;
+  }
+  return `<path d="${paths.join('')}" ${stroke} stroke-width="${round(box.stroke - .4 * (1 - scale))}"/>`;
+}
+
+export function fileBadge(logo) {
+  const page = `<path d="${PAGE}" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>`;
+  const labelled = logo.label || logo.glyph;
+  const svg = body => `<svg viewBox="0 0 24 24">${page}${body}</svg>`;
+  if (!labelled) return { mono: svg(''), color: null };
+  if (!/^#[0-9a-f]{6}$/i.test(logo.color ?? '')) throw Error(`file/${logo.id}: needs a color like #c43e1c`);
+  const { x, y, width, height, rx } = PLATE;
+  return {
+    mono: svg(labelMarks(logo, 'currentColor', PAGE_LABEL)),
+    color: svg(`<rect x="${x}" y="${y}" width="${width}" height="${height}" rx="${rx}" fill="${logo.color.toLowerCase()}"/>${labelMarks(logo, '#ffffff')}`)
+  };
+}
+
 // Where a logo's one-color and color drawings come from. A LobeHub logo has both; a Simple Icons logo is one path
 // plus its brand color; SVG Logos only has color, so it gives the color drawing and Simple Icons (or flattening) the one-color one.
 async function drawings(logo, set, root) {
+  if (set.source === 'deernova') return { ...fileBadge(logo), source: 'drawn by Deernova in scripts/logos.mjs, MIT', own: true };
   if (logo.png) {
     const options = typeof logo.png === 'object' ? logo.png : {};
     const traced = await tracePng(join(root, PNG_DIR, set.id, `${logo.id}.png`), options);
@@ -193,7 +297,7 @@ async function drawings(logo, set, root) {
 // The three files for one logo, plus which drawing each theme uses ("color" or "mono") and where it came from.
 export async function renderLogo(logo, { root = ROOT, theme, set = { id: logo.set ?? 'ai', source: 'lobe' } } = {}) {
   theme ??= await themeColors(root);
-  const { mono, color, source } = await drawings(logo, set, root);
+  const { mono, color, source, own } = await drawings(logo, set, root);
   const modes = {};
   const files = { [`${logo.id}.svg`]: normalize(mono, { name: logo.name, fill: 'currentColor' }) };
   for (const mode of MODES) {
@@ -202,7 +306,7 @@ export async function renderLogo(logo, { root = ROOT, theme, set = { id: logo.se
     modes[mode] = useColor ? 'color' : 'mono';
     files[`${logo.id}-${mode}.svg`] = useColor ? normalize(paintWith(color, theme.ink[mode]), { name: logo.name }) : paintWith(files[`${logo.id}.svg`], theme.ink[mode]);
   }
-  const note = `<!-- ${logo.name}: ${source}. Logos are trademarks of their owners. -->\n`;
+  const note = `<!-- ${logo.name}: ${source}.${own ? '' : ' Logos are trademarks of their owners.'} -->\n`;
   for (const name of Object.keys(files)) files[name] = note + files[name];
   return { files, modes, hasColor: Boolean(color) };
 }

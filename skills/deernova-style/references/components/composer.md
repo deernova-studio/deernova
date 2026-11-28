@@ -49,10 +49,10 @@
 ## 附件
 
 - 放在输入框里、文字上方，单独一行，从左往右排，间距 `space-1`；放不下时这一行横向滚动（隐藏滚动条），不把输入框撑高。
-- **文件**：`button-height-sm` 高的文件条，`surface-sunken` 底、`radius-sm`。依次是类型图标（`icon-size-sm`、`ink-secondary`）、文件名（`ink`，放不下时省略，扩展名单独显示，不被省略掉）、大小或页数（`ink-tertiary`）、移除按钮。最宽 `composer-attachment-max-width`。
+- **文件**：`button-height-sm` 高的文件条，`surface-sunken` 底、`radius-sm`。依次是文件类型 logo（单色版，`icon-size-md`、`ink-secondary`；按扩展名选，名单见 deernova-material 的 [Logo](../../../deernova-material/references/logos.md)，认不出的格式用 `file`）、文件名（`ink`，放不下时省略，扩展名单独显示，不被省略掉）、大小或页数（`ink-tertiary`）、移除按钮。最宽 `composer-attachment-max-width`。
 - **图片**：`composer-thumb-size` 的方形缩略图，`radius-sm`，内侧一圈 1px `line`，让白底图片也有边界；移除按钮浮在右上角，用鼠标或触控板时悬停或键盘聚焦才出现，触屏上一直显示。
-- **上传中**：图标换成进度环，说明换成「上传中 42%」；有附件在上传时，发送按钮不可用。
-- **失败**：`danger-soft` 底，图标和说明用 `danger`（「上传失败」），末尾的按钮换成重试；失败的附件不会随消息发出。
+- **上传中**：文件类型 logo 换成进度环，说明换成「上传中 42%」；有附件在上传时，发送按钮不可用。
+- **失败**：`danger-soft` 底，logo 换成 `error` 图标，图标和说明用 `danger`（「上传失败」），末尾的按钮换成重试；失败的附件不会随消息发出。
 - 超出数量或大小限制时，用输入框上方的提示条说明，不弹窗。
 
 ## 添加、工具和模型
@@ -84,7 +84,7 @@
 ## 拖放和粘贴
 
 - 文件拖到窗口上时，整个输入框进入放置状态：底色上叠一层 `fill-selected`，占位符换成「松开以添加文件」；拖走或放下后恢复。
-- 粘贴图片直接变成图片附件；粘贴很长的文本（例如超过 2000 字）时，变成一个「粘贴的文本」文件条，不把输入框撑满。
+- 粘贴图片直接变成图片附件；粘贴很长的文本（例如超过 2000 字）时，变成一个「粘贴的文本」文件条（`txt`），不把输入框撑满。
 
 ## 提示条和信息行
 
@@ -158,7 +158,10 @@
   font: var(--weight-regular) var(--type-callout-size)/1 var(--font-sans);
 }
 .dn-attachment { flex: none; max-width: var(--composer-attachment-max-width); padding-inline-end: 2px; }
-.dn-attachment > .dn-icon, .dn-attachment > .dn-context-ring { flex: none; width: var(--icon-size-sm); height: var(--icon-size-sm); }
+/* 文件类型 logo、进度环和失败图标占同一个位置，一样大。 */
+.dn-attachment > :is(.dn-icon, .dn-context-ring, .dn-logo) { flex: none; width: var(--icon-size-md); height: var(--icon-size-md); }
+/* 单色 logo 用遮罩跟随文字颜色；--logo 指向 @deernova/material/logos/file/<id>.svg 在项目里的地址。 */
+.dn-attachment > .dn-logo { background: currentColor; mask: var(--logo, none) center / contain no-repeat; }
 .dn-attachment-name { min-width: 0; overflow: hidden; color: var(--ink); text-overflow: ellipsis; white-space: nowrap; }
 .dn-attachment-ext { flex: none; margin-inline-start: calc(var(--gap-inline) * -1); color: var(--ink); }
 .dn-attachment-meta { flex: none; color: var(--ink-tertiary); white-space: nowrap; }
@@ -295,7 +298,7 @@
     <button class="dn-icon-button" type="button" aria-label="关闭提示"><svg class="dn-icon" aria-hidden="true"><use href="#dn-close"/></svg></button>
   </div>
   <div class="dn-composer">
-    <div class="dn-composer-attachments" role="list" aria-label="附件"><span class="dn-attachment" role="listitem"><svg class="dn-icon" aria-hidden="true"><use href="#dn-file"/></svg><span class="dn-attachment-name">周报草稿</span><span class="dn-attachment-ext">.md</span><span class="dn-attachment-meta">12 KB</span><button class="dn-attachment-remove" type="button" aria-label="移除 周报草稿.md"><svg class="dn-icon" aria-hidden="true"><use href="#dn-close"/></svg></button></span></div>
+    <div class="dn-composer-attachments" role="list" aria-label="附件"><span class="dn-attachment" role="listitem"><span class="dn-logo" style="--logo: url(assets/logos/file/md.svg)" aria-hidden="true"></span><span class="dn-attachment-name">周报草稿</span><span class="dn-attachment-ext">.md</span><span class="dn-attachment-meta">12 KB</span><button class="dn-attachment-remove" type="button" aria-label="移除 周报草稿.md"><svg class="dn-icon" aria-hidden="true"><use href="#dn-close"/></svg></button></span></div>
     <button class="dn-icon-button" type="button" aria-label="添加" aria-haspopup="menu"><svg class="dn-icon" aria-hidden="true"><use href="#dn-plus"/></svg></button>
     <textarea rows="1" aria-label="消息" placeholder="按 ⏎ 发送，按 ⌘⏎ 加入队列稍后发送"></textarea>
     <button class="dn-icon-button" type="button" aria-label="语音输入"><svg class="dn-icon" aria-hidden="true"><use href="#dn-voice"/></svg></button>
@@ -319,7 +322,7 @@
   <div class="dn-composer is-stacked">
     <div class="dn-composer-attachments" role="list" aria-label="附件">
       <span class="dn-attachment-thumb" role="listitem"><svg class="dn-icon" aria-hidden="true"><use href="#dn-image"/></svg><button class="dn-attachment-remove" type="button" aria-label="移除 截图.png"><svg class="dn-icon" aria-hidden="true"><use href="#dn-close"/></svg></button></span>
-      <span class="dn-attachment" role="listitem"><svg class="dn-icon" aria-hidden="true"><use href="#dn-file"/></svg><span class="dn-attachment-name">第三季度经营分析报告终稿</span><span class="dn-attachment-ext">.pdf</span><span class="dn-attachment-meta">2.4 MB</span><button class="dn-attachment-remove" type="button" aria-label="移除 第三季度经营分析报告终稿.pdf"><svg class="dn-icon" aria-hidden="true"><use href="#dn-close"/></svg></button></span>
+      <span class="dn-attachment" role="listitem"><span class="dn-logo" style="--logo: url(assets/logos/file/pdf.svg)" aria-hidden="true"></span><span class="dn-attachment-name">第三季度经营分析报告终稿</span><span class="dn-attachment-ext">.pdf</span><span class="dn-attachment-meta">2.4 MB</span><button class="dn-attachment-remove" type="button" aria-label="移除 第三季度经营分析报告终稿.pdf"><svg class="dn-icon" aria-hidden="true"><use href="#dn-close"/></svg></button></span>
       <span class="dn-attachment" role="listitem"><span class="dn-context-ring" aria-hidden="true"></span><span class="dn-attachment-name">会议录音</span><span class="dn-attachment-ext">.m4a</span><span class="dn-attachment-meta" aria-live="polite">上传中 30%</span><button class="dn-attachment-remove" type="button" aria-label="取消上传 会议录音.m4a"><svg class="dn-icon" aria-hidden="true"><use href="#dn-close"/></svg></button></span>
       <span class="dn-attachment is-error" role="listitem"><svg class="dn-icon" aria-hidden="true"><use href="#dn-error"/></svg><span class="dn-attachment-name">数据</span><span class="dn-attachment-ext">.xlsx</span><span class="dn-attachment-meta">上传失败</span><button class="dn-attachment-remove" type="button" aria-label="重试上传 数据.xlsx"><svg class="dn-icon" aria-hidden="true"><use href="#dn-regenerate"/></svg></button></span>
     </div>
@@ -407,7 +410,7 @@ VStack(alignment: .trailing, spacing: Deernova.space2) {
 }
 ```
 
-放在页面底部时用 `.safeAreaInset(edge: .bottom)`，让内容可以滚到它的上方。双行布局把输入框里的 `HStack` 换成 `VStack`：上面是附件的横向 `ScrollView` 和 `TextField(axis: .vertical)`（`.lineLimit(2...8)`），下面一行是添加、工具的 `Menu`、已开启的工具标签、`Spacer()`、语音和发送；信息行不变。一行放不下免责提示时，用 `ViewThatFits(in: .horizontal)` 在「同一行」和「设置一行、免责提示在下一行」之间切换。
+放在页面底部时用 `.safeAreaInset(edge: .bottom)`，让内容可以滚到它的上方。双行布局把输入框里的 `HStack` 换成 `VStack`：上面是附件的横向 `ScrollView` 和 `TextField(axis: .vertical)`（`.lineLimit(2...8)`），下面一行是添加、工具的 `Menu`、已开启的工具标签、`Spacer()`、语音和发送；信息行不变。附件的文件条里，文件类型 logo 用 Asset Catalog 里的单色版（Template Image），`.frame(width: Deernova.iconSizeMd, height: Deernova.iconSizeMd)`、`.foregroundStyle(.secondary)`。一行放不下免责提示时，用 `ViewThatFits(in: .horizontal)` 在「同一行」和「设置一行、免责提示在下一行」之间切换。
 
 ## 不要
 

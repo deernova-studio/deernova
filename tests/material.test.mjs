@@ -45,7 +45,7 @@ test('the material skill lists every icon and every logo, and only names files t
   const { logos } = await readLogoFiles();
   const ids = new Set(logos.map(logo => `${logo.set}/${logo.id}`));
   for (const logo of logos) assert.ok(logosDoc.includes(`| \`${logo.id}\` |`), `logos.md lists ${logo.id}`);
-  for (const [, set, id] of logosDoc.matchAll(/logos\/(ai|app)\/([\w-]+?)(?:-light|-dark)?\.svg/g)) assert.ok(ids.has(`${set}/${id}`), `logos.md names unknown logo ${set}/${id}`);
+  for (const [, set, id] of logosDoc.matchAll(/logos\/(ai|app|file)\/([\w-]+?)(?:-light|-dark)?\.svg/g)) assert.ok(ids.has(`${set}/${id}`), `logos.md names unknown logo ${set}/${id}`);
 });
 
 test('no skill points at the old @deernova/icons or @deernova/logos packages', async () => {

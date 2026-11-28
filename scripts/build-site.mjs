@@ -4,7 +4,7 @@ import { ROOT, isMain, read, write } from './lib/files.mjs';
 import { SKILL_DIR } from './lib/design.mjs';
 import { referenceCss, renderGuide, renderPageGuide } from './lib/guide.mjs';
 import { readIcons, spriteSvg } from './icons.mjs';
-import { LOGOS_DIR } from './logos.mjs';
+import { LOGOS_DIR, readLogoManifest } from './logos.mjs';
 import { renderMaterialGuide } from './lib/material.mjs';
 import { staleTokenOutputs } from './tokens.mjs';
 
@@ -40,7 +40,7 @@ export async function buildSite({ root = ROOT, out = join(root, 'dist') } = {}) 
   for (const file of SHARED_ASSETS) await cp(join(root, SKILL_DIR, 'assets', file), join(out, 'assets', file));
   await cp(join(root, SKILL_DIR, 'assets/screens'), join(out, 'assets/screens'), { recursive: true });
   // The Material page shows the logo files themselves, so they are served next to the other assets.
-  for (const set of ['ai', 'app']) await cp(join(root, LOGOS_DIR, set), join(out, 'assets/logos', set), { recursive: true });
+  for (const { id: set } of (await readLogoManifest(root)).sets) await cp(join(root, LOGOS_DIR, set), join(out, 'assets/logos', set), { recursive: true });
   for (const page of PAGES) {
     const template = await read(join(root, SITE, `${page}.html`));
     await write(join(out, `${page}.html`), await renderSiteHtml(template, { root }));

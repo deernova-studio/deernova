@@ -33,7 +33,9 @@ export function websitePlugin({ root = ROOT } = {}) {
           .replaceAll('href="assets/tokens.css"', `href="/@fs/${tokensCss}"`)
           .replace(/href="assets\/(tokens\.json|tailwind\.css|DeernovaTokens\.swift)"/g, `href="/@fs/${skill}/assets/$1"`)
           .replaceAll('src="assets/screens/', `src="/@fs/${skill}/assets/screens/`)
-          .replaceAll('src="assets/logos/', `src="/@fs/${logos}/`);
+          .replaceAll('src="assets/logos/', `src="/@fs/${logos}/`)
+          // Logos used as CSS masks in the live specimens; code samples escape their quotes, so they stay as written.
+          .replace(/(style="[^"]*)url\(assets\/logos\//g, `$1url(/@fs/${logos}/`);
       }
     },
     async load(id) {

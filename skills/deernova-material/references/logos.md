@@ -1,6 +1,6 @@
 # Logo
 
-`@deernova/material/logos`：AI 模型与 AI 产品一套，常用应用与公司一套。logo 是各公司的商标，只用来指代对应的产品。
+`@deernova/material/logos`：AI 模型与 AI 产品一套，常用应用与公司一套，文件类型一套。品牌 logo 是各公司的商标，只用来指代对应的产品；文件类型是 Deernova 自己画的，表示文件的格式。
 
 ## 什么时候用
 
@@ -9,13 +9,14 @@
 - 模型选择器、模型设置里的每个模型；
 - 工具与连接、导入来源、分享目标里的第三方应用；
 - 用第三方账号登录的按钮；
-- 官网上「支持的模型」「可以连接的应用」。
+- 官网上「支持的模型」「可以连接的应用」；
+- 附件、文件列表、产物卡片和审批里的文件：用文件类型，见下面的[文件类型](#文件类型)。
 
 不用 logo 的地方：表示一个功能（用[图标](icons.md)）、装饰和填空、Deernova 自己（用自己的字标）。
 
 ## 用哪个文件
 
-每个 logo 有三个 SVG，在 `logos/<套>/` 下，套是 `ai` 或 `app`：
+每个 logo 有三个 SVG，在 `logos/<套>/` 下，套是 `ai`、`app` 或 `file`：
 
 | 文件 | 用在 |
 | --- | --- |
@@ -24,6 +25,16 @@
 | `<id>-dark.svg` | 深色背景。规则同上，单色是 #ededed |
 
 彩色版只给需要一眼认出品牌的地方：官网的支持列表、第三方登录按钮（对方的品牌规范要求时）。同一组里要么全用单色，要么全用彩色，不混排。
+
+## 文件类型
+
+`logos/file/` 里的文件类型 logo 是一张右上角裁掉一角的纸（和 `file` 图标同一个外形），上面写着格式：彩色版是格式颜色的色块加白字，单色版直接写在纸上。
+
+- **按扩展名选。** 名单里「指代」一栏写了每个对应哪些扩展名，比如 `.pptx` 用 `ppt`、`.yaml` 用 `json`、`.py` 用 `code`；名单里没有的格式用 `file`，不要自己拼字母。
+- **最小 `icon-size-md`。** 字母在更小的尺寸上看不清；按钮、标签这类 `icon-size-sm` 的位置继续用 `file`、`image` 图标。
+- **单色还是彩色。** 附件条、文件列表、审批里的文件行默认用单色，和旁边的图标一致；产物卡片、文件网格这类要一眼分清格式的地方用彩色。同一组里不混排。
+- **不代表应用。** `ppt` 表示一个演示文稿文件，不表示 PowerPoint 这个应用；要指代应用本身时用 `app` 套里的 logo。
+- 文件名旁边已经写了扩展名时，logo 对读屏隐藏；只有 logo 时，替代文字写格式（「PDF 文件」）。
 
 ## 尺寸和摆放
 
@@ -305,11 +316,51 @@ Label { Text("Claude") } icon: { Image("claude").resizable().scaledToFit().frame
 | `huawei` | 华为 |  |
 | `oppo` | OPPO |  |
 | `vivo` | vivo |  |
+
+### 文件类型（`logos/file/`）
+
+**办公文档**
+
+| id | 名字 | 指代 |
+| --- | --- | --- |
+| `ppt` | PPT | PowerPoint 演示文稿：.ppt、.pptx |
+| `doc` | DOC | Word 文档：.doc、.docx |
+| `xls` | XLS | Excel 表格：.xls、.xlsx |
+| `pdf` | PDF | PDF 文件：.pdf |
+| `key` | KEY | Keynote 演示文稿：.key |
+| `pages` | PAGES | Pages 文稿：.pages |
+| `numbers` | NUM | Numbers 表格：.numbers |
+
+**文本与数据**
+
+| id | 名字 | 指代 |
+| --- | --- | --- |
+| `txt` | TXT | 纯文本：.txt |
+| `md` | MD | Markdown：.md |
+| `csv` | CSV | 表格数据：.csv、.tsv |
+| `json` | JSON | 结构化数据：.json、.yaml |
+| `html` | HTML | 网页：.html |
+| `code` | 代码 | 代码文件：.js、.py、.swift 等 |
+
+**图片与音视频**
+
+| id | 名字 | 指代 |
+| --- | --- | --- |
+| `image` | 图片 | 图片：.png、.jpg、.gif、.svg 等 |
+| `video` | 视频 | 视频：.mp4、.mov 等 |
+| `audio` | 音频 | 音频：.mp3、.wav、.m4a 等 |
+
+**压缩包与其他**
+
+| id | 名字 | 指代 |
+| --- | --- | --- |
+| `zip` | ZIP | 压缩包：.zip、.rar、.7z |
+| `file` | 文件 | 其他格式，或者认不出的格式 |
 <!-- /tokens -->
 
 ## 加 logo
 
-缺 logo 时加进包里再用，步骤见 `@deernova/material` 的 README：在 `logos.json` 里登记，优先从开源图标集取矢量，没有时从 PNG 描成矢量，然后运行 `npm run logos`。
+缺 logo 时加进包里再用，步骤见 `@deernova/material` 的 README：在 `logos.json` 里登记，优先从开源图标集取矢量，没有时从 PNG 描成矢量，然后运行 `npm run logos`。文件类型不用找图：登记扩展名字母（最多五个）和格式颜色，脚本会画出来。
 
 ## 不要
 
@@ -317,3 +368,4 @@ Label { Text("Claude") } icon: { Image("claude").resizable().scaledToFit().frame
 - 用 `<img>` 引用单色版，还指望它跟随文字颜色。
 - 同一个列表里单色和彩色混排。
 - 拿 logo 表示它指代的产品以外的东西，或者当作装饰。
+- 自己拼文件类型的字母或换颜色；用文件类型 logo 表示应用。

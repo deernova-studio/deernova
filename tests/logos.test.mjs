@@ -4,7 +4,7 @@ import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
-import { LOGOS_DIR, fixedColors, problems, readLogoFiles, renderLogo, renderLogos } from '../scripts/logos.mjs';
+import { LETTERS, LOGOS_DIR, fileBadge, fixedColors, problems, readLogoFiles, renderLogo, renderLogos } from '../scripts/logos.mjs';
 import { PACKAGES } from '../scripts/publish.mjs';
 
 const require = createRequire(import.meta.url);
@@ -36,7 +36,7 @@ test('themed files only keep brand colors that stay visible on that theme', asyn
       if (logo.modes[mode] === 'mono') assert.equal(fixedColors(svg).length, 1, `${logo.id}-${mode}.svg is drawn in the ink color only`);
     }
   }
-  assert.deepEqual([...new Set(logos.map(logo => logo.set))], ['ai', 'app']);
+  assert.deepEqual([...new Set(logos.map(logo => logo.set))], ['ai', 'app', 'file']);
   const openai = logos.find(logo => logo.set === 'ai' && logo.id === 'openai');
   assert.match(openai.files['openai-light.svg'], /fill="#171717"/);
   assert.match(openai.files['openai-dark.svg'], /fill="#ededed"/);
@@ -90,6 +90,30 @@ test('the Material page shows icons, loaders and every logo; the Style guide no 
     assert.ok(material.includes(`src="assets/logos/${path}"`), `${path} is on the page`);
     await readFile(join('dist/assets/logos', path));
   }
-  for (const id of ['package-logos-ai', 'package-logos-app']) assert.match(material, new RegExp(`id="${id}"`));
+  for (const id of ['package-logos-ai', 'package-logos-app', 'package-logos-file']) assert.match(material, new RegExp(`id="${id}"`));
   assert.match(await readFile('dist/index.html', 'utf8'), /href="material.html"/);
+});
+
+test('file-type logos keep their label inside the page and name their extensions', async () => {
+  const { manifest } = await readLogoFiles();
+  const set = manifest.sets.find(item => item.id === 'file');
+  assert.equal(set.source, 'deernova');
+  // Horizontal coordinates of a path: every other number, except H takes one x and V none.
+  const xs = d => [...d.matchAll(/([MLHVCZ])([^MLHVCZ]*)/g)].flatMap(([, cmd, args]) => {
+    const numbers = [...args.matchAll(/-?(?:\d+\.?\d*|\.\d+)/g)].map(match => Number(match[0]));
+    return cmd === 'H' ? numbers : cmd === 'V' ? [] : numbers.filter((_, i) => i % 2 === 0);
+  });
+  for (const logo of set.groups.flatMap(group => group.logos)) {
+    const { mono, color } = fileBadge(logo);
+    if (!logo.label && !logo.glyph) { assert.equal(color, null, `file/${logo.id} without a label is the plain page`); continue; }
+    assert.match(logo.for, /\.\w+/, `file/${logo.id} lists its extensions in "for"`);
+    if (logo.label) {
+      assert.ok(logo.label.length <= 5, `file/${logo.id}: at most five letters`);
+      for (const char of logo.label) assert.ok(LETTERS[char], `file/${logo.id}: no letter ${char}`);
+    }
+    // The one-color label sits inside the page outline (4.25–19.75) with room for its stroke.
+    const label = [...mono.matchAll(/<path d="([^"]+)"/g)].slice(1).flatMap(match => xs(match[1]));
+    assert.ok(Math.min(...label) >= 5.5 && Math.max(...label) <= 18.5, `file/${logo.id}: one-color label fits on the page`);
+    assert.match(color, /<rect [^>]*fill="#[0-9a-f]{6}"/, `file/${logo.id}: color drawing has its plate`);
+  }
 });
