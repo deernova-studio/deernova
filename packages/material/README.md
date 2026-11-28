@@ -6,7 +6,7 @@ Deernova 的素材，一个包里有四样东西：
 | --- | --- |
 | 线性图标：AI 应用和内容类应用常用的 87 个，24×24 网格、1.75 描边、圆头圆角、无填充，颜色跟随文字 | `@deernova/material/icons` |
 | 加载动效：一笔单色的线沿着数学曲线走，表示 AI 正在思考、搜索、读写、运行工具 | `@deernova/material/loaders` |
-| 品牌 logo：AI 模型与 AI 产品一套，常用应用与公司一套，各有浅色、深色、单色三个 SVG | `@deernova/material/logos/<套>/<id>.svg` |
+| Logo：AI 模型与 AI 产品一套，常用应用与公司一套，文件类型（PPT、PDF、图片……）一套，各有浅色、深色、单色三个 SVG | `@deernova/material/logos/<套>/<id>.svg` |
 | 给 agent 读的 skill：有哪些、叫什么、什么时候用哪个、Web 和 SwiftUI 怎么写 | `npx @deernova/material install` |
 
 尺寸和颜色由 [@deernova/style](../style/README.md) 决定（`.dn-icon`、`icon-size-*`），两个一起用。
@@ -75,7 +75,7 @@ defineLoaderElement();                         // 之后可以写 <dn-loader nam
 | `logos/<套>/<id>-light.svg` | 浅色背景。有彩色版、并且在浅色纸面上看得清时用彩色，否则用墨色（#171717）单色 |
 | `logos/<套>/<id>-dark.svg` | 深色背景。规则同上，单色用 #ededed |
 
-套是 `ai`（模型、AI 产品和平台）或 `app`（公司和常用应用）。名字、分组和对应的产品见 `@deernova/material/logos.json`。每个 SVG 都带 `<title>`，内联使用时就是读屏读出的名字；只做装饰时加 `aria-hidden="true"`。
+套是 `ai`（模型、AI 产品和平台）、`app`（公司和常用应用）或 `file`（文件类型，按扩展名选）。名字、分组和对应的产品见 `@deernova/material/logos.json`。每个 SVG 都带 `<title>`，内联使用时就是读屏读出的名字；只做装饰时加 `aria-hidden="true"`。
 
 ```html
 <picture>
@@ -103,9 +103,11 @@ defineLoaderElement();                         // 之后可以写 <dn-loader nam
 3. `npm run logos`。脚本按对比度决定每种主题用彩色还是单色；看着不对时，用 `"theme": { "light": "mono", "dark": "color" }` 指定。
 4. `npm run tokens`，再 `npm test`。
 
+文件类型由 `scripts/logos.mjs` 画，不用找图：在 `file` 套里加一行，写 `label`（扩展名字母，最多五个，已有的字母见脚本里的 `LETTERS`）和 `color`（格式颜色，白字在上面要看得清），`for` 里写它对应的扩展名。图片、音视频这类用 `glyph` 代替字母。然后同样 `npm run logos`、`npm run tokens`、`npm test`。
+
 ## 来源和许可
 
-Deernova 自己的部分是 MIT（见 `LICENSE`）。
+Deernova 自己的部分是 MIT（见 `LICENSE`），包括文件类型 logo。
 
 - 图标：几个方向图标（`chevron-*`、`expand`、`collapse`）参考 Lucide 重画，Lucide 的 ISC 许可见 `LICENSE-LUCIDE`。
 - Logo：大部分图形来自社区开源的图标集，每个文件开头的注释写明了出处。

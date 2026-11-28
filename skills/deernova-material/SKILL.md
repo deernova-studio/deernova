@@ -1,6 +1,6 @@
 ---
 name: deernova-material
-description: Deernova 的素材，都在 npm 包 @deernova/material 里：线性图标（@deernova/material/icons，每个都对应一个 SF Symbol）、AI 加载动效（@deernova/material/loaders：思考、深度思考、搜索、读取、写入、运行工具和普通加载）和品牌 logo（@deernova/material/logos：AI 模型与 AI 产品一套、常用应用与公司一套，各有浅色、深色、单色三个 SVG）。在 Deernova 的应用或网站里放图标、做加载动效、显示模型或第三方应用的 logo，或者往包里加图标和 logo 时使用：有哪些、叫什么、怎么安装、怎么引用，Web 和 SwiftUI 分别怎么写。尺寸、颜色和放在哪个组件里以 deernova-style 为准。
+description: Deernova 的素材，都在 npm 包 @deernova/material 里：线性图标（@deernova/material/icons，每个都对应一个 SF Symbol）、AI 加载动效（@deernova/material/loaders：思考、深度思考、搜索、读取、写入、运行工具和普通加载）和 logo（@deernova/material/logos：AI 模型与 AI 产品一套、常用应用与公司一套、PPT、PDF、图片这类文件类型一套，各有浅色、深色、单色三个 SVG）。在 Deernova 的应用或网站里放图标、做加载动效、显示模型或第三方应用的 logo、给附件和文件标出格式，或者往包里加图标和 logo 时使用：有哪些、叫什么、怎么安装、怎么引用，Web 和 SwiftUI 分别怎么写。尺寸、颜色和放在哪个组件里以 deernova-style 为准。
 ---
 
 # Deernova 素材
@@ -19,7 +19,7 @@ description: Deernova 的素材，都在 npm 包 @deernova/material 里：线性
 | --- | --- | --- |
 | 图标 | `@deernova/material/icons` | [图标](references/icons.md)：全部名字和用途、对应的 SF Symbol、Web 和 SwiftUI 写法 |
 | 加载动效 | `@deernova/material/loaders` | [加载动效](references/loaders.md)：七种动效各表示什么、怎么停下、Web 和 SwiftUI 写法 |
-| Logo | `@deernova/material/logos/<套>/<id>.svg` | [Logo](references/logos.md)：什么时候用、用哪个文件、多大、全部 logo 的 id |
+| Logo | `@deernova/material/logos/<套>/<id>.svg` | [Logo](references/logos.md)：品牌 logo 和文件类型，什么时候用、用哪个文件、多大、全部 logo 的 id |
 
 素材和这份 skill 在同一个 npm 包 `@deernova/material` 里：`npx @deernova/material install` 装 skill，`npm install @deernova/material` 装素材。安装到项目里的 skill 文件夹只有说明，不带素材文件；只能交一个独立 HTML 文件时，把要用的 SVG 内联进页面。SwiftUI 用 SF Symbols，加载动效照着包里的公式画，logo 的 SVG 放进 Asset Catalog。
 

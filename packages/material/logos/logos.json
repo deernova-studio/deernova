@@ -2,7 +2,8 @@
   "sources": {
     "lobe": { "name": "LobeHub Icons", "package": "@lobehub/icons-static-svg", "url": "https://github.com/lobehub/lobe-icons", "license": "MIT" },
     "simple": { "name": "Simple Icons", "package": "simple-icons", "url": "https://github.com/simple-icons/simple-icons", "license": "CC0-1.0" },
-    "logos": { "name": "SVG Logos", "package": "@iconify-json/logos", "url": "https://github.com/gilbarbara/logos", "license": "CC0-1.0" }
+    "logos": { "name": "SVG Logos", "package": "@iconify-json/logos", "url": "https://github.com/gilbarbara/logos", "license": "CC0-1.0" },
+    "deernova": { "name": "Deernova", "package": "@deernova/material", "license": "MIT" }
   },
   "sets": [
     {
@@ -239,6 +240,55 @@
             { "id": "huawei", "name": "华为" },
             { "id": "oppo", "name": "OPPO", "theme": { "light": "color", "dark": "mono" } },
             { "id": "vivo", "name": "vivo" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "file",
+      "title": "文件类型",
+      "source": "deernova",
+      "groups": [
+        {
+          "id": "office",
+          "title": "办公文档",
+          "logos": [
+            { "id": "ppt", "name": "PPT", "for": "PowerPoint 演示文稿：.ppt、.pptx", "label": "PPT", "color": "#c43e1c" },
+            { "id": "doc", "name": "DOC", "for": "Word 文档：.doc、.docx", "label": "DOC", "color": "#185abd" },
+            { "id": "xls", "name": "XLS", "for": "Excel 表格：.xls、.xlsx", "label": "XLS", "color": "#107c41" },
+            { "id": "pdf", "name": "PDF", "for": "PDF 文件：.pdf", "label": "PDF", "color": "#d93025" },
+            { "id": "key", "name": "KEY", "for": "Keynote 演示文稿：.key", "label": "KEY", "color": "#1a73e8" },
+            { "id": "pages", "name": "PAGES", "for": "Pages 文稿：.pages", "label": "PAGES", "color": "#e8590c" },
+            { "id": "numbers", "name": "NUM", "for": "Numbers 表格：.numbers", "label": "NUM", "color": "#2f9e44" }
+          ]
+        },
+        {
+          "id": "text",
+          "title": "文本与数据",
+          "logos": [
+            { "id": "txt", "name": "TXT", "for": "纯文本：.txt", "label": "TXT", "color": "#868e96" },
+            { "id": "md", "name": "MD", "for": "Markdown：.md", "label": "MD", "color": "#495057" },
+            { "id": "csv", "name": "CSV", "for": "表格数据：.csv、.tsv", "label": "CSV", "color": "#0ca678" },
+            { "id": "json", "name": "JSON", "for": "结构化数据：.json、.yaml", "label": "JSON", "color": "#ae3ec9" },
+            { "id": "html", "name": "HTML", "for": "网页：.html", "label": "HTML", "color": "#e34f26" },
+            { "id": "code", "name": "代码", "for": "代码文件：.js、.py、.swift 等", "label": "</>", "color": "#364fc7" }
+          ]
+        },
+        {
+          "id": "media",
+          "title": "图片与音视频",
+          "logos": [
+            { "id": "image", "name": "图片", "for": "图片：.png、.jpg、.gif、.svg 等", "glyph": "image", "color": "#0b7285" },
+            { "id": "video", "name": "视频", "for": "视频：.mp4、.mov 等", "glyph": "video", "color": "#7048e8" },
+            { "id": "audio", "name": "音频", "for": "音频：.mp3、.wav、.m4a 等", "glyph": "audio", "color": "#d6336c" }
+          ]
+        },
+        {
+          "id": "other",
+          "title": "压缩包与其他",
+          "logos": [
+            { "id": "zip", "name": "ZIP", "for": "压缩包：.zip、.rar、.7z", "label": "ZIP", "color": "#9c6644" },
+            { "id": "file", "name": "文件", "for": "其他格式，或者认不出的格式" }
           ]
         }
       ]
