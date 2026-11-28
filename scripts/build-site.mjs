@@ -25,7 +25,7 @@ export async function renderSiteHtml(html, { root = ROOT } = {}) {
   if (has('materialDocs') || has('materialMark')) Object.assign(values, await renderMaterialGuide(root));
   if (has('referenceCss') && !values.referenceCss) values.referenceCss = await referenceCss(root);
   if (has('iconSprite')) values.iconSprite = spriteSvg(icons);
-  if (has('loaderScript')) values.loaderScript = await read(join(root, 'packages/icons/loaders.mjs'));
+  if (has('loaderScript')) values.loaderScript = await read(join(root, 'packages/material/loaders/index.mjs'));
   for (const [key, value] of Object.entries(values)) html = html.replaceAll(`{{${key}}}`, () => value);
   // The guide's own content can mention the version, so it is filled in last.
   return html.replaceAll('{{version}}', version);
@@ -40,7 +40,7 @@ export async function buildSite({ root = ROOT, out = join(root, 'dist') } = {}) 
   for (const file of SHARED_ASSETS) await cp(join(root, SKILL_DIR, 'assets', file), join(out, 'assets', file));
   await cp(join(root, SKILL_DIR, 'assets/screens'), join(out, 'assets/screens'), { recursive: true });
   // The Material page shows the logo files themselves, so they are served next to the other assets.
-  await cp(join(root, LOGOS_DIR, 'svg'), join(out, 'assets/logos'), { recursive: true });
+  for (const set of ['ai', 'app']) await cp(join(root, LOGOS_DIR, set), join(out, 'assets/logos', set), { recursive: true });
   for (const page of PAGES) {
     const template = await read(join(root, SITE, `${page}.html`));
     await write(join(out, `${page}.html`), await renderSiteHtml(template, { root }));

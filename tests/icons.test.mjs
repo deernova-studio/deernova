@@ -23,12 +23,14 @@ test('icons marked as Lucide are unchanged Lucide drawings; changed ones are mar
   }
 });
 
-test('the package ships the Lucide license and a working svg() helper', async () => {
-  const pkg = JSON.parse(await readFile(join(ICONS_DIR, 'package.json'), 'utf8'));
-  assert.ok(pkg.files.includes('LICENSE-LUCIDE') && pkg.files.includes('LICENSE'));
+test('the material package ships the icons, the Lucide license and a working svg() helper', async () => {
+  const pkg = JSON.parse(await readFile(join(ICONS_DIR, '../package.json'), 'utf8'));
+  assert.ok(pkg.files.includes('icons/dist') && pkg.files.includes('LICENSE-LUCIDE') && pkg.files.includes('LICENSE'));
+  assert.deepEqual(pkg.exports['./icons'], { types: './icons/dist/index.d.ts', default: './icons/dist/index.mjs' });
+  assert.equal(pkg.exports['./icons/sprite.svg'], './icons/dist/sprite.svg');
   assert.equal(pkg.license, 'MIT');
-  assert.match(await readFile(join(ICONS_DIR, 'LICENSE'), 'utf8'), /^MIT License/);
-  assert.match(await readFile(join(ICONS_DIR, 'LICENSE-LUCIDE'), 'utf8'), /ISC License/);
+  assert.match(await readFile(join(ICONS_DIR, '../LICENSE'), 'utf8'), /^MIT License/);
+  assert.match(await readFile(join(ICONS_DIR, '../LICENSE-LUCIDE'), 'utf8'), /ISC License/);
   const count = await buildIcons();
   const module = await import(`${pathToFileURL(join(process.cwd(), ICONS_DIR, 'dist/index.mjs')).href}?${Date.now()}`);
   assert.equal(module.names.length, count);
@@ -40,12 +42,14 @@ test('the package ships the Lucide license and a working svg() helper', async ()
   assert.deepEqual(iconBody(await readFile(join(ICONS_DIR, 'dist/svg/send.svg'), 'utf8')), module.icons.send.match(/<\w+[^>]*\/>/g));
 });
 
-test('the skill draws every icon from the icon set and every loader from the loader set', async () => {
-  const { LOADERS } = await import('../packages/icons/loaders.mjs');
+test('the skills draw every icon from the icon set and every loader from the loader set', async () => {
+  const { LOADERS } = await import('../packages/material/loaders/index.mjs');
   const { icons } = await readIcons();
   const names = new Set(icons.map(icon => icon.name));
-  const dir = 'skills/deernova-style';
-  const docs = [join(dir, 'SKILL.md'), ...(await readdir(join(dir, 'references'), { recursive: true })).filter(file => file.endsWith('.md')).map(file => join(dir, 'references', file))];
+  const docs = [];
+  for (const dir of ['skills/deernova-style', 'skills/deernova-material']) {
+    docs.push(join(dir, 'SKILL.md'), ...(await readdir(join(dir, 'references'), { recursive: true })).filter(file => file.endsWith('.md')).map(file => join(dir, 'references', file)));
+  }
   for (const file of docs) {
     const text = await readFile(file, 'utf8');
     for (const [, name] of text.matchAll(/<use href="#dn-([\w-]+)"/g)) assert.ok(names.has(name), `${file} uses unknown icon ${name}`);

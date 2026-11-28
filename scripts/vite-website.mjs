@@ -12,7 +12,7 @@ export function websitePlugin({ root = ROOT } = {}) {
   const skill = normalizePath(join(root, SKILL_DIR));
   const pageSkill = normalizePath(join(root, PAGE_SKILL_DIR));
   const pagePackage = normalizePath(join(root, 'packages/page/package.json'));
-  const logos = normalizePath(join(root, 'packages/logos'));
+  const logos = normalizePath(join(root, 'packages/material/logos'));
   const tokensCss = `${skill}/assets/tokens.css`;
   const tokensJson = `${skill}/assets/tokens.json`;
   const assets = normalizePath(join(root, 'apps/website/assets'));
@@ -33,7 +33,7 @@ export function websitePlugin({ root = ROOT } = {}) {
           .replaceAll('href="assets/tokens.css"', `href="/@fs/${tokensCss}"`)
           .replace(/href="assets\/(tokens\.json|tailwind\.css|DeernovaTokens\.swift)"/g, `href="/@fs/${skill}/assets/$1"`)
           .replaceAll('src="assets/screens/', `src="/@fs/${skill}/assets/screens/`)
-          .replaceAll('src="assets/logos/', `src="/@fs/${logos}/svg/`);
+          .replaceAll('src="assets/logos/', `src="/@fs/${logos}/`);
       }
     },
     async load(id) {

@@ -41,6 +41,9 @@ const DOWNLOADS = [
 
 const LANGUAGE = { html: 'HTML', css: 'CSS', swift: 'SwiftUI', js: 'JavaScript' };
 
+// Where each material skill file is shown on the Material page.
+const MATERIAL_ANCHORS = { 'references/icons.md': 'package-icons', 'references/loaders.md': 'package-loaders', 'references/logos.md': 'package-logos' };
+
 const docPath = (section, name) => `${section.dir}/${name}.md`;
 export function docId(path) {
   if (path === 'SKILL.md') return 'overview';
@@ -49,9 +52,9 @@ export function docId(path) {
   return match[1] ? `${match[1]}-${match[2]}` : match[2];
 }
 
-const titleOf = markdown => markdown.match(/^# (.+)$/m)?.[1] ?? '';
-const withoutTitle = markdown => markdown.replace(/^---\n[\s\S]*?\n---\n/, '').replace(/^# .*\n/m, '');
-const section = (markdown, heading) => markdown.match(new RegExp(`^## ${heading}\\n([\\s\\S]*?)(?=^## |(?![\\s\\S]))`, 'm'))?.[1] ?? '';
+export const titleOf = markdown => markdown.match(/^# (.+)$/m)?.[1] ?? '';
+export const withoutTitle = markdown => markdown.replace(/^---\n[\s\S]*?\n---\n/, '').replace(/^# .*\n/m, '');
+export const section = (markdown, heading) => markdown.match(new RegExp(`^## ${heading}\\n([\\s\\S]*?)(?=^## |(?![\\s\\S]))`, 'm'))?.[1] ?? '';
 
 // ---------- tables and specimens generated from tokens.json ----------
 
@@ -95,7 +98,7 @@ function scenesTable(tokens) {
   return `<div class="table-wrap"><table class="token-table scenes-table"><thead><tr><th>场景</th><th>密度</th><th>输入</th><th>怎么启用</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
 }
 
-const inline = text => escape(text).replace(/`([^`]+)`/g, '<code>$1</code>');
+export const inline = text => escape(text).replace(/`([^`]+)`/g, '<code>$1</code>');
 
 const COLOR_GROUPS = [
   ['纸面', ['canvas', 'surface', 'surface-raised', 'surface-sunken']],
@@ -199,7 +202,7 @@ const sample = (label, text) => `<details class="sample"><summary>${label}</summ
 
 // ---------- Markdown ----------
 
-function renderMarkdown(path, markdown, tokens, { hoistSpecimen = false } = {}) {
+export function renderMarkdown(path, markdown, tokens, { hoistSpecimen = false } = {}) {
   const id = docId(path);
   let headings = 0;
   let firstHtml = null;
@@ -227,6 +230,9 @@ function renderMarkdown(path, markdown, tokens, { hoistSpecimen = false } = {}) 
         // The page guide links into the style guide, which is a separate page on the site.
         const style = resolved.match(/^\.\.\/deernova-style\/(.+)$/)?.[1];
         if (style) return `<a href="guide.html#${docId(style) ?? 'overview'}">${inner}</a>`;
+        // Icons, loaders and logos live in the material skill, shown on the Material page.
+        const material = resolved.match(/^\.\.\/deernova-material\/(.+)$/)?.[1];
+        if (material) return `<a href="material.html#${MATERIAL_ANCHORS[material] ?? 'overview'}">${inner}</a>`;
         const target = file ? docId(resolved) : null;
         if (target) return `<a href="#${target}">${inner}</a>`;
         return hash ? inner : `<a href="${escape(href)}">${inner}</a>`;

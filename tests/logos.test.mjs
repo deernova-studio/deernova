@@ -9,7 +9,7 @@ import { PACKAGES } from '../scripts/publish.mjs';
 
 const require = createRequire(import.meta.url);
 
-test('every listed logo has a one-color, a light and a dark SVG in its set folder, and nothing else is in svg/', async () => {
+test('every listed logo has a one-color, a light and a dark SVG in its set folder, and nothing else is in the set folders', async () => {
   const set = await readLogoFiles();
   assert.deepEqual(problems(set, set.files), []);
   assert.equal(set.files.length, set.logos.length * 3);
@@ -67,12 +67,14 @@ test('a logo without an SVG is traced from its PNG', async () => {
   }
 });
 
-test('the logos package ships its files and both licenses, and is published with the others', async () => {
-  const pkg = JSON.parse(await readFile(join(LOGOS_DIR, 'package.json'), 'utf8'));
-  assert.equal(pkg.name, '@deernova/logos');
-  for (const file of ['svg', 'logos.json', 'LICENSE', 'LICENSE-LOBEHUB']) assert.ok(pkg.files.includes(file), `ships ${file}`);
-  assert.match(await readFile(join(LOGOS_DIR, 'LICENSE-LOBEHUB'), 'utf8'), /Copyright \(c\) \d{4} LobeHub/);
-  assert.ok(PACKAGES.includes('logos'));
+test('the material package ships the logos and the LobeHub license, and is published with the others', async () => {
+  const pkg = JSON.parse(await readFile(join(LOGOS_DIR, '../package.json'), 'utf8'));
+  assert.equal(pkg.name, '@deernova/material');
+  for (const file of ['logos', 'LICENSE', 'LICENSE-LOBEHUB']) assert.ok(pkg.files.includes(file), `ships ${file}`);
+  assert.equal(pkg.exports['./logos/*'], './logos/*', 'the import path and the file path are the same');
+  assert.equal(pkg.exports['./logos.json'], './logos/logos.json');
+  assert.match(await readFile(join(LOGOS_DIR, '../LICENSE-LOBEHUB'), 'utf8'), /Copyright \(c\) \d{4} LobeHub/);
+  assert.ok(PACKAGES.includes('material'));
 });
 
 test('the Material page shows icons, loaders and every logo; the Style guide no longer does', async () => {

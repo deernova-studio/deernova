@@ -81,7 +81,7 @@ macOS、iOS、iPadOS 共用的 SwiftUI 写法（系统版本、接入变量、�
 | 任何界面 | 上面的总则（和[整页示例](references/examples.md)）、核心规则，加上对应的场景说明 `references/scenes/` |
 | 改某个组件 | 下面的[按代码里的名字找](#按代码里的名字找) |
 | 改颜色、间距、动效这类样式 | 下面的[按样式问题找](#按样式问题找) |
-| 图标、加载动效 | [图标](references/foundations/iconography.md)的名单（Web 用 `@deernova/icons`，原生用 SF Symbols）和[加载状态](references/components/skeleton.md)（`@deernova/icons/loaders`），不手画图标、不自己写转圈 |
+| 图标、加载动效、logo | 多大、什么颜色、放在哪里：[图标](references/foundations/iconography.md)和[加载状态](references/components/skeleton.md)；有哪些、叫什么、怎么引用：[deernova-material](../deernova-material/SKILL.md)。不手画图标、不自己写转圈 |
 | 提示、报错、撤销、通知 | [反馈与通知](references/foundations/feedback.md)：先用里面的表选对方式，再读对应的组件 |
 | AI 功能：对话、输入框、工具调用、确认、提问 | [AI 交互](references/foundations/ai.md)：一轮回答的顺序、状态和原则，再读里面列出的组件 |
 | 需要具体数值 | [设计变量](references/tokens.md)；数据在 `assets/tokens.json` |
@@ -144,7 +144,7 @@ macOS、iOS、iPadOS 共用的 SwiftUI 写法（系统版本、接入变量、�
 | animation、transition、easing、duration | [动效](references/foundations/motion.md) |
 | 提示方式：toast 还是 banner 还是弹窗 | [反馈与通知](references/foundations/feedback.md) |
 | AI 对话的整体流程 | [AI 交互](references/foundations/ai.md) |
-| icon、SF Symbol | [图标](references/foundations/iconography.md) |
+| icon、SF Symbol、logo | [图标](references/foundations/iconography.md)；名字和对应的 SF Symbol 见 [deernova-material](../deernova-material/SKILL.md) |
 | 按钮文字、标题、说明、报错怎么写 | [文案](references/foundations/writing.md) |
 | aria、键盘、读屏、对比度、减弱动态效果 | [无障碍](references/foundations/accessibility.md) |
 
