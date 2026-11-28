@@ -7,7 +7,8 @@ import { staleTokenOutputs } from './tokens.mjs';
 // which reads the skill name from the manifest written here.
 export const SKILLS = [
   { name: 'deernova-style', package: 'style' },
-  { name: 'deernova-page', package: 'page' }
+  { name: 'deernova-page', package: 'page' },
+  { name: 'deernova-material', package: 'material' }
 ];
 const CLI_SOURCE = 'packages/style/bin/cli.mjs';
 

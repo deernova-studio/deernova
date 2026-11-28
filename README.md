@@ -1,6 +1,6 @@
 # Deernova
 
-Deernova 的设计仓库。现在有四个包：`@deernova/style`（设计语言）、`@deernova/page`（页面布局）、`@deernova/icons`（图标和加载动效）和 `@deernova/logos`（AI logo 和常用应用 logo）。后两个是官网上的 Deernova Material。
+Deernova 的设计仓库。现在有三个包：`@deernova/style`（设计语言）、`@deernova/page`（页面布局）和 `@deernova/material`（素材：图标、加载动效、AI logo 和常用应用 logo，以及告诉 agent 怎么用它们的 skill）。
 
 `@deernova/style` 是 Deernova 的设计语言，写成一个给 AI agent 读的 skill。agent 在你的项目里写界面时参考它，用项目现有的技术栈实现 Deernova 的风格。它不是组件库：不会往项目里加任何依赖、样式文件或业务代码。
 
@@ -12,6 +12,7 @@ Deernova 的设计仓库。现在有四个包：`@deernova/style`（设计语言
 | --- | --- |
 | `skills/deernova-style/` | **skill 本体，也是规范的唯一来源。** `SKILL.md` 是入口：先确定场景，再按路由表读文件；`references/` 分成 `foundations/`（颜色、字体、间距、圆角、线条、阴影等原则）、`components/`（每个组件的尺寸表和 Web / SwiftUI 写法）、`scenes/`（Web 应用、官网、macOS、iOS、iPadOS）以及变量表和审查清单；`assets/` 是 `tokens.json` 和由它生成的 `tokens.css`、`tailwind.css`、`DeernovaTokens.swift`，以及效果截图 |
 | `skills/deernova-page/` | 页面布局 skill：一种页面有哪些区块、按什么顺序、哪些不放、窄屏怎么变。数值和组件都引用 style，不另外定义 |
+| `skills/deernova-material/` | 素材 skill：图标名单和对应的 SF Symbol、加载动效、logo 的用法和全部 id。名单由 `npm run tokens` 从 `packages/material/icons/icons.json` 和 `packages/material/logos/logos.json` 生成；尺寸和颜色引用 style |
 | `apps/website/` | 官网。首页传达风格；`guide.html` 是规范页：色卡、字阶、活的组件样例和尺寸表都从 skill 生成，可以切换场景查看 |
 | `art/milu/` | 首页麋鹿的原始插画和离线烘焙脚本，生成首页用的散步帧，不参与构建 |
 | `packages/style/` | npm 包 `@deernova/style`：把 skill 装进其他仓库的命令行工具 |

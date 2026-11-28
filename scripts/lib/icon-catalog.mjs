@@ -8,9 +8,9 @@ const button = (name, label) => `<button class="dn-icon-button" type="button" ar
 export async function renderIconsDoc(root) {
   const { manifest, icons } = await readIcons(root);
   return `<section class="doc doc-package" id="package-icons" aria-labelledby="package-icons-title">
-<header class="doc-head"><h2 id="package-icons-title">图标</h2><code class="doc-path">@deernova/icons</code></header>
+<header class="doc-head"><h2 id="package-icons-title">图标</h2><code class="doc-path">@deernova/material/icons</code></header>
 <div class="doc-body">
-<p class="lede">AI 应用常用的 ${icons.length} 个线性图标：${manifest.grid}×${manifest.grid} 网格、${manifest.stroke} 描边、圆头圆角、无填充，颜色跟随文字。每个图标对应的 SF Symbol 和使用规则见<a href="guide.html#foundations-iconography">图标</a>。</p>
+<p class="lede">AI 应用常用的 ${icons.length} 个线性图标：${manifest.grid}×${manifest.grid} 网格、${manifest.stroke} 描边、圆头圆角、无填充，颜色跟随文字。多大、什么颜色见 Style 的<a href="guide.html#foundations-iconography">图标</a>；每个图标对应的 SF Symbol 写在 deernova-material 的图标名单里。</p>
 <div class="specimen" data-density="desktop"><div class="icons-context">
   <nav class="icons-sidebar" aria-label="示例侧边栏">
     <div class="icons-row">${button('sidebar', '收起侧边栏')}<span class="icons-spacer"></span>${button('search', '搜索')}${button('new-chat', '新对话')}</div>
@@ -26,11 +26,11 @@ export async function renderIconsDoc(root) {
   </div>
 </div></div>
 <h3 id="package-icons-install">安装和使用</h3>
-<pre><code>npm install @deernova/icons</code></pre>
+<pre><code>npm install @deernova/material</code></pre>
 <p>用 <code>svg()</code> 生成一个内联图标；只有图标的按钮给一个 <code>label</code>，旁边有文字时不给：</p>
-<pre><code>import { svg } from '@deernova/icons';
+<pre><code>import { svg } from '@deernova/material/icons';
 button.innerHTML = svg('send', { label: '发送' });</code></pre>
-<p>页面里图标多时，内联一次 <code>@deernova/icons/sprite.svg</code>，再按名字引用：</p>
+<p>页面里图标多时，内联一次 <code>@deernova/material/icons/sprite.svg</code>，再按名字引用：</p>
 <pre><code>&lt;svg class=&quot;dn-icon&quot; aria-hidden=&quot;true&quot;&gt;&lt;use href=&quot;#dn-send&quot;/&gt;&lt;/svg&gt;</code></pre>
 ${manifest.groups.map(group => `<h3 id="package-icons-${group.id}">${escape(group.title)}</h3>
 <ul class="icon-grid">${group.icons.map(icon =>

@@ -6,8 +6,25 @@ import { read } from './files.mjs';
 export const SKILL_DIR = 'skills/deernova-style';
 
 export const readTokens = async root => JSON.parse(await read(join(root, SKILL_DIR, 'assets/tokens.json')));
-// The icon list lives with the icon package; the skill embeds a generated name table from it.
-export const readIconManifest = async root => JSON.parse(await read(join(root, 'packages/icons/icons.json')));
+// The material skill documents the icons, loaders and logos; its name tables are generated from the packages.
+export const MATERIAL_SKILL_DIR = 'skills/deernova-material';
+
+// The icon and logo lists live with their packages; the material skill embeds generated tables from them.
+export const readIconManifest = async root => JSON.parse(await read(join(root, 'packages/material/icons/icons.json')));
+export const readLogoManifest = async root => JSON.parse(await read(join(root, 'packages/material/logos/logos.json')));
+
+export function renderLogoTables(manifest) {
+  const out = [];
+  for (const set of manifest.sets) {
+    out.push(`### ${set.title}（\`logos/${set.id}/\`）`, '');
+    for (const group of set.groups) {
+      out.push(`**${group.title}**`, '', '| id | 名字 | 指代 |', '| --- | --- | --- |');
+      for (const logo of group.logos) out.push(`| \`${logo.id}\` | ${cell(logo.name)} | ${logo.for ? cell(logo.for) : ''} |`);
+      out.push('');
+    }
+  }
+  return out.join('\n').trimEnd();
+}
 
 export function renderIconTables(manifest) {
   const out = [];
@@ -373,9 +390,10 @@ export function renderComponentTable(tokens, id) {
 const BLOCK = /<!-- tokens:([\w-]+) -->\n[\s\S]*?<!-- \/tokens -->/g;
 
 // Hand-written Markdown can embed generated tables between <!-- tokens:name --> and <!-- /tokens -->.
-export function applyGeneratedBlocks(markdown, tokens, from, icons) {
+export function applyGeneratedBlocks(markdown, tokens, from, { icons, logos } = {}) {
   return markdown.replace(BLOCK, (_, name) => {
     const body = name === 'icons' ? renderIconTables(icons)
+      : name === 'logos' ? renderLogoTables(logos)
       : name === 'scenes' ? renderScenesTable(tokens, from)
       : name === 'summary' ? renderSummaryTable(tokens)
         : renderComponentTable(tokens, name);
@@ -383,10 +401,10 @@ export function applyGeneratedBlocks(markdown, tokens, from, icons) {
   });
 }
 
-export async function skillMarkdownFiles(root) {
+export async function skillMarkdownFiles(root, dir = SKILL_DIR) {
   const files = [];
   async function walk(relativeDir) {
-    for (const entry of await readdir(join(root, SKILL_DIR, relativeDir), { withFileTypes: true })) {
+    for (const entry of await readdir(join(root, dir, relativeDir), { withFileTypes: true })) {
       const path = relativeDir ? `${relativeDir}/${entry.name}` : entry.name;
       if (entry.isDirectory()) await walk(path);
       else if (entry.name.endsWith('.md')) files.push(path);
@@ -484,12 +502,17 @@ export async function renderTokenOutputs(root, tokens) {
     [`${SKILL_DIR}/assets/DeernovaTokens.swift`]: renderSwift(tokens),
     [`${SKILL_DIR}/references/tokens.md`]: renderTokensMarkdown(tokens)
   };
-  for (const file of await skillMarkdownFiles(root)) {
-    if (file === 'references/tokens.md') continue;
-    const path = `${SKILL_DIR}/${file}`;
-    const source = await read(join(root, path));
-    if (!source.includes('<!-- tokens:')) continue;
-    outputs[path] = applyGeneratedBlocks(source, tokens, path, source.includes('<!-- tokens:icons -->') ? await readIconManifest(root) : null);
+  for (const dir of [SKILL_DIR, MATERIAL_SKILL_DIR]) {
+    for (const file of await skillMarkdownFiles(root, dir)) {
+      if (dir === SKILL_DIR && file === 'references/tokens.md') continue;
+      const path = `${dir}/${file}`;
+      const source = await read(join(root, path));
+      if (!source.includes('<!-- tokens:')) continue;
+      outputs[path] = applyGeneratedBlocks(source, tokens, path, {
+        icons: source.includes('<!-- tokens:icons -->') ? await readIconManifest(root) : null,
+        logos: source.includes('<!-- tokens:logos -->') ? await readLogoManifest(root) : null
+      });
+    }
   }
   return outputs;
 }

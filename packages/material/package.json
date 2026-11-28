@@ -1,0 +1,45 @@
+{
+  "name": "@deernova/material",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Deernova material: 24×24 stroke icons, single-stroke loaders for AI states, and brand logos in light, dark and one-color SVGs, plus the skill that tells agents how to use them",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "deernova-material": "bin/cli.mjs"
+  },
+  "files": [
+    "bin",
+    "skill",
+    "icons/dist",
+    "loaders",
+    "logos",
+    "LICENSE",
+    "LICENSE-LUCIDE",
+    "LICENSE-LOBEHUB"
+  ],
+  "exports": {
+    "./icons": {
+      "types": "./icons/dist/index.d.ts",
+      "default": "./icons/dist/index.mjs"
+    },
+    "./icons/sprite.svg": "./icons/dist/sprite.svg",
+    "./icons/svg/*": "./icons/dist/svg/*",
+    "./icons.json": "./icons/dist/icons.json",
+    "./loaders": {
+      "types": "./loaders/index.d.ts",
+      "default": "./loaders/index.mjs"
+    },
+    "./logos/*": "./logos/*",
+    "./logos.json": "./logos/logos.json",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "prepack": "node ../../scripts/icons.mjs build"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

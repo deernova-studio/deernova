@@ -5,6 +5,8 @@ releases/*.tgz.sha256
 packages/style/skill/
 packages/page/skill/
 packages/page/bin/
+packages/material/skill/
+packages/material/bin/
 .DS_Store
 .venv/
 __pycache__/

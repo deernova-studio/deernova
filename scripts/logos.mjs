@@ -3,15 +3,15 @@ import { createRequire } from 'node:module';
 import { join } from 'node:path';
 import { ROOT, isMain } from './lib/files.mjs';
 
-// Brand logos live in packages/logos in two sets: AI logos (models, AI products and platforms) and app logos
-// (companies and everyday apps). logos.json lists them; svg/<set>/ holds three files for each:
+// Brand logos live in packages/material/logos in two sets: AI logos (models, AI products and platforms) and app logos
+// (companies and everyday apps). logos.json lists them; <set>/ next to it holds three files for each:
 //   <id>.svg        one color, currentColor: for UI that follows the text color
 //   <id>-light.svg  for light backgrounds
 //   <id>-dark.svg   for dark backgrounds
 // Drawings come from open-source sets (see `sources` in logos.json): LobeHub Icons (MIT), Simple Icons (CC0) and
 // SVG Logos (CC0). A logo none of them has is traced from a PNG in art/logos/<set>/<id>.png.
-// `node scripts/logos.mjs` regenerates svg/ from those sources.
-export const LOGOS_DIR = 'packages/logos';
+// `node scripts/logos.mjs` regenerates the set folders from those sources.
+export const LOGOS_DIR = 'packages/material/logos';
 export const PNG_DIR = 'art/logos';
 export const MODES = ['light', 'dark'];
 const LOBE = 'node_modules/@lobehub/icons-static-svg/icons';
@@ -219,7 +219,7 @@ export async function renderLogos(root = ROOT) {
 }
 
 const FORBIDDEN = /<(image|script|foreignObject|iframe)\b|\bon\w+=|javascript:|href="(?!#)/i;
-// `files` are paths inside svg/, such as "app/google.svg".
+// `files` are paths inside the logos folder, such as "app/google.svg".
 export function problems({ manifest, logos }, files) {
   const out = [];
   for (const set of manifest.sets) {
@@ -250,17 +250,20 @@ export async function buildLogos({ root = ROOT } = {}) {
   const set = await renderLogos(root);
   const found = problems(set, []);
   if (found.length) throw Error(`Logo set has problems:\n${found.join('\n')}`);
-  const out = join(root, LOGOS_DIR, 'svg');
-  await rm(out, { recursive: true, force: true });
-  for (const { id } of set.manifest.sets) await mkdir(join(out, id), { recursive: true });
+  const out = join(root, LOGOS_DIR);
+  // Only the set folders are generated; logos.json sits next to them.
+  for (const { id } of set.manifest.sets) {
+    await rm(join(out, id), { recursive: true, force: true });
+    await mkdir(join(out, id), { recursive: true });
+  }
   for (const logo of set.logos) for (const [name, svg] of Object.entries(logo.files)) await writeFile(join(out, logo.set, name), svg);
   return set.logos;
 }
 
-// What the committed svg/ folder holds, for the site and the tests (no source packages needed).
+// What the committed set folders hold, for the site and the tests (no source packages needed).
 export async function readLogoFiles(root = ROOT) {
   const manifest = await readLogoManifest(root);
-  const dir = join(root, LOGOS_DIR, 'svg');
+  const dir = join(root, LOGOS_DIR);
   const files = [];
   for (const { id } of manifest.sets) {
     for (const file of await readdir(join(dir, id)).catch(() => [])) if (file.endsWith('.svg')) files.push(`${id}/${file}`);
@@ -279,7 +282,7 @@ if (isMain(import.meta.url)) {
   for (const set of [...new Set(logos.map(logo => logo.set))]) {
     const own = logos.filter(logo => logo.set === set);
     const colored = mode => own.filter(logo => logo.modes[mode] === 'color').length;
-    console.log(`Built ${own.length} ${set} logos into ${LOGOS_DIR}/svg/${set} (color drawing on light: ${colored('light')}, on dark: ${colored('dark')}).`);
+    console.log(`Built ${own.length} ${set} logos into ${LOGOS_DIR}/${set} (color drawing on light: ${colored('light')}, on dark: ${colored('dark')}).`);
   }
   const mixed = logos.filter(logo => logo.hasColor && logo.modes.light !== logo.modes.dark).map(logo => `${logo.set}/${logo.id} (light ${logo.modes.light}, dark ${logo.modes.dark})`);
   if (mixed.length) console.log(`Color on one theme only: ${mixed.join(', ')}`);

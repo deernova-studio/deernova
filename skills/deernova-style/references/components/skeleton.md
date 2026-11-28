@@ -35,23 +35,12 @@
 
 ## 加载动效
 
-来自 `@deernova/icons/loaders`（图标包的一部分）：一笔单色的线沿着数学曲线走，尾巴逐渐变细，后面是很淡的完整曲线。网格和描边与[图标](../foundations/iconography.md)相同（24×24、1.75），颜色跟随文字。
+动效本身（七种动效各表示什么、怎么停下、Web 和 SwiftUI 写法）见 deernova-material 的[加载动效](../../../deernova-material/references/loaders.md)。在界面上：
 
-| 名字 | 用在 | 曲线 | 停下后 |
-| --- | --- | --- | --- |
-| `thinking` | AI 正在思考 | 三瓣玫瑰线，5.2 秒一圈 | 落成 `thinking` 图标，就是「已思考 12 秒」前面那个图标 |
-| `deep-thinking` | AI 在深度思考模式下思考 | 五瓣玫瑰线，7.6 秒一圈 | 换成 `thinking` 图标和「已深度思考 2 分钟」 |
-| `searching` | AI 正在联网搜索、在代码库或知识库里查找 | 阿基米德螺线，向外两圈再收回，3.6 秒 | 换成步骤结果 |
-| `reading` | AI 正在读取文件、网页或附件 | 三行来回，3.2 秒 | 换成步骤结果 |
-| `writing` | AI 正在写入或修改文件、生成产物 | 三个相连的草写圈，写完倒回，3.6 秒 | 换成步骤结果 |
-| `working` | AI 正在运行其他工具：命令、脚本、外部服务 | ∞（1:2 利萨如曲线），3 秒一圈 | 换成步骤结果 |
-| `spinner` | 其他所有加载：按钮里、正在进行的步骤和任务、侧边栏会话、@ 提及的远程搜索、重新连接 | 圆，0.9 秒一圈 | 消失 |
-
-- **曲线只给 AI 的运行状态**：除 `spinner` 以外的曲线只出现在对话末尾的运行状态行，同一屏最多一个；列表、按钮、侧边栏里正在进行的一项都用 `spinner`。这样曲线就是「AI 在工作」的标志。
+- **AI 的运行状态用曲线**：思考 `thinking`（深度思考 `deep-thinking`）、搜索 `searching`、读取 `reading`、写入 `writing`、运行工具 `working`。只出现在对话末尾的运行状态行，同一屏最多一个。
+- **其他加载都用 `spinner`**：按钮里、列表和侧边栏里正在进行的一项、正在进行的步骤和任务。
 - **等待用户时不动**：等待确认、等待回答时不放动效，显示 `waiting` 图标。
-- **停下要用 stop()**：思考结束时调用 `stop()`（或给 `<dn-loader>` 加 `done` 属性），线在 240ms 内补满曲线、粗细变均匀，停在图标上；不要直接删掉再放一个图标。
 - **尺寸**：默认 `icon-size-md`，按钮里 `icon-size-sm`，任务清单里同状态圈；用 `--loader-size` 改。颜色默认继承文字，运行状态行里是 `ink-secondary`，进行中的步骤和任务是 `ink`。
-- 动效对读屏隐藏，状态写在旁边的文字里（放在 `role="status"` 的容器中）。
 
 ## 规则
 
@@ -60,11 +49,11 @@
 - **一个区域只用一种**：不要在骨架上再叠转圈；页面级只出现一个加载状态，局部更新用局部的。
 - **超过预期就说明**：等待超过 10 秒时，在加载状态旁边补一句说明（「文件较大，还需要一会儿」）；可以取消的任务给一个「取消」。
 - **失败**：在原位置换成一句原因和「重试」，不弹窗。
-- **减弱动态效果**：微光和来回移动的进度条停止，骨架保持静止的 `fill-selected` 底，进度条只显示数字；`spinner` 放慢到 2.4 秒一圈，其他曲线直接显示静止的完整曲线（包里已经处理）。
+- **减弱动态效果**：微光和来回移动的进度条停止，骨架保持静止的 `fill-selected` 底，进度条只显示数字；`spinner` 放慢到 2.4 秒一圈，其他曲线直接显示静止的完整曲线（动效包里已经处理）。
 
 ## Web
 
-加载动效用自定义元素 `<dn-loader name="thinking">`：项目里 `import { defineLoaderElement } from '@deernova/icons/loaders'` 后调用一次 `defineLoaderElement()`；需要手动控制时用 `createLoader(容器, 'thinking')`，它返回 `stop()` 和 `destroy()`。
+加载动效用自定义元素 `<dn-loader name="thinking">`，引入方法见 deernova-material 的[加载动效](../../../deernova-material/references/loaders.md)；下面的 CSS 只管它在组件里多大。
 
 骨架区域加 `aria-busy="true"`，并用一个视觉隐藏的文字（「正在加载」）告诉读屏；加载完成后去掉 `aria-busy`。进度条用 `<progress>` 或 `role="progressbar"` 加 `aria-valuenow`。
 
@@ -126,7 +115,7 @@ dn-loader > .dn-loader { width: var(--loader-size, var(--icon-size-md)); height:
 
 ## SwiftUI
 
-普通加载用系统的 `ProgressView()`；曲线动效按 `@deernova/icons` README 里的曲线公式和参数，用 `TimelineView(.animation)` 加 `Canvas` 画，减弱动态效果时画静止的完整曲线。骨架用真实的视图加 `.redacted(reason: .placeholder)`，系统会按内容画出灰块；需要微光时在上面叠一个移动的渐变遮罩，减弱动态效果时去掉。进度用 `ProgressView(value:)`（确定）和 `ProgressView()`（转圈），用 `.tint(.brandAccent)`。
+普通加载用系统的 `ProgressView()`；曲线动效的画法见 deernova-material 的[加载动效](../../../deernova-material/references/loaders.md)。骨架用真实的视图加 `.redacted(reason: .placeholder)`，系统会按内容画出灰块；需要微光时在上面叠一个移动的渐变遮罩，减弱动态效果时去掉。进度用 `ProgressView(value:)`（确定）和 `ProgressView()`（转圈），用 `.tint(.brandAccent)`。
 
 ## 不要
 

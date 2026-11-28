@@ -1,13 +1,12 @@
 {
   "name": "deernova",
-  "version": "0.5.0",
+  "version": "0.5.2",
   "private": true,
   "type": "module",
   "workspaces": [
     "packages/style",
     "packages/page",
-    "packages/icons",
-    "packages/logos"
+    "packages/material"
   ],
   "engines": {
     "node": ">=22.12.0"
