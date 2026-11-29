@@ -1,6 +1,6 @@
 # Deernova
 
-Deernova 的设计仓库。现在有三个包：`@deernova/style`（设计语言）、`@deernova/page`（页面布局）和 `@deernova/material`（素材：图标、加载动效、AI logo 和常用应用 logo，以及告诉 agent 怎么用它们的 skill）。
+Deernova 的设计仓库。现在有三个包：`@deernova/style`（设计语言）、`@deernova/page`（页面布局）和 `@deernova/material`（素材：图标、加载动效、AI logo、App logo 和文件类型 logo，以及告诉 agent 怎么用它们的 skill）。
 
 `@deernova/style` 是 Deernova 的设计语言，写成一个给 AI agent 读的 skill。agent 在你的项目里写界面时参考它，用项目现有的技术栈实现 Deernova 的风格。它不是组件库：不会往项目里加任何依赖、样式文件或业务代码。
 

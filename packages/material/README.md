@@ -97,7 +97,7 @@ defineLoaderElement();                         // 之后可以写 <dn-loader nam
 
 1. 在 `logos/logos.json` 对应的套和分组里加一行：`id`（kebab-case）、`name`（显示名），它代表的产品写在 `for` 里。
    - 默认从这一套的来源取，名字就是 `id`；名字不同时写 `lobe`、`simple` 或 `logos`。
-   - 应用 logo 想要多色版时，加上 SVG Logos 里的名字（`logos`），单色版仍从 Simple Icons 取。
+   - App logo 想要多色版时，加上 SVG Logos 里的名字（`logos`），单色版仍从 Simple Icons 取。
    - 只有多色版、而且压成一种颜色后形状还清楚时，写 `"mono": "flatten"`。
 2. 都没有时，把 PNG 放到仓库的 `art/logos/<套>/<id>.png`，这一行加 `"png": true` 和出处 `from`。透明或白色背景会被去掉；四角有颜色时当作铺满方块的应用图标，裁成圆角方块。单色版里比 `threshold`（默认 0.85）浅的颜色变成镂空，图形被吞掉时调低它：`"png": { "threshold": 0.5 }`。
 3. `npm run logos`。脚本按对比度决定每种主题用彩色还是单色；看着不对时，用 `"theme": { "light": "mono", "dark": "color" }` 指定。
@@ -111,8 +111,8 @@ Deernova 自己的部分是 MIT（见 `LICENSE`），包括文件类型 logo。
 
 - 图标：几个方向图标（`chevron-*`、`expand`、`collapse`）参考 Lucide 重画，Lucide 的 ISC 许可见 `LICENSE-LUCIDE`。
 - Logo：大部分图形来自社区开源的图标集，每个文件开头的注释写明了出处。
-  - [LobeHub Icons](https://github.com/lobehub/lobe-icons)（`@lobehub/icons-static-svg`，MIT，见 `LICENSE-LOBEHUB`）：AI logo 的默认来源，也用于应用 logo 里的 Google、Apple、Microsoft、Meta、腾讯、百度、字节跳动、哔哩哔哩、剪映。
-  - [Simple Icons](https://github.com/simple-icons/simple-icons)（`simple-icons`，CC0）：应用 logo 的默认来源，提供单色图形和品牌色。
-  - [SVG Logos](https://github.com/gilbarbara/logos)（`@iconify-json/logos`，CC0）：多色的应用 logo，比如 Chrome、YouTube、Slack。
+  - [LobeHub Icons](https://github.com/lobehub/lobe-icons)（`@lobehub/icons-static-svg`，MIT，见 `LICENSE-LOBEHUB`）：AI logo 的默认来源，也用于App logo 里的 Google、Apple、Microsoft、Meta、腾讯、百度、字节跳动、哔哩哔哩、剪映。
+  - [Simple Icons](https://github.com/simple-icons/simple-icons)（`simple-icons`，CC0）：App logo 的默认来源，提供单色图形和品牌色。
+  - [SVG Logos](https://github.com/gilbarbara/logos)（`@iconify-json/logos`，CC0）：多色的App logo，比如 Chrome、YouTube、Slack。
   - 这三个图标集都没有的 19 个（京东、拼多多、钉钉、飞书、Amazon、LinkedIn、VS Code 等）从 PNG 描成矢量：图片取自 Wikimedia Commons、各家官网的网站图标或 App Store 的应用图标，`logos.json` 里的 `from` 写明出处。描出来的图形比原版矢量粗糙一些，拿到官方 SVG 后应该换掉。
 - logo 是各公司的商标，按各家的品牌规范使用，只用来指代对应的产品，不要改形状、不要拿来表示别的东西。

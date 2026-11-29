@@ -166,10 +166,12 @@ export async function tracePng(file, { threshold = 0.85, colors = 8 } = {}) {
 // audio. The color drawing puts the label in white on a plate in the format's color; the one-color drawing writes
 // it straight onto the page. A badge without a label is the plain page, for any other file.
 const PAGE = 'M14 2.75H6A1.75 1.75 0 0 0 4.25 4.5V19.5A1.75 1.75 0 0 0 6 21.25H18A1.75 1.75 0 0 0 19.75 19.5V8.5Z';
-const PLATE = { x: 1.75, y: 10, width: 20.5, height: 9.5, rx: 2 };
-const LABEL = { center: 12, top: 11.75, height: 5.5, maxWidth: 13.5, width: 3.4, gap: 1.15, stroke: 1.6 };
+// A slim ribbon across the lower page; tall plates and letters looked heavy.
+const PLATE = { x: 2.25, y: 12, width: 19.5, height: 6.5, rx: 1.5 };
+// Thin strokes with clear gaps: at 32px a 1.6 stroke closed the space between letters.
+const LABEL = { center: 12, top: 13.25, height: 4, maxWidth: 16.5, width: 2.8, gap: 1.25, stroke: .95 };
 // Without the plate the label has to stay inside the page outline.
-const PAGE_LABEL = { center: 12, top: 12, height: 5, maxWidth: 10.5, width: 3, gap: 1, stroke: 1.4 };
+const PAGE_LABEL = { center: 12, top: 13.25, height: 4, maxWidth: 11.5, width: 2.6, gap: 1.15, stroke: .95 };
 // Letters on a unit box (x right, y down); `w` is the advance relative to the others.
 export const LETTERS = {
   A: ['M0 1L.5 0L1 1', 'M.2 .64H.8'],
@@ -247,7 +249,7 @@ export function labelMarks({ label, glyph }, paint, box = LABEL) {
     for (const d of letter.paths) paths.push(scalePath(d, x, box.top, width * letter.w, box.height));
     x += width * letter.w + gap;
   }
-  return `<path d="${paths.join('')}" ${stroke} stroke-width="${round(box.stroke - .4 * (1 - scale))}"/>`;
+  return `<path d="${paths.join('')}" ${stroke} stroke-width="${round(box.stroke - .25 * (1 - scale))}"/>`;
 }
 
 export function fileBadge(logo) {

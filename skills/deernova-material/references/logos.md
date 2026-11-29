@@ -211,7 +211,7 @@ Label { Text("Claude") } icon: { Image("claude").resizable().scaledToFit().frame
 | `openwebui` | Open WebUI |  |
 | `cherrystudio` | Cherry Studio |  |
 
-### 应用 logo（`logos/app/`）
+### App logo（`logos/app/`）
 
 **海外常用应用**
 

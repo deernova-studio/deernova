@@ -14,11 +14,14 @@ const version = async (root, name) => JSON.parse(await read(join(root, 'packages
 
 const SET_ABOUT = { ai: 'AI 模型、AI 产品和 AI 平台', app: '公司和日常应用', file: '常见的文件格式，用在附件、文件列表和产物卡片上' };
 
+// A line never breaks before ".", so ".png、.jpg、.gif" would be one unbreakable run; allow breaks after 、 and ：.
+const breakable = text => text.replace(/([、：])/g, '$1<wbr>');
+
 function renderLogosDoc({ manifest, logos }) {
   const card = logo => `<li><span class="logo-art">
 <img class="shot-light" src="assets/logos/${logo.set}/${logo.id}-light.svg" alt="" width="32" height="32" loading="lazy">
 <img class="shot-dark" src="assets/logos/${logo.set}/${logo.id}-dark.svg" alt="" width="32" height="32" loading="lazy">
-</span><span class="logo-name">${escape(logo.name)}</span>${logo.for ? `<span class="logo-for">${escape(logo.for)}</span>` : ''}<code>${logo.id}</code></li>`;
+</span><span class="logo-name">${escape(logo.name)}</span>${logo.for ? `<span class="logo-for">${breakable(escape(logo.for))}</span>` : ''}<code>${logo.id}</code></li>`;
   const count = id => logos.filter(logo => logo.set === id).length;
   const sets = manifest.sets.map(set => `<h3 id="package-logos-${set.id}">${escape(set.title)}</h3>
 <p>${SET_ABOUT[set.id] ?? escape(set.title)}，共 ${count(set.id)} 个，文件在 <code>logos/${set.id}/</code>。</p>
@@ -29,7 +32,7 @@ ${set.groups.map(group => `<h4 class="logo-group-title" id="package-logos-${set.
   return `<section class="doc doc-package" id="package-logos" aria-labelledby="package-logos-title">
 <header class="doc-head"><h2 id="package-logos-title">Logo</h2><code class="doc-path">@deernova/material/logos</code></header>
 <div class="doc-body">
-<p class="lede">${logos.length} 个 logo，分三套：AI logo（${count('ai')} 个）、应用 logo（${count('app')} 个）和文件类型（${count('file')} 个）。每个都有浅色、深色和单色三个 SVG：浅色和深色版在看得清时保留品牌色或格式的颜色，看不清时换成和文字一样的墨色；单色版跟随文字颜色。这一页跟着外观切换，显示的就是对应主题的文件。</p>
+<p class="lede">${logos.length} 个 logo，分三套：AI logo（${count('ai')} 个）、App logo（${count('app')} 个）和文件类型（${count('file')} 个）。每个都有浅色、深色和单色三个 SVG：浅色和深色版在看得清时保留品牌色或格式的颜色，看不清时换成和文字一样的墨色；单色版跟随文字颜色。这一页跟着外观切换，显示的就是对应主题的文件。</p>
 <h3 id="package-logos-install">安装和使用</h3>
 <pre><code>npm install @deernova/material</code></pre>
 <p>按主题换文件，用 <code>&lt;picture&gt;</code>：</p>
@@ -56,7 +59,7 @@ export async function renderMaterialGuide(root) {
   const skill = await read(join(root, MATERIAL_SKILL_DIR, 'SKILL.md'));
   const lede = withoutTitle(skill).trim().split('\n\n')[0];
   const nav = ['<a class="toc-top" href="#overview">总览</a>',
-    '<p class="toc-group">图标与动效</p><ol><li><a href="#package-icons">图标</a></li><li><a href="#package-loaders">加载动效</a></li></ol><p class="toc-group">Logo</p><ol><li><a href="#package-logos">安装和使用</a></li><li><a href="#package-logos-ai">AI logo</a></li><li><a href="#package-logos-app">应用 logo</a></li><li><a href="#package-logos-file">文件类型</a></li></ol>',
+    '<p class="toc-group">图标与动效</p><ol><li><a href="#package-icons">图标</a></li><li><a href="#package-loaders">加载动效</a></li></ol><p class="toc-group">Logo</p><ol><li><a href="#package-logos">安装和使用</a></li><li><a href="#package-logos-ai">AI logo</a></li><li><a href="#package-logos-app">App logo</a></li><li><a href="#package-logos-file">文件类型</a></li></ol>',
     '<p class="toc-group">资源</p><ol><li><a href="#resources">安装</a></li></ol>'];
   const packages = [
     ['图标', '@deernova/material/icons', `${icons.length} 个线性图标，24×24 网格、1.75 描边，颜色跟随文字。`, '#package-icons'],
