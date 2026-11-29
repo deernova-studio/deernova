@@ -31,7 +31,8 @@
     "release:version": "node scripts/version.mjs",
     "release:publish": "npm test && node scripts/publish.mjs",
     "icons": "node scripts/icons.mjs",
-    "logos": "node scripts/logos.mjs"
+    "logos": "node scripts/logos.mjs",
+    "milu": "node scripts/milu-web.mjs"
   },
   "devDependencies": {
     "@iconify-json/logos": "1.2.20",

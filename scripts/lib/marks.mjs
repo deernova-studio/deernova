@@ -1,4 +1,4 @@
-// Product marks, cut from or built around the Deernova Style mark (assets/deernova-style-icon.png). Page and Material have
+// Product marks, cut from or built around the Deernova Style mark (assets/deernova-style-icon.webp, from art/marks/deernova-style-icon.png). Page and Material have
 // their own shapes (see pageMark, materialMark). The marks are filled with currentColor, so they follow the theme.
 const alphaFilter = id => `<filter id="${id}-alpha" color-interpolation-filters="sRGB">
       <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  -0.2126 -0.7152 -0.0722 0 1"/>
@@ -13,7 +13,7 @@ function pageMark(id) {
   <defs>
     ${alphaFilter(id)}
     <mask id="${id}-art" maskUnits="userSpaceOnUse" x="0" y="0" width="1254" height="1254" style="mask-type: alpha">
-      <image href="assets/deernova-style-icon.png" width="1254" height="1254" filter="url(#${id}-alpha)"/>
+      <image href="assets/deernova-style-icon.webp" width="1254" height="1254" filter="url(#${id}-alpha)"/>
     </mask>
     <clipPath id="${id}-antlers"><rect x="230" y="280" width="560" height="330"/></clipPath>
     <mask id="${id}-cuts" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="1000">
@@ -35,7 +35,7 @@ function materialMark(id) {
   <defs>
     ${alphaFilter(id)}
     <mask id="${id}-art" maskUnits="userSpaceOnUse" x="0" y="0" width="1254" height="1254" style="mask-type: alpha">
-      <image href="assets/deernova-style-icon.png" width="1254" height="1254" filter="url(#${id}-alpha)"/>
+      <image href="assets/deernova-style-icon.webp" width="1254" height="1254" filter="url(#${id}-alpha)"/>
     </mask>
     <clipPath id="${id}-antlers"><rect x="230" y="280" width="560" height="330"/></clipPath>
     <mask id="${id}-cuts" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="1000">
@@ -58,7 +58,7 @@ export function productMark(product, id = product) {
   <defs>
     ${alphaFilter(id)}
     <mask id="${id}-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1254" height="1254" style="mask-type: alpha">
-      <image href="assets/deernova-style-icon.png" width="1254" height="1254" filter="url(#${id}-alpha)"/>
+      <image href="assets/deernova-style-icon.webp" width="1254" height="1254" filter="url(#${id}-alpha)"/>
     </mask>
   </defs>
   <rect width="1254" height="1254" fill="currentColor" mask="url(#${id}-mask)"/>

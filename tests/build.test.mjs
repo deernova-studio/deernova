@@ -81,6 +81,18 @@ test('website pages are fully rendered and only reference files that exist', asy
   }
 });
 
+// The ECS serves about 320KB/s, so every image costs real seconds. Masters live in art/; the site ships sized copies.
+test('images the site serves stay small', async () => {
+  const limit = name => name === 'milu-walk.webp' ? 800 * 1024 : 100 * 1024;
+  for (const file of await files('dist/assets')) {
+    if (!/\.(png|webp|jpe?g|gif)$/.test(file)) continue;
+    const name = file.split('/').pop();
+    if (relative('dist/assets', file).startsWith('screens')) continue; // guide screenshots load lazily below the fold
+    const { size } = await stat(file);
+    assert.ok(size <= limit(name), `${relative('dist', file)} is ${Math.round(size / 1024)}KB; resize it (see art/marks/README.md)`);
+  }
+});
+
 test('the deploy script accepts exactly the pages the site builds', async () => {
   const { PAGES } = await import('../scripts/build-site.mjs');
   const deploy = await readFile('scripts/deploy-site.py', 'utf8');

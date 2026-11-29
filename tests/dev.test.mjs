@@ -128,7 +128,7 @@ test('Vite serves source files and sends updates over its live connection', asyn
     });
 
     await t.test('image changes request a page refresh', async () => {
-      const path = 'apps/website/assets/deernova-style-icon.png';
+      const path = 'apps/website/assets/deernova-style-icon.webp';
       await change(path, await readFile(join(root, path)), reload('*'));
     });
   } finally {

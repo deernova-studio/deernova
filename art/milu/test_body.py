@@ -50,8 +50,7 @@ class ConnectedBodyTests(unittest.TestCase):
         np.testing.assert_allclose(left, right, atol=.015)
 
     def test_shipped_head_neck_and_torso_core_preserve_the_accepted_motion_at_every_frame(self):
-        module = (bake.SITE / 'scripts/meadow/stride.js').read_text()
-        meta = json.loads(module.split('export const STRIDE = ')[1].rstrip(';\n'))
+        meta = json.loads((bake.BAKED / 'stride.json').read_text())
         baseline = 'motion-core-lock.json' if meta.get('skin') else 'upper-body-lock.json'
         lock = json.loads((bake.HERE / baseline).read_text())
         self.assertEqual(meta['bodyMotion'], lock['bodyMotion'])
@@ -62,7 +61,7 @@ class ConnectedBodyTests(unittest.TestCase):
         self.assertEqual(meta['rate'], spec['rate'])
         self.assertEqual(len(meta['phases']), len(lock['sha256']) * meta['halves'])
         origin = np.floor(meta['origin']).astype(int)
-        for i, frame in enumerate(atlas_frames(meta, bake.SITE / 'assets')):
+        for i, frame in enumerate(atlas_frames(meta, bake.BAKED)):
             patches = []
             for left, top, right, bottom in lock.get('regions', [lock.get('roi')]):
                 x0, y0 = origin + [left, top]

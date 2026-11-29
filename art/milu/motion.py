@@ -1,7 +1,7 @@
 """Measure whole-frame horizontal registration and visible hoof landings.
 
 This writes placement metadata, never repaints or separately moves body parts.
-Run with --update to measure the currently shipped atlases without rebaking them.
+Run with --update to measure the baked atlases without rebaking them, then npm run milu.
 """
 import argparse
 import json
@@ -13,7 +13,8 @@ from PIL import Image
 
 
 ROOT = Path(__file__).resolve().parents[2]
-MODULE = ROOT / 'apps/website/scripts/meadow/stride.js'
+BAKED = Path(__file__).resolve().parent / 'baked'
+MODULE = BAKED / 'stride.json'
 
 
 def horizontal_offsets(frames):
@@ -103,13 +104,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--update', action='store_true')
     args = parser.parse_args()
-    source = MODULE.read_text()
-    header, body = source.split('export const STRIDE = ', 1)
-    meta = json.loads(body.rstrip(';\n'))
-    motion = atlas_motion(meta, ROOT / 'apps/website/assets')
+    meta = json.loads(MODULE.read_text())
+    motion = atlas_motion(meta, BAKED)
     if args.update:
         meta.update(motion)
-        MODULE.write_text(header + 'export const STRIDE = ' + json.dumps(meta, separators=(',', ':')) + ';\n')
+        MODULE.write_text(json.dumps(meta, separators=(',', ':')) + '\n')
     print(json.dumps(motion, indent=2))
 
 
