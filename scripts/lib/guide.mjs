@@ -190,7 +190,9 @@ const FOUNDATION_SPECIMENS = {
   stroke: strokeSpecimen, elevation: elevationSpecimen
 };
 
-const specimen = html => `<div class="specimen" ${APP}>${html}</div>`;
+// Specimen images load when scrolled near: the guides hold dozens of them, mostly far below the first screen.
+const lazyImages = html => html.replace(/<img\b(?![^>]*\bloading=)/g, '<img loading="lazy"');
+const specimen = html => `<div class="specimen" ${APP}>${lazyImages(html)}</div>`;
 
 // The icon name list as glyphs; the sprite they reference is inlined once at the top of the page.
 function iconGrid(manifest) {

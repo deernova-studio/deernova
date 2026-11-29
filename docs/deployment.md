@@ -123,6 +123,47 @@ python3 /root/deploy-site.py /root/deernova-site-VERSION-TIMESTAMP.tgz SHA256
 
 Nginx 入口是 `/etc/nginx/sites-enabled/deernova`。证书在 `/etc/letsencrypt/live/deernova.me/`，由 `certbot.timer` 自动续期，续期后自动检查并重载 Nginx。不要在发布包中覆盖 Nginx 配置和证书。
 
+## Nginx 压缩、HTTP/2 和缓存
+
+ECS 的公网带宽只有约 320KB/s（2026-11-29 实测），所以要压缩文本文件、复用连接、让浏览器缓存图片。2026-11-29 线上的情况：只有 HTML 有 gzip，CSS、JS、SVG、JSON 原样传；用的是 HTTP/1.1；响应里没有 `Cache-Control`。
+
+在 `/etc/nginx/sites-enabled/deernova` 里 HTTPS 的 `server` 块中：
+
+```nginx
+# 1. HTTP/2：在已有的 listen 行加上 http2（Ubuntu 24.04 自带 Nginx 1.24，用这种写法）。
+listen 443 ssl http2;
+listen [::]:443 ssl http2;
+
+# 2. 压缩：Nginx 默认只压 text/html。
+gzip on;
+gzip_comp_level 5;
+gzip_min_length 1024;
+gzip_vary on;
+gzip_types text/css application/javascript text/javascript application/json image/svg+xml text/plain;
+
+# 3. 缓存：页面每次都向服务器确认（有 ETag，没变时只回 304）；
+#    文件名不带版本号，所以 CSS 和 JS 只缓存一小时，图片和字体缓存一周。
+location ~* \.html$ {
+    add_header Cache-Control "no-cache";
+}
+location ~* \.(css|js|json)$ {
+    add_header Cache-Control "public, max-age=3600";
+}
+location ~* \.(webp|png|svg|woff2)$ {
+    add_header Cache-Control "public, max-age=604800";
+}
+```
+
+`location` 块里如果已经有 `try_files`、`root` 或 `add_header`，保留原来的写法，只加上面的 `add_header` 行；一个块里写了 `add_header`，外层的 `add_header` 就不再生效。改完运行 `nginx -t && systemctl reload nginx`，再检查：
+
+```sh
+curl -sI -H 'Accept-Encoding: gzip' https://deernova.me/styles/base.css | grep -iE 'content-encoding|cache-control'
+curl -sI https://deernova.me/assets/milu-walk.webp | grep -i cache-control
+curl -sI --http2 https://deernova.me/ | head -1
+```
+
+预期分别看到 `content-encoding: gzip`、`cache-control: public, max-age=604800` 和 `HTTP/2 200`。
+
 ## 控制台手动回滚（备用）
 
 将 `PREVIOUS_PATH` 替换为上次发布输出的 `PREVIOUS`，确认目录存在后执行：

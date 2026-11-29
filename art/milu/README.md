@@ -1,8 +1,9 @@
 # 首页麋鹿的散步素材
 
-首页保持散步和原来的鹿形。原始插画提供外形与骨长参考，行走节奏参考用户提供的侧面步行动画。四条腿共用一个周期，前后腿保留不同的支撑时间和收腿路线。躯干和近侧两条腿使用一张连续皮肤，远侧腿从后方遮挡。一个完整左右步循环为 1.6 秒、160 帧，素材按 100 帧/秒采样，网页以 60fps 为目标连续绘制。160 帧是离线姿态采样，不是独立生成的插画。
+首页保持散步和原来的鹿形。原始插画提供外形与骨长参考，行走节奏参考用户提供的侧面步行动画。四条腿共用一个周期，前后腿保留不同的支撑时间和收腿路线。躯干和近侧两条腿使用一张连续皮肤，远侧腿从后方遮挡。一个完整左右步循环为 1.6 秒、160 帧，按 100 帧/秒采样。160 帧是离线姿态采样，不是独立生成的插画。网页用的是隔一帧取一帧、缩到 2/3 的版本（80 帧，每场景单位 80px），见下文「网页用的版本」。
 
 ```text
+baked/                   烘焙结果：160 帧原尺寸灰度图集 milu-run-*.png 和描述 stride.json，不进网站构建
 source/milu-walk.png      imagegen 生成的 4×2 原始散步图集，保留不改
 source/milu-cycle-*.png   旧奔跑参考，不参与当前烘焙
 drawings.json            选帧、注册位置、比例、步频、采样数和停下姿态
@@ -30,11 +31,20 @@ python3 -m venv .venv
 .venv/bin/pip install -r art/milu/requirements.txt
 .venv/bin/python art/milu/bake.py --preview /tmp/milu-sheet.png
 .venv/bin/python -m unittest discover -s art/milu
+npm run milu
 npm test
 npm run dev
 ```
 
-烘焙覆盖 `apps/website/assets/milu-run-*.png` 和 `apps/website/scripts/meadow/stride.js`。目录本身不进入网站构建。浏览器只加载两张成品灰度图集，不运行光流或网格计算。
+烘焙覆盖 `art/milu/baked/` 里的图集和 `stride.json`，`npm run milu` 再从它生成网站用的 `apps/website/assets/milu-walk.webp` 和 `apps/website/scripts/meadow/stride.js`。目录本身不进入网站构建。浏览器只加载一张成品灰度图集，不运行光流或网格计算。
+
+## 网页用的版本
+
+`scripts/milu-web.mjs`（`npm run milu`）从 `baked/` 里隔一帧取一帧，按面积平均缩到每场景单位 80px，打包成一张 WebP（质量 82），约 650KB；原来两张 PNG 共 4.2MB。
+
+- 帧数减半：页面在相邻两帧之间按时间混合，80 帧时两帧相隔 20ms，60fps 下每一帧画面都是两个很近的姿态的混合。
+- 分辨率降到 2/3：首页用半色调网点印出麋鹿，每场景单位最多约 80 个网点，更细的像素到不了屏幕上。
+- 只改了 `baked/` 时运行 `npm run milu`，不需要重新烘焙；它需要 `cwebp`（`brew install webp`）。
 
 需要重新测量注册位置时：
 

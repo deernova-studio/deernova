@@ -31,7 +31,7 @@ apps/website/                   官网
   styles/                       网站自己的样式；base.css 里用 @font-face 声明官网标题的中文宋体
   assets/fonts/                 思源宋体（Noto Serif SC，SIL OFL）600 的 WOFF2 子集，只含示例里出现的字，附许可证和字表；由 scripts/subset-display-font.py 生成
   assets/examples/              页面示例用的网点插画，浅色和深色各一张
-  assets/milu-run-*.png          两张灰度透明图集：烘焙好的散步，每完整循环 160 帧（由 art/milu 生成）
+  assets/milu-walk.webp          灰度透明图集：散步一个完整循环 80 帧（npm run milu 从 art/milu/baked 生成）
   scripts/site.js               主题、复制命令、规范目录高亮
   scripts/guide.js              规范页的窄屏目录
   scripts/product-menu.js       首页顶栏的产品下拉与键盘操作
@@ -88,7 +88,8 @@ skills/deernova-page/ ──── build-skill ─→ packages/page/skill/ + man
 skills/deernova-material/ ─ build-skill ─→ packages/material/skill/ + manifest.json，bin/cli.mjs 从 style 复制
 packages/material/icons/icons.json + logos/logos.json ── npm run tokens ─→ deernova-material 的图标和 logo 名单   （提交进仓库）
 
-art/milu/source/ + drawings.json ── python art/milu/bake.py ──→ apps/website/assets/milu-run-*.png + scripts/meadow/stride.js   （提交进仓库）
+art/milu/source/ + drawings.json ── python art/milu/bake.py ──→ art/milu/baked/（160 帧原尺寸图集 + stride.json）
+art/milu/baked/ ── npm run milu ──→ apps/website/assets/milu-walk.webp + scripts/meadow/stride.js   （都提交进仓库）
 ```
 
 - 生成文件会提交，因为 skill 要能直接从仓库里使用，不依赖构建。手写的 Markdown 里可以用 `<!-- tokens:名字 -->` 和 `<!-- /tokens -->` 标出一段由 token 生成的表格（组件尺寸表、场景表、场景速查），`npm run tokens` 会重写这段。`npm test` 会检查所有生成内容和 `tokens.json` 是否一致；不一致时两个构建都会直接报错。

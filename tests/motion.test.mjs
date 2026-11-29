@@ -147,7 +147,12 @@ test('changing display refresh rate and resuming after a stall do not cause catc
 
 test('the baked gait samples one coordinated stride evenly', async () => {
   const spec = JSON.parse(await readFile(new URL('../art/milu/drawings.json', import.meta.url), 'utf8'));
-  assert.equal(FRAME_COUNT, spec.frames);
+  const baked = JSON.parse(await readFile(new URL('../art/milu/baked/stride.json', import.meta.url), 'utf8'));
+  assert.equal(baked.phases.length, spec.frames);
+  // The site keeps every n-th baked frame (scripts/milu-web.mjs).
+  const step = spec.frames / FRAME_COUNT;
+  assert.ok(Number.isInteger(step));
+  assert.deepEqual(STRIDE.phases, baked.phases.filter((_, i) => i % step === 0));
   near(WALK_RATE, spec.rate);
   assert.deepEqual(KEYS, {}, 'retimed limbs do not reproduce any whole source drawing');
   assert.ok(FRAMES.every(frame => frame.source === null));
@@ -181,7 +186,7 @@ test('gait playback and slowing sample neighbouring frames continuously, includi
 });
 
 test('gait playback samples the actual timestamp without rounding or holding poses', () => {
-  assert.ok(WALK_RATE * FRAME_COUNT >= 90, 'motion samples oversample the 60 Hz player even at the slower reference pace');
+  assert.ok(1 / (WALK_RATE * FRAME_COUNT) <= 0.025, 'neighbouring samples are at most 25ms apart; the player blends them at 60 Hz');
   for (const offset of [0, 0.13, 0.49, 0.77]) {
     for (let n = 0; n < 120; n++) {
       const time = (n + offset) / 60 + (n % 2 ? 0.0001 : -0.0001);
@@ -210,11 +215,13 @@ test('the walk keeps ground contact and matches the planted-hoof speed', () => {
 
 test('every frame fits its grayscale atlas and shares one origin', async () => {
   for (const atlas of ATLASES) {
-    const png = await readFile(atlas.src);
-    assert.equal(png.subarray(1, 4).toString(), 'PNG');
-    assert.equal(png.readUInt32BE(16), atlas.width);
-    assert.equal(png.readUInt32BE(20), atlas.height);
-    assert.equal(png[25], 4, 'atlas must be gray with an alpha channel');
+    const webp = await readFile(atlas.src);
+    assert.equal(webp.subarray(0, 4).toString(), 'RIFF');
+    assert.equal(webp.subarray(8, 16).toString(), 'WEBPVP8X', 'atlas must be an extended WebP');
+    assert.ok(webp[20] & 0x10, 'atlas must have an alpha channel');
+    assert.equal(1 + webp.readUIntLE(24, 3), atlas.width);
+    assert.equal(1 + webp.readUIntLE(27, 3), atlas.height);
+    assert.ok(webp.length < 800 * 1024, 'the homepage deer stays small enough for a slow server');
   }
   for (const frame of FRAMES) {
     const atlas = ATLASES[frame.atlas];

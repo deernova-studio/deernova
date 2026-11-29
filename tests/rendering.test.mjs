@@ -105,32 +105,37 @@ test('failed, invalid and stalled atlas loads stop after a bounded number of att
   }
 });
 
-test('partial atlas failure keeps visible frames opaque and retries only missing atlases', async t => {
+test('a failed atlas load retries on demand, and a missing frame never fades the deer', async t => {
   const { created, makeCanvas } = canvases(t);
   t.mock.method(console, 'warn', () => {});
   const calls = new Map();
   let recover = false;
+  const last = ATLASES.length - 1;
   const field = makeCanvas().ctx;
   const stag = createStagRenderer(field, { loadImage: async atlas => {
     calls.set(atlas.src.href, (calls.get(atlas.src.href) || 0) + 1);
-    if (atlas === ATLASES[1] && !recover) throw Error('offline');
+    if (atlas === ATLASES[last] && !recover) throw Error('offline');
     return {};
   } });
-  assert.deepEqual(await stag.ready, { complete: false, available: FRAMES.filter(frame => frame.atlas !== 1).length });
-  assert.equal(stag.hasFrames, true);
-  const mixer = created[1].ctx;
-  const missing = FRAMES.findIndex(frame => frame.atlas === 1);
-  const present = FRAMES.findIndex(frame => frame.atlas !== 1);
-  stag.draw([[present, 0.1, 0], [missing, 0.9, 0]], 100, 300, 100);
-  assert.equal(mixer.draws.at(-1).alpha, 1, 'a missing crossfade neighbour cannot fade the deer');
-  const before = mixer.draws.length;
-  stag.draw([[missing, 1, 0]], 100, 300, 100);
-  assert.equal(mixer.draws.length, before + 1, 'a missing pose uses an available frame');
+  const available = FRAMES.filter(frame => frame.atlas !== last).length;
+  assert.deepEqual(await stag.ready, { complete: false, available });
+  assert.equal(stag.hasFrames, available > 0);
+  if (available) {
+    // With several atlases, frames from the ones that loaded keep the deer opaque.
+    const mixer = created[1].ctx;
+    const missing = FRAMES.findIndex(frame => frame.atlas === last);
+    const present = FRAMES.findIndex(frame => frame.atlas !== last);
+    stag.draw([[present, 0.1, 0], [missing, 0.9, 0]], 100, 300, 100);
+    assert.equal(mixer.draws.at(-1).alpha, 1, 'a missing crossfade neighbour cannot fade the deer');
+    const before = mixer.draws.length;
+    stag.draw([[missing, 1, 0]], 100, 300, 100);
+    assert.equal(mixer.draws.length, before + 1, 'a missing pose uses an available frame');
+  }
   recover = true;
   const retry = stag.retry();
   assert.equal(stag.retry(), retry, 'concurrent retry clicks share the same work');
   assert.deepEqual(await retry, { complete: true, available: FRAME_COUNT });
-  for (const atlas of ATLASES) assert.equal(calls.get(atlas.src.href), atlas === ATLASES[1] ? 2 : 1);
+  for (const atlas of ATLASES) assert.equal(calls.get(atlas.src.href), atlas === ATLASES[last] ? 2 : 1);
 });
 
 test('complete atlas failure settles explicitly and drawing without a deer is safe', async t => {
@@ -156,7 +161,8 @@ test('neighbouring drawings keep their scale and height while their whole-frame 
   const stag = createStagRenderer(makeCanvas().ctx, { loadImage: async atlas => ({ atlas }) });
   await stag.ready;
   const mixer = created[1].ctx;
-  const a = FRAMES.findIndex(frame => frame.atlas === 0 && FRAMES[FRAMES.indexOf(frame) + 1]?.atlas === 1);
+  // Two neighbours across an atlas boundary when there are several atlases; any neighbours when there is one.
+  const a = FRAMES.findIndex((frame, i) => FRAMES[i + 1] && (ATLASES.length === 1 || FRAMES[i + 1].atlas !== frame.atlas));
   stag.draw([[a, 0.4], [a + 1, 0.6]], 300.3, 400.7, 180);
   const [first, second] = mixer.draws.slice(-2);
   for (const [{ args, alpha }, index, weight] of [[first, a, 0.4], [second, a + 1, 0.6]]) {
@@ -311,10 +317,10 @@ test('deer clicks reveal colour while surrounding clicks keep every scene effect
     assert.equal(renderer.interact(1, 1, clock), effects[i]);
     // Advancing within the colour interval still uses the normal gait samples.
     const before = view.created.flatMap(c => c.ctx.draws)
-      .filter(draw => draw.args[0]?.url?.includes('milu-run'));
+      .filter(draw => draw.args[0]?.url?.includes('milu-'));
     renderer.render({ clock: clock + 0.1, t: clock + 0.1, lap: 0 });
     const after = view.created.flatMap(c => c.ctx.draws)
-      .filter(draw => draw.args[0]?.url?.includes('milu-run'));
+      .filter(draw => draw.args[0]?.url?.includes('milu-'));
     const rendered = after.slice(before.length);
     const expected = poseAt((clock + 0.1) * WALK_RATE);
     assert.equal(rendered.length, expected.length);

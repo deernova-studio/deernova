@@ -25,7 +25,9 @@ function load(src, timeout) {
   });
 }
 
-export async function loadAtlas(atlas, { attempts = 3, timeout = 15000, retryDelay = 250 } = {}) {
+// The timeout only catches a stalled request: a slow connection still finishes, and cutting it off
+// would start the whole download again under a new URL.
+export async function loadAtlas(atlas, { attempts = 3, timeout = 60000, retryDelay = 250 } = {}) {
   for (let attempt = 0; attempt < attempts; attempt++) {
     if (attempt) await new Promise(resolve => setTimeout(resolve, retryDelay * attempt));
     const src = new URL(atlas.src);
