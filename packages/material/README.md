@@ -4,7 +4,7 @@ Deernova 的素材，一个包里有四样东西：
 
 | 内容 | 引用 |
 | --- | --- |
-| 线性图标：AI 应用和内容类应用常用的 87 个，24×24 网格、1.75 描边、圆头圆角、无填充，颜色跟随文字 | `@deernova/material/icons` |
+| 线性图标：AI 应用和内容类应用常用的 88 个，24×24 网格、1.75 描边、圆头圆角、无填充，颜色跟随文字 | `@deernova/material/icons` |
 | 加载动效：一笔单色的线沿着数学曲线走，表示 AI 正在思考、搜索、读写、运行工具 | `@deernova/material/loaders` |
 | Logo：AI 模型与 AI 产品一套，常用应用与公司一套，文件类型（PPT、PDF、图片……）一套，各有浅色、深色、单色三个 SVG | `@deernova/material/logos/<套>/<id>.svg` |
 | 给 agent 读的 skill：有哪些、叫什么、什么时候用哪个、Web 和 SwiftUI 怎么写 | `npx @deernova/material install` |
