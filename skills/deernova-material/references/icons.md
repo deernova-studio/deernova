@@ -13,6 +13,7 @@
 - 一个意思只用一个图标：删除永远是 `trash`，关闭永远是 `close`，展开下拉永远是 `chevron-down`；同一个图标也不表示两件事。
 - 状态图标固定：成功 `success`、警告 `warning`、错误 `error`、提示 `info`。原生端用对应的实心 SF Symbol，Web 用同样形状的线性图标。
 - 等待用户确认时用 `waiting`，不放加载动效；被跳过的步骤用 `skipped`。
+- 停止分两种：打断这一次回答用 `stop`（Composer 里发送按钮的位置）；终止整个会话、任务或后台运行的智能体用 `stop-circle`。暂停之后还能继续的用 `pause`。
 - 不用星星、魔法棒、闪光这类符号表示 AI；AI 的动作用下面「AI」一组里的图标。
 
 ## 图标名单
@@ -99,7 +100,8 @@
 | `command` | / 命令 | 自定义 Symbol（待导出） |
 | `voice` | 语音 | `mic` |
 | `send` | 发送 | `arrow.up` |
-| `stop` | 停止 | `stop` |
+| `stop` | 停止生成 | `stop` |
+| `stop-circle` | 终止会话 | `stop.circle` |
 | `regenerate` | 重新生成 | `arrow.clockwise` |
 | `branch` | 分支 | `arrow.triangle.branch` |
 | `question` | 提问 | `questionmark.circle` |

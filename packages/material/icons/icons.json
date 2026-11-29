@@ -597,12 +597,24 @@
         },
         {
           "name": "stop",
-          "label": "停止",
+          "label": "停止生成",
           "source": "deernova",
           "keywords": [
-            "中断"
+            "中断",
+            "停止这次回答"
           ],
           "sf": "stop"
+        },
+        {
+          "name": "stop-circle",
+          "label": "终止会话",
+          "source": "deernova",
+          "keywords": [
+            "停止任务",
+            "结束会话",
+            "中断智能体"
+          ],
+          "sf": "stop.circle"
         },
         {
           "name": "regenerate",

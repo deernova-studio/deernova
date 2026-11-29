@@ -96,7 +96,7 @@ dn-loader.dn-agent-state { --loader-size: var(--icon-size-md); color: var(--bran
       <button class="dn-button is-plain" type="button"><svg class="dn-icon" aria-hidden="true"><use href="#dn-chevron-left"/></svg>任务</button>
       <h2 class="dn-toolbar-title"><span>给设置页加深色主题</span></h2>
       <span class="dn-agent-progress">第 3 步，共 4 步，已用 2 分 14 秒</span>
-      <div class="dn-toolbar-actions"><button class="dn-button" type="button"><svg class="dn-icon" aria-hidden="true"><use href="#dn-stop"/></svg>停止</button></div>
+      <div class="dn-toolbar-actions"><button class="dn-button" type="button"><svg class="dn-icon" aria-hidden="true"><use href="#dn-stop-circle"/></svg>停止</button></div>
     </header>
     <div class="dn-agent">
       <div class="dn-agent-log">
@@ -192,7 +192,7 @@ NavigationSplitView {
                 Text("终端").tag(WorkspaceTab.terminal)
             }
             .pickerStyle(.segmented)
-            Button("停止", systemImage: "stop.fill", action: selected.stop).keyboardShortcut(".")
+            Button("停止", systemImage: "stop.circle", action: selected.stop).keyboardShortcut(".")
         }
 }
 ```
@@ -224,7 +224,7 @@ NavigationSplitView {
     </div>
   </div>
   <div class="ex-mac-main">
-    <div class="ex-mac-bar"><span class="ex-mac-title">给设置页加深色主题</span><div class="dn-segmented" role="group" aria-label="工作区"><button type="button" aria-pressed="true">改动</button><button type="button" aria-pressed="false">预览</button><button type="button" aria-pressed="false">终端</button></div><button class="dn-glass dn-glass-button" type="button" aria-label="停止"><svg class="dn-icon" aria-hidden="true"><use href="#dn-stop"/></svg></button></div>
+    <div class="ex-mac-bar"><span class="ex-mac-title">给设置页加深色主题</span><div class="dn-segmented" role="group" aria-label="工作区"><button type="button" aria-pressed="true">改动</button><button type="button" aria-pressed="false">预览</button><button type="button" aria-pressed="false">终端</button></div><button class="dn-glass dn-glass-button" type="button" aria-label="停止"><svg class="dn-icon" aria-hidden="true"><use href="#dn-stop-circle"/></svg></button></div>
     <div class="ex-mac-body">
       <ul class="dn-changes">
         <li class="dn-change" aria-current="true"><svg class="dn-icon" aria-hidden="true"><use href="#dn-file"/></svg><span class="dn-change-path">settings.css</span><span class="dn-approval-total"><span class="dn-diff-add">+18</span><span class="dn-diff-del">−12</span></span></li>
@@ -261,7 +261,7 @@ NavigationStack {
     .safeAreaInset(edge: .bottom) { Composer(prompt: "交代一件事") }
     .navigationDestination(for: AgentTask.self) { task in
         TaskDetail(task: task)            // 顶上分段控件：过程、改动
-            .toolbar { Button("停止", systemImage: "stop.fill", action: task.stop) }
+            .toolbar { Button("停止", systemImage: "stop.circle", action: task.stop) }
     }
 }
 ```
@@ -296,7 +296,7 @@ NavigationStack {
   <div class="ex-phone" data-density="touch">
     <div class="ex-phone-status" aria-hidden="true"><span>9:41</span><span>100%</span></div>
     <div class="ex-phone-body">
-      <div class="ex-ios-nav"><button class="dn-button is-plain is-sm" type="button"><svg class="dn-icon" aria-hidden="true"><use href="#dn-chevron-left"/></svg>任务</button><button class="dn-icon-button" type="button" aria-label="停止"><svg class="dn-icon" aria-hidden="true"><use href="#dn-stop"/></svg></button></div>
+      <div class="ex-ios-nav"><button class="dn-button is-plain is-sm" type="button"><svg class="dn-icon" aria-hidden="true"><use href="#dn-chevron-left"/></svg>任务</button><button class="dn-icon-button" type="button" aria-label="停止"><svg class="dn-icon" aria-hidden="true"><use href="#dn-stop-circle"/></svg></button></div>
       <div class="dn-segmented" role="group" aria-label="视图"><button type="button" aria-pressed="true">过程</button><button type="button" aria-pressed="false">改动 2</button></div>
       <div class="dn-steps">
         <div class="dn-step is-success"><svg class="dn-icon dn-step-glyph" aria-hidden="true"><use href="#dn-success"/></svg><span class="dn-step-name">修改</span><span class="dn-step-summary">settings.css</span><span class="dn-step-meta">+18 −12</span></div>
