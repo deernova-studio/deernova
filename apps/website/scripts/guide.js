@@ -1,3 +1,4 @@
+import './select.js';
 // The table of contents is a disclosure on narrow screens and always open on wide ones.
 const toc = document.querySelector('.toc-details');
 const wide = matchMedia('(min-width: 961px)');

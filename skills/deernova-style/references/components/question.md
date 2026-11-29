@@ -20,7 +20,7 @@ AI 做到一半，遇到只有用户能定的事（选哪种方案、范围多�
   - 标签 `body`、`ink`；说明 `caption`、`ink-tertiary`，在标签下面一行。
   - 推荐的选项排第一，标签后面跟一个「推荐」[标签](tag.md)（默认灰色样式）。
   - 右边是数字快捷键提示（1、2、3…），`caption`、`ink-tertiary`，和第一行对齐；触控设备上不显示。
-  - 最后一项固定是「其他」：选中后在它下面出现一个[输入框](text-field.md)，光标自动进去，用户写自己的答案。这个输入框放在选中行的灰底上，所以平时就用聚焦后的样子（`surface-raised` 底加 `shadow-control`），不然看不出边界。
+  - 最后一项固定是「其他」：选中后在它下面出现一个[输入框](text-field.md)，光标自动进去，用户写自己的答案。这个输入框放在选中行的灰底上，所以用 `surface-raised` 底（浅色主题是白底），不然看不出边界；不加阴影，聚焦时也不变。
 - **按钮行**：和选项之间 `space-3`。左边是「跳过」（文字按钮）；右边是「上一题」（次按钮，第一题没有）和主按钮：还有下一题时写「下一题」，最后一题写「提交」。
 
 ## 交互
@@ -82,7 +82,7 @@ AI 做到一半，遇到只有用户能定的事（选哪种方案、范围多�
 .dn-question-help { color: var(--ink-tertiary); font: var(--weight-regular) var(--type-caption-size)/var(--type-caption-line) var(--font-sans); }
 .dn-question-key { flex: none; min-width: 1.5ch; color: var(--ink-tertiary); font: var(--weight-regular) var(--type-caption-size)/var(--type-body-line) var(--font-sans); font-variant-numeric: tabular-nums; text-align: center; }
 @media (pointer: coarse) { .dn-question-key { display: none; } }
-.dn-question-other { margin-top: var(--space-1); background: var(--surface-raised); box-shadow: var(--shadow-control); }
+.dn-question-other { margin-top: var(--space-1); background: var(--surface-raised); }
 .dn-question-option:not(:has(> .dn-choice-box > input:checked)) .dn-question-other { display: none; }
 .dn-activity > summary .dn-approval-done > .dn-icon { transform: none; }
 .dn-question-answers { display: grid; gap: var(--space-2); margin: var(--space-1) 0 0 6px; padding-left: var(--space-3); border-left: var(--stroke-line) solid var(--line); }
