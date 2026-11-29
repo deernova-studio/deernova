@@ -12,7 +12,7 @@
 
 ## 纸面
 
-从下到上：窗口底色和 Web 应用的内容区 `canvas` → 侧边栏和卡片 `surface` → Composer、用户消息气泡、弹出层 `surface-raised`。普通输入框、代码块和展开的详情用 `surface-sunken`，表示“凹下去”；输入框聚焦（和下拉展开）时换成 `surface-raised` 底加 `shadow-control`，见[文本框](../components/text-field.md)。
+从下到上：窗口底色和 Web 应用的内容区 `canvas` → 侧边栏和卡片 `surface` → Composer、用户消息气泡、弹出层 `surface-raised`。普通输入框、代码块和展开的详情用 `surface-sunken`，表示“凹下去”，聚焦和下拉展开时也不变，见[文本框](../components/text-field.md)。
 
 - 侧边栏比内容区亮一层（`surface` 在 `canvas` 上），两者之间一条 `stroke-line`。
 - 用户消息气泡比内容区亮一层（`surface-raised`），AI 回答直接排在内容区上，不加底色。
@@ -32,7 +32,7 @@
 
 - `accent` 等于 `ink`，用于主按钮填充和选中指示。主按钮上的文字用 `on-accent`：深色主题下它是黑色，不要写死白色。
 - 浅灰的强调底用 `accent-soft`，上面的文字用 `ink`。
-- 输入框聚焦时底色从 `surface-sunken` 换成 `surface-raised`，加一层 `shadow-control`，浅线不变。其他控件用键盘聚焦时画 `focus-ring` 色的焦点环（粗 `stroke-focus`，间隙 `focus-offset`）；`focus-ring` 就是靛青 `link`，`accent` 不用来画焦点环。
+- 输入框聚焦时底色不变，不加阴影。其他控件用键盘聚焦时画 `focus-ring` 色的焦点环（粗 `stroke-focus`，间隙 `focus-offset`）；`focus-ring` 就是靛青 `link`，`accent` 不用来画焦点环。
 
 ## 专色
 

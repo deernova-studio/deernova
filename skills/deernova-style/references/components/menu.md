@@ -9,7 +9,7 @@
 | 需要 | 用 |
 | --- | --- |
 | 2–4 个互斥选项，需要一直看得见 | [分段控件](segmented.md) |
-| 表单里从一组值中选一个 | 下拉选择：Web 用原生 `select`，SwiftUI 用 `Picker` |
+| 表单里从一组值中选一个 | 下拉选择：Web 自己画，选项列表在框的正下方展开；SwiftUI 用 `Picker` |
 | 对当前对象执行的一组命令 | 菜单：⋯ 图标按钮、右键、长按 |
 | 一组跳转链接（产品切换、账户） | 展开式链接列表，外观和菜单相同 |
 | 选项多到需要搜索，或者要放表单、说明文字 | 可搜索的下拉框（combobox）、[popover 或弹窗](sheet.md) |
@@ -68,7 +68,11 @@
 
 - **跳转链接**（产品切换、文档目录）：用展开式（disclosure）。触发器是带 `aria-expanded`、`aria-controls` 的 `<button>`，面板是 `<nav>` 里的链接列表，不加 `role="menu"`。方向键只是额外的便利。
 - **命令**：触发器加 `aria-haspopup="menu"` 和 `aria-expanded`；面板用 `role="menu"`，项用 `role="menuitem"`，可勾选的项用 `menuitemcheckbox` 或 `menuitemradio` 加 `aria-checked`。打开后焦点移进菜单，菜单里只有当前项能被 Tab 到（roving tabindex）。快捷键用 `aria-keyshortcuts` 标出。
-- **选一个值**：先用原生 `<select>`，外面包一层 `.dn-select`，就能得到和输入框一样的外观；它弹出的列表由系统绘制，不要改。只有选项需要图标或两行文字时才自己画：触发器用 `<button aria-haspopup="listbox">`，面板用 `role="listbox"`，项用 `role="option"` 加 `aria-selected`。需要搜索时用 `role="combobox"`。
+- **选一个值**：不用原生 `<select>`。它弹出的列表由系统画，在 Mac 上会盖住输入框，样式也和菜单对不上。自己画：
+  - 触发器是 `.dn-select` 里的 `<button type="button" role="combobox" aria-haspopup="listbox" aria-expanded aria-controls>`，外观和输入框一样。名字来自标签（`<label for>`、`aria-labelledby` 或 `aria-label`），按钮里的文字就是当前值，读屏会读出「标签、当前值」。
+  - 面板是 `.dn-menu`，加 `role="listbox"`，放在 `.dn-select` 里、触发器后面，收起时加 `hidden`。下拉常放在列表、表格和弹窗里，这些容器会裁掉超出的部分，所以打开时给面板加 `popover` 放到顶层，再按框的位置定位，页面滚动时关闭；项用 `role="option"` 加 `aria-selected`，当前值打对勾。面板在框的正下方 `menu-offset` 处展开，左边对齐，和框一样宽（选项更长时可以更宽），下方放不下时才翻到上方。
+  - 打开时高亮当前值；焦点留在触发器上，用 `aria-activedescendant` 指向高亮的项，并给那一项加 `is-highlighted`。↑↓ 移动，Enter 或点击选中并关闭，Esc 关闭、不改值，输入字母跳到以它开头的项。
+  - 表单要提交这个值时，旁边放一个 `<input type="hidden">` 同步它。选项多到要搜索时，触发器换成能输入的框（可编辑的 combobox）。
 - 祖先元素有 `overflow: hidden`、会把菜单裁掉时，给面板加 `popover` 属性放到顶层，或者把面板挂到 `body` 下面再定位。
 
 ```css
@@ -123,12 +127,14 @@
 .dn-menu-item:focus { outline: none; }
 .dn-menu-item:focus-visible, .dn-menu-item[aria-expanded="true"] { background: var(--fill-hover); }
 .dn-menu-item:focus-visible { outline: none; box-shadow: none; background: var(--fill-selected); text-decoration: underline; text-underline-offset: 3px; }
+/* 下拉选择的焦点留在触发器上，高亮的项由脚本加 is-highlighted（就是 aria-activedescendant 指向的那一项）。 */
+.dn-menu-item.is-highlighted { background: var(--fill-selected); }
 .dn-menu-item.is-danger { color: var(--danger); }
 .dn-menu-item[aria-disabled="true"] { opacity: var(--opacity-disabled); pointer-events: none; }
 .dn-menu-separator { height: var(--stroke-line); margin: var(--menu-padding) var(--menu-item-padding-x); border: 0; background: var(--line); }
 .dn-menu-heading { padding: var(--space-2) var(--menu-item-padding-x) var(--space-1); color: var(--ink-tertiary); font: var(--weight-regular) var(--type-caption-size)/var(--type-caption-line) var(--font-sans); }
 .dn-select { position: relative; display: grid; min-width: 0; }
-.dn-select > :is(select, button) {
+.dn-select > button {
   box-sizing: border-box;
   width: 100%;
   height: var(--field-height);
@@ -144,10 +150,15 @@
   text-overflow: ellipsis;
   appearance: none;
 }
-/* 聚焦和输入框一样：浅灰底换成白底，加一层柔和的控件阴影；1px 浅线不变，不画焦点环。 */
-.dn-select > :is(select, button) { transition: background-color var(--duration-instant) var(--ease-standard), box-shadow var(--duration-instant) var(--ease-standard); }
-.dn-select > :is(select, button):focus, .dn-select > button[aria-expanded="true"] { outline: none; background: var(--surface-raised); box-shadow: var(--shadow-control); }
+/* 点开和聚焦都不改外观，和输入框一样；用键盘 Tab 进来时，全局的焦点环照常出现，因为它是按钮。 */
 .dn-select > .dn-select-chevron { position: absolute; top: 50%; right: var(--field-padding-x); width: var(--icon-size-sm); height: var(--icon-size-sm); color: var(--ink-tertiary); translate: 0 -50%; pointer-events: none; }
+/* 下拉选择的选项列表放在 .dn-select 里，从框的正下方展开，至少和框一样宽。 */
+.dn-select > .dn-menu { position: absolute; top: calc(100% + var(--menu-offset)); left: 0; z-index: var(--z-dropdown); min-width: 100%; }
+.dn-select > .dn-menu.is-end { left: auto; right: 0; transform-origin: top right; }
+.dn-select > .dn-menu.is-above { top: auto; bottom: calc(100% + var(--menu-offset)); transform-origin: bottom left; }
+.dn-select > .dn-menu.is-above.is-end { transform-origin: bottom right; }
+/* 在列表、表格、弹窗这类会裁切内容的容器里，打开时用 popover 放到顶层，由脚本按框的位置写 top、left。 */
+.dn-select > .dn-menu:popover-open { position: fixed; inset: auto; margin: 0; }
 @media (prefers-reduced-motion: reduce) {
   .dn-menu[hidden] { transform: none; }
   @starting-style { .dn-menu:not([hidden]) { transform: none; } }
@@ -160,13 +171,13 @@
   <div class="dn-field">
     <span class="dn-field-label" id="sort-label">排序</span>
     <div class="dn-select">
-      <button type="button" aria-haspopup="listbox" aria-expanded="true" aria-labelledby="sort-label sort-value"><span id="sort-value">最近编辑</span></button>
+      <button type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="sort-options" aria-labelledby="sort-label">最近编辑</button>
       <svg class="dn-icon dn-select-chevron" aria-hidden="true"><use href="#dn-chevron-down"/></svg>
-    </div>
-    <div class="dn-menu" role="listbox" aria-labelledby="sort-label">
-      <div class="dn-menu-item" role="option" aria-selected="true"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">最近编辑</span></div>
-      <div class="dn-menu-item" role="option" aria-selected="false"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">创建时间</span></div>
-      <div class="dn-menu-item" role="option" aria-selected="false"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">标题</span></div>
+      <div class="dn-menu" id="sort-options" role="listbox" aria-labelledby="sort-label" hidden>
+        <div class="dn-menu-item" role="option" aria-selected="true"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">最近编辑</span></div>
+        <div class="dn-menu-item" role="option" aria-selected="false"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">创建时间</span></div>
+        <div class="dn-menu-item" role="option" aria-selected="false"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">标题</span></div>
+      </div>
     </div>
   </div>
   <div class="dn-menu" role="menu" aria-label="笔记">
@@ -180,7 +191,7 @@
 </div>
 ```
 
-示例里的两个面板都画成展开状态。真实页面里，把触发器和面板一起放进 `.dn-menu-anchor`，用 `hidden` 控制开合；空间不够时，由脚本给面板加 `is-above` 或 `is-end`。
+示例里的命令菜单画成展开状态，下拉选择是收起的，点开看列表。真实页面里，命令菜单的触发器和面板一起放进 `.dn-menu-anchor`；下拉选择的列表直接放在 `.dn-select` 里。两者都用 `hidden` 控制开合，空间不够时由脚本给面板加 `is-above` 或 `is-end`。
 
 ## SwiftUI
 
@@ -222,7 +233,7 @@ iOS 上选项很多（例如选择国家）或者需要搜索时，推入一个�
 - 把一屏的主要操作藏进菜单；主要操作放在按钮上。
 - 悬停时就打开菜单；子菜单超过一层。
 - 只有 2–4 个选项还用下拉（改用分段控件）；十几个以上的选项不提供搜索。
-- 给导航链接加 `role="menu"`；原生 `select` 能完成的选择，也自己画。
+- 给导航链接加 `role="menu"`；在 Web 上用原生 `select` 选值。
 - 在菜单里放段落、输入框或开关；需要这些时改用 [popover 或弹窗](sheet.md)。
 - 用彩色图标或彩色底色区分选项；颜色只留给危险操作的文字。
 - 在 macOS、iOS 上自己画菜单，或者给系统菜单加实色背景。

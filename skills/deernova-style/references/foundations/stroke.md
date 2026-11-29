@@ -14,7 +14,7 @@
 
 - 线统一是 1px（高分屏上 2 个物理像素），清楚、不发虚。
 - 确实需要边界的控件用 `stroke-control` 加 `line-control` 色；装饰性的线用 `stroke-line` 加 `line` 色。
-- 输入框、下拉框和 Composer 用 `stroke-line` 加 `line` 浅线，不用深色边线；聚焦时浅线不变，换成 `surface-raised` 底加 `shadow-control`，不画焦点环。
+- 输入框、下拉框和 Composer 用 `stroke-line` 加 `line` 浅线，不用深色边线；聚焦时外观不变，不画焦点环。
 - 其他控件用键盘聚焦时画焦点环：`outline: var(--stroke-focus) solid var(--focus-ring); outline-offset: var(--focus-offset);`，见 [交互状态](states.md)。
 - SwiftUI 里自己画的边框（卡片、Composer、任务清单）用 1pt；系统自带的分隔线（`Divider()`、`List` 的行分隔）保持系统样式，不去改。
 
