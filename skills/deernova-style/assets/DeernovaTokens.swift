@@ -58,7 +58,6 @@ public enum DeernovaColor {
     public static let accentSoft = Color(deernovaLight: 0xE8E8E8, 1, dark: 0x2F2F2F, 1)
     /// accent 填充上的文字和图标：浅色主题白字，深色主题黑字。
     public static let onAccent = Color(deernovaLight: 0xFFFFFF, 1, dark: 0x171717, 1)
-    public static let focusRing = link
     /// 朱砂，像纸上的一枚印章：只表示「AI 正在做事」。生成中、运行中的任务、思考、加载动画，以及 Deernova 的标志。只做图标、动画和一行状态文字的颜色，不做按钮、不做大面积填充。
     public static let brand = Color(deernovaLight: 0xAB3E26, 1, dark: 0xEC8A6C, 1)
     /// 朱砂的浅底，少用：AI 正在写的那一段的标记底。上面的文字用 brand 或 ink。
@@ -107,7 +106,6 @@ public extension ShapeStyle where Self == Color {
     static var brandAccent: Color { DeernovaColor.brandAccent }
     static var accentSoft: Color { DeernovaColor.accentSoft }
     static var onAccent: Color { DeernovaColor.onAccent }
-    static var focusRing: Color { DeernovaColor.focusRing }
     static var brand: Color { DeernovaColor.brand }
     static var brandSoft: Color { DeernovaColor.brandSoft }
     static var link: Color { DeernovaColor.link }
@@ -164,10 +162,6 @@ public enum Deernova {
     public static let strokeLine: CGFloat = 1
     /// 确实需要明确边界的控件描边，配 line-control；输入框、下拉框用 stroke-line 加浅色 line，激活态不画深色边框。
     public static let strokeControl: CGFloat = 1
-    /// 键盘焦点环的粗细。
-    public static let strokeFocus: CGFloat = 2
-    /// 焦点环和控件之间的空隙。侧边栏项、分段控件、选项行这类贴着容器的元素，环改为向内画（偏移取负的 stroke-focus）。
-    public static let focusOffset: CGFloat = 2
     /// 悬停、按压、选中这类即时反馈；tooltip 的进出；菜单、popover 的退出。
     public static let durationInstant: Double = 0.12
     /// 菜单、popover、轻提示的进入；展开收起；弹窗和抽屉的退出。
@@ -232,7 +226,9 @@ public enum Deernova {
     // 按密度取值的尺寸：macOS 是 desktop（只用于自己画的内容区），iOS 和 iPadOS 是 touch。
     #if os(macOS)
     public static let gapInline: CGFloat = 6
+    public static let gapTight: CGFloat = 2
     public static let gapStack: CGFloat = 8
+    public static let gapField: CGFloat = 16
     public static let gapGroup: CGFloat = 24
     public static let pageMargin: CGFloat = 32
     public static let hitMin: CGFloat = 24
@@ -333,7 +329,9 @@ public enum Deernova {
     public static let iconSizeLg: CGFloat = 20
     #else
     public static let gapInline: CGFloat = 6
+    public static let gapTight: CGFloat = 8
     public static let gapStack: CGFloat = 8
+    public static let gapField: CGFloat = 20
     public static let gapGroup: CGFloat = 20
     public static let pageMargin: CGFloat = 16
     public static let hitMin: CGFloat = 44

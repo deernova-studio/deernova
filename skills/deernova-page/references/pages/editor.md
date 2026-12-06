@@ -34,7 +34,7 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 .dn-doc ::selection { background: var(--fill-selected); }
 .dn-doc mark.is-selected { background: var(--fill-selected); color: inherit; }
 .dn-save-state { color: var(--ink-tertiary); font: var(--type-footnote); white-space: nowrap; }
-.dn-format-bar { position: absolute; display: flex; gap: 2px; padding: var(--space-1); border: var(--stroke-line) solid var(--line); border-radius: var(--menu-radius); background: var(--surface-raised); box-shadow: var(--shadow-float); }
+.dn-format-bar { position: absolute; display: flex; gap: var(--gap-tight); padding: var(--space-1); border: var(--stroke-line) solid var(--line); border-radius: var(--menu-radius); background: var(--surface-raised); box-shadow: var(--shadow-float); }
 .dn-outline { display: grid; align-content: start; gap: var(--space-2); width: 200px; padding: var(--space-12) var(--space-4); font: var(--type-footnote); }
 .dn-outline a { color: var(--ink-tertiary); text-decoration: none; }
 .dn-outline a[aria-current="true"] { color: var(--ink); }

@@ -18,7 +18,6 @@
 - AI 消息：靠左，不加气泡，正文用 `type-body`（桌面 15/24），栏宽不超过 `content-max`。段落之间 `space-3`；加粗用 600；列表缩进一级、项与项之间 4。代码见[代码块](code-block.md)，行内代码用等宽字加 `fill-selected` 底；链接用靛青 `link` 加一条浅下划线。
 - 一轮里的块（AI 回答、工具调用行、卡片）之间统一 `space-4`。新的一轮从用户消息开始，它和上一轮之间留 `space-6`，比轮内多一档，对话长了也看得出哪些是一问一答。操作行隐藏时仍占着位置，这段间距从操作行下方算起。
 - 操作按钮放在 AI 消息下方，`message-action-size` 的图标按钮，`ink-tertiary` 色；什么时候显示见下文「操作和分支」。
-- 链接用 `ink` 色，加 1px 的 `line-control` 色下划线，下偏移 3px。
 - 生成中：回答末尾显示「正在运行」状态（见 [思考、工具调用与执行步骤](step-row.md)），Composer 的发送按钮变成「停止」。
 
 ## 流式输出和滚动
@@ -39,7 +38,8 @@
 - AI 消息下方的操作行依次是：分支切换（有多个版本时）、复制、重新生成、赞、踩、更多（分享、朗读）。按钮是 `message-action-size` 的图标按钮，`ink-tertiary`。
 - **什么时候显示操作行**：用鼠标或触控板时，每条回答都一样，平时不显示，鼠标移到这条回答上、或者用键盘 Tab 到这一行时才出现；最新一条也不例外，不要让某一条回答下面单独挂着一排按钮。触屏没有悬停，每条回答的操作行都一直显示。通用写法见 [悬停才出现的操作](tooltip.md#悬停才出现的操作)。
 - **分支切换**：「‹ 2 / 3 ›」，`caption` 等宽数字，两侧是小箭头按钮；重新生成或编辑用户消息都会产生新的分支，旧的版本不删除。
-- **编辑用户消息**：悬停用户气泡，在它左下方出现编辑按钮；点了之后气泡原地变成输入框，下面是「取消」和「发送」，发送后从这一条开始生成新的分支。
+- **用户消息带附件**：附件条排在气泡上方，靠右，和气泡右边缘对齐。
+- **编辑用户消息**：悬停用户消息，气泡下方靠右出现编辑和复制两个图标按钮（触屏上一直显示）；点编辑后气泡原地变成一个和 Composer 一样的输入框（`surface-raised` 底、`line` 描边），占满对话栏宽度，下面靠右是「取消」和「发送」，发送后从这一条开始生成新的分支。
 - **反馈**：点赞或点踩后按钮保持选中（`ink` 色）；点踩后可以在小浮层里选原因（不准确、没有回答问题、太长），也可以直接关掉，不强迫填写。提交后用轻提示「已收到反馈」。
 - 复制后按钮图标短暂变成对勾，不弹轻提示。
 
@@ -63,8 +63,26 @@
   background: var(--surface-raised);
   color: var(--ink);
   font: var(--weight-regular) var(--message-font-size)/var(--type-body-line) var(--font-sans);
+  overflow-wrap: anywhere; /* 网址、路径这类没有空格的长串在任意位置折行，不撑出气泡 */
 }
-.dn-message-assistant { color: var(--ink); font: var(--type-body); }
+/* 带附件或操作的用户消息：外面包一层，附件、气泡、操作都靠右 */
+.dn-message-user-group { display: flex; flex-direction: column; align-items: flex-end; gap: var(--space-1); align-self: flex-end; max-width: 80%; }
+.dn-thread > .dn-message-user-group:not(:first-child) { margin-top: calc(var(--space-6) - var(--space-4)); }
+.dn-message-user-group > .dn-message-user { max-width: 100%; }
+.dn-message-files { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-1); }
+.dn-message-user-actions { display: flex; gap: var(--gap-tight); }
+.dn-message-user-actions .dn-icon-button { width: var(--message-action-size); height: var(--message-action-size); color: var(--ink-tertiary); }
+.dn-message-user-actions .dn-icon { width: var(--icon-size-sm); height: var(--icon-size-sm); }
+@media (hover: hover) and (pointer: fine) {
+  .dn-message-user-actions { opacity: 0; transition: opacity var(--duration-instant) var(--ease-standard); }
+  .dn-message-user-group:hover .dn-message-user-actions, .dn-message-user-actions:focus-within { opacity: 1; }
+}
+/* 编辑用户消息：气泡原地变成输入框，样子同 Composer */
+.dn-message-edit { display: grid; gap: var(--space-2); padding: var(--space-2) var(--space-2) var(--space-2) var(--space-3); border: var(--stroke-line) solid var(--line); border-radius: var(--radius-lg); background: var(--surface-raised); }
+.dn-thread > .dn-message-edit:not(:first-child) { margin-top: calc(var(--space-6) - var(--space-4)); }
+.dn-message-edit textarea { min-height: calc(var(--type-body-line) * 2); max-height: calc(var(--type-body-line) * 8); padding: var(--space-1) 0 0; border: 0; outline: none; resize: none; field-sizing: content; background: transparent; color: var(--ink); font: var(--weight-regular) var(--message-font-size)/var(--type-body-line) var(--font-sans); }
+.dn-message-edit-actions { display: flex; justify-content: flex-end; gap: var(--gap-stack); }
+.dn-message-assistant { color: var(--ink); font: var(--type-body); overflow-wrap: anywhere; }
 .dn-message-assistant p:not([class]) { margin: 0 0 var(--space-3); }
 .dn-message-assistant p:not([class]):last-of-type { margin-bottom: 0; }
 /* Prose the model wrote has no class; component parts inside the reply (sources, follow-ups, citations) keep their own styles */
@@ -74,7 +92,7 @@
 .dn-message-assistant code { padding: 1px 5px; border-radius: var(--radius-xs); background: var(--fill-selected); font: 0.9em/1 var(--font-mono); }
 .dn-message-assistant a:not([class]) { color: var(--link); text-decoration: underline 1px color-mix(in srgb, var(--link) 40%, transparent); text-underline-offset: 3px; }
 @media (hover: hover) { .dn-message-assistant a:not([class]):hover { text-decoration-color: var(--link); } }
-.dn-message-actions { display: flex; align-items: center; gap: 2px; margin: var(--space-2) 0 0 calc(var(--space-1) * -1); }
+.dn-message-actions { display: flex; align-items: center; gap: var(--gap-tight); margin: var(--space-2) 0 0 calc(var(--space-1) * -1); }
 .dn-message-actions .dn-icon-button { width: var(--message-action-size); height: var(--message-action-size); color: var(--ink-tertiary); }
 .dn-message-actions .dn-icon { width: var(--icon-size-sm); height: var(--icon-size-sm); }
 @media (hover: hover) and (pointer: fine) {
@@ -83,13 +101,15 @@
 }
 .dn-message-actions .dn-icon-button[aria-pressed="true"] { color: var(--ink); }
 .dn-branch { display: inline-flex; align-items: center; gap: 2px; margin-right: var(--space-1); color: var(--ink-tertiary); font: var(--weight-regular) var(--type-caption-size)/1 var(--font-sans); font-variant-numeric: tabular-nums; }
-.dn-cite { display: inline-grid; place-items: center; min-width: var(--cite-height); height: var(--cite-height); margin: 0 1px; padding: 0 3px; border-radius: var(--radius-xs); background: var(--link-soft); color: var(--link); font: var(--weight-regular) var(--type-caption-size)/1 var(--font-sans); font-variant-numeric: proportional-nums; text-decoration: none; vertical-align: 0.1em; }
+.dn-cite { position: relative; display: inline-grid; place-items: center; min-width: var(--cite-height); height: var(--cite-height); margin: 0 1px; padding: 0 3px; border-radius: var(--radius-xs); background: var(--link-soft); color: var(--link); font: var(--weight-regular) var(--type-caption-size)/1 var(--font-sans); font-variant-numeric: proportional-nums; text-decoration: none; vertical-align: 0.1em; }
+/* 看得见的角标不变，点击区域补到 hit-min */
+.dn-cite::before { content: ""; position: absolute; inset: 50% auto auto 50%; width: max(100%, var(--hit-min)); height: max(100%, var(--hit-min)); transform: translate(-50%, -50%); }
 @media (hover: hover) { .dn-cite:hover { background-image: linear-gradient(var(--fill-hover), var(--fill-hover)); } }
 .dn-sources { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-3); margin: var(--space-3) 0 0; padding: 0; list-style: none; color: var(--ink-secondary); font: var(--type-callout); }
 .dn-sources > li { display: inline-flex; align-items: center; gap: var(--gap-inline); min-width: 0; }
 .dn-sources .dn-icon { width: var(--icon-size-sm); height: var(--icon-size-sm); }
 .dn-sources-label { color: var(--ink-tertiary); }
-.dn-message-stopped { margin: var(--space-2) 0 0; color: var(--ink-tertiary); font: var(--weight-regular) var(--type-caption-size)/var(--type-caption-line) var(--font-sans); }
+.dn-message-stopped { display: flex; align-items: center; gap: var(--space-2); margin: var(--space-2) 0 0; color: var(--ink-tertiary); font: var(--weight-regular) var(--type-caption-size)/var(--type-caption-line) var(--font-sans); }
 .dn-message-error { display: flex; align-items: center; gap: var(--space-2); margin: var(--space-3) 0 0; color: var(--ink); font: var(--type-callout); }
 .dn-message-error > .dn-icon { flex: none; width: var(--icon-size-md); height: var(--icon-size-md); color: var(--danger); }
 .dn-jump { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: var(--gap-inline); min-width: var(--button-height-md); height: var(--button-height-md); padding: 0 var(--space-2); border: 0; border-radius: var(--radius-full); background: var(--surface-raised); color: var(--ink); box-shadow: var(--shadow-float); font: var(--weight-regular) var(--type-callout-size)/1 var(--font-sans); cursor: pointer; }
@@ -130,7 +150,7 @@
 <div class="dn-thread">
   <div class="dn-message-assistant">
     <p>可以从三个方向压缩首屏的加载时间：先把图集拆小，再延迟加载</p>
-    <p class="dn-message-stopped">已停止</p>
+    <p class="dn-message-stopped">已停止<button class="dn-button is-plain is-sm" type="button">继续生成</button></p>
   </div>
   <div class="dn-message-assistant">
     <p>正在整理第二部分的数据。</p>

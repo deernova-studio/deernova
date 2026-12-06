@@ -43,7 +43,7 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 .dn-hero-copy { display: grid; align-content: center; justify-items: start; gap: var(--space-6); padding: var(--space-16) var(--space-6) var(--space-12) calc(var(--page-margin) + var(--space-5)); }
 .dn-hero-title { margin: 0; font: var(--weight-semibold) clamp(var(--type-display-size), 4cqi, calc(var(--type-display-size) * 1.3))/1.2 var(--font-display); letter-spacing: -0.01em; text-wrap: balance; }
 .dn-hero-lede { max-width: 24em; margin: 0; color: var(--ink-secondary); font: var(--type-prose); }
-.dn-hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); margin-top: var(--space-2); }
+.dn-hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--gap-stack); margin-top: var(--space-2); }
 .dn-hero-art { margin: 0; overflow: hidden; background: var(--canvas); }
 .dn-hero-art img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: left top; }
 .dn-hero-art .is-dark { display: none; }

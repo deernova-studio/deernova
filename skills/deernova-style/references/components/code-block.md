@@ -30,7 +30,9 @@
   color: var(--ink-tertiary);
   font: var(--weight-regular) var(--type-caption-size)/1 var(--font-mono);
 }
-.dn-code-header .dn-button { margin-left: auto; }
+.dn-code-header .dn-button { flex: none; margin-left: auto; }
+/* 语言或文件路径太长时截断，复制按钮不被挤走 */
+.dn-code-lang { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .dn-code pre { margin: 0; padding: var(--space-2) var(--space-3); overflow-x: auto; color: var(--ink); font: var(--type-code); }
 .dn-code code { font: inherit; }
 .dn-code .tk-keyword { color: var(--ink); font-weight: var(--weight-semibold); }
@@ -40,7 +42,7 @@
 
 ```html
 <div class="dn-code">
-  <div class="dn-code-header">swift<button class="dn-button is-plain is-sm" type="button"><svg class="dn-icon" aria-hidden="true"><use href="#dn-copy"/></svg>复制</button></div>
+  <div class="dn-code-header"><span class="dn-code-lang">swift</span><button class="dn-button is-plain is-sm" type="button"><svg class="dn-icon" aria-hidden="true"><use href="#dn-copy"/></svg>复制</button></div>
   <pre><code><span class="tk-comment">// 统计本周完成的笔记数</span>
 <span class="tk-keyword">let</span> done = notes.filter { $0.completedAt &gt;= start }
 <span class="tk-keyword">print</span>(<span class="tk-string">"本周完成 \(done.count) 条"</span>)</code></pre>

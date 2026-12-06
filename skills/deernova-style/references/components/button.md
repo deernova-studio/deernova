@@ -33,6 +33,10 @@
 
 高度只由 `button-height-*` 决定：**上下内边距为 0，文字行高为 1**。按钮里的文字不能继承页面的行高，否则按钮会跟着页面行高变高。
 
+**最小宽度是高度的 2 倍**（桌面默认按钮 64）。中文按钮常常只有两个字，「保存」「取消」只靠左右内边距会窄得接近正方形，一排里长短不齐；最小宽度让短标签也像一个按钮，长标签不受影响。
+
+**带图标时左右内边距各少 2**（`space-1` 的一半）。图标的笔画比文字轻、四周留白多，同样的内边距会让图标那一侧看起来更空。
+
 可见高度小于 `hit-min` 时（触控档的 30 和 36），点击区域用透明的命中区补足到 44，可见的按钮不变大。
 
 **怎么选尺寸**：按按钮所在的位置定，不随意挑。
@@ -50,9 +54,26 @@
 
 - 悬停：次按钮在灰底上再叠一层 `fill-hover`，文字按钮出现 `fill-hover`，主按钮不透明度降到 `opacity-solid-hover`。
 - 按下：次按钮灰底加深，文字按钮用 `fill-selected`，主按钮用 `opacity-solid-hover`；不添加描边或外圈。
-- 焦点：用键盘聚焦（`:focus-visible`）时画焦点环：`stroke-focus` 粗的 `focus-ring`，离按钮 `focus-offset`，圆角跟着按钮。底色和不透明度不变；鼠标点击时不出现。
-- 禁用：`opacity-disabled`，保持原位，不隐藏。
-- 加载：按钮宽度不变，把标签换成 `spinner` 动效（`icon-size-sm`，见[加载状态](skeleton.md)），`aria-busy="true"`。
+- 焦点：没有聚焦样式。用键盘 Tab 到按钮上、用鼠标点击，外观都不变（见[交互状态](../foundations/states.md)）。
+- 禁用：`opacity-disabled`，保持原位，不隐藏，悬停和按下都没有反应。图标按钮也一样。
+- 加载：加 `aria-busy="true"`，在按钮里放 `<dn-loader name="spinner">`。标签和图标变透明但仍占位，转圈画在正中，颜色和这个按钮的文字一样（主按钮上是 `on-accent`），所以按钮宽度不变、读屏仍然读出原来的名字。加载中不再响应点击，也不显示成禁用的半透明。
+- 选中：可以切换的图标按钮（显示或隐藏侧面板、置顶）用 `aria-pressed="true"` 表示打开，样子是 `fill-selected` 底、`ink` 图标；选中后悬停不再加深。
+
+## 一排按钮
+
+几个按钮放在一起时用 `dn-actions`，图标按钮成组时用 `dn-icon-group`，不要每个组件各写一套间距。靠哪边、谁在前、离上面的内容多远，按[组合与间距](../foundations/composition.md#按钮排)来：
+
+| 写法 | 用在哪里 |
+| --- | --- |
+| `dn-actions` | 一排按钮，间距 `gap-stack`，放不下时换行 |
+| `dn-actions is-end` | 靠右：弹窗、表单页末尾 |
+| `dn-actions is-center` | 居中：空状态 |
+| `dn-actions is-stack` | 触屏的底部按钮：通栏、一行一个，主按钮显示在最上面（HTML 里仍然先写取消，再写主按钮） |
+| 给其中一个按钮加 `is-apart` | 这个按钮单独靠到另一头：弹窗里的「删除」「放弃修改」放在最左边，和取消、保存隔开 |
+| `dn-icon-group` | 图标按钮组：工具栏、消息操作行，间距 `gap-tight`（桌面 2，触屏 8） |
+
+- 一排里同一档高度、最多一个主按钮；超过三个，把次要的收进「更多」菜单。
+- 按钮排离上面的内容 `space-4`；在弹窗、表单、Composer 里按各自组件的规定。
 
 ## Web
 
@@ -71,13 +92,14 @@
   background: none;
   color: var(--ink);
   font: calc(var(--button-font-weight) + var(--weight-shift)) var(--button-font-size-md)/1 var(--font-sans); /* 行高 1，不继承页面行高；深色主题字重减 40 */
+  min-width: calc(var(--button-height-md) * 2); /* 两个字的中文标签也像一个按钮 */
   white-space: nowrap;
   text-decoration: none;
   cursor: pointer;
   transition: color var(--duration-instant) var(--ease-standard), opacity var(--duration-instant) var(--ease-standard);
 }
-.dn-button:focus-visible { outline: var(--stroke-focus) solid var(--focus-ring); outline-offset: var(--focus-offset); }
-.dn-button:disabled { opacity: var(--opacity-disabled); cursor: default; }
+.dn-button:has(> .dn-icon) { padding-inline: calc(var(--button-padding-x-md) - var(--space-1) / 2); } /* 图标那一侧看起来更空，收一点 */
+.dn-button:disabled, .dn-icon-button:disabled { opacity: var(--opacity-disabled); cursor: default; pointer-events: none; }
 
 .dn-button.is-primary { color: var(--on-accent); }
 .dn-button.is-primary::after { background-color: var(--accent); }
@@ -92,10 +114,20 @@
 .dn-button.is-primary.is-danger { color: var(--on-accent); }
 .dn-button.is-primary.is-danger::after { background-color: var(--danger); }
 
-.dn-button.is-sm { height: var(--button-height-sm); padding: 0 var(--button-padding-x-sm); border-radius: var(--button-radius-sm); font-size: var(--button-font-size-sm); }
-.dn-button.is-lg { height: var(--button-height-lg); padding: 0 var(--button-padding-x-lg); font-size: var(--button-font-size-lg); }
+.dn-button.is-sm { height: var(--button-height-sm); min-width: calc(var(--button-height-sm) * 2); padding: 0 var(--button-padding-x-sm); border-radius: var(--button-radius-sm); font-size: var(--button-font-size-sm); }
+.dn-button.is-sm:has(> .dn-icon) { padding-inline: calc(var(--button-padding-x-sm) - var(--space-1) / 2); }
+.dn-button.is-lg { height: var(--button-height-lg); min-width: calc(var(--button-height-lg) * 2); padding: 0 var(--button-padding-x-lg); font-size: var(--button-font-size-lg); }
+.dn-button.is-lg:has(> .dn-icon) { padding-inline: calc(var(--button-padding-x-lg) - var(--space-1) / 2); }
 .dn-button.is-block { width: 100%; }
 .dn-button .dn-icon { width: var(--icon-size-sm); height: var(--icon-size-sm); }
+
+/* 加载：标签和图标变透明但仍占位，转圈画在正中，用这个按钮自己的文字颜色 */
+.dn-button[aria-busy="true"] { pointer-events: none; }
+.dn-button[aria-busy="true"]:disabled { opacity: 1; }
+.dn-button[aria-busy="true"] > :not(dn-loader) { visibility: hidden; }
+.dn-button[aria-busy="true"] > dn-loader { position: absolute; inset: 0; width: var(--icon-size-sm); height: var(--icon-size-sm); margin: auto; color: inherit; }
+.dn-button[aria-busy="true"] { -webkit-text-fill-color: transparent; }
+.dn-button[aria-busy="true"] > dn-loader { -webkit-text-fill-color: initial; }
 
 .dn-icon-button {
   position: relative;
@@ -117,7 +149,17 @@
 .dn-icon-button.is-sm { width: var(--button-height-sm); height: var(--button-height-sm); }
 @media (hover: hover) { .dn-icon-button:hover { color: var(--ink); } }
 .dn-icon-button:active { color: var(--ink); }
-.dn-icon-button:focus-visible { outline: var(--stroke-focus) solid var(--focus-ring); outline-offset: var(--focus-offset); }
+.dn-icon-button[aria-pressed="true"] { color: var(--ink); }
+.dn-icon-button[aria-pressed="true"]::after { background-color: var(--fill-selected); }
+@media (hover: hover) { .dn-icon-button[aria-pressed="true"]:hover::after { background-color: var(--fill-selected); } }
+
+/* 一排按钮和图标按钮组 */
+.dn-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--gap-stack); }
+.dn-actions.is-end { justify-content: flex-end; }
+.dn-actions.is-center { justify-content: center; }
+.dn-actions > .is-apart { margin-inline-end: auto; }
+.dn-actions.is-stack { flex-direction: column-reverse; align-items: stretch; }
+.dn-icon-group { display: flex; align-items: center; gap: var(--gap-tight); }
 
 /* 底色层：按钮的底色画在 ::after 上，悬停和按下只改它。按下时只有它缩到 press-scale，
    文字和图标不动；按下 60ms 跟手，松开 450ms 带回弹。 */
@@ -160,7 +202,8 @@
 ```
 
 ```html
-<div class="dn-row">
+<div class="dn-stack">
+<div class="dn-actions">
   <button class="dn-button is-primary" type="button">保存</button>
   <button class="dn-button" type="button">取消</button>
   <button class="dn-button is-plain" type="button">跳过</button>
@@ -168,10 +211,11 @@
   <button class="dn-button is-primary" type="button" disabled>保存</button>
   <button class="dn-icon-button" type="button" aria-label="搜索"><svg class="dn-icon" aria-hidden="true"><use href="#dn-search"/></svg></button>
 </div>
-<div class="dn-row">
+<div class="dn-actions">
   <button class="dn-button is-sm" type="button">获取</button>
   <button class="dn-button" type="button"><svg class="dn-icon" aria-hidden="true"><use href="#dn-plus"/></svg>新建笔记</button>
   <button class="dn-button is-primary is-lg" type="button">创建账号</button>
+</div>
 </div>
 ```
 
@@ -240,3 +284,5 @@ struct DeernovaPressStyle: ButtonStyle {
 - 一个视图里放两个主按钮；为了强调把次要按钮也做成黑底。
 - 用「确定」「OK」做标签；按钮里写一整句话。
 - 把官网的胶囊大按钮搬进应用界面。
+- 每个组件自己写一排按钮的间距（2px、4px、12px……）；用 `dn-actions` 和 `dn-icon-group`。
+- 加载时把标签换成「正在保存…」让按钮变宽，或者加载时显示成禁用的样子。

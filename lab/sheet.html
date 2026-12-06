@@ -1,0 +1,105 @@
+<!-- case: 默认：短表单，压在遮罩上 [wide] -->
+<div style="display:grid;place-items:center;gap:24px;padding:32px 16px;border-radius:12px;background:var(--scrim)">
+<div class="dn-sheet" role="dialog" aria-modal="true" aria-labelledby="s1-t">
+  <div class="dn-sheet-grabber" aria-hidden="true"></div>
+  <div class="dn-sheet-head"><div class="dn-sheet-heading"><h3 class="dn-sheet-title" id="s1-t">重命名笔记</h3><p class="dn-sheet-description" id="s1-d">新名称会同步到你的所有设备。</p></div></div>
+  <div class="dn-sheet-content"><div class="dn-field"><label class="dn-field-label" for="s1-name">名称</label><input class="dn-input" id="s1-name" value="周会记录"></div></div>
+  <div class="dn-sheet-actions"><button class="dn-button" type="button">取消</button><button class="dn-button is-primary" type="button">保存</button></div>
+</div>
+</div>
+
+<!-- case: 危险确认：普通、对象名很长 [wide] -->
+<div style="display:grid;place-items:center;gap:24px;padding:32px 16px;border-radius:12px;background:var(--scrim)">
+<div class="dn-sheet is-sm" role="alertdialog" aria-modal="true" aria-labelledby="s2-t">
+  <div class="dn-sheet-grabber" aria-hidden="true"></div>
+  <div class="dn-sheet-head"><div class="dn-sheet-heading"><h3 class="dn-sheet-title" id="s2-t">删除“周会记录”？</h3><p class="dn-sheet-description" id="s2-d">删除后无法恢复，共享链接也会失效。</p></div></div>
+  <div class="dn-sheet-actions"><button class="dn-button" type="button">取消</button><button class="dn-button is-primary is-danger" type="button">删除</button></div>
+</div>
+<div class="dn-sheet is-sm" role="alertdialog" aria-modal="true" aria-labelledby="s3-t">
+  <div class="dn-sheet-grabber" aria-hidden="true"></div>
+  <div class="dn-sheet-head"><div class="dn-sheet-heading"><h3 class="dn-sheet-title" id="s3-t">删除“首页改版第二轮用户访谈的完整记录、问题清单和下一步计划”？</h3><p class="dn-sheet-description" id="s3-d">删除后无法恢复。这份文档有 3 个共享链接，12 位协作者会同时失去访问权限。</p></div></div>
+  <div class="dn-sheet-actions"><button class="dn-button" type="button">取消</button><button class="dn-button is-primary is-danger" type="button">删除</button></div>
+</div>
+</div>
+
+<!-- case: 后果很重：先输入名字再删除，主按钮在输入正确前不可用 [wide] -->
+<div style="display:grid;place-items:center;gap:24px;padding:32px 16px;border-radius:12px;background:var(--scrim)">
+<div class="dn-sheet" role="alertdialog" aria-modal="true" aria-labelledby="s4-t">
+  <div class="dn-sheet-grabber" aria-hidden="true"></div>
+  <div class="dn-sheet-head"><div class="dn-sheet-heading"><h3 class="dn-sheet-title" id="s4-t">删除团队“设计组”？</h3><p class="dn-sheet-description" id="s4-d">团队里的 128 份文档、6 个智能体和所有成员的访问权限会一起删除，无法恢复。</p></div></div>
+  <div class="dn-sheet-content"><div class="dn-field"><label class="dn-field-label" for="s4-confirm">输入 设计组 确认</label><input class="dn-input" id="s4-confirm" value="" autocomplete="off"></div></div>
+  <div class="dn-sheet-actions"><button class="dn-button" type="button">取消</button><button class="dn-button is-primary is-danger" type="button" disabled>删除团队</button></div>
+</div>
+</div>
+
+<!-- case: 放弃修改？叠在编辑弹窗上的唯一一种确认 [wide] -->
+<div style="display:grid;place-items:center;gap:24px;padding:32px 16px;border-radius:12px;background:var(--scrim)">
+<div class="dn-sheet is-sm" role="alertdialog" aria-modal="true" aria-labelledby="s5-t">
+  <div class="dn-sheet-grabber" aria-hidden="true"></div>
+  <div class="dn-sheet-head"><div class="dn-sheet-heading"><h3 class="dn-sheet-title" id="s5-t">放弃修改？</h3><p class="dn-sheet-description" id="s5-d">你对“周会记录”的修改还没有保存。</p></div></div>
+  <div class="dn-sheet-actions"><button class="dn-button" type="button">继续编辑</button><button class="dn-button is-primary is-danger" type="button">放弃</button></div>
+</div>
+</div>
+
+<!-- case: 只读预览：没有按钮，右上角关闭；标题很长时让开关闭按钮 [wide] -->
+<div style="display:grid;place-items:center;gap:24px;padding:32px 16px;border-radius:12px;background:var(--scrim)">
+<div class="dn-sheet is-lg" role="dialog" aria-modal="true" aria-labelledby="s6-t">
+  <div class="dn-sheet-grabber" aria-hidden="true"></div>
+  <div class="dn-sheet-head"><div class="dn-sheet-heading"><h3 class="dn-sheet-title" id="s6-t">访谈摘要</h3><p class="dn-sheet-description" id="s6-d">沈遥 · 今天 14:03</p></div><button class="dn-icon-button dn-sheet-close" type="button" aria-label="关闭"><svg class="dn-icon" aria-hidden="true"><use href="#dn-close"/></svg></button></div>
+  <div class="dn-sheet-content"><div style="display:grid;gap:12px"><p style="margin:0;font:var(--type-body)">这次访谈一共 7 位受访者，平均使用时长 14 个月。导航层级是这轮反馈最集中的地方：七位受访者里有五位没找到「归档」，三位以为「最近」就是全部内容。</p><p style="margin:0;font:var(--type-body)">下一步：把「归档」从更多菜单里拿出来，和「最近」并列；「最近」的空状态说明它只显示 30 天内的内容。</p></div></div>
+</div>
+<div class="dn-sheet" role="dialog" aria-modal="true" aria-labelledby="s7-t">
+  <div class="dn-sheet-grabber" aria-hidden="true"></div>
+  <div class="dn-sheet-head"><div class="dn-sheet-heading"><h3 class="dn-sheet-title" id="s7-t">首页改版第二轮用户访谈的完整记录、问题清单和下一步计划（第二版，已合并评论）</h3></div><button class="dn-icon-button dn-sheet-close" type="button" aria-label="关闭"><svg class="dn-icon" aria-hidden="true"><use href="#dn-close"/></svg></button></div>
+  <div class="dn-sheet-content"><div style="display:grid;gap:12px"><p style="margin:0;font:var(--type-body)">这次访谈一共 7 位受访者，平均使用时长 14 个月。导航层级是这轮反馈最集中的地方：七位受访者里有五位没找到「归档」，三位以为「最近」就是全部内容。</p><p style="margin:0;font:var(--type-body)">下一步：把「归档」从更多菜单里拿出来，和「最近」并列；「最近」的空状态说明它只显示 30 天内的内容。</p></div></div>
+</div>
+</div>
+
+<!-- case: 内容超过最大高度：只有内容区滚动，上下各一条线（限高 420） [wide] -->
+<div style="display:grid;place-items:center;gap:24px;padding:32px 16px;border-radius:12px;background:var(--scrim)">
+<div class="dn-sheet is-scrollable" role="dialog" aria-modal="true" aria-labelledby="s8-t" style="max-height:420px">
+  <div class="dn-sheet-grabber" aria-hidden="true"></div>
+  <div class="dn-sheet-head"><div class="dn-sheet-heading"><h3 class="dn-sheet-title" id="s8-t">编辑定时任务</h3><p class="dn-sheet-description" id="s8-d">下次运行：11 月 21 日 周五 16:00</p></div></div>
+  <div class="dn-sheet-content"><div class="dn-form"><div class="dn-field"><label class="dn-field-label" for="s8-0">名称</label><input class="dn-input" id="s8-0" value="起草周报"></div><div class="dn-field"><label class="dn-field-label" for="s8-1">触发时间</label><input class="dn-input" id="s8-1" value="每周五 16:00"></div><div class="dn-field"><label class="dn-field-label" for="s8-2">收件人</label><input class="dn-input" id="s8-2" value="team@deernova.me"></div><div class="dn-field"><label class="dn-field-label" for="s8-3">抄送</label><input class="dn-input" id="s8-3" value="lin@deernova.me"></div><div class="dn-field"><label class="dn-field-label" for="s8-4">主题</label><input class="dn-input" id="s8-4" value="第 47 周周报"></div><div class="dn-field"><label class="dn-field-label" for="s8-5">附件</label><input class="dn-input" id="s8-5" value="自动附上本周改过的文档"></div></div></div>
+  <div class="dn-sheet-actions"><button class="dn-button" type="button">取消</button><button class="dn-button is-primary" type="button">保存</button></div>
+</div>
+</div>
+
+<!-- case: 左边单独一个按钮：编辑弹窗里的删除 [wide] -->
+<div style="display:grid;place-items:center;gap:24px;padding:32px 16px;border-radius:12px;background:var(--scrim)">
+<div class="dn-sheet" role="dialog" aria-modal="true" aria-labelledby="s9-t">
+  <div class="dn-sheet-grabber" aria-hidden="true"></div>
+  <div class="dn-sheet-head"><div class="dn-sheet-heading"><h3 class="dn-sheet-title" id="s9-t">编辑标签</h3></div></div>
+  <div class="dn-sheet-content"><div class="dn-field"><label class="dn-field-label" for="s9-name">名称</label><input class="dn-input" id="s9-name" value="设计"></div></div>
+  <div class="dn-sheet-actions"><button class="dn-button is-plain is-danger is-apart" type="button">删除标签</button><button class="dn-button" type="button">取消</button><button class="dn-button is-primary" type="button">保存</button></div>
+</div>
+</div>
+
+<!-- case: 选项：选一个分享范围 [wide] -->
+<div style="display:grid;place-items:center;gap:24px;padding:32px 16px;border-radius:12px;background:var(--scrim)">
+<div class="dn-sheet" role="dialog" aria-modal="true" aria-labelledby="s10-t">
+  <div class="dn-sheet-grabber" aria-hidden="true"></div>
+  <div class="dn-sheet-head"><div class="dn-sheet-heading"><h3 class="dn-sheet-title" id="s10-t">分享“周会记录”</h3></div></div>
+  <div class="dn-sheet-content"><div class="dn-choice-group" role="radiogroup" aria-label="谁可以查看"><label class="dn-choice"><span class="dn-choice-box"><input type="radio" name="s10"></span><span class="dn-choice-text"><span class="dn-choice-label">只有我</span><span class="dn-choice-help">其他人打开链接会看到“没有权限”</span></span></label><label class="dn-choice"><span class="dn-choice-box"><input type="radio" name="s10" checked></span><span class="dn-choice-text"><span class="dn-choice-label">团队成员</span><span class="dn-choice-help">设计组的 12 个人可以查看和评论</span></span></label><label class="dn-choice"><span class="dn-choice-box"><input type="radio" name="s10"></span><span class="dn-choice-text"><span class="dn-choice-label">拿到链接的人</span><span class="dn-choice-help">不需要登录，可以查看，不能评论</span></span></label></div></div>
+  <div class="dn-sheet-actions"><button class="dn-button" type="button">取消</button><button class="dn-button is-primary" type="button">完成</button></div>
+</div>
+</div>
+
+<!-- case: popover：附着在按钮下方；短说明、复制链接、很长的链接 -->
+<div style="display:grid;gap:16px;justify-items:start"><button class="dn-button is-sm" type="button" aria-expanded="true"><svg class="dn-icon" aria-hidden="true"><use href="#dn-link"/></svg>共享</button><div class="dn-popover" role="dialog"><h3 class="dn-popover-title">共享链接</h3><p class="dn-popover-text">拿到链接的人都可以查看这条笔记。</p><div class="dn-popover-row"><input class="dn-input" value="deernova.app/n/8f3k" readonly aria-label="共享链接"><button class="dn-button" type="button">复制</button></div></div><div class="dn-popover" role="dialog"><h3 class="dn-popover-title">共享链接</h3><p class="dn-popover-text">拿到链接的人都可以查看这条笔记，链接 30 天后失效。</p><div class="dn-popover-row"><input class="dn-input" value="https://deernova.app/w/design-team/n/8f3k2a9c-interview-notes-round-2" readonly aria-label="共享链接"><button class="dn-button" type="button">复制</button></div></div><div class="dn-popover" role="dialog"><h3 class="dn-popover-title">什么是额度？</h3><p class="dn-popover-text">每次对话按读入和写出的字数计算。额度每月 1 日重置，用完后可以单独购买。</p></div></div>
+
+<!-- case: 侧边抽屉：左边的侧边栏、右边的侧面板 [wide] -->
+<div style="display:grid;gap:16px"><div style="position:relative;height:360px;overflow:hidden;border-radius:12px;background:var(--canvas);transform:translateZ(0)"><div style="position:absolute;inset:0;background:var(--scrim)"></div><div class="dn-drawer" role="dialog" aria-modal="true" aria-label="侧边栏" style="height:100%"><div style="display:flex;justify-content:space-between;align-items:center;padding:8px 8px 8px 16px"><strong style="font:var(--type-headline)">Deernova</strong><button class="dn-icon-button " type="button" aria-label="关闭"><svg class="dn-icon" aria-hidden="true"><use href="#dn-close"/></svg></button></div></div></div><div style="position:relative;height:360px;overflow:hidden;border-radius:12px;background:var(--canvas);transform:translateZ(0)"><div style="position:absolute;inset:0;background:var(--scrim)"></div><div class="dn-drawer is-end" role="dialog" aria-modal="true" aria-label="评论" style="height:100%"><div class="dn-sheet-head"><div class="dn-sheet-heading"><h3 class="dn-sheet-title">评论</h3><p class="dn-sheet-description">3 条未解决</p></div><button class="dn-icon-button dn-sheet-close" type="button" aria-label="关闭"><svg class="dn-icon" aria-hidden="true"><use href="#dn-close"/></svg></button></div><div class="dn-sheet-content"><p style="margin:0;color:var(--ink-secondary);font:var(--type-callout)">沈遥：灰度比例要不要从 5% 开始？</p></div></div></div></div>
+
+<!-- case: 触屏：底部弹窗，拖拽条、通栏按钮 [wide] -->
+<div data-density="touch" style="display:grid;grid-template-columns:repeat(2,390px);gap:16px"><div style="display:grid;align-items:end;height:520px;padding:0 0 0;border-radius:12px;background:var(--scrim)"><div class="dn-sheet is-bottom" role="dialog" aria-modal="true" aria-labelledby="s11-t">
+  <div class="dn-sheet-grabber" aria-hidden="true"></div>
+  <div class="dn-sheet-head"><div class="dn-sheet-heading"><h3 class="dn-sheet-title" id="s11-t">重命名笔记</h3><p class="dn-sheet-description" id="s11-d">新名称会同步到你的所有设备。</p></div></div>
+  <div class="dn-sheet-content"><div class="dn-field"><label class="dn-field-label" for="s11-name">名称</label><input class="dn-input" id="s11-name" value="周会记录"></div></div>
+  <div class="dn-sheet-actions"><button class="dn-button" type="button">取消</button><button class="dn-button is-primary" type="button">保存</button></div>
+</div></div><div style="display:grid;align-items:end;height:520px;border-radius:12px;background:var(--scrim)"><div class="dn-sheet is-bottom" role="alertdialog" aria-modal="true" aria-labelledby="s12-t">
+  <div class="dn-sheet-grabber" aria-hidden="true"></div>
+  <div class="dn-sheet-head"><div class="dn-sheet-heading"><h3 class="dn-sheet-title" id="s12-t">删除“周会记录”？</h3><p class="dn-sheet-description" id="s12-d">删除后无法恢复，共享链接也会失效。</p></div></div>
+  <div class="dn-sheet-actions"><button class="dn-button" type="button">取消</button><button class="dn-button is-primary is-danger" type="button">删除</button></div>
+</div></div></div>
+

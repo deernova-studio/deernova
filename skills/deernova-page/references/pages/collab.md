@@ -43,7 +43,7 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 .dn-comment-row > b { font-weight: var(--weight-medium); }
 .dn-comment-row > b > span { margin-left: var(--space-2); color: var(--ink-tertiary); font: var(--type-caption); }
 .dn-comment-row > p { margin: 0; color: var(--ink); }
-.dn-thread-actions { display: flex; align-items: center; gap: var(--space-2); }
+.dn-thread-actions { display: flex; align-items: center; gap: var(--gap-stack); }
 .dn-thread-actions > .dn-input { flex: 1; min-width: 0; height: var(--button-height-sm); }
 @media (max-width: 960px) {
   .dn-collab { grid-template-columns: minmax(0, 1fr); }

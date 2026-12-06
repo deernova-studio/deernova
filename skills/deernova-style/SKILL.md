@@ -45,10 +45,10 @@ AI 做出来的界面有一种一眼能认出的味道：每块都有小字分�
 具体的样式规则。
 
 1. **纸面承载内容，玻璃交给系统。** 文字、列表、卡片、代码、消息、输入区是内容，放在不透明的纸面上：`canvas` → `surface` → `surface-raised`，代码块和展开的详情用 `surface-sunken`。操作层按平台处理：**SwiftUI 端**（macOS、iOS、iPadOS）的侧边栏、工具栏、标签栏、浮动按钮直接用系统 Liquid Glass，这是原生端的优势，不要盖掉；**Web 应用**不模拟玻璃，操作层是不透明平面加 1px 分隔线；只有官网与文档的页眉可以用轻玻璃。玻璃上不放段落，内容不做成玻璃，玻璃不叠玻璃。
-2. **黑白灰为底，两种专色点题。** `accent` 就是墨色 `ink`：主按钮在浅色主题是黑底白字，在深色主题是白底黑字，文字用 `on-accent`，不要写死白色。朱砂 `brand` 只表示 AI 正在做事（运行中的加载动画、「生成中」这一行字），AI 停下来就消失；靛青 `link` 只给正文里的链接、引用小块（产物、文件、@ 提及）和焦点环。状态色 `success`、`warning`、`danger`、`info` 表示结果，可以用在标签、横幅和状态图标上，必须同时带图标或文字。三者都不做按钮填充和大块底色，见 [颜色](references/foundations/color.md)。
+2. **黑白灰为底，两种专色点题。** `accent` 就是墨色 `ink`：主按钮在浅色主题是黑底白字，在深色主题是白底黑字，文字用 `on-accent`，不要写死白色。朱砂 `brand` 只表示 AI 正在做事（运行中的加载动画、「生成中」这一行字），AI 停下来就消失；靛青 `link` 只给正文里的链接和引用小块（产物、文件、@ 提及）。状态色 `success`、`warning`、`danger`、`info` 表示结果，可以用在标签、横幅和状态图标上，必须同时带图标或文字。三者都不做按钮填充和大块底色，见 [颜色](references/foundations/color.md)。
 3. **细线分区，阴影表达层级。** 区块之间用 `line` 色的 1px 线分隔（`stroke-line`），卡片不加阴影。菜单、弹窗、浮动面板和 Composer 用 `shadow-float`。激活和聚焦不加阴影。
 4. **无衬线做界面，衬线点题。** 界面文字、AI 回答、用户消息、标题栏都用系统无衬线（SF Pro）；代码和需要对齐的数字用等宽（SF Mono）。衬线（New York）只用在页面大标题和空状态标题（`display`、`title`）、官网与文档，以及文章类的长文阅读（`prose`）。中文统一落到苹方；只有官网和文档的标题用思源宋体（`--font-display`）。
-5. **激活不加装饰，键盘焦点要看得见。** 悬停 `fill-hover`，按下和选中 `fill-selected`，选中项悬停不再加深。输入框和下拉框是浅灰底加一条 1px `line` 浅线，聚焦时外观不变，光标就是提示；下拉的选项列表自己画，在框的正下方展开，不用原生 `select`。其他控件用键盘聚焦（`:focus-visible`）时画一圈 2px 的 `focus-ring` 焦点环，鼠标点击时不出现；聚焦不改底色，免得和按下、选中分不清。悬停不位移，只写在 `@media (hover: hover)` 里，见 [交互状态](references/foundations/states.md)。
+5. **激活不加装饰，聚焦没有样式。** 悬停 `fill-hover`，按下和选中 `fill-selected`，选中项悬停不再加深。输入框和下拉框是浅灰底加一条 1px `line` 浅线，下拉的选项列表自己画，在框的正下方展开，不用原生 `select`。所有控件聚焦时外观都不变：不画焦点环，不换底色，键盘和鼠标一样；浏览器默认的焦点外圈也要去掉。菜单里方向键移到的那一项和鼠标悬停一样铺 `fill-hover`。悬停不位移，只写在 `@media (hover: hover)` 里，见 [交互状态](references/foundations/states.md)。
 6. **层次靠字号和灰度，少用粗体。** 600 只给真正的标题（`display`、`title`、`headline`）。分组标题、会话名、说明、时间戳用常规字重，靠 `ink-secondary`、`ink-tertiary` 和小一号的字区分层级。
 7. **控件高度由 token 决定，点击区域单独补。** 按钮、输入框、列表行的可见高度直接用 `button-height-*`、`field-height`、`row-height`，上下内边距为 0，不让页面行高把它撑高。可见尺寸小于 `hit-min` 时，用透明的命中区补足，不加大可见的控件。
 8. **间距成组。** 间距走 4pt 网格。组内用 `gap-stack`，组与组之间用 `gap-group`（至少 2 倍）；内容区里段落、工具调用、卡片之间 `space-4`。用细线和少量留白分组，不靠大块空白和外框。
@@ -79,6 +79,8 @@ macOS、iOS、iPadOS 共用的 SwiftUI 写法（系统版本、接入变量、�
 | 你在做 | 先读 |
 | --- | --- |
 | 任何界面 | 上面的总则（和[整页示例](references/examples.md)）、核心规则，加上对应的场景说明 `references/scenes/` |
+| 做完一个模块或一页，验收 | [精致度标准](references/foundations/craft.md)：逐条过，跑 `scripts/check-ui.mjs` |
+| 几个组件放在一起：一排按钮、控件放进行里、区块节奏 | [组合与间距](references/foundations/composition.md) |
 | 改某个组件 | 下面的[按代码里的名字找](#按代码里的名字找) |
 | 改颜色、间距、动效这类样式 | 下面的[按样式问题找](#按样式问题找) |
 | 图标、加载动效、logo | 多大、什么颜色、放在哪里：[图标](references/foundations/iconography.md)和[加载状态](references/components/skeleton.md)；有哪些、叫什么、怎么引用：[deernova-material](../deernova-material/SKILL.md)。不手画图标、不自己写转圈 |
@@ -105,7 +107,7 @@ macOS、iOS、iPadOS 共用的 SwiftUI 写法（系统版本、接入变量、�
 | Menu、DropdownMenu、ContextMenu、Select、Combobox、Picker | [菜单与下拉](references/components/menu.md) |
 | Form、Field、FormItem、Label、Validation、Settings 页的表单 | [表单](references/components/form.md) |
 | Card、Tile、GridItem | [卡片](references/components/card.md) |
-| List、ListItem、ListRow、Cell、Settings 页的分组 | [分组列表](references/components/list.md) |
+| List、ListItem、ListRow、Cell、Settings 页的分组、列表页的行 | [列表](references/components/list.md) |
 | Table、DataTable、DataGrid | [表格](references/components/table.md) |
 | Tag、Chip、Pill、StatusLabel、Badge（文字状态） | [标签](references/components/tag.md) |
 | CodeBlock、Pre、SyntaxHighlighter | [代码块](references/components/code-block.md) |
@@ -135,7 +137,7 @@ macOS、iOS、iPadOS 共用的 SwiftUI 写法（系统版本、接入变量、�
 | color、theme、dark mode、背景色、文字颜色、对比 | [颜色](references/foundations/color.md) |
 | hover、active、pressed、selected、focus、disabled | [交互状态](references/foundations/states.md) |
 | font、font-size、line-height、font-weight | [字体](references/foundations/typography.md) |
-| padding、margin、gap、留白 | [间距](references/foundations/spacing.md) |
+| padding、margin、gap、留白 | [间距](references/foundations/spacing.md)；组件之间的距离见[组合与间距](references/foundations/composition.md) |
 | layout、align、center、max-width、scroll、栏宽 | [布局与对齐](references/foundations/layout.md) |
 | border-radius、圆角 | [圆角](references/foundations/radius.md) |
 | border、divider、分隔线 | [线条](references/foundations/stroke.md) |

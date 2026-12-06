@@ -43,7 +43,6 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 .dn-meter > dd { display: contents; }
 .dn-meter-text { color: var(--ink); font: var(--type-callout); font-variant-numeric: tabular-nums; text-align: right; }
 .dn-pay { padding: var(--space-3); border: var(--stroke-line) solid var(--line); border-radius: var(--radius-md); }
-.dn-billing .dn-table .is-number { font-variant-numeric: tabular-nums; }
 .dn-billing-end { padding-top: var(--space-5); border-top: var(--stroke-line) solid var(--line); }
 .dn-billing-end > p { margin: 0; max-width: var(--form-max); color: var(--ink-secondary); font: var(--type-callout); }
 .dn-billing-end > .dn-button { justify-self: start; }

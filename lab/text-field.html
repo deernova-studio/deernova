@@ -1,0 +1,91 @@
+<!-- case: 种类 × 状态（空、有值、出错、禁用、只读） [wide] -->
+<div style="display:grid;grid-template-columns:max-content repeat(5,minmax(0,1fr));gap:12px 16px;align-items:center;font:var(--type-caption);color:var(--ink-tertiary)">
+  <span></span><span>空</span><span>有值</span><span>出错</span><span>禁用</span><span>只读</span>
+  <span>输入框</span>
+  <input class="dn-input" aria-label="邮箱" placeholder="name@example.com">
+  <input class="dn-input" aria-label="邮箱" value="linyi@deernova.app">
+  <input class="dn-input" aria-label="邮箱" value="linyi@" aria-invalid="true">
+  <input class="dn-input" aria-label="邮箱" value="linyi@deernova.app" disabled>
+  <input class="dn-input" aria-label="邮箱" value="linyi@deernova.app" readonly>
+  <span>带图标</span>
+  <div class="dn-input-group"><svg class="dn-icon" aria-hidden="true"><use href="#dn-search"/></svg><input type="search" aria-label="搜索笔记" placeholder="搜索笔记"><span class="dn-input-kbd" aria-hidden="true">⌘K</span></div>
+  <div class="dn-input-group"><svg class="dn-icon" aria-hidden="true"><use href="#dn-search"/></svg><input type="search" aria-label="搜索笔记" value="周报"><button class="dn-input-action is-clear" type="button" aria-label="清除"><svg class="dn-icon" aria-hidden="true"><use href="#dn-close"/></svg></button></div>
+  <div class="dn-input-group"><svg class="dn-icon" aria-hidden="true"><use href="#dn-link"/></svg><input aria-label="网址" value="deernova app" aria-invalid="true"></div>
+  <div class="dn-input-group"><svg class="dn-icon" aria-hidden="true"><use href="#dn-search"/></svg><input type="search" aria-label="搜索笔记" value="周报" disabled></div>
+  <div class="dn-input-group"><svg class="dn-icon" aria-hidden="true"><use href="#dn-link"/></svg><input aria-label="共享链接" value="deernova.app/n/8f3k" readonly><button class="dn-input-action" type="button" aria-label="复制"><svg class="dn-icon" aria-hidden="true"><use href="#dn-copy"/></svg></button></div>
+  <span>下拉</span>
+  <div class="dn-select"><button type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-label="地区" class="is-placeholder">选择地区</button><svg class="dn-icon dn-select-chevron" aria-hidden="true"><use href="#dn-chevron-down"/></svg></div>
+  <div class="dn-select"><button type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-label="地区">上海</button><svg class="dn-icon dn-select-chevron" aria-hidden="true"><use href="#dn-chevron-down"/></svg></div>
+  <div class="dn-select"><button type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-label="地区" aria-invalid="true" class="is-placeholder">选择地区</button><svg class="dn-icon dn-select-chevron" aria-hidden="true"><use href="#dn-chevron-down"/></svg></div>
+  <div class="dn-select"><button type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-label="地区" disabled>上海</button><svg class="dn-icon dn-select-chevron" aria-hidden="true"><use href="#dn-chevron-down"/></svg></div>
+  <span style="grid-column:span 1"></span>
+  <span>多行</span>
+  <textarea class="dn-input" aria-label="简介" placeholder="一句话介绍你自己"></textarea>
+  <textarea class="dn-input" aria-label="简介">做产品设计，也写一点前端。最近在研究怎么让 AI 帮忙整理会议记录。</textarea>
+  <textarea class="dn-input" aria-label="简介" aria-invalid="true">嗨</textarea>
+  <textarea class="dn-input" aria-label="简介" disabled>做产品设计，也写一点前端。</textarea>
+  <textarea class="dn-input" aria-label="简介" readonly>做产品设计，也写一点前端。</textarea>
+</div>
+
+<!-- case: 内容长短：一个字、长网址、长邮箱、长占位符、数字 -->
+<div class="dn-stack" style="max-width:360px">
+  <input class="dn-input" aria-label="昵称" value="林">
+  <div class="dn-input-group"><span class="dn-input-affix">https://</span><input aria-label="网址" value="deernova.app/workspace/linyi/notes/2026-weekly-review-and-planning-for-the-next-quarter"><button class="dn-input-action is-clear" type="button" aria-label="清除"><svg class="dn-icon" aria-hidden="true"><use href="#dn-close"/></svg></button></div>
+  <input class="dn-input" type="email" aria-label="邮箱" value="lin.yi.product.design.team.shanghai@deernova-enterprise.example.com">
+  <input class="dn-input" aria-label="描述" placeholder="一句话说明这个项目做什么、给谁用、什么时候上线以及需要哪些人参与">
+  <div class="dn-input-group"><span class="dn-input-affix">¥</span><input class="is-number" aria-label="预算" inputmode="decimal" value="12,345,678.90"><span class="dn-input-affix">/ 月</span></div>
+  <div class="dn-input-group"><input class="is-number" aria-label="折扣" inputmode="decimal" value="-12.5"><span class="dn-input-affix">%</span></div>
+  <div class="dn-input-group"><input class="is-number" aria-label="数量" inputmode="numeric" value="0"><span class="dn-input-affix">个</span></div>
+</div>
+
+<!-- case: 内部布局：前缀、后缀、清除、显示密码、两个操作 -->
+<div class="dn-stack" style="max-width:360px">
+  <div class="dn-input-group"><input type="password" aria-label="密码" value="correct-horse-battery"><button class="dn-input-action" type="button" aria-label="显示密码"><svg class="dn-icon" aria-hidden="true"><use href="#dn-eye"/></svg></button></div>
+  <div class="dn-input-group"><input aria-label="API 密钥" value="sk-live-4f8a2c19e7b3" readonly><button class="dn-input-action" type="button" aria-label="显示"><svg class="dn-icon" aria-hidden="true"><use href="#dn-eye"/></svg></button><button class="dn-input-action" type="button" aria-label="复制"><svg class="dn-icon" aria-hidden="true"><use href="#dn-copy"/></svg></button></div>
+  <div class="dn-input-group"><input class="is-number" aria-label="宽度" inputmode="numeric" value="1280"><span class="dn-input-affix">px</span></div>
+  <div class="dn-input-group"><svg class="dn-icon" aria-hidden="true"><use href="#dn-calendar"/></svg><input aria-label="截止日期" value="2026-12-20"></div>
+</div>
+
+<!-- case: 浏览器自带的部分：搜索框的 ✕、数字框的上下箭头、日期框的日历图标 -->
+<div class="dn-stack" style="max-width:360px">
+  <input class="dn-input" type="search" aria-label="搜索" value="周报">
+  <input class="dn-input" type="number" aria-label="数量" value="12">
+  <input class="dn-input" type="date" aria-label="日期" value="2026-12-20">
+  <input class="dn-input" type="time" aria-label="时间" value="09:30">
+</div>
+
+<!-- case: 组合 · 和按钮、下拉同一排：一样高，按中线对齐 -->
+<div class="dn-stack" style="max-width:560px">
+  <div class="dn-actions">
+    <input class="dn-input" style="flex:1;width:auto;min-width:160px" aria-label="共享链接" value="deernova.app/n/8f3k" readonly>
+    <button class="dn-button" type="button"><svg class="dn-icon" aria-hidden="true"><use href="#dn-copy"/></svg>复制</button>
+  </div>
+  <div class="dn-actions">
+    <input class="dn-input" style="flex:1;width:auto;min-width:160px" type="email" aria-label="邀请的人" placeholder="name@example.com">
+    <div class="dn-select" style="width:112px"><button type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-label="权限">可编辑</button><svg class="dn-icon dn-select-chevron" aria-hidden="true"><use href="#dn-chevron-down"/></svg></div>
+    <button class="dn-button is-primary" type="button">邀请</button>
+  </div>
+</div>
+
+<!-- case: 组合 · 设置行里直接改（is-inline）：平时是右对齐的文字 -->
+<div style="max-width:560px">
+  <ul class="dn-list">
+    <li class="dn-list-row"><label for="lab-device">设备名称</label><input class="dn-input is-inline" id="lab-device" value="林一的 MacBook Pro"></li>
+    <li class="dn-list-row"><label for="lab-device-2">悬停</label><input class="dn-input is-inline" id="lab-device-2" value="林一的 iPad" data-force="hover"></li>
+    <li class="dn-list-row">型号<span class="dn-list-value">MacBook Pro 14 英寸</span></li>
+  </ul>
+</div>
+
+<!-- case: 极端 · 窄容器（240px） -->
+<div class="dn-stack" style="width:240px">
+  <div class="dn-input-group"><svg class="dn-icon" aria-hidden="true"><use href="#dn-search"/></svg><input type="search" aria-label="搜索全部笔记和附件" placeholder="搜索全部笔记和附件里的文字"><span class="dn-input-kbd" aria-hidden="true">⌘K</span></div>
+  <div class="dn-input-group"><span class="dn-input-affix">https://</span><input aria-label="网址" value="deernova.app/notes/weekly"><button class="dn-input-action is-clear" type="button" aria-label="清除"><svg class="dn-icon" aria-hidden="true"><use href="#dn-close"/></svg></button></div>
+  <div class="dn-select"><button type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-label="模型">Claude Opus 5.5（最适合长任务）</button><svg class="dn-icon dn-select-chevron" aria-hidden="true"><use href="#dn-chevron-down"/></svg></div>
+</div>
+
+<!-- case: 触屏 · 44 高，字号 17 -->
+<div data-density="touch" class="dn-form" style="max-width:390px">
+  <div class="dn-field"><label class="dn-field-label" for="lab-t-email">邮箱</label><input class="dn-input" id="lab-t-email" type="email" placeholder="name@example.com"></div>
+  <div class="dn-input-group"><svg class="dn-icon" aria-hidden="true"><use href="#dn-search"/></svg><input type="search" aria-label="搜索笔记" value="周报"><button class="dn-input-action is-clear" type="button" aria-label="清除"><svg class="dn-icon" aria-hidden="true"><use href="#dn-close"/></svg></button></div>
+  <div class="dn-select"><button type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-label="地区">上海</button><svg class="dn-icon dn-select-chevron" aria-hidden="true"><use href="#dn-chevron-down"/></svg></div>
+</div>

@@ -57,7 +57,7 @@
   background: var(--surface-raised);
 }
 .dn-banner > .dn-icon { width: var(--icon-size-md); height: var(--icon-size-md); margin-top: calc((var(--type-body-line) - var(--icon-size-md)) / 2); color: var(--ink-secondary); }
-.dn-banner-text { flex: 1; min-width: 0; }
+.dn-banner-text { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .dn-banner-title { margin: 0; color: var(--ink); font: var(--weight-semibold) var(--type-body-size)/var(--type-body-line) var(--font-sans); }
 .dn-banner-body { margin: 0; color: var(--ink-secondary); font: var(--type-callout); }
 .dn-banner .dn-button { align-self: center; }
@@ -100,7 +100,6 @@
 .dn-toast-action { flex: none; height: calc(var(--toast-height) - 8px); padding: 0 var(--space-2); border: 0; border-radius: var(--radius-full); background: transparent; color: var(--ink); font: var(--weight-semibold) var(--type-body-size)/1 var(--font-sans); cursor: pointer; }
 @media (hover: hover) { .dn-toast-action:hover { background: var(--fill-hover); } }
 .dn-toast-action:active { background: var(--fill-selected); }
-.dn-toast-action:focus-visible { outline: var(--stroke-focus) solid var(--focus-ring); outline-offset: calc(-1 * var(--stroke-focus)); }
 .dn-toast > .dn-icon-button { width: calc(var(--toast-height) - 8px); height: calc(var(--toast-height) - 8px); border-radius: var(--radius-full); }
 .dn-toast > .dn-icon-button .dn-icon { width: var(--icon-size-sm); height: var(--icon-size-sm); }
 .dn-toast-action + .dn-icon-button { margin-left: calc(var(--space-2) * -1); }

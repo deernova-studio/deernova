@@ -1,0 +1,195 @@
+<!-- case: 行的状态：默认、悬停、按下、选中、选中且悬停 [wide] -->
+<div class="dn-table-wrap">
+  <table class="dn-table">
+    <thead><tr><th scope="col">名称</th><th scope="col">状态</th><th scope="col">更新时间</th><th class="is-number" scope="col">大小（KB）</th><th class="is-actions" scope="col"><span class="sr-only">操作</span></th></tr></thead>
+    <tbody>
+      <tr><td class="is-primary"><span class="dn-table-cell"><svg class="dn-icon" aria-hidden="true"><use href="#dn-file"/></svg><a class="dn-table-link" href="#">默认.md</a></span></td><td>默认</td><td>今天 14:20</td><td class="is-number">12</td><td class="is-actions"><button class="dn-icon-button" type="button" aria-label="更多操作"><svg class="dn-icon" aria-hidden="true"><use href="#dn-more"/></svg></button></td></tr>
+      <tr data-force="hover"><td class="is-primary"><span class="dn-table-cell"><svg class="dn-icon" aria-hidden="true"><use href="#dn-file"/></svg><a class="dn-table-link" href="#">悬停.md</a></span></td><td>悬停</td><td>今天 14:20</td><td class="is-number">12</td><td class="is-actions"><button class="dn-icon-button" type="button" aria-label="更多操作"><svg class="dn-icon" aria-hidden="true"><use href="#dn-more"/></svg></button></td></tr>
+      <tr><td class="is-primary"><span class="dn-table-cell"><svg class="dn-icon" aria-hidden="true"><use href="#dn-file"/></svg><a class="dn-table-link" href="#" data-force="active">按下.md</a></span></td><td>按下</td><td>今天 14:20</td><td class="is-number">12</td><td class="is-actions"><button class="dn-icon-button" type="button" aria-label="更多操作"><svg class="dn-icon" aria-hidden="true"><use href="#dn-more"/></svg></button></td></tr>
+      <tr aria-selected="true"><td class="is-primary"><span class="dn-table-cell"><svg class="dn-icon" aria-hidden="true"><use href="#dn-file"/></svg><a class="dn-table-link" href="#">选中.md</a></span></td><td>选中</td><td>今天 14:20</td><td class="is-number">12</td><td class="is-actions"><button class="dn-icon-button" type="button" aria-label="更多操作"><svg class="dn-icon" aria-hidden="true"><use href="#dn-more"/></svg></button></td></tr>
+      <tr aria-selected="true" data-force="hover"><td class="is-primary"><span class="dn-table-cell"><svg class="dn-icon" aria-hidden="true"><use href="#dn-file"/></svg><a class="dn-table-link" href="#">选中且悬停.md</a></span></td><td>选中且悬停</td><td>今天 14:20</td><td class="is-number">12</td><td class="is-actions"><button class="dn-icon-button" type="button" aria-label="更多操作"><svg class="dn-icon" aria-hidden="true"><use href="#dn-more"/></svg></button></td></tr>
+      <tr><td class="is-primary"><span class="dn-table-cell"><svg class="dn-icon" aria-hidden="true"><use href="#dn-file"/></svg><a class="dn-table-link" href="#">最后一行.md</a></span></td><td>默认</td><td>今天 14:20</td><td class="is-number">12</td><td class="is-actions"><button class="dn-icon-button" type="button" aria-label="更多操作"><svg class="dn-icon" aria-hidden="true"><use href="#dn-more"/></svg></button></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- case: 表头排序：可排序、悬停、降序、数字列升序 [wide] -->
+<div class="dn-table-wrap">
+  <table class="dn-table">
+    <thead><tr><th scope="col"><button class="dn-sort" type="button">名称</button></th><th scope="col"><button class="dn-sort" type="button" data-force="hover">负责人</button></th><th scope="col" aria-sort="descending"><button class="dn-sort" type="button">更新时间<svg class="dn-icon" aria-hidden="true"><use href="#dn-arrow-down"/></svg></button></th><th class="is-number" scope="col" aria-sort="ascending"><button class="dn-sort" type="button">大小（KB）<svg class="dn-icon" aria-hidden="true"><use href="#dn-arrow-down"/></svg></button></th><th class="is-number" scope="col"><button class="dn-sort" type="button">下载次数</button></th></tr></thead>
+    <tbody>
+      <tr><td class="is-primary">周报草稿.md</td><td>林一</td><td>今天 14:20</td><td class="is-number">12</td><td class="is-number">3</td></tr>
+      <tr><td class="is-primary">第三季度经营分析.pdf</td><td>沈遥</td><td>昨天 09:05</td><td class="is-number">2,410</td><td class="is-number">1,284</td></tr>
+      <tr><td class="is-primary">会议录音.m4a</td><td>周舟</td><td>11 月 3 日</td><td class="is-number">18,920</td><td class="is-number">0</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- case: 选中：表头部分选中、相邻两行选中、批量操作栏 [wide] -->
+<div class="dn-table-demo">
+<div class="dn-table-bar">
+  <span class="dn-table-count">已选 2 项</span>
+  <button class="dn-button is-sm" type="button">下载</button>
+  <button class="dn-button is-sm is-danger" type="button">删除</button>
+  <div class="dn-table-bar-end"><button class="dn-button is-plain is-sm" type="button">取消选择</button></div>
+</div>
+<div class="dn-table-wrap">
+  <table class="dn-table">
+    <thead><tr><th class="is-check" scope="col"><span class="dn-choice-box"><input type="checkbox" data-indeterminate aria-label="全选"><svg class="dn-icon is-check" aria-hidden="true"><use href="#dn-check"/></svg><svg class="dn-icon is-mixed" aria-hidden="true"><use href="#dn-minus"/></svg></span></th><th scope="col">名称</th><th scope="col" aria-sort="descending"><button class="dn-sort" type="button">更新时间<svg class="dn-icon" aria-hidden="true"><use href="#dn-arrow-down"/></svg></button></th><th class="is-number" scope="col">大小（KB）</th><th class="is-actions" scope="col"><span class="sr-only">操作</span></th></tr></thead>
+    <tbody>
+      <tr aria-selected="true"><td class="is-check"><span class="dn-choice-box"><input type="checkbox" checked aria-label="选择 周报草稿.md"><svg class="dn-icon is-check" aria-hidden="true"><use href="#dn-check"/></svg><svg class="dn-icon is-mixed" aria-hidden="true"><use href="#dn-minus"/></svg></span></td><td class="is-primary"><span class="dn-table-cell"><svg class="dn-icon" aria-hidden="true"><use href="#dn-file"/></svg><a class="dn-table-link" href="#">周报草稿.md</a></span></td><td>今天 14:20</td><td class="is-number">12</td><td class="is-actions"><button class="dn-icon-button" type="button" aria-label="更多操作"><svg class="dn-icon" aria-hidden="true"><use href="#dn-more"/></svg></button></td></tr>
+      <tr aria-selected="true"><td class="is-check"><span class="dn-choice-box"><input type="checkbox" checked aria-label="选择 第三季度经营分析.pdf"><svg class="dn-icon is-check" aria-hidden="true"><use href="#dn-check"/></svg><svg class="dn-icon is-mixed" aria-hidden="true"><use href="#dn-minus"/></svg></span></td><td class="is-primary"><span class="dn-table-cell"><svg class="dn-icon" aria-hidden="true"><use href="#dn-file"/></svg><a class="dn-table-link" href="#">第三季度经营分析.pdf</a></span></td><td>昨天 09:05</td><td class="is-number">2,410</td><td class="is-actions"><button class="dn-icon-button" type="button" aria-label="更多操作"><svg class="dn-icon" aria-hidden="true"><use href="#dn-more"/></svg></button></td></tr>
+      <tr><td class="is-check"><span class="dn-choice-box"><input type="checkbox" aria-label="选择 会议录音.m4a"><svg class="dn-icon is-check" aria-hidden="true"><use href="#dn-check"/></svg><svg class="dn-icon is-mixed" aria-hidden="true"><use href="#dn-minus"/></svg></span></td><td class="is-primary"><span class="dn-table-cell"><svg class="dn-icon" aria-hidden="true"><use href="#dn-file"/></svg><a class="dn-table-link" href="#">会议录音.m4a</a></span></td><td>11 月 3 日</td><td class="is-number">18,920</td><td class="is-actions"><button class="dn-icon-button" type="button" aria-label="更多操作"><svg class="dn-icon" aria-hidden="true"><use href="#dn-more"/></svg></button></td></tr>
+      <tr><td class="is-check"><span class="dn-choice-box"><input type="checkbox" aria-label="选择 设计周会纪要.md"><svg class="dn-icon is-check" aria-hidden="true"><use href="#dn-check"/></svg><svg class="dn-icon is-mixed" aria-hidden="true"><use href="#dn-minus"/></svg></span></td><td class="is-primary"><span class="dn-table-cell"><svg class="dn-icon" aria-hidden="true"><use href="#dn-file"/></svg><a class="dn-table-link" href="#">设计周会纪要.md</a></span></td><td>11 月 1 日</td><td class="is-number">8</td><td class="is-actions"><button class="dn-icon-button" type="button" aria-label="更多操作"><svg class="dn-icon" aria-hidden="true"><use href="#dn-more"/></svg></button></td></tr>
+    </tbody>
+  </table>
+</div>
+<div class="dn-table-foot"><span>共 4 条</span></div>
+</div>
+
+<!-- case: 极端：长名字、不断行的英文、长备注、大数字、空值；会变长的格子包在 dn-table-cell 里 [wide] -->
+<div class="dn-table-wrap">
+  <table class="dn-table">
+    <thead><tr><th scope="col">名称</th><th scope="col">负责人</th><th scope="col">备注</th><th class="is-number" scope="col">金额（元）</th><th scope="col">更新时间</th></tr></thead>
+    <tbody>
+      <tr><td class="is-primary"><span class="dn-table-cell"><svg class="dn-icon" aria-hidden="true"><use href="#dn-file"/></svg><a class="dn-table-link" href="#">首页改版第二轮用户访谈的完整记录、问题清单和下一步计划.md</a></span></td><td>林一</td><td><span class="dn-table-cell" title="导航层级是这轮反馈最集中的地方，七位受访者里有五位没找到「归档」"><span>导航层级是这轮反馈最集中的地方，七位受访者里有五位没找到「归档」</span></span></td><td class="is-number">1,284,560.00</td><td>2026 年 11 月 28 日 14:00</td></tr>
+      <tr><td class="is-primary"><span class="dn-table-cell"><svg class="dn-icon" aria-hidden="true"><use href="#dn-file"/></svg><a class="dn-table-link" href="#">Webhook_retry_policy_exponential_backoff_with_jitter.json</a></span></td><td><span class="dn-table-cell"><span>Alexandria Montgomery-Fitzgerald</span></span></td><td><span class="dn-table-cell"><span>https://docs.example.com/integrations/webhooks/retry-policy</span></span></td><td class="is-number">0.00</td><td>昨天</td></tr>
+      <tr><td class="is-primary"><span class="dn-table-cell"><svg class="dn-icon" aria-hidden="true"><use href="#dn-file"/></svg><a class="dn-table-link" href="#">Q</a></span></td><td>—</td><td>—</td><td class="is-number">-3,200.00</td><td>1 分钟前</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- case: 窄容器：表格自己横向滚动，主列固定在左边（已向右滚 120） -->
+<div class="dn-table-wrap" data-scroll-left="120">
+  <table class="dn-table">
+    <thead><tr><th class="is-sticky" scope="col">名称</th><th scope="col">负责人</th><th scope="col">状态</th><th class="is-number" scope="col">输入 tokens</th><th class="is-number" scope="col">输出 tokens</th><th class="is-number" scope="col">费用（元）</th><th scope="col">开始时间</th><th scope="col">结束时间</th></tr></thead>
+    <tbody>
+      <tr><td class="is-primary is-sticky"><span class="dn-table-cell"><svg class="dn-icon" aria-hidden="true"><use href="#dn-chat"/></svg><a class="dn-table-link" href="#">整理 10 月的发票</a></span></td><td>林一</td><td><span class="dn-tag is-success"><span class="dn-dot"></span>完成</span></td><td class="is-number">128,400</td><td class="is-number">12,880</td><td class="is-number">3.42</td><td>今天 14:20</td><td>今天 14:26</td></tr>
+      <tr data-force="hover"><td class="is-primary is-sticky"><span class="dn-table-cell"><svg class="dn-icon" aria-hidden="true"><use href="#dn-chat"/></svg><a class="dn-table-link" href="#">调研三家竞品的定价</a></span></td><td>林一</td><td><span class="dn-tag is-success"><span class="dn-dot"></span>完成</span></td><td class="is-number">128,400</td><td class="is-number">12,880</td><td class="is-number">3.42</td><td>今天 14:20</td><td>今天 14:26</td></tr>
+      <tr><td class="is-primary is-sticky"><span class="dn-table-cell"><svg class="dn-icon" aria-hidden="true"><use href="#dn-chat"/></svg><a class="dn-table-link" href="#">修复支付超时</a></span></td><td>林一</td><td><span class="dn-tag is-success"><span class="dn-dot"></span>完成</span></td><td class="is-number">128,400</td><td class="is-number">12,880</td><td class="is-number">3.42</td><td>今天 14:20</td><td>今天 14:26</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- case: 两行的行：头像、名字和邮箱、标签、行尾按钮 [wide] -->
+<div class="dn-table-wrap">
+  <table class="dn-table is-tall">
+    <thead><tr><th scope="col">成员</th><th scope="col">角色</th><th scope="col">状态</th><th scope="col">最近活跃</th><th class="is-actions" scope="col"><span class="sr-only">操作</span></th></tr></thead>
+    <tbody>
+      <tr><td class="is-primary"><span class="dn-table-cell"><span class="dn-avatar is-lg" aria-hidden="true">林</span><span class="dn-item-text"><a class="dn-item-title dn-table-link" href="#">林一</a><span class="dn-item-detail">lin@deernova.me</span></span></span></td><td>所有者</td><td><span class="dn-tag">你</span></td><td>刚刚</td><td class="is-actions"><span class="dn-table-cell"><button class="dn-button is-plain is-sm" type="button">设置</button><button class="dn-icon-button" type="button" aria-label="更多操作"><svg class="dn-icon" aria-hidden="true"><use href="#dn-more"/></svg></button></span></td></tr>
+      <tr data-force="hover"><td class="is-primary"><span class="dn-table-cell"><span class="dn-avatar is-lg" aria-hidden="true">沈</span><span class="dn-item-text"><a class="dn-item-title dn-table-link" href="#">沈遥</a><span class="dn-item-detail">shen.yao.design.team@deernova-enterprise.example.com</span></span></span></td><td>管理员</td><td><span class="dn-tag is-success"><span class="dn-dot"></span>在线</span></td><td>5 分钟前</td><td class="is-actions"><span class="dn-table-cell"><button class="dn-button is-plain is-sm" type="button">设置</button><button class="dn-icon-button" type="button" aria-label="更多操作"><svg class="dn-icon" aria-hidden="true"><use href="#dn-more"/></svg></button></span></td></tr>
+      <tr><td class="is-primary"><span class="dn-table-cell"><span class="dn-avatar is-lg" aria-hidden="true">周</span><span class="dn-item-text"><a class="dn-item-title dn-table-link" href="#">周舟</a><span class="dn-item-detail">zhou@deernova.me</span></span></span></td><td>成员</td><td><span class="dn-tag is-warning"><span class="dn-dot"></span>待接受邀请</span></td><td>—</td><td class="is-actions"><span class="dn-table-cell"><button class="dn-button is-plain is-sm" type="button">设置</button><button class="dn-icon-button" type="button" aria-label="更多操作"><svg class="dn-icon" aria-hidden="true"><use href="#dn-more"/></svg></button></span></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- case: 行尾操作：悬停才出现，位置一直留着 -->
+<div class="dn-table-wrap">
+  <table class="dn-table">
+    <thead><tr><th scope="col">名称</th><th scope="col">更新时间</th><th class="is-actions" scope="col"><span class="sr-only">操作</span></th></tr></thead>
+    <tbody>
+      <tr><td class="is-primary"><span class="dn-table-cell"><svg class="dn-icon" aria-hidden="true"><use href="#dn-file"/></svg><a class="dn-table-link" href="#">周报草稿.md</a></span></td><td>今天 14:20</td><td class="is-actions is-reveal"><span class="dn-table-cell"><button class="dn-icon-button" type="button" aria-label="下载"><svg class="dn-icon" aria-hidden="true"><use href="#dn-download"/></svg></button><button class="dn-icon-button" type="button" aria-label="分享"><svg class="dn-icon" aria-hidden="true"><use href="#dn-share"/></svg></button><button class="dn-icon-button" type="button" aria-label="更多操作"><svg class="dn-icon" aria-hidden="true"><use href="#dn-more"/></svg></button></span></td></tr>
+      <tr data-force="hover"><td class="is-primary"><span class="dn-table-cell"><svg class="dn-icon" aria-hidden="true"><use href="#dn-file"/></svg><a class="dn-table-link" href="#">第三季度经营分析.pdf</a></span></td><td>今天 14:20</td><td class="is-actions is-reveal"><span class="dn-table-cell"><button class="dn-icon-button" type="button" aria-label="下载"><svg class="dn-icon" aria-hidden="true"><use href="#dn-download"/></svg></button><button class="dn-icon-button" type="button" aria-label="分享"><svg class="dn-icon" aria-hidden="true"><use href="#dn-share"/></svg></button><button class="dn-icon-button" type="button" aria-label="更多操作"><svg class="dn-icon" aria-hidden="true"><use href="#dn-more"/></svg></button></span></td></tr>
+      <tr><td class="is-primary"><span class="dn-table-cell"><svg class="dn-icon" aria-hidden="true"><use href="#dn-file"/></svg><a class="dn-table-link" href="#">会议录音.m4a</a></span></td><td>今天 14:20</td><td class="is-actions is-reveal"><span class="dn-table-cell"><button class="dn-icon-button" type="button" aria-label="下载"><svg class="dn-icon" aria-hidden="true"><use href="#dn-download"/></svg></button><button class="dn-icon-button" type="button" aria-label="分享"><svg class="dn-icon" aria-hidden="true"><use href="#dn-share"/></svg></button><button class="dn-icon-button" type="button" aria-label="更多操作"><svg class="dn-icon" aria-hidden="true"><use href="#dn-more"/></svg></button></span></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- case: 空表 [wide] -->
+<div class="dn-table-wrap">
+  <table class="dn-table">
+    <thead><tr><th scope="col">名称</th><th scope="col">更新时间</th><th class="is-number" scope="col">大小（KB）</th></tr></thead>
+    <tbody>
+      <tr class="dn-table-message"><td colspan="3"><div class="dn-empty"><h3 class="dn-empty-title">还没有文件</h3><p class="dn-empty-body">上传文件，或者把文件拖到这里。</p><div class="dn-empty-actions"><button class="dn-button is-primary" type="button">上传文件</button></div></div></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- case: 筛选后为空、加载失败 -->
+<div style="display:grid;gap:24px">
+<div class="dn-table-wrap">
+  <table class="dn-table">
+    <thead><tr><th scope="col">名称</th><th scope="col">更新时间</th><th class="is-number" scope="col">大小（KB）</th></tr></thead>
+    <tbody>
+      <tr class="dn-table-message"><td colspan="3"><span class="dn-table-message-text">没有符合条件的记录</span><button class="dn-button is-plain is-sm" type="button">清除筛选</button></td></tr>
+    </tbody>
+  </table>
+</div>
+<div class="dn-table-wrap">
+  <table class="dn-table">
+    <thead><tr><th scope="col">名称</th><th scope="col">更新时间</th><th class="is-number" scope="col">大小（KB）</th></tr></thead>
+    <tbody>
+      <tr class="dn-table-message"><td colspan="3"><span class="dn-table-message-text">没能加载文件列表：网络连接中断</span><button class="dn-button is-sm" type="button">重试</button></td></tr>
+    </tbody>
+  </table>
+</div>
+</div>
+
+<!-- case: 第一次加载：表头正常，5 行骨架 -->
+<div aria-busy="true">
+<div class="dn-table-wrap">
+  <table class="dn-table">
+    <thead><tr><th scope="col">名称</th><th scope="col">更新时间</th><th class="is-number" scope="col">大小（KB）</th></tr></thead>
+    <tbody>
+      <tr class="dn-table-skeleton"><td><span class="dn-skeleton-line"></span></td><td><span class="dn-skeleton-line"></span></td><td class="is-number"><span class="dn-skeleton-line"></span></td></tr>
+      <tr class="dn-table-skeleton"><td><span class="dn-skeleton-line"></span></td><td><span class="dn-skeleton-line"></span></td><td class="is-number"><span class="dn-skeleton-line"></span></td></tr>
+      <tr class="dn-table-skeleton"><td><span class="dn-skeleton-line"></span></td><td><span class="dn-skeleton-line"></span></td><td class="is-number"><span class="dn-skeleton-line"></span></td></tr>
+      <tr class="dn-table-skeleton"><td><span class="dn-skeleton-line"></span></td><td><span class="dn-skeleton-line"></span></td><td class="is-number"><span class="dn-skeleton-line"></span></td></tr>
+      <tr class="dn-table-skeleton"><td><span class="dn-skeleton-line"></span></td><td><span class="dn-skeleton-line"></span></td><td class="is-number"><span class="dn-skeleton-line"></span></td></tr>
+    </tbody>
+  </table>
+</div>
+</div>
+
+<!-- case: 分页 [wide] -->
+<div class="dn-table-demo">
+<div class="dn-table-wrap">
+  <table class="dn-table">
+    <thead><tr><th scope="col">名称</th><th scope="col">更新时间</th><th class="is-number" scope="col">大小（KB）</th></tr></thead>
+    <tbody>
+      <tr><td class="is-primary">周报草稿.md</td><td>今天 14:20</td><td class="is-number">12</td></tr>
+      <tr><td class="is-primary">第三季度经营分析.pdf</td><td>昨天 09:05</td><td class="is-number">2,410</td></tr>
+    </tbody>
+  </table>
+</div>
+<nav class="dn-table-foot" aria-label="分页"><span>共 1,280 条</span><span class="dn-pager"><button class="dn-icon-button is-sm" type="button" aria-label="上一页" disabled><svg class="dn-icon" aria-hidden="true"><use href="#dn-chevron-left"/></svg></button><span class="dn-pager-text">第 1 / 64 页</span><button class="dn-icon-button is-sm" type="button" aria-label="下一页"><svg class="dn-icon" aria-hidden="true"><use href="#dn-chevron-right"/></svg></button></span></nav>
+</div>
+
+<!-- case: 吸顶表头：在 200 高的容器里滚到中间 -->
+<div class="dn-table-wrap" style="max-height:200px;overflow-y:auto" data-scroll-top="130">
+  <table class="dn-table">
+    <thead><tr><th scope="col">运行</th><th scope="col">开始时间</th><th class="is-number" scope="col">用时（毫秒）</th></tr></thead>
+    <tbody>
+      <tr><td class="is-primary">第 1 次运行</td><td>今天 08:07</td><td class="is-number">137</td></tr>
+      <tr><td class="is-primary">第 2 次运行</td><td>今天 08:14</td><td class="is-number">274</td></tr>
+      <tr><td class="is-primary">第 3 次运行</td><td>今天 08:21</td><td class="is-number">411</td></tr>
+      <tr><td class="is-primary">第 4 次运行</td><td>今天 08:28</td><td class="is-number">548</td></tr>
+      <tr><td class="is-primary">第 5 次运行</td><td>今天 08:35</td><td class="is-number">685</td></tr>
+      <tr><td class="is-primary">第 6 次运行</td><td>今天 09:42</td><td class="is-number">822</td></tr>
+      <tr><td class="is-primary">第 7 次运行</td><td>今天 09:49</td><td class="is-number">959</td></tr>
+      <tr><td class="is-primary">第 8 次运行</td><td>今天 09:56</td><td class="is-number">1,096</td></tr>
+      <tr><td class="is-primary">第 9 次运行</td><td>今天 09:03</td><td class="is-number">1,233</td></tr>
+      <tr><td class="is-primary">第 10 次运行</td><td>今天 09:10</td><td class="is-number">1,370</td></tr>
+      <tr><td class="is-primary">第 11 次运行</td><td>今天 09:17</td><td class="is-number">1,507</td></tr>
+      <tr><td class="is-primary">第 12 次运行</td><td>今天 10:24</td><td class="is-number">1,644</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- case: 触屏：44 高的行 [wide] -->
+<div data-density="touch">
+<div class="dn-table-wrap">
+  <table class="dn-table">
+    <thead><tr><th class="is-check" scope="col"><span class="dn-choice-box"><input type="checkbox" data-indeterminate aria-label="全选"><svg class="dn-icon is-check" aria-hidden="true"><use href="#dn-check"/></svg><svg class="dn-icon is-mixed" aria-hidden="true"><use href="#dn-minus"/></svg></span></th><th scope="col">名称</th><th scope="col" aria-sort="descending"><button class="dn-sort" type="button">更新时间<svg class="dn-icon" aria-hidden="true"><use href="#dn-arrow-down"/></svg></button></th><th class="is-number" scope="col">大小（KB）</th><th class="is-actions" scope="col"><span class="sr-only">操作</span></th></tr></thead>
+    <tbody>
+      <tr aria-selected="true"><td class="is-check"><span class="dn-choice-box"><input type="checkbox" checked aria-label="选择 周报草稿.md"><svg class="dn-icon is-check" aria-hidden="true"><use href="#dn-check"/></svg><svg class="dn-icon is-mixed" aria-hidden="true"><use href="#dn-minus"/></svg></span></td><td class="is-primary"><span class="dn-table-cell"><svg class="dn-icon" aria-hidden="true"><use href="#dn-file"/></svg><a class="dn-table-link" href="#">周报草稿.md</a></span></td><td>今天 14:20</td><td class="is-number">12</td><td class="is-actions"><button class="dn-icon-button" type="button" aria-label="更多操作"><svg class="dn-icon" aria-hidden="true"><use href="#dn-more"/></svg></button></td></tr>
+      <tr><td class="is-check"><span class="dn-choice-box"><input type="checkbox" aria-label="选择 会议录音.m4a"><svg class="dn-icon is-check" aria-hidden="true"><use href="#dn-check"/></svg><svg class="dn-icon is-mixed" aria-hidden="true"><use href="#dn-minus"/></svg></span></td><td class="is-primary"><span class="dn-table-cell"><svg class="dn-icon" aria-hidden="true"><use href="#dn-file"/></svg><a class="dn-table-link" href="#">会议录音.m4a</a></span></td><td>11 月 3 日</td><td class="is-number">18,920</td><td class="is-actions"><button class="dn-icon-button" type="button" aria-label="更多操作"><svg class="dn-icon" aria-hidden="true"><use href="#dn-more"/></svg></button></td></tr>
+    </tbody>
+  </table>
+</div>
+</div>
+<script type="module">
+for (const box of document.querySelectorAll('input[data-indeterminate]')) box.indeterminate = true;
+const scroll = () => { for (const el of document.querySelectorAll('[data-scroll-left]')) el.scrollLeft = Number(el.dataset.scrollLeft); for (const el of document.querySelectorAll('[data-scroll-top]')) el.scrollTop = Number(el.dataset.scrollTop); };
+addEventListener('hashchange', () => setTimeout(scroll)); setTimeout(scroll, 100); setTimeout(scroll, 600);
+</script>

@@ -11,7 +11,7 @@
 | 账户卡 | 「账户」分类的第一组：头像（`is-lg`）、名字和邮箱，行尾「更换头像」。用户一眼确认自己登录的是哪个账户 | 有账户时 |
 | 分组 | 每个分类里几组[分组列表](../../../deernova-style/references/components/list.md)，一行一项，名字在左、控件或当前值在右。组多、意思分得开时每组一个短标题（「同步」「危险操作」）；只有两三组、一看就懂时不写 | 是 |
 | 说明 | 只给会带来后果或不明显的项写一句说明，放在组的下面 | 否 |
-| 危险操作 | 退出登录、删除账户放在分类最后单独一组。退出登录是普通按钮，不确认；删除账户用 `is-danger`，点了先确认 | 有时 |
+| 危险操作 | 退出登录、删除账户放在分类最后单独一组，整行就是按钮（`dn-list-row is-action`），不再另放一个「退出」按钮。退出登录不确认；删除账户加 `is-danger`，点了先确认 | 有时 |
 
 - **改了就生效。** 开关、单选、下拉选择改完立即保存，不放「保存」按钮；直接填写的短项（名字）在行里就地改（`dn-input is-inline`，平时看起来和别的当前值一样），失焦时保存，出错时在这一项下面说明。改了要验证的项（邮箱、密码）行尾写当前值和箭头，点进下一页走验证。
 - **当前值写在行尾。** 「外观　跟随系统 ›」，不用点进去就知道现在是什么。
@@ -56,7 +56,7 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
         </ul>
         <section class="dn-list-section">
           <ul class="dn-list">
-            <li class="dn-list-row"><label for="ex-settings-name">名字</label><span class="dn-list-control"><input class="dn-input is-inline" id="ex-settings-name" value="林一"></span></li>
+            <li class="dn-list-row"><label for="ex-settings-name">名字</label><input class="dn-input is-inline" id="ex-settings-name" value="林一"></li>
             <li class="dn-list-row">邮箱<span class="dn-list-value">lin@deernova.me</span><svg class="dn-icon dn-chevron" aria-hidden="true"><use href="#dn-chevron-right"/></svg></li>
             <li class="dn-list-row">订阅<span class="dn-list-value">个人版，按年</span><svg class="dn-icon dn-chevron" aria-hidden="true"><use href="#dn-chevron-right"/></svg></li>
           </ul>
@@ -69,8 +69,8 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
         </section>
         <section class="dn-list-section">
           <ul class="dn-list">
-            <li class="dn-list-row">退出登录<button class="dn-button is-sm dn-list-value" type="button">退出</button></li>
-            <li class="dn-list-row">删除账户<button class="dn-button is-danger is-sm dn-list-value" type="button">删除…</button></li>
+            <li><button class="dn-list-row is-action" type="button">退出登录</button></li>
+            <li><button class="dn-list-row is-action is-danger" type="button">删除账户…</button></li>
           </ul>
         </section>
       </div>
@@ -167,7 +167,7 @@ NavigationStack {
         <li class="dn-list-row">外观<span class="dn-list-value">跟随系统</span><svg class="dn-icon dn-chevron" aria-hidden="true"><use href="#dn-chevron-right"/></svg></li>
       </ul>
       <section class="dn-list-section"><ul class="dn-list"><li class="dn-list-row"><label for="ex-ios-sync">iCloud 同步</label><input class="dn-switch" id="ex-ios-sync" type="checkbox" role="switch" checked></li></ul><p class="dn-list-footer">关闭后，新笔记只保存在这台设备上。</p></section>
-      <ul class="dn-list"><li class="dn-list-row ex-danger-row">删除账户…</li></ul>
+      <ul class="dn-list"><li><button class="dn-list-row is-action is-danger" type="button">删除账户…</button></li></ul>
     </div>
   </div>
 </div>

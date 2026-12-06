@@ -10,7 +10,7 @@
 | 筛选行 | 搜索框、一到三个最常用的筛选、排序。条目少于一屏时不要 | 否 |
 | 已生效的筛选 | 每个筛选一个标签，可以单独去掉，末尾「清除」 | 有筛选时 |
 | 列表 | 每行一个主文字加一个次要值（时间或状态），行高一致。按时间排序时可以分组（今天、本周、更早） | 是 |
-| 行尾操作 | 每行最多一两个常用操作，悬停或聚焦时才出现；其余放右键菜单 | 否 |
+| 行尾操作 | 每行最多一两个常用操作，悬停时才出现、触屏上常驻；其余放右键菜单 | 否 |
 | 详情 | 列表加详情时，右边是选中的那一条，正文不超过 `content-max` | 列表加详情时 |
 
 **单栏列表**（默认）
@@ -19,7 +19,7 @@
 - 列表在内容区里居中，宽不超过 `wide-max`；一行一条，行之间一条细线，不放进卡片。
 - 点一行打开详情页，或者就地完成（勾选任务、切换状态）；勾选框、行尾操作不触发打开。
 - 行比列表加详情里的更舒展：主文字一行，下面是灰色的所属（项目、客户）或备注，行尾是时间或金额。
-- **所有东西对齐第一行。** 这里的行备注最多两行，加上标题算长内容，按 style 布局规则的第 5 条： 勾选框、状态图标、行尾的时间和操作都和主文字的第一行对齐，不在整行里垂直居中；第二行的备注变长时，它们留在原地。代表整条的头像或标记例外，和整块文字垂直居中。备注最多两行，多出的用省略号。
+- 行用 style 的[平铺列表](../../../deernova-style/references/components/list.md#平铺列表)：整行可点，勾选框、状态图标、行尾的时间和操作都和主文字的第一行对齐，头像和标记和整块文字垂直居中，备注最多两行。
 
 **列表加详情**
 
@@ -42,21 +42,6 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 .dn-rows-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--gap-stack); margin-bottom: var(--space-2); }
 .dn-rows-bar > .dn-input-group { width: min(100%, 320px); }
 .dn-rows-bar > :last-child { margin-left: auto; }
-.dn-rows { margin: 0; padding: 0; list-style: none; }
-.dn-rows-group { margin: var(--space-5) 0 0; padding: 0 var(--row-padding-x) var(--space-2); border-bottom: var(--stroke-line) solid var(--line); color: var(--ink-tertiary); font: var(--type-footnote); }
-.dn-rows-item > :is(.dn-avatar, .dn-mark) { align-self: center; }
-.dn-rows-item { display: flex; align-items: flex-start; gap: var(--space-3); padding: var(--space-2) var(--row-padding-x); border-bottom: var(--stroke-line) solid var(--line); color: var(--ink); text-decoration: none; }
-/* Same as table rows: a row-radius fill, and the lines above and below it step aside */
-@media (hover: hover) {
-  .dn-rows-item:hover { border-bottom-color: transparent; border-radius: var(--row-radius); background: var(--fill-hover); }
-  .dn-rows-item:has(+ .dn-rows-item:hover) { border-bottom-color: transparent; }
-}
-.dn-rows-text { display: grid; flex: 1; min-width: 0; color: inherit; text-decoration: none; }
-.dn-rows-title { overflow: hidden; font: var(--type-body); text-overflow: ellipsis; white-space: nowrap; }
-.dn-rows-detail { display: -webkit-box; overflow: hidden; color: var(--ink-secondary); font: var(--type-footnote); -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
-.dn-rows-meta { flex: none; color: var(--ink-tertiary); font: var(--weight-regular) var(--type-callout-size)/var(--type-body-line) var(--font-sans); font-variant-numeric: tabular-nums; }
-.dn-rows-actions { flex: none; margin-block: calc((var(--type-body-line) - var(--button-height-md)) / 2); opacity: 0; transition: opacity var(--duration-instant) var(--ease-standard); }
-.dn-rows-item:is(:hover, :focus-within) .dn-rows-actions { opacity: 1; }
 .dn-split { display: grid; grid-template-columns: var(--pane-width) minmax(0, 1fr); flex: 1; min-height: 0; }
 .dn-split-list { display: flex; flex-direction: column; min-height: 0; border-right: var(--stroke-line) solid var(--line); }
 .dn-split-scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 var(--space-2) var(--space-2); }
@@ -67,7 +52,6 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 .dn-split-row-detail { grid-column: 1 / -1; overflow: hidden; color: var(--ink-secondary); font: var(--type-callout); text-overflow: ellipsis; white-space: nowrap; }
 @media (hover: hover) { .dn-split-row:hover { background: var(--fill-hover); } }
 .dn-split-row[aria-current="true"] { background: var(--fill-selected); }
-.dn-split-row:focus-visible { outline: var(--stroke-focus) solid var(--focus-ring); outline-offset: calc(-1 * var(--stroke-focus)); }
 .dn-split-detail { min-width: 0; min-height: 0; overflow-y: auto; padding: var(--space-6) var(--page-margin); }
 .dn-split-detail > * { max-width: var(--content-max); margin-inline: auto; }
 .dn-split-detail :is(h1, h2, h3) { margin: 0 0 var(--space-4); font: var(--type-title); }

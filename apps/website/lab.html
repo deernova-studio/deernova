@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN" data-density="comfortable">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>样板页 · Deernova Style</title>
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/guide.css">
+  <style>
+{{labCss}}
+  </style>
+  <style>
+    /* The lab's own frame. Panels force a theme and a density so both themes sit side by side. */
+    .lab { display: grid; grid-template-columns: 220px minmax(0, 1fr); min-height: 100vh; }
+    .lab-toc { position: sticky; top: 0; align-self: start; max-height: 100vh; overflow: auto; padding: var(--space-5) var(--space-3); border-right: 1px solid var(--line); }
+    .lab-toc a { display: flex; align-items: center; gap: var(--space-1); min-height: 26px; padding: 0 var(--space-2); border-radius: var(--radius-sm); color: var(--ink-secondary); font-size: 13px; text-decoration: none; }
+    .lab-toc a[aria-current="page"] { background: var(--fill-selected); color: var(--ink); }
+    .lab-toc ol { margin: 0; padding: 0; list-style: none; }
+    .lab-count { margin-left: auto; color: var(--ink-tertiary); font-size: 11px; font-variant-numeric: tabular-nums; }
+    .lab-main { min-width: 0; padding: var(--space-5) var(--space-6) var(--space-12); }
+    .lab-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); margin-bottom: var(--space-5); color: var(--ink-secondary); font-size: 13px; }
+    .lab-bar label { display: inline-flex; align-items: center; gap: var(--space-1); }
+    .lab-head { margin-bottom: var(--space-4); }
+    .lab-head h2 { font: var(--type-title); }
+    .lab-head p { margin-top: var(--space-1); color: var(--ink-tertiary); font-size: 13px; }
+    .lab-case { margin-top: var(--space-6); }
+    .lab-case > h3 { display: flex; align-items: baseline; gap: var(--space-3); margin: 0 0 var(--space-2); font: 600 14px/20px var(--font-sans); }
+    .lab-case > h3 span { color: var(--ink-tertiary); font: 11px/16px var(--font-mono); }
+    .lab-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+    .lab-panel.specimen { margin: 0; }
+    .lab-pair.is-wide { grid-template-columns: minmax(0, 1fr); }
+    .lab.is-single .lab-pair { grid-template-columns: minmax(0, 1fr); }
+    .lab.is-single .lab-panel[data-theme="dark"] { display: none; }
+    .lab-empty { color: var(--ink-tertiary); }
+    @media (max-width: 900px) { .lab { grid-template-columns: minmax(0, 1fr); } .lab-toc { position: static; max-height: none; border-right: 0; } .lab-pair { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+  <script type="module">
+{{loaderScript}}
+defineLoaderElement();
+  </script>
+</head>
+<body>
+{{iconSprite}}
+<div class="lab">
+  <nav class="lab-toc" aria-label="模块">
+{{labNav}}
+  </nav>
+  <main class="lab-main">
+    <div class="lab-bar">
+      <label>密度
+        <select data-lab-density>
+          <option value="desktop">桌面</option>
+          <option value="touch">触控</option>
+          <option value="comfortable">舒展</option>
+        </select>
+      </label>
+      <label><input type="checkbox" data-lab-single> 只看浅色</label>
+      <span>验收标准：skills/deernova-style/references/foundations/craft.md</span>
+    </div>
+{{labDocs}}
+  </main>
+</div>
+<script type="module">
+  // One module at a time, picked by the hash; the density applies to every panel.
+  const modules = [...document.querySelectorAll('.lab-module')];
+  const links = [...document.querySelectorAll('.lab-toc a')];
+  function show() {
+    const id = decodeURIComponent(location.hash.slice(1)) || modules[0]?.id;
+    const target = modules.find(module => module.id === id) ?? modules[0];
+    for (const module of modules) module.hidden = module !== target;
+    for (const link of links) {
+      if (link.hash === `#${target.id}`) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    }
+    document.title = `${target.querySelector('h2').textContent} · 样板页`;
+    scrollTo(0, 0);
+  }
+  addEventListener('hashchange', show);
+  show();
+  const density = document.querySelector('[data-lab-density]');
+  const params = new URLSearchParams(location.search);
+  if (params.get('density')) density.value = params.get('density');
+  const applyDensity = () => { for (const panel of document.querySelectorAll('.lab-panel')) panel.dataset.density = density.value; };
+  density.addEventListener('change', applyDensity);
+  applyDensity();
+  const single = document.querySelector('[data-lab-single]');
+  single.addEventListener('change', () => document.querySelector('.lab').classList.toggle('is-single', single.checked));
+</script>
+</body>
+</html>

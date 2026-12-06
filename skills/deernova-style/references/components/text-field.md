@@ -19,7 +19,9 @@
 - 默认用 `surface-sunken` 浅底加一条 1px（`stroke-line`）`line` 浅线表示可输入区域。线是浅灰的，不用 `line-control` 这类深色边线。
 - 聚焦时外观不变：不换底色、不加阴影、不加描边或焦点环，闪烁的光标就是聚焦提示。鼠标点入和键盘进入都一样。
 - 出错时用 `danger-soft` 底色，说明文字换成 `danger` 色的错误信息，聚焦时也保持这个样子；错误信息要说清楚怎么改，不依赖一圈红边。
-- 标签在输入框上方，`callout` 字号、中粗、`ink-secondary`；说明在下方，`caption` 字号、常规字重、`ink-tertiary`。标签、输入框、说明之间 `space-1`。
+- 标签在输入框上方，`callout` 字号、中粗、`ink-secondary`；说明在下方，`caption` 字号、常规字重、`ink-tertiary`。标签到输入框 `space-2`，输入框到说明 `space-1`：说明是这个框的补充，比标签贴得更近。
+- 只读（`readonly`）：去掉浅底，只留 1px `line`，文字仍是 `ink`、可以选中复制，和能输入的框一眼分开。常配一个复制按钮。
+- 禁用：整块降到 `opacity-disabled`，说明里写清为什么不能改。
 - 触屏上输入文字不小于 16px，避免浏览器在聚焦时放大页面（`field-font-size` 已经保证）。
 - 下拉选择和输入框同高，共用浅底和浅线，选项列表在它正下方展开；不用原生 `select`，写法见 [菜单与下拉](menu.md)。
 
@@ -28,7 +30,7 @@
 ## 占位符
 
 - 写一个真实的例子或格式，例如「name@example.com」「2026-11-08」「搜索笔记」；不重复标签，不写「请输入……」。
-- 一句短语，不加句号；放不下时用省略号截断，不折行。
+- 一句短语，不加句号；放不下时用省略号截断，不折行。输入的值放不下时也一样，不在字中间切断。
 - 颜色 `ink-tertiary`（在 `surface-sunken` 上也不低于 4.5:1），字号、字重、位置和输入后的文字完全相同，输入第一个字时文字不跳动。
 - 占位符一输入就消失，所以必须让用户记住的要求（格式、长度、是否必填）写在标签或下方说明里，不能只写在占位符里。
 - 搜索框没有标签时，占位符说清搜索范围（「搜索全部笔记」），同时给输入框一个 `aria-label`。
@@ -58,12 +60,25 @@
 - **和外部对齐**：输入框文字的左边缘和上方标签、下方说明的左边缘不对齐也没关系，但同一表单里所有输入框的左边缘必须对齐；和按钮同排时，两者同高（都用桌面 32），按中线对齐。
 - **多行文本框**：第一行文字的位置和单行输入框一致（上内边距 =（`field-height` − 行高）÷ 2），行高 1.5；最少 3 行，随内容长高到最多 8 行后在内部滚动，只能纵向拖动调整大小。字数统计放在下方说明的右侧，`caption` 字号、`ink-tertiary`，接近上限时变 `warning`，超出时变 `danger`。
 - **宽度**：按预期内容定宽。表单里默认占满表单栏（不超过 `form-max`）；邮编、数量这类短内容可以窄一些，但不要窄到放不下占位符。
-- **设置行里直接改的短项**（名字、设备名）用 `is-inline`：平时和同组其他行的当前值一样，是右对齐的 `ink-secondary` 文字，没有框；悬停出现 `fill-hover` 底，点进去才变成输入框。不要在一列文字值中间放一个 300px 宽的实框，它比别的行重得多，字只占框的一小角。
+- **设置行里直接改的短项**（名字、设备名）用 `is-inline`：平时和同组其他行的当前值一样，是右对齐的 `ink-secondary` 文字，没有框；悬停出现 `fill-hover` 底（高 `hit-min`，桌面 24，离行的上下边各 6；左右内边距 `space-1`，文字仍和别的行的值对齐）。点进去就在原位编辑，外观不变，光标就是提示，和别的输入框一样。不要在一列文字值中间放一个 300px 宽的实框，它比别的行重得多，字只占框的一小角。
+
+## 浏览器自带的部分
+
+输入框里有几样东西是浏览器画的，默认和我们的样子不一致，统一这样处理：
+
+| 东西 | 处理 |
+| --- | --- |
+| 搜索框（`type="search"`）右侧的 ✕ | 隐藏，用我们自己的清除按钮 |
+| 数字框（`type="number"`）的上下箭头 | 隐藏；数字用 `inputmode` 调起数字键盘，增减用前后的按钮 |
+| 日期、时间框的日历和时钟图标 | 保留（它打开系统的选择器），淡到和前置图标一样 |
+| 浏览器自动填充（账号、地址）后的蓝色或黄色底 | 盖回 `surface-sunken` 底和 `ink` 文字 |
+| 长内容 | `text-overflow: ellipsis`，不聚焦时显示省略号 |
 
 ## Web
 
 ```css
-.dn-field { display: grid; gap: var(--space-1); min-width: 0; }
+.dn-field { display: grid; gap: var(--space-2); min-width: 0; }
+.dn-field > :is(.dn-field-help, .dn-field-foot) { margin-top: calc(var(--space-1) - var(--space-2)); }
 .dn-field-label { color: var(--ink-secondary); font: var(--weight-medium) var(--type-callout-size)/var(--type-callout-line) var(--font-sans); }
 .dn-input {
   box-sizing: border-box;
@@ -75,16 +90,25 @@
   background: var(--surface-sunken);
   color: var(--ink);
   font: var(--weight-regular) var(--field-font-size)/1.2 var(--font-sans);
+  text-overflow: ellipsis;
 }
 .dn-input::placeholder { color: var(--ink-tertiary); }
 /* 聚焦不改外观，光标就是提示。 */
 .dn-input:focus { outline: none; }
 .dn-input[aria-invalid="true"] { background: var(--danger-soft); }
 .dn-input:disabled { opacity: var(--opacity-disabled); }
-/* Edited in place inside a setting row: reads like the other rows' values until hovered; while editing it is a plain field */
-.dn-input.is-inline { margin-inline-end: calc(-1 * var(--field-padding-x)); border-color: transparent; background: transparent; color: var(--ink-secondary); text-align: end; }
+/* 只读：去掉浅底，留一条线。 */
+.dn-input[readonly], .dn-input-group:has(> input[readonly]) { background: transparent; }
+/* 浏览器自带的部分：搜索框的 ✕ 和数字框的箭头隐藏，日期框的图标变淡，自动填充的底色盖回去。 */
+:is(.dn-input, .dn-input-group > input)::-webkit-search-cancel-button, :is(.dn-input, .dn-input-group > input)::-webkit-search-decoration { appearance: none; }
+:is(.dn-input, .dn-input-group > input)[type="number"] { appearance: textfield; }
+:is(.dn-input, .dn-input-group > input)::-webkit-inner-spin-button, :is(.dn-input, .dn-input-group > input)::-webkit-outer-spin-button { appearance: none; margin: 0; }
+:is(.dn-input, .dn-input-group > input)::-webkit-calendar-picker-indicator { opacity: 0.5; cursor: pointer; }
+:is(.dn-input, .dn-input-group > input):autofill { box-shadow: inset 0 0 0 100vmax var(--surface-sunken); -webkit-text-fill-color: var(--ink); caret-color: var(--ink); }
+/* Edited in place inside a setting row: reads like the other rows' values; the hover fill is hit-min tall, inside the row,
+   and padded by space-1, so the text stays on the values' line. Focus changes nothing, the caret is the cue. */
+.dn-input.is-inline { width: auto; min-width: 4em; max-width: 60%; height: max(var(--hit-min), calc(var(--row-height) - var(--space-2) * 2)); padding-inline: var(--space-1); margin-inline: auto calc(-1 * var(--space-1)); border-color: transparent; background: transparent; color: var(--ink-secondary); text-align: end; field-sizing: content; }
 @media (hover: hover) { .dn-input.is-inline:hover { background: var(--fill-hover); } }
-.dn-input.is-inline:focus { border-color: var(--line); background: var(--surface-sunken); color: var(--ink); }
 .dn-field-help { color: var(--ink-tertiary); font: var(--weight-regular) var(--type-caption-size)/var(--type-caption-line) var(--font-sans); }
 .dn-field-help.is-error { color: var(--danger); }
 .dn-field-foot { display: flex; gap: var(--space-3); }
@@ -105,7 +129,7 @@
   cursor: text;
 }
 .dn-input-group:has(.dn-input-action) { padding-inline-end: calc((var(--field-height) - var(--field-action-size)) / 2); }
-.dn-input-group > input { flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; outline: none; background: transparent; color: var(--ink); font: var(--weight-regular) var(--field-font-size)/1.2 var(--font-sans); }
+.dn-input-group > input { flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; outline: none; background: transparent; color: var(--ink); font: var(--weight-regular) var(--field-font-size)/1.2 var(--font-sans); text-overflow: ellipsis; }
 .dn-input-group > input::placeholder { color: var(--ink-tertiary); }
 .dn-input-group > input:focus { outline: none; box-shadow: none; }
 .dn-input-group > .dn-icon { flex: none; width: var(--icon-size-md); height: var(--icon-size-md); }
@@ -130,7 +154,6 @@
 .dn-input-action .dn-icon { width: var(--icon-size-sm); height: var(--icon-size-sm); }
 @media (hover: hover) { .dn-input-action:hover { background: var(--fill-hover); color: var(--ink); } }
 .dn-input-action:active { background: var(--fill-selected); color: var(--ink); }
-.dn-input-action:focus-visible { outline: var(--stroke-focus) solid var(--focus-ring); outline-offset: calc(-1 * var(--stroke-focus)); }
 .dn-input-group > input:placeholder-shown ~ .dn-input-action.is-clear { visibility: hidden; }
 .dn-input-group:has(> input[aria-invalid="true"]) { background: var(--danger-soft); }
 .dn-input-group:has(> input:disabled) { opacity: var(--opacity-disabled); cursor: default; }
@@ -164,7 +187,7 @@ textarea.dn-input {
 输入框内部：前置图标、前后缀、清除按钮和快捷键提示，以及多行文本框和字数统计。
 
 ```html
-<div class="dn-stack">
+<div class="dn-form">
   <div class="dn-input-group">
     <svg class="dn-icon" aria-hidden="true"><use href="#dn-search"/></svg>
     <input type="search" aria-label="搜索全部笔记" placeholder="搜索全部笔记">
@@ -219,5 +242,7 @@ iOS 设置页这类表单，直接在 `Form` 里用 `TextField`，交给系统�
 - 只用占位符代替标签；把格式、长度这类要求只写在占位符里；占位符写「请输入……」。
 - 用上下内边距撑高输入框；让清除按钮出现时把文字挤动；数字左对齐导致小数点对不齐。
 - 出错时只把边框变红、不给说明。
-- 给输入框做激活态：聚焦时换底色、加阴影、加外框或焦点环；全局的焦点环也不得叠到输入框上。
+- 同一张表单里的输入框宽窄不一：默认都占满表单栏，只有邮编、数量这类短内容才收窄。
+- 只读的框和能输入的框长得一样。
+- 给输入框做激活态：聚焦时换底色、加阴影、加外框或焦点环。
 - 把多行输入塞进单行框（多行用 `textarea`、`TextField(axis: .vertical)` 或 [Composer](composer.md)）。

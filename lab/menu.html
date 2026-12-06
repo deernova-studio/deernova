@@ -1,0 +1,143 @@
+<!-- case: 命令菜单：图标、快捷键、子菜单、分组标题、禁用、危险；悬停、按下、子菜单展开 -->
+<div style="display:flex;gap:4px;align-items:flex-start">
+  <div class="dn-menu" role="menu" aria-label="笔记">
+    <p class="dn-menu-heading">这条笔记</p>
+    <button class="dn-menu-item" type="button" role="menuitem" aria-keyshortcuts="Meta+R"><svg class="dn-icon" aria-hidden="true"><use href="#dn-edit"/></svg><span class="dn-menu-label">重命名</span><span class="dn-menu-shortcut">⌘R</span></button>
+    <button class="dn-menu-item" type="button" role="menuitem" data-force="hover"><svg class="dn-icon" aria-hidden="true"><use href="#dn-link"/></svg><span class="dn-menu-label">复制链接（悬停）</span><span class="dn-menu-shortcut">⇧⌘C</span></button>
+    <button class="dn-menu-item" type="button" role="menuitem" data-force="active"><svg class="dn-icon" aria-hidden="true"><use href="#dn-pin"/></svg><span class="dn-menu-label">固定（按下）</span></button>
+    <button class="dn-menu-item" type="button" role="menuitem" aria-haspopup="menu" aria-expanded="true"><svg class="dn-icon" aria-hidden="true"><use href="#dn-folder"/></svg><span class="dn-menu-label">移到</span><svg class="dn-icon dn-menu-more" aria-hidden="true"><use href="#dn-chevron-right"/></svg></button>
+    <button class="dn-menu-item" type="button" role="menuitem" aria-disabled="true"><svg class="dn-icon" aria-hidden="true"><use href="#dn-upload"/></svg><span class="dn-menu-label">导出…</span><span class="dn-menu-shortcut">⌘E</span></button>
+    <div class="dn-menu-separator" role="separator"></div>
+    <button class="dn-menu-item is-danger" type="button" role="menuitem"><svg class="dn-icon" aria-hidden="true"><use href="#dn-trash"/></svg><span class="dn-menu-label">删除</span><span class="dn-menu-shortcut">⌘⌫</span></button>
+  </div>
+  <div class="dn-menu" role="menu" aria-label="移到" style="margin-top:112px">
+    <button class="dn-menu-item" type="button" role="menuitem"><svg class="dn-icon" aria-hidden="true"><use href="#dn-folder"/></svg><span class="dn-menu-label">工作</span></button>
+    <button class="dn-menu-item" type="button" role="menuitem"><svg class="dn-icon" aria-hidden="true"><use href="#dn-folder"/></svg><span class="dn-menu-label">读书笔记</span></button>
+    <button class="dn-menu-item" type="button" role="menuitem"><svg class="dn-icon" aria-hidden="true"><use href="#dn-folder"/></svg><span class="dn-menu-label">2026 年第四季度用户访谈和竞品分析</span></button>
+    <div class="dn-menu-separator" role="separator"></div>
+    <button class="dn-menu-item" type="button" role="menuitem"><svg class="dn-icon" aria-hidden="true"><use href="#dn-plus"/></svg><span class="dn-menu-label">新建文件夹…</span></button>
+  </div>
+</div>
+
+<!-- case: 可勾选的菜单：没有图标，对勾列对齐；单选一组、多选一组 -->
+<div class="dn-menu" role="menu" aria-label="视图">
+  <p class="dn-menu-heading">排序</p>
+  <button class="dn-menu-item" type="button" role="menuitemradio" aria-checked="true"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">最近编辑</span></button>
+  <button class="dn-menu-item" type="button" role="menuitemradio" aria-checked="false"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">创建时间</span></button>
+  <button class="dn-menu-item" type="button" role="menuitemradio" aria-checked="false"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">标题</span></button>
+  <div class="dn-menu-separator" role="separator"></div>
+  <p class="dn-menu-heading">显示</p>
+  <button class="dn-menu-item" type="button" role="menuitemcheckbox" aria-checked="true"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">预览</span><span class="dn-menu-shortcut">⌘P</span></button>
+  <button class="dn-menu-item" type="button" role="menuitemcheckbox" aria-checked="false"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">已归档的笔记</span></button>
+</div>
+
+<!-- case: 下拉选择展开：和框一样宽，当前值打对勾，方向键高亮的一项 -->
+<div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start;min-height:200px">
+  <div class="dn-field" style="width:200px">
+    <span class="dn-field-label" id="lab-m-sort">排序</span>
+    <div class="dn-select">
+      <button type="button" role="combobox" aria-haspopup="listbox" aria-expanded="true" aria-controls="lab-m-sort-list" aria-labelledby="lab-m-sort">最近编辑</button>
+      <svg class="dn-icon dn-select-chevron" aria-hidden="true"><use href="#dn-chevron-down"/></svg>
+      <div class="dn-menu" id="lab-m-sort-list" role="listbox" aria-labelledby="lab-m-sort">
+        <div class="dn-menu-item" role="option" aria-selected="true"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">最近编辑</span></div>
+        <div class="dn-menu-item is-highlighted" role="option" aria-selected="false"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">创建时间</span></div>
+        <div class="dn-menu-item" role="option" aria-selected="false"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">标题</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="dn-field" style="width:200px">
+    <span class="dn-field-label" id="lab-m-model">模型</span>
+    <div class="dn-select">
+      <button type="button" role="combobox" aria-haspopup="listbox" aria-expanded="true" aria-controls="lab-m-model-list" aria-labelledby="lab-m-model">Claude Opus 5.5</button>
+      <svg class="dn-icon dn-select-chevron" aria-hidden="true"><use href="#dn-chevron-down"/></svg>
+      <div class="dn-menu" id="lab-m-model-list" role="listbox" aria-labelledby="lab-m-model">
+        <div class="dn-menu-item" role="option" aria-selected="true"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">Claude Opus 5.5</span></div>
+        <div class="dn-menu-item" role="option" aria-selected="false"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">Claude Sonnet 5.5（更快，适合日常对话和短任务）</span></div>
+        <div class="dn-menu-item" role="option" aria-selected="false" aria-disabled="true"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">Claude Fable 5.2（需要 Pro）</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- case: 选项很多：面板限高、内部滚动 -->
+<div style="min-height:300px">
+  <div class="dn-field" style="width:240px">
+    <span class="dn-field-label" id="lab-m-tz">时区</span>
+    <div class="dn-select">
+      <button type="button" role="combobox" aria-haspopup="listbox" aria-expanded="true" aria-controls="lab-m-tz-list" aria-labelledby="lab-m-tz">北京时间（UTC+8）</button>
+      <svg class="dn-icon dn-select-chevron" aria-hidden="true"><use href="#dn-chevron-down"/></svg>
+      <div class="dn-menu" id="lab-m-tz-list" role="listbox" aria-labelledby="lab-m-tz" style="max-height:240px">
+        <div class="dn-menu-item" role="option" aria-selected="false"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">夏威夷（UTC−10）</span></div>
+        <div class="dn-menu-item" role="option" aria-selected="false"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">洛杉矶（UTC−8）</span></div>
+        <div class="dn-menu-item" role="option" aria-selected="false"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">纽约（UTC−5）</span></div>
+        <div class="dn-menu-item" role="option" aria-selected="false"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">伦敦（UTC+0）</span></div>
+        <div class="dn-menu-item" role="option" aria-selected="false"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">柏林（UTC+1）</span></div>
+        <div class="dn-menu-item" role="option" aria-selected="false"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">迪拜（UTC+4）</span></div>
+        <div class="dn-menu-item" role="option" aria-selected="false"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">新德里（UTC+5:30）</span></div>
+        <div class="dn-menu-item" role="option" aria-selected="true"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">北京时间（UTC+8）</span></div>
+        <div class="dn-menu-item" role="option" aria-selected="false"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">东京（UTC+9）</span></div>
+        <div class="dn-menu-item" role="option" aria-selected="false"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">悉尼（UTC+11）</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="module">for (const menu of document.querySelectorAll('.dn-menu[role="listbox"]')) { const current = menu.querySelector('[aria-selected="true"]'); if (current && menu.scrollHeight > menu.clientHeight) menu.scrollTop = current.offsetTop - (menu.clientHeight - current.offsetHeight) / 2; }</script>
+
+<!-- case: 可以搜索的菜单：顶部搜索框、没有结果 -->
+<div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
+  <div class="dn-menu" aria-label="添加到">
+    <div class="dn-menu-search"><svg class="dn-icon" aria-hidden="true"><use href="#dn-search"/></svg><input type="search" aria-label="搜索文件夹" placeholder="搜索文件夹" value="读"></div>
+    <div role="listbox" aria-label="文件夹">
+      <div class="dn-menu-item is-highlighted" role="option" aria-selected="false"><svg class="dn-icon" aria-hidden="true"><use href="#dn-folder"/></svg><span class="dn-menu-label">读书笔记</span></div>
+      <div class="dn-menu-item" role="option" aria-selected="false"><svg class="dn-icon" aria-hidden="true"><use href="#dn-folder"/></svg><span class="dn-menu-label">阅读清单</span></div>
+    </div>
+  </div>
+  <div class="dn-menu" aria-label="添加到">
+    <div class="dn-menu-search"><svg class="dn-icon" aria-hidden="true"><use href="#dn-search"/></svg><input type="search" aria-label="搜索文件夹" placeholder="搜索文件夹" value="财务报表"></div>
+    <p class="dn-menu-empty">没有叫「财务报表」的文件夹</p>
+    <div class="dn-menu-separator" role="separator"></div>
+    <button class="dn-menu-item" type="button"><svg class="dn-icon" aria-hidden="true"><use href="#dn-plus"/></svg><span class="dn-menu-label">新建「财务报表」</span></button>
+  </div>
+</div>
+
+<!-- case: 账户菜单：头部的名字和邮箱、工作区切换 -->
+<div class="dn-menu" role="menu" aria-label="账户">
+  <div class="dn-menu-header"><span class="dn-avatar" aria-hidden="true">林</span><span class="dn-item-text"><span class="dn-item-title">林一</span><span class="dn-item-detail">lin.yi.product.design@deernova-enterprise.example.com</span></span></div>
+  <div class="dn-menu-separator" role="separator"></div>
+  <p class="dn-menu-heading">工作区</p>
+  <button class="dn-menu-item" type="button" role="menuitemradio" aria-checked="true"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-mark" aria-hidden="true">鹿</span><span class="dn-menu-label">鹿野工作室</span></button>
+  <button class="dn-menu-item" type="button" role="menuitemradio" aria-checked="false"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-mark" aria-hidden="true">个</span><span class="dn-menu-label">个人</span></button>
+  <div class="dn-menu-separator" role="separator"></div>
+  <button class="dn-menu-item" type="button" role="menuitem"><span class="dn-menu-gutter" aria-hidden="true"></span><svg class="dn-icon" aria-hidden="true"><use href="#dn-settings"/></svg><span class="dn-menu-label">设置</span><span class="dn-menu-shortcut">⌘,</span></button>
+  <button class="dn-menu-item" type="button" role="menuitem"><span class="dn-menu-gutter" aria-hidden="true"></span><svg class="dn-icon" aria-hidden="true"><use href="#dn-back"/></svg><span class="dn-menu-label">退出登录</span></button>
+</div>
+
+<!-- case: 从按钮展开：下方左对齐，靠右的按钮右对齐 [wide] -->
+<div style="display:flex;justify-content:space-between;min-height:220px">
+  <div class="dn-menu-anchor">
+    <button class="dn-button" type="button" aria-haspopup="menu" aria-expanded="true"><svg class="dn-icon" aria-hidden="true"><use href="#dn-plus"/></svg>新建</button>
+    <div class="dn-menu" role="menu" aria-label="新建">
+      <button class="dn-menu-item" type="button" role="menuitem"><svg class="dn-icon" aria-hidden="true"><use href="#dn-document"/></svg><span class="dn-menu-label">笔记</span><span class="dn-menu-shortcut">⌘N</span></button>
+      <button class="dn-menu-item" type="button" role="menuitem"><svg class="dn-icon" aria-hidden="true"><use href="#dn-table"/></svg><span class="dn-menu-label">表格</span></button>
+      <button class="dn-menu-item" type="button" role="menuitem"><svg class="dn-icon" aria-hidden="true"><use href="#dn-folder"/></svg><span class="dn-menu-label">文件夹</span></button>
+    </div>
+  </div>
+  <div class="dn-menu-anchor">
+    <button class="dn-icon-button" type="button" aria-label="更多" aria-haspopup="menu" aria-expanded="true"><svg class="dn-icon" aria-hidden="true"><use href="#dn-more"/></svg></button>
+    <div class="dn-menu is-end" role="menu" aria-label="更多">
+      <button class="dn-menu-item" type="button" role="menuitem"><svg class="dn-icon" aria-hidden="true"><use href="#dn-share"/></svg><span class="dn-menu-label">分享…</span></button>
+      <button class="dn-menu-item" type="button" role="menuitem"><svg class="dn-icon" aria-hidden="true"><use href="#dn-history"/></svg><span class="dn-menu-label">版本历史</span></button>
+      <div class="dn-menu-separator" role="separator"></div>
+      <button class="dn-menu-item is-danger" type="button" role="menuitem"><svg class="dn-icon" aria-hidden="true"><use href="#dn-trash"/></svg><span class="dn-menu-label">删除</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- case: 触屏：44 高的项，17 的字 -->
+<div data-density="touch" class="dn-menu" role="menu" aria-label="笔记">
+  <button class="dn-menu-item" type="button" role="menuitem"><svg class="dn-icon" aria-hidden="true"><use href="#dn-edit"/></svg><span class="dn-menu-label">重命名</span></button>
+  <button class="dn-menu-item" type="button" role="menuitem"><svg class="dn-icon" aria-hidden="true"><use href="#dn-share"/></svg><span class="dn-menu-label">分享…</span></button>
+  <div class="dn-menu-separator" role="separator"></div>
+  <button class="dn-menu-item is-danger" type="button" role="menuitem"><svg class="dn-icon" aria-hidden="true"><use href="#dn-trash"/></svg><span class="dn-menu-label">删除</span></button>
+</div>

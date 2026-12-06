@@ -87,7 +87,7 @@
 .dn-suggest-name.is-command { font-family: var(--font-mono); font-size: calc(var(--menu-font-size) - 1px); }
 .dn-suggest-detail { flex: 1; min-width: 0; overflow: hidden; color: var(--ink-tertiary); text-overflow: ellipsis; }
 .dn-suggest-meta { flex: none; margin-inline-start: auto; color: var(--ink-tertiary); font: var(--weight-regular) var(--type-caption-size)/1 var(--font-sans); font-variant-numeric: tabular-nums; }
-.dn-suggest-heading { padding: var(--space-2) var(--menu-item-padding-x) var(--space-1); color: var(--ink-tertiary); font: var(--weight-regular) var(--type-caption-size)/var(--type-caption-line) var(--font-sans); }
+.dn-suggest-heading { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: var(--space-2) var(--menu-item-padding-x) var(--space-1); color: var(--ink-tertiary); font: var(--weight-regular) var(--type-caption-size)/var(--type-caption-line) var(--font-sans); }
 .dn-suggest-empty { padding: 0 var(--menu-item-padding-x); color: var(--ink-tertiary); font: var(--weight-regular) var(--menu-font-size)/var(--menu-item-height) var(--font-sans); }
 .dn-mention {
   display: inline-flex;
@@ -103,11 +103,14 @@
   white-space: nowrap;
   vertical-align: baseline;
   user-select: all;
+  max-width: 100%;
+  overflow: hidden; /* 名字很长的文件，标签不超出输入框 */
 }
-.dn-mention > .dn-icon { width: var(--icon-size-sm); height: var(--icon-size-sm); color: inherit; }
+.dn-mention > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.dn-mention > .dn-icon { flex: none; width: var(--icon-size-sm); height: var(--icon-size-sm); color: inherit; }
 .dn-mention.is-command { background: var(--fill-selected); color: var(--ink); font-family: var(--font-mono); font-size: 0.92em; }
 .dn-mention.is-missing { color: var(--ink-tertiary); text-decoration: line-through; }
-.dn-compose-text { flex: 1; min-width: 0; padding: calc((var(--button-height-md) - var(--type-body-line)) / 2) var(--space-1); color: var(--ink); font: var(--type-body); outline: none; }
+.dn-compose-text { flex: 1; min-width: 0; overflow-wrap: anywhere; padding: calc((var(--button-height-md) - var(--type-body-line)) / 2) var(--space-1); color: var(--ink); font: var(--type-body); outline: none; }
 ```
 
 ```html
@@ -121,7 +124,7 @@
   </div>
   <div class="dn-composer">
     <button class="dn-icon-button" type="button" aria-label="添加" aria-haspopup="menu"><svg class="dn-icon" aria-hidden="true"><use href="#dn-plus"/></svg></button>
-    <div class="dn-compose-text" role="combobox" aria-expanded="true" aria-controls="suggest" aria-activedescendant="s1" aria-label="消息"><span class="dn-mention is-command">/总结</span> 把 <span class="dn-mention"><svg class="dn-icon" aria-hidden="true"><use href="#dn-file"/></svg>需求文档.md</span> 和 @周</div>
+    <div class="dn-compose-text" role="combobox" aria-expanded="true" aria-controls="suggest" aria-activedescendant="s1" aria-label="消息"><span class="dn-mention is-command">/总结</span> 把 <span class="dn-mention"><svg class="dn-icon" aria-hidden="true"><use href="#dn-file"/></svg><span>需求文档.md</span></span> 和 @周</div>
     <button class="dn-send" type="button" aria-label="发送"><svg class="dn-icon" aria-hidden="true"><use href="#dn-send"/></svg></button>
   </div>
 </div>

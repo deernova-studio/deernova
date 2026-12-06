@@ -26,7 +26,6 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 ```css
 .dn-library { display: grid; grid-template-columns: minmax(0, 1fr) var(--pane-width); flex: 1; min-height: 0; }
 .dn-library-main { min-width: 0; min-height: 0; overflow: auto; padding: var(--space-3) var(--page-margin) var(--space-8); }
-.dn-library .dn-table td { height: calc(var(--table-row-height) + var(--space-4)); }
 .dn-library td.is-unused { color: var(--ink-tertiary); }
 .dn-library-aside { display: flex; flex-direction: column; gap: var(--space-5); min-height: 0; overflow-y: auto; padding: var(--space-4); border-left: var(--stroke-line) solid var(--line); }
 .dn-library-aside h3 { margin: 0; font: var(--type-headline); }
@@ -54,7 +53,7 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
     <div class="dn-library">
       <div class="dn-library-main">
         <div class="dn-table-wrap">
-          <table class="dn-table">
+          <table class="dn-table is-tall">
             <thead><tr><th scope="col">名称</th><th class="is-number" scope="col">多少</th><th scope="col">用在</th><th scope="col">状态</th></tr></thead>
             <tbody>
               <tr aria-selected="true"><td class="is-primary"><span class="dn-table-cell"><svg class="dn-icon" aria-hidden="true"><use href="#dn-web"/></svg><span class="dn-item-text"><span class="dn-item-title">帮助中心</span><span class="dn-item-detail">每小时同步</span></span></span></td><td class="is-number">1,284 篇</td><td>客服回复</td><td>同步于 10 分钟前</td></tr>

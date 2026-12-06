@@ -25,8 +25,6 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 .dn-connect { display: grid; gap: var(--space-8); max-width: var(--content-max); margin-inline: auto; }
 .dn-connect h3 { margin: 0 0 var(--space-1); font: var(--type-headline); }
 .dn-connect-note { margin: var(--space-2) 0 0; color: var(--ink-tertiary); font: var(--type-footnote); }
-.dn-connect .dn-rows-item { align-items: center; }
-.dn-connect .dn-rows-item > .dn-button { flex: none; }
 .dn-connect-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: var(--space-3); margin-top: var(--space-3); }
 .dn-connect-card { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--space-3); padding: var(--space-3); border: var(--stroke-line) solid var(--line); border-radius: var(--card-radius); }
 .dn-connect-head { display: flex; align-items: center; gap: var(--space-3); }
@@ -46,7 +44,7 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
         <section>
           <h3>已连接</h3>
           <ul class="dn-rows">
-            <li class="dn-rows-item"><span class="dn-mark" aria-hidden="true"><svg class="dn-icon"><use href="#dn-web"/></svg></span><a class="dn-rows-text" href="#"><span class="dn-rows-title">帮助中心</span><span class="dn-rows-detail">授权在 11月15日过期，客服回复现在读不到它</span></a><button class="dn-button is-primary is-sm" type="button">重新授权</button></li>
+            <li class="dn-rows-item"><span class="dn-mark" aria-hidden="true"><svg class="dn-icon"><use href="#dn-web"/></svg></span><a class="dn-rows-text" href="#"><span class="dn-rows-title">帮助中心</span><span class="dn-rows-detail">授权在 11月15日过期，客服回复现在读不到它</span></a><button class="dn-button is-sm" type="button">重新授权</button></li>
             <li class="dn-rows-item"><span class="dn-mark" aria-hidden="true"><svg class="dn-icon"><use href="#dn-mail"/></svg></span><a class="dn-rows-text" href="#"><span class="dn-rows-title">邮件</span><span class="dn-rows-detail">lin@deernova.me，3 个智能体在用</span></a><button class="dn-button is-plain is-sm" type="button">管理</button></li>
             <li class="dn-rows-item"><span class="dn-mark" aria-hidden="true">历</span><a class="dn-rows-text" href="#"><span class="dn-rows-title">日历</span><span class="dn-rows-detail">工作日历，只读，1 个智能体在用</span></a><button class="dn-button is-plain is-sm" type="button">管理</button></li>
             <li class="dn-rows-item"><span class="dn-mark" aria-hidden="true"><svg class="dn-icon"><use href="#dn-code"/></svg></span><a class="dn-rows-text" href="#"><span class="dn-rows-title">代码仓库</span><span class="dn-rows-detail">deernova-studio，2 个仓库，1 个智能体在用</span></a><button class="dn-button is-plain is-sm" type="button">管理</button></li>
@@ -161,13 +159,13 @@ struct ConnectionsSettings: View {
   </div>
   <div class="ex-mac-form">
     <ul class="dn-list">
-      <li class="dn-list-row">帮助中心<button class="dn-button is-primary is-sm dn-list-value" type="button">重新授权</button></li>
+      <li class="dn-list-row">帮助中心<span class="dn-list-control"><button class="dn-button is-sm" type="button">重新授权</button></span></li>
       <li class="dn-list-row">邮件<span class="dn-list-value">lin@deernova.me</span><svg class="dn-icon dn-chevron" aria-hidden="true"><use href="#dn-chevron-right"/></svg></li>
       <li class="dn-list-row">日历<span class="dn-list-value">只读</span><svg class="dn-icon dn-chevron" aria-hidden="true"><use href="#dn-chevron-right"/></svg></li>
     </ul>
     <ul class="dn-list">
-      <li class="dn-list-row">网盘<button class="dn-button is-sm dn-list-value" type="button">连接</button></li>
-      <li class="dn-list-row">表格<button class="dn-button is-sm dn-list-value" type="button">连接</button></li>
+      <li class="dn-list-row">网盘<span class="dn-list-control"><button class="dn-button is-sm" type="button">连接</button></span></li>
+      <li class="dn-list-row">表格<span class="dn-list-control"><button class="dn-button is-sm" type="button">连接</button></span></li>
     </ul>
   </div>
 </div>
@@ -208,15 +206,15 @@ Form {
       <h3 class="ex-ios-large">连接</h3>
       <section class="dn-list-section">
         <ul class="dn-list">
-          <li class="dn-list-row">帮助中心<button class="dn-button is-primary is-sm dn-list-value" type="button">重新授权</button></li>
+          <li class="dn-list-row">帮助中心<span class="dn-list-control"><button class="dn-button is-sm" type="button">重新授权</button></span></li>
           <li class="dn-list-row">邮件<span class="dn-list-value">3 个智能体</span><svg class="dn-icon dn-chevron" aria-hidden="true"><use href="#dn-chevron-right"/></svg></li>
           <li class="dn-list-row">日历<span class="dn-list-value">只读</span><svg class="dn-icon dn-chevron" aria-hidden="true"><use href="#dn-chevron-right"/></svg></li>
         </ul>
         <p class="dn-list-footer">帮助中心的授权已过期，客服回复现在读不到它。</p>
       </section>
       <ul class="dn-list">
-        <li class="dn-list-row">网盘<button class="dn-button is-sm dn-list-value" type="button">连接</button></li>
-        <li class="dn-list-row">表格<button class="dn-button is-sm dn-list-value" type="button">连接</button></li>
+        <li class="dn-list-row">网盘<span class="dn-list-control"><button class="dn-button is-sm" type="button">连接</button></span></li>
+        <li class="dn-list-row">表格<span class="dn-list-control"><button class="dn-button is-sm" type="button">连接</button></span></li>
       </ul>
     </div>
   </div>

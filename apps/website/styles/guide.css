@@ -254,7 +254,6 @@ body.guide-page { background: var(--surface); font: var(--type-body); }
 .specimen :is(.ex-mac, .ex-phone) .dn-centered { min-height: 100%; border: 0; border-radius: 0; }
 .specimen .ex-phone .dn-centered { flex: 1; min-height: 0; }
 .specimen .ex-mac-pad { padding: var(--space-3) var(--space-6) var(--space-8); }
-.specimen .ex-danger-row { color: var(--danger); }
 .specimen .ex-link-row { color: var(--link); }
 .specimen .ex-mac-form { display: grid; gap: var(--gap-group); padding: var(--space-5); }
 .specimen .ex-mac-form > * { min-width: 0; width: 100%; }
@@ -318,7 +317,6 @@ body.guide-page { background: var(--surface); font: var(--type-body); }
 .stroke-sample.is-line { border: var(--stroke-line) var(--line-style-divider) var(--line); }
 .stroke-sample.is-control { border: var(--stroke-control) var(--line-style-divider) var(--line-control); }
 .stroke-sample.is-field { border: var(--stroke-line) var(--line-style-divider) var(--line); background: var(--surface-sunken); }
-.stroke-sample.is-focus { outline: var(--stroke-focus) solid var(--focus-ring); outline-offset: var(--focus-offset); }
 .stroke-sample.is-dropzone { border: var(--stroke-control) var(--line-style-dropzone) var(--line-control); background: transparent; }
 .elevation-panel { background: var(--canvas); }
 .elevation-card { display: grid; place-items: center; height: 72px; border: var(--stroke-line) solid var(--line); border-radius: var(--radius-md); background: var(--surface); font-size: 12px; color: var(--ink-secondary); }

@@ -35,7 +35,6 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 .dn-seats > .dn-progress-track { flex: none; width: 120px; }
 .dn-members .dn-table-bar { justify-content: space-between; }
 .dn-members .dn-table-bar > .dn-input-group { width: min(100%, 280px); }
-.dn-members .dn-table td { height: calc(var(--table-row-height) + var(--space-4)); }
 .dn-members .dn-table-cell { gap: var(--space-3); }
 .dn-members .dn-select { width: 128px; }
 .dn-members .is-soon { color: var(--warning); }
@@ -61,7 +60,7 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
           <span class="dn-select"><button type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="ex-members-1-options" aria-label="按角色筛选">所有角色</button><svg class="dn-icon dn-select-chevron" aria-hidden="true"><use href="#dn-chevron-down"/></svg><div class="dn-menu" id="ex-members-1-options" role="listbox" hidden><div class="dn-menu-item" role="option" aria-selected="true"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">所有角色</span></div><div class="dn-menu-item" role="option" aria-selected="false"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">所有者</span></div><div class="dn-menu-item" role="option" aria-selected="false"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">管理员</span></div><div class="dn-menu-item" role="option" aria-selected="false"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">成员</span></div><div class="dn-menu-item" role="option" aria-selected="false"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">访客</span></div></div></span>
         </div>
         <div class="dn-table-wrap">
-          <table class="dn-table">
+          <table class="dn-table is-tall">
             <thead><tr><th scope="col">成员</th><th scope="col">角色</th><th scope="col">最近活跃</th><th class="is-actions" scope="col"><span class="sr-only">操作</span></th></tr></thead>
             <tbody>
               <tr>
@@ -170,7 +169,7 @@ Form {
   </div>
   <div class="ex-mac-form">
     <div class="dn-members">
-      <table class="dn-table">
+      <table class="dn-table is-tall">
         <thead><tr><th scope="col">成员</th><th scope="col">角色</th></tr></thead>
         <tbody>
           <tr><td class="is-primary"><span class="dn-table-cell"><span class="dn-avatar is-lg" aria-hidden="true">林</span><span class="dn-item-text"><span class="dn-item-title">林一（你）</span><span class="dn-item-detail">lin@deernova.me</span></span></span></td><td>所有者</td></tr>

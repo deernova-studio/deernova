@@ -20,7 +20,7 @@ const COMPONENT_GROUPS = [
 
 export const SECTIONS = [
   { id: 'foundations', title: '基础', dir: 'references/foundations',
-    docs: ['color', 'states', 'typography', 'spacing', 'layout', 'radius', 'stroke', 'elevation', 'glass', 'motion', 'feedback', 'ai', 'iconography', 'writing', 'accessibility'] },
+    docs: ['craft', 'composition', 'color', 'states', 'typography', 'spacing', 'layout', 'radius', 'stroke', 'elevation', 'glass', 'motion', 'feedback', 'ai', 'iconography', 'writing', 'accessibility'] },
   { id: 'components', title: '组件', dir: 'references/components',
     groups: COMPONENT_GROUPS, docs: COMPONENT_GROUPS.flatMap(group => group.docs) },
   { id: 'scenes', title: '场景', dir: 'references/scenes',
@@ -104,7 +104,7 @@ const COLOR_GROUPS = [
   ['纸面', ['canvas', 'surface', 'surface-raised', 'surface-sunken']],
   ['文字', ['ink', 'ink-secondary', 'ink-tertiary']],
   ['线条', ['line', 'line-control']],
-  ['强调', ['accent', 'accent-soft', 'on-accent', 'focus-ring']],
+  ['强调', ['accent', 'accent-soft', 'on-accent']],
   ['状态', ['success', 'success-soft', 'warning', 'warning-soft', 'danger', 'danger-soft', 'info', 'info-soft']],
   ['交互', ['fill-hover', 'fill-selected', 'knob', 'scrim']],
   ['仅网页', ['glass-fill', 'glass-stroke']]
@@ -171,7 +171,6 @@ function strokeSpecimen() {
 <figure><span class="stroke-sample is-line"></span><figcaption><code>stroke-line</code> 分隔线</figcaption></figure>
 <figure><span class="stroke-sample is-control"></span><figcaption><code>stroke-control</code> 必要的控件边界</figcaption></figure>
 <figure><span class="stroke-sample is-field">输入内容</span><figcaption>输入框：浅灰底加 1px 浅线</figcaption></figure>
-<figure><span class="stroke-sample is-focus">按钮</span><figcaption><code>stroke-focus</code> 键盘焦点环</figcaption></figure>
 <figure><span class="stroke-sample is-dropzone">拖入文件</span><figcaption><code>line-style-dropzone</code> 拖放区</figcaption></figure>
 </div></div>`;
 }

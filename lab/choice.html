@@ -1,0 +1,62 @@
+<!-- case: 复选框、单选、滑块 × 状态 [wide] -->
+<div style="display:grid;grid-template-columns:max-content repeat(4,max-content);justify-items:start;gap:12px 32px;align-items:center;font:var(--type-caption);color:var(--ink-tertiary)">
+  <span></span><span>默认</span><span>悬停</span><span>禁用</span><span>禁用且选中</span>
+  <span>复选框 未选</span>
+  <label class="dn-choice"><span class="dn-choice-box"><input type="checkbox"><svg class="dn-icon is-check" aria-hidden="true"><use href="#dn-check"/></svg><svg class="dn-icon is-mixed" aria-hidden="true"><use href="#dn-minus"/></svg></span><span class="dn-choice-text"><span class="dn-choice-label">归档</span></span></label>
+  <label class="dn-choice" data-force="hover"><span class="dn-choice-box"><input type="checkbox"><svg class="dn-icon is-check" aria-hidden="true"><use href="#dn-check"/></svg><svg class="dn-icon is-mixed" aria-hidden="true"><use href="#dn-minus"/></svg></span><span class="dn-choice-text"><span class="dn-choice-label">归档</span></span></label>
+  <label class="dn-choice"><span class="dn-choice-box"><input type="checkbox" disabled><svg class="dn-icon is-check" aria-hidden="true"><use href="#dn-check"/></svg><svg class="dn-icon is-mixed" aria-hidden="true"><use href="#dn-minus"/></svg></span><span class="dn-choice-text"><span class="dn-choice-label">归档</span></span></label>
+  <span></span>
+  <span>复选框 选中</span>
+  <label class="dn-choice"><span class="dn-choice-box"><input type="checkbox" checked><svg class="dn-icon is-check" aria-hidden="true"><use href="#dn-check"/></svg><svg class="dn-icon is-mixed" aria-hidden="true"><use href="#dn-minus"/></svg></span><span class="dn-choice-text"><span class="dn-choice-label">归档</span></span></label>
+  <label class="dn-choice" data-force="hover"><span class="dn-choice-box"><input type="checkbox" checked><svg class="dn-icon is-check" aria-hidden="true"><use href="#dn-check"/></svg><svg class="dn-icon is-mixed" aria-hidden="true"><use href="#dn-minus"/></svg></span><span class="dn-choice-text"><span class="dn-choice-label">归档</span></span></label>
+  <span></span>
+  <label class="dn-choice"><span class="dn-choice-box"><input type="checkbox" checked disabled><svg class="dn-icon is-check" aria-hidden="true"><use href="#dn-check"/></svg><svg class="dn-icon is-mixed" aria-hidden="true"><use href="#dn-minus"/></svg></span><span class="dn-choice-text"><span class="dn-choice-label">归档</span></span></label>
+  <span>单选</span>
+  <label class="dn-choice"><span class="dn-choice-box"><input type="radio" name="lab-r1" checked></span><span class="dn-choice-text"><span class="dn-choice-label">适中</span></span></label>
+  <label class="dn-choice" data-force="hover"><span class="dn-choice-box"><input type="radio" name="lab-r2"></span><span class="dn-choice-text"><span class="dn-choice-label">详细</span></span></label>
+  <label class="dn-choice"><span class="dn-choice-box"><input type="radio" name="lab-r4" disabled></span><span class="dn-choice-text"><span class="dn-choice-label">详细</span></span></label>
+  <label class="dn-choice"><span class="dn-choice-box"><input type="radio" name="lab-r5" checked disabled></span><span class="dn-choice-text"><span class="dn-choice-label">适中</span></span></label>
+  <span>滑块</span>
+  <div class="dn-slider-row" style="width:200px"><input class="dn-slider" type="range" aria-label="创造性" value="30" style="--value:30%"><output class="dn-slider-value">0.3</output></div>
+  <span></span>
+  <div class="dn-slider-row" style="width:200px"><input class="dn-slider" type="range" aria-label="创造性" value="30" style="--value:30%" disabled><output class="dn-slider-value">0.3</output></div>
+</div>
+
+<!-- case: 部分选中：父项下有的子项选了 -->
+<div class="dn-choice-group" style="max-width:320px">
+  <label class="dn-choice"><span class="dn-choice-box"><input type="checkbox" data-indeterminate><svg class="dn-icon is-check" aria-hidden="true"><use href="#dn-check"/></svg><svg class="dn-icon is-mixed" aria-hidden="true"><use href="#dn-minus"/></svg></span><span class="dn-choice-text"><span class="dn-choice-label">全部通知</span></span></label>
+  <div class="dn-choice-group" style="padding-left:calc(var(--check-size) + var(--space-2))">
+    <label class="dn-choice"><span class="dn-choice-box"><input type="checkbox" checked><svg class="dn-icon is-check" aria-hidden="true"><use href="#dn-check"/></svg><svg class="dn-icon is-mixed" aria-hidden="true"><use href="#dn-minus"/></svg></span><span class="dn-choice-text"><span class="dn-choice-label">任务完成时</span></span></label>
+    <label class="dn-choice"><span class="dn-choice-box"><input type="checkbox"><svg class="dn-icon is-check" aria-hidden="true"><use href="#dn-check"/></svg><svg class="dn-icon is-mixed" aria-hidden="true"><use href="#dn-minus"/></svg></span><span class="dn-choice-text"><span class="dn-choice-label">需要我确认时</span></span></label>
+  </div>
+</div>
+<script type="module">for (const box of document.querySelectorAll('input[data-indeterminate]')) box.indeterminate = true;</script>
+
+<!-- case: 极端 · 长标签折行（240px）：框对齐第一行 -->
+<div class="dn-choice-group" style="width:240px">
+  <label class="dn-choice"><span class="dn-choice-box"><input type="checkbox" checked><svg class="dn-icon is-check" aria-hidden="true"><use href="#dn-check"/></svg><svg class="dn-icon is-mixed" aria-hidden="true"><use href="#dn-minus"/></svg></span><span class="dn-choice-text"><span class="dn-choice-label">我已阅读并同意《Deernova 服务条款》和《隐私政策》</span><span class="dn-choice-help">条款更新时会邮件通知你，30 天后生效。</span></span></label>
+  <label class="dn-choice"><span class="dn-choice-box"><input type="radio" name="lab-long"></span><span class="dn-choice-text"><span class="dn-choice-label">Automatically summarize meeting transcripts after every call</span></span></label>
+</div>
+
+<!-- case: 横排短选项，和出错的必选组 -->
+<div class="dn-stack" style="max-width:420px">
+  <fieldset class="dn-choice-group is-row">
+    <legend>主题</legend>
+    <label class="dn-choice"><span class="dn-choice-box"><input type="radio" name="lab-theme" checked></span><span class="dn-choice-text"><span class="dn-choice-label">自动</span></span></label>
+    <label class="dn-choice"><span class="dn-choice-box"><input type="radio" name="lab-theme"></span><span class="dn-choice-text"><span class="dn-choice-label">浅色</span></span></label>
+    <label class="dn-choice"><span class="dn-choice-box"><input type="radio" name="lab-theme"></span><span class="dn-choice-text"><span class="dn-choice-label">深色</span></span></label>
+  </fieldset>
+  <fieldset class="dn-choice-group" aria-describedby="lab-use-help">
+    <legend>你打算用 Deernova 做什么</legend>
+    <label class="dn-choice"><span class="dn-choice-box"><input type="checkbox" aria-invalid="true"><svg class="dn-icon is-check" aria-hidden="true"><use href="#dn-check"/></svg><svg class="dn-icon is-mixed" aria-hidden="true"><use href="#dn-minus"/></svg></span><span class="dn-choice-text"><span class="dn-choice-label">记笔记</span></span></label>
+    <label class="dn-choice"><span class="dn-choice-box"><input type="checkbox" aria-invalid="true"><svg class="dn-icon is-check" aria-hidden="true"><use href="#dn-check"/></svg><svg class="dn-icon is-mixed" aria-hidden="true"><use href="#dn-minus"/></svg></span><span class="dn-choice-text"><span class="dn-choice-label">和团队协作</span></span></label>
+    <p class="dn-field-help is-error" id="lab-use-help">至少选一项，我们会按它准备首页。</p>
+  </fieldset>
+</div>
+
+<!-- case: 触屏：22 的框，行高 44 -->
+<div data-density="touch" class="dn-choice-group" style="max-width:390px">
+  <label class="dn-choice"><span class="dn-choice-box"><input type="checkbox" checked><svg class="dn-icon is-check" aria-hidden="true"><use href="#dn-check"/></svg><svg class="dn-icon is-mixed" aria-hidden="true"><use href="#dn-minus"/></svg></span><span class="dn-choice-text"><span class="dn-choice-label">任务完成时</span><span class="dn-choice-help">后台运行的任务结束后发一条通知。</span></span></label>
+  <label class="dn-choice"><span class="dn-choice-box"><input type="radio" name="lab-touch" checked></span><span class="dn-choice-text"><span class="dn-choice-label">适中</span></span></label>
+  <div class="dn-slider-row"><input class="dn-slider" type="range" aria-label="字号" value="60" style="--value:60%"><output class="dn-slider-value">17</output></div>
+</div>
