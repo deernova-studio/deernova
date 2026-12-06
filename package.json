@@ -23,6 +23,7 @@
     "build:skill": "node scripts/build-skill.mjs",
     "tokens": "node scripts/tokens.mjs",
     "screens": "node scripts/render-screens.mjs",
+    "check:ui": "node scripts/check-ui.mjs",
     "dev": "vite",
     "preview": "npm run build:site && node scripts/serve.mjs",
     "test": "npm run build && node --test",

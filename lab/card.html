@@ -1,0 +1,94 @@
+<!-- case: 摘要卡片 × 状态 [wide] -->
+<div style="display:grid;grid-template-columns:repeat(6,200px);gap:12px 16px;font:var(--type-caption);color:var(--ink-tertiary)">
+  <span>默认</span><span>悬停</span><span>按下</span><span>选中</span><span>选中且悬停</span><span>不可点，悬停</span>
+  <a class="dn-card" href="#"><h3 class="dn-card-title">本周回顾</h3><p class="dn-card-summary">完成 12 条笔记，整理了两个项目的待办。</p><div class="dn-card-meta">今天 09:41</div></a>
+  <a class="dn-card" href="#" data-force="hover"><h3 class="dn-card-title">本周回顾</h3><p class="dn-card-summary">完成 12 条笔记，整理了两个项目的待办。</p><div class="dn-card-meta">今天 09:41</div></a>
+  <a class="dn-card" href="#" data-force="active"><h3 class="dn-card-title">本周回顾</h3><p class="dn-card-summary">完成 12 条笔记，整理了两个项目的待办。</p><div class="dn-card-meta">今天 09:41</div></a>
+  <a class="dn-card" href="#" aria-current="true"><h3 class="dn-card-title">本周回顾</h3><p class="dn-card-summary">完成 12 条笔记，整理了两个项目的待办。</p><div class="dn-card-meta">今天 09:41</div></a>
+  <a class="dn-card" href="#" aria-current="true" data-force="hover"><h3 class="dn-card-title">本周回顾</h3><p class="dn-card-summary">完成 12 条笔记，整理了两个项目的待办。</p><div class="dn-card-meta">今天 09:41</div></a>
+  <div class="dn-card" data-force="hover"><h3 class="dn-card-title">本周回顾</h3><p class="dn-card-summary">完成 12 条笔记，整理了两个项目的待办。</p><div class="dn-card-meta">今天 09:41</div></div>
+</div>
+
+<!-- case: 内容的几种组合：只有标题、没有摘要、元信息带标签 [wide] -->
+<div class="dn-card-grid">
+  <a class="dn-card" href="#"><h3 class="dn-card-title">读书摘录</h3></a>
+  <a class="dn-card" href="#"><h3 class="dn-card-title">2027 年第一季度计划</h3><div class="dn-card-meta">昨天</div></a>
+  <a class="dn-card" href="#"><h3 class="dn-card-title">支付超时复盘</h3><p class="dn-card-summary">重试间隔从 2 秒改成指数退避，上限 30 秒。</p><div class="dn-card-meta"><span class="dn-tag is-success">已上线</span><span>沈遥</span><span>11 月 10 日</span></div></a>
+  <a class="dn-card" href="#"><h3 class="dn-card-title">发票整理</h3><p class="dn-card-summary">每周一把邮箱里的发票归档到表格。</p><div class="dn-card-meta"><span class="dn-tag is-warning">等你确认</span><span>3 个工具</span><span>2 小时前</span></div></a>
+</div>
+
+<!-- case: 极端 · 长标题、不断行的英文、长摘要、元信息挤不下 [wide] -->
+<div class="dn-card-grid">
+  <a class="dn-card" href="#"><h3 class="dn-card-title">首页改版第二轮用户访谈的完整记录、问题清单和下一步计划</h3><p class="dn-card-summary">导航层级是这轮反馈最集中的地方：七位受访者里有五位没找到「归档」，三位以为「最近」就是全部内容，另外两位希望能按项目筛选。</p><div class="dn-card-meta">今天 14:03</div></a>
+  <a class="dn-card" href="#"><h3 class="dn-card-title">https://docs.example.com/integrations/webhooks/retry-policy</h3><p class="dn-card-summary">Webhook_retry_policy_exponential_backoff_with_jitter_maximum_thirty_seconds</p><div class="dn-card-meta">10 月 28 日</div></a>
+  <a class="dn-card" href="#"><h3 class="dn-card-title">设计周会</h3><div class="dn-card-meta"><span class="dn-tag">进行中</span><span>设计组 · 产品组 · 研发组</span><span>2026 年 11 月 28 日 14:00</span></div></a>
+  <a class="dn-card" href="#"><h3 class="dn-card-title">Q</h3><p class="dn-card-summary">短。</p><div class="dn-card-meta">1 分钟前</div></a>
+</div>
+
+<!-- case: 网格：高低不同的卡片同一行顶部对齐 [wide] -->
+<div class="dn-card-grid">
+  <a class="dn-card" href="#"><h3 class="dn-card-title">本周回顾</h3><p class="dn-card-summary">完成 12 条笔记，整理了两个项目的待办。</p><div class="dn-card-meta">今天 09:41</div></a>
+  <a class="dn-card" href="#"><h3 class="dn-card-title">旅行清单</h3><div class="dn-card-meta">10 月 28 日</div></a>
+  <a class="dn-card" href="#"><h3 class="dn-card-title">读书摘录：好的工具会退到背景里</h3><p class="dn-card-summary">好的工具会退到背景里，让人只看见自己的工作。写作软件最好的状态是你忘了它的存在。</p><div class="dn-card-meta">昨天</div></a>
+  <a class="dn-card" href="#"><h3 class="dn-card-title">杭州周末去哪儿</h3><p class="dn-card-summary">西溪湿地、良渚博物院。</p><div class="dn-card-meta">11 月 2 日</div></a>
+  <a class="dn-card" href="#"><h3 class="dn-card-title">支付超时复盘</h3><p class="dn-card-summary">重试间隔从 2 秒改成指数退避。</p><div class="dn-card-meta">11 月 10 日</div></a>
+</div>
+
+<!-- case: 带「更多」按钮的卡片：悬停时出现在右上角 [wide] -->
+<div class="dn-card-grid">
+  <article class="dn-card"><h3 class="dn-card-title"><a href="#">本周回顾</a></h3><p class="dn-card-summary">完成 12 条笔记，整理了两个项目的待办。</p><div class="dn-card-meta">今天 09:41</div><button class="dn-icon-button dn-card-more" type="button" aria-label="更多操作"><svg class="dn-icon" aria-hidden="true"><use href="#dn-more"/></svg></button></article>
+  <article class="dn-card" data-force="hover"><h3 class="dn-card-title"><a href="#">首页改版第二轮用户访谈的完整记录和下一步计划</a></h3><p class="dn-card-summary">导航层级是这轮反馈最集中的地方。</p><div class="dn-card-meta">今天 14:03</div><button class="dn-icon-button dn-card-more" type="button" aria-label="更多操作"><svg class="dn-icon" aria-hidden="true"><use href="#dn-more"/></svg></button></article>
+  <article class="dn-card" aria-current="true"><h3 class="dn-card-title"><a href="#">读书摘录</a></h3><p class="dn-card-summary">好的工具会退到背景里。</p><div class="dn-card-meta">昨天</div><button class="dn-icon-button dn-card-more" type="button" aria-label="更多操作" aria-expanded="true"><svg class="dn-icon" aria-hidden="true"><use href="#dn-more"/></svg></button></article>
+</div>
+
+<!-- case: 不能点开、卡片里带一个按钮 [wide] -->
+<div class="dn-card-grid">
+  <div class="dn-card"><h3 class="dn-card-title">Gmail</h3><p class="dn-card-summary">读取和起草邮件，发送前会先问你。</p><div class="dn-card-meta">未连接</div><div class="dn-card-actions"><button class="dn-button is-sm" type="button">连接</button></div></div>
+  <div class="dn-card"><h3 class="dn-card-title">日历</h3><p class="dn-card-summary">查看空闲时间，创建会议邀请。</p><div class="dn-card-meta"><span class="dn-tag is-success">已连接</span><span>3 天前</span></div><div class="dn-card-actions"><button class="dn-button is-sm" type="button">设置</button><button class="dn-button is-sm is-plain" type="button">断开</button></div></div>
+</div>
+
+<!-- case: 加载中 [wide] -->
+<div class="dn-card-grid" aria-busy="true">
+  <div class="dn-card"><div class="dn-skeleton"><span class="dn-skeleton-line" style="width:50%"></span><span class="dn-skeleton-line"></span><span class="dn-skeleton-line"></span></div></div>
+  <div class="dn-card"><div class="dn-skeleton"><span class="dn-skeleton-line" style="width:50%"></span><span class="dn-skeleton-line"></span><span class="dn-skeleton-line"></span></div></div>
+  <a class="dn-card" href="#"><h3 class="dn-card-title">本周回顾</h3><p class="dn-card-summary">完成 12 条笔记，整理了两个项目的待办。</p><div class="dn-card-meta">今天 09:41</div></a>
+</div>
+
+<!-- case: 带预览的卡片 × 状态 [wide] -->
+<div style="display:grid;grid-template-columns:repeat(5,180px);gap:12px 16px;font:var(--type-caption);color:var(--ink-tertiary)">
+  <span>默认</span><span>悬停</span><span>按下</span><span>选中</span><span>预览还没生成</span>
+  <a class="dn-tile" href="#"><div class="dn-tile-preview"><p class="dn-tile-excerpt"><strong>支付超时复盘</strong>重试间隔从 2 秒改成指数退避，上限 30 秒。</p></div><div class="dn-tile-text"><span class="dn-tile-title">支付超时复盘</span><span class="dn-tile-meta">11 月 10 日</span></div></a>
+  <a class="dn-tile" href="#" data-force="hover"><div class="dn-tile-preview"><p class="dn-tile-excerpt"><strong>支付超时复盘</strong>重试间隔从 2 秒改成指数退避，上限 30 秒。</p></div><div class="dn-tile-text"><span class="dn-tile-title">支付超时复盘</span><span class="dn-tile-meta">11 月 10 日</span></div></a>
+  <a class="dn-tile" href="#" data-force="active"><div class="dn-tile-preview"><p class="dn-tile-excerpt"><strong>支付超时复盘</strong>重试间隔从 2 秒改成指数退避，上限 30 秒。</p></div><div class="dn-tile-text"><span class="dn-tile-title">支付超时复盘</span><span class="dn-tile-meta">11 月 10 日</span></div></a>
+  <a class="dn-tile" href="#" aria-current="true"><div class="dn-tile-preview"><p class="dn-tile-excerpt"><strong>支付超时复盘</strong>重试间隔从 2 秒改成指数退避，上限 30 秒。</p></div><div class="dn-tile-text"><span class="dn-tile-title">支付超时复盘</span><span class="dn-tile-meta">11 月 10 日</span></div></a>
+  <a class="dn-tile" href="#"><div class="dn-tile-preview is-pending"></div><div class="dn-tile-text"><span class="dn-tile-title">杭州周末去哪儿</span><span class="dn-tile-meta">11 月 2 日</span></div></a>
+</div>
+
+<!-- case: 带预览的卡片 · 图片、长标题、更多按钮 [wide] -->
+<div class="dn-gallery">
+  <a class="dn-tile" href="#"><div class="dn-tile-preview"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 120'%3E%3Crect width='300' height='120' fill='%23e8e2d6'/%3E%3Ccircle cx='240' cy='40' r='22' fill='%23d4a373'/%3E%3C/svg%3E" alt=""></div><div class="dn-tile-text"><span class="dn-tile-title">首页改版第二轮用户访谈的完整记录和下一步计划</span><span class="dn-tile-meta">今天 14:03</span></div></a>
+  <article class="dn-tile"><div class="dn-tile-preview"><p class="dn-tile-excerpt"><strong>2027 年第一季度计划</strong>三件事：设置页上线、搜索支持文件夹、iPad 版进入测试。</p><button class="dn-icon-button dn-tile-more" type="button" aria-label="更多操作"><svg class="dn-icon" aria-hidden="true"><use href="#dn-more"/></svg></button></div><div class="dn-tile-text"><a class="dn-tile-title" href="#">2027 年第一季度计划</a><span class="dn-tile-meta">昨天</span></div></article>
+  <article class="dn-tile" data-force="hover"><div class="dn-tile-preview"><p class="dn-tile-excerpt"><strong>读书笔记：《设计中的设计》</strong>好的设计是把已知的东西重新变得陌生。</p><button class="dn-icon-button dn-tile-more" type="button" aria-label="更多操作"><svg class="dn-icon" aria-hidden="true"><use href="#dn-more"/></svg></button></div><div class="dn-tile-text"><a class="dn-tile-title" href="#">读书笔记：《设计中的设计》</a><span class="dn-tile-meta">10 月 30 日</span></div></article>
+  <a class="dn-tile" href="#"><div class="dn-tile-preview"><p class="dn-tile-excerpt"><strong>Webhook_retry_policy_exponential_backoff</strong>https://docs.example.com/integrations/webhooks/retry-policy</p></div><div class="dn-tile-text"><span class="dn-tile-title">Webhook_retry_policy_exponential_backoff</span><span class="dn-tile-meta">10 月 28 日</span></div></a>
+</div>
+
+<!-- case: 照片网格：1 : 1，图片铺满；更多按钮压在照片上 [wide] -->
+<div class="dn-gallery">
+  <a class="dn-tile" href="#"><div class="dn-tile-preview is-photo"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 200'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23c9b79c'/%3E%3Cstop offset='1' stop-color='%23566b5e'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='300' height='200' fill='url(%23g)'/%3E%3C/svg%3E" alt=""></div><div class="dn-tile-text"><span class="dn-tile-title">IMG_2041.jpg</span><span class="dn-tile-meta">11 月 2 日</span></div></a>
+  <article class="dn-tile" data-force="hover"><div class="dn-tile-preview is-photo"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 200'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23f2f2f2'/%3E%3Cstop offset='1' stop-color='%23d9d4c7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='300' height='200' fill='url(%23g)'/%3E%3C/svg%3E" alt=""><button class="dn-icon-button dn-tile-more" type="button" aria-label="更多操作"><svg class="dn-icon" aria-hidden="true"><use href="#dn-more"/></svg></button></div><div class="dn-tile-text"><a class="dn-tile-title" href="#">IMG_2042.jpg</a><span class="dn-tile-meta">11 月 2 日</span></div></article>
+  <article class="dn-tile" data-force="hover"><div class="dn-tile-preview is-photo"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 200'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%231f2a36'/%3E%3Cstop offset='1' stop-color='%235b6f86'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='300' height='200' fill='url(%23g)'/%3E%3C/svg%3E" alt=""><button class="dn-icon-button dn-tile-more" type="button" aria-label="更多操作"><svg class="dn-icon" aria-hidden="true"><use href="#dn-more"/></svg></button></div><div class="dn-tile-text"><a class="dn-tile-title" href="#">IMG_2043.jpg</a><span class="dn-tile-meta">11 月 3 日</span></div></article>
+  <a class="dn-tile" href="#"><div class="dn-tile-preview is-photo"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 200'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23e9c46a'/%3E%3Cstop offset='1' stop-color='%23e76f51'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='300' height='200' fill='url(%23g)'/%3E%3C/svg%3E" alt=""></div><div class="dn-tile-text"><span class="dn-tile-title">西溪湿地_全景_2026-11-02_17-42-08.jpg</span><span class="dn-tile-meta">11 月 3 日</span></div></a>
+  <a class="dn-tile" href="#" aria-current="true"><div class="dn-tile-preview is-photo"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 200'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238d99ae'/%3E%3Cstop offset='1' stop-color='%232b2d42'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='300' height='200' fill='url(%23g)'/%3E%3C/svg%3E" alt=""></div><div class="dn-tile-text"><span class="dn-tile-title">IMG_2045.jpg</span><span class="dn-tile-meta">11 月 4 日</span></div></a>
+</div>
+
+<!-- case: 触屏：摘要卡片和带预览的卡片 -->
+<div data-density="touch" style="display:grid;gap:16px;max-width:390px">
+  <div class="dn-card-grid">
+    <a class="dn-card" href="#"><h3 class="dn-card-title">本周回顾</h3><p class="dn-card-summary">完成 12 条笔记，整理了两个项目的待办。</p><div class="dn-card-meta">今天 09:41</div></a>
+    <article class="dn-card"><h3 class="dn-card-title"><a href="#">读书摘录</a></h3><p class="dn-card-summary">好的工具会退到背景里。</p><div class="dn-card-meta">昨天</div><button class="dn-icon-button dn-card-more" type="button" aria-label="更多操作"><svg class="dn-icon" aria-hidden="true"><use href="#dn-more"/></svg></button></article>
+  </div>
+  <div class="dn-gallery">
+    <article class="dn-tile"><div class="dn-tile-preview"><p class="dn-tile-excerpt"><strong>支付超时复盘</strong>重试间隔从 2 秒改成指数退避。</p><button class="dn-icon-button dn-tile-more" type="button" aria-label="更多操作"><svg class="dn-icon" aria-hidden="true"><use href="#dn-more"/></svg></button></div><div class="dn-tile-text"><a class="dn-tile-title" href="#">支付超时复盘</a><span class="dn-tile-meta">11 月 10 日</span></div></article>
+    <a class="dn-tile" href="#"><div class="dn-tile-preview is-pending"></div><div class="dn-tile-text"><span class="dn-tile-title">杭州周末去哪儿</span><span class="dn-tile-meta">11 月 2 日</span></div></a>
+  </div>
+</div>

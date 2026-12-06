@@ -14,7 +14,7 @@ AI 或批量任务的计划和进度：一张描边卡片，每行一个任务�
 <!-- /tokens -->
 
 - 卡片：无底色（直接在内容区上），1px `line` 描边，`card-radius`，内边距上下 `space-3`、左右 `card-padding-x`。
-- 每行高 `task-row-height`，文字 `type-body`、`ink`，状态圈和文字之间 `space-2`。
+- 每行高 `task-row-height`，文字 `type-body`、`ink`，状态圈和文字之间 `space-2`。一项写不下时折行，状态圈留在第一行。
 - 状态圈占一个 `task-glyph-size` 的方格，四种状态画出来的圆一样大：直径是方格的 17.5/24，线宽 1.75/24，和图标库里成功、失败图标的圆一致；不要用边框画满整个方格。
   - 待办：`ink-tertiary` 虚线圆圈。
   - 进行中：`spinner` 动效，朱砂 `brand` 色，大小同状态圈。同一时间只有一项在进行。曲线动效只放在对话末尾的运行状态行，清单里不放。
@@ -35,8 +35,9 @@ AI 或批量任务的计划和进度：一张描边卡片，每行一个任务�
   border-radius: var(--card-radius);
   list-style: none;
 }
-.dn-task { display: flex; align-items: center; gap: var(--space-2); min-height: var(--task-row-height); color: var(--ink); font: var(--type-body); }
-.dn-task-glyph { flex: none; width: var(--task-glyph-size); height: var(--task-glyph-size); }
+/* 一项长到两行时，状态圈和第一行对齐；一行时行高仍是 task-row-height */
+.dn-task { display: flex; align-items: flex-start; gap: var(--space-2); padding-block: calc((var(--task-row-height) - var(--type-body-line)) / 2); color: var(--ink); font: var(--type-body); overflow-wrap: anywhere; }
+.dn-task-glyph, .dn-task > dn-loader { flex: none; width: var(--task-glyph-size); height: var(--task-glyph-size); margin-top: calc((var(--type-body-line) - var(--task-glyph-size)) / 2); }
 span.dn-task-glyph { display: grid; place-items: center; }
 span.dn-task-glyph::before { content: ""; box-sizing: border-box; width: calc(var(--task-glyph-size) * 17.5 / 24); height: calc(var(--task-glyph-size) * 17.5 / 24); border: calc(var(--task-glyph-size) * 1.75 / 24) var(--line-style-dropzone) var(--ink-tertiary); border-radius: var(--radius-full); }
 .dn-task > dn-loader { --loader-size: var(--task-glyph-size); color: var(--brand); }
@@ -44,7 +45,7 @@ span.dn-task-glyph::before { content: ""; box-sizing: border-box; width: calc(va
 .dn-task.is-done .dn-task-glyph { color: var(--success); }
 .dn-task.is-done .dn-task-glyph, .dn-task.is-failed .dn-task-glyph { fill: none; stroke: currentColor; stroke-width: var(--icon-stroke); stroke-linecap: var(--line-cap); stroke-linejoin: var(--line-join); }
 .dn-task.is-failed .dn-task-glyph { color: var(--danger); }
-.dn-task-note { color: var(--ink-tertiary); font: var(--type-callout); }
+.dn-task-note { margin-inline-start: auto; padding-inline-start: var(--space-2); color: var(--ink-tertiary); font: var(--type-callout); }
 ```
 
 ```html

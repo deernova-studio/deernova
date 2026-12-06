@@ -95,6 +95,8 @@ AI 在对话里想了什么、做了什么。思考和工具调用都是「过�
 }
 /* The row is one line of body text tall; a transparent hit area keeps it easy to tap. */
 .dn-activity > summary::before { content: ""; position: absolute; inset: 50% 0 auto; height: max(100%, var(--hit-min)); transform: translateY(-50%); }
+.dn-activity > summary { overflow-wrap: anywhere; }
+.dn-activity > summary > .dn-icon { flex: none; }
 .dn-activity > summary::-webkit-details-marker { display: none; }
 @media (hover: hover) { .dn-activity > summary:hover { color: var(--ink); } }
 .dn-activity > summary > .dn-icon:last-child { width: var(--icon-size-sm); height: var(--icon-size-sm); transition: transform var(--duration-base) var(--ease-standard); }
@@ -164,9 +166,11 @@ details > .dn-step { cursor: pointer; }
 .dn-tool-fields > dd.is-muted { color: var(--ink-secondary); }
 .dn-tool-fields > dt.is-error { color: var(--danger); }
 .dn-tool-clamp { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
-.dn-tool-more { display: block; margin-top: 2px; padding: 0; border: 0; background: none; color: var(--ink-secondary); font: var(--weight-regular) var(--type-caption-size)/var(--type-caption-line) var(--font-sans); cursor: pointer; }
+.dn-tool-more { position: relative; display: block; margin-top: 2px; padding: 0; border: 0; background: none; color: var(--ink-secondary); font: var(--weight-regular) var(--type-caption-size)/var(--type-caption-line) var(--font-sans); cursor: pointer; }
+/* 一行小字高，点击区域补到 hit-min */
+.dn-tool-more::before { content: ""; position: absolute; inset: 50% 0 auto; height: max(100%, var(--hit-min)); transform: translateY(-50%); }
 @media (hover: hover) { .dn-tool-more:hover { color: var(--ink); } }
-.dn-tool-label { display: block; margin: var(--space-2) 0 2px; color: var(--ink-tertiary); font: var(--weight-regular) var(--type-caption-size)/var(--type-caption-line) var(--font-sans); }
+.dn-tool-label { display: block; overflow-wrap: anywhere; margin: var(--space-2) 0 2px; color: var(--ink-tertiary); font: var(--weight-regular) var(--type-caption-size)/var(--type-caption-line) var(--font-sans); }
 .dn-tool-head + .dn-tool-label { margin-top: 0; }
 .dn-json { margin: 0; color: var(--ink); font: var(--weight-regular) var(--type-caption-size)/1.6 var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere; tab-size: 2; }
 .dn-json-key { color: var(--ink-secondary); }

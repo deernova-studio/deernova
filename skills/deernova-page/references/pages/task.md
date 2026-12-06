@@ -131,10 +131,12 @@ dn-loader.dn-agent-state { --loader-size: var(--icon-size-md); color: var(--bran
         </div>
       </div>
       <section class="dn-agent-work" aria-label="工作区">
-        <div class="dn-panel-tabs" role="tablist">
-          <button type="button" role="tab" aria-selected="true" id="ex-task-changes-tab" aria-controls="ex-task-changes-tab-panel">改动 2</button>
-          <button type="button" role="tab" aria-selected="false">预览</button>
-          <button type="button" role="tab" aria-selected="false">终端</button>
+        <div class="dn-panel-tabs">
+          <div class="dn-panel-tablist" role="tablist" aria-label="工作区">
+            <button type="button" role="tab" aria-selected="true" id="ex-task-changes-tab" aria-controls="ex-task-changes-tab-panel">改动 2</button>
+            <button type="button" role="tab" aria-selected="false">预览</button>
+            <button type="button" role="tab" aria-selected="false">终端</button>
+          </div>
           <div class="dn-panel-actions"><button class="dn-button is-plain" type="button"><svg class="dn-icon" aria-hidden="true"><use href="#dn-undo"/></svg>全部撤销</button></div>
         </div>
         <div role="tabpanel" id="ex-task-changes-tab-panel" aria-labelledby="ex-task-changes-tab" class="dn-agent-work-body">

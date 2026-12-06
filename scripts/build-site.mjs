@@ -6,6 +6,7 @@ import { referenceCss, renderGuide, renderPageGuide } from './lib/guide.mjs';
 import { readIcons, spriteSvg } from './icons.mjs';
 import { LOGOS_DIR, readLogoManifest } from './logos.mjs';
 import { renderMaterialGuide } from './lib/material.mjs';
+import { renderLab } from './lib/lab.mjs';
 import { staleTokenOutputs } from './tokens.mjs';
 
 const SITE = 'apps/website';
@@ -23,6 +24,8 @@ export async function renderSiteHtml(html, { root = ROOT } = {}) {
   const values = has('docs') ? await renderGuide(root) : {};
   if (has('pageDocs') || has('pageMark')) Object.assign(values, await renderPageGuide(root));
   if (has('materialDocs') || has('materialMark')) Object.assign(values, await renderMaterialGuide(root));
+  // lab.html is a dev-server page for reviewing modules; it is not in PAGES, so it is never published.
+  if (has('labDocs')) Object.assign(values, await renderLab(root));
   if (has('referenceCss') && !values.referenceCss) values.referenceCss = await referenceCss(root);
   if (has('iconSprite')) values.iconSprite = spriteSvg(icons);
   if (has('loaderScript')) values.loaderScript = await read(join(root, 'packages/material/loaders/index.mjs'));

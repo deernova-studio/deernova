@@ -1,0 +1,152 @@
+<!-- case: 变体 × 状态（悬停、按下用 data-force 固定住；按钮没有聚焦样式） [wide] -->
+<div class="lab-grid" style="display:grid;justify-items:start;grid-template-columns:max-content repeat(5,max-content);gap:12px 16px;align-items:center;font:var(--type-caption);color:var(--ink-tertiary)">
+  <span></span><span>默认</span><span>悬停</span><span>按下</span><span>禁用</span><span>加载</span>
+  <span>主按钮</span>
+  <button class="dn-button is-primary" type="button">保存</button>
+  <button class="dn-button is-primary" type="button" data-force="hover">保存</button>
+  <button class="dn-button is-primary" type="button" data-force="active">保存</button>
+  <button class="dn-button is-primary" type="button" disabled>保存</button>
+  <button class="dn-button is-primary" type="button" aria-busy="true"><dn-loader name="spinner"></dn-loader>保存</button>
+  <span>次按钮</span>
+  <button class="dn-button" type="button">取消</button>
+  <button class="dn-button" type="button" data-force="hover">取消</button>
+  <button class="dn-button" type="button" data-force="active">取消</button>
+  <button class="dn-button" type="button" disabled>取消</button>
+  <button class="dn-button" type="button" aria-busy="true"><dn-loader name="spinner"></dn-loader>取消</button>
+  <span>文字按钮</span>
+  <button class="dn-button is-plain" type="button">跳过</button>
+  <button class="dn-button is-plain" type="button" data-force="hover">跳过</button>
+  <button class="dn-button is-plain" type="button" data-force="active">跳过</button>
+  <button class="dn-button is-plain" type="button" disabled>跳过</button>
+  <button class="dn-button is-plain" type="button" aria-busy="true"><dn-loader name="spinner"></dn-loader>跳过</button>
+  <span>危险</span>
+  <button class="dn-button is-danger" type="button">删除</button>
+  <button class="dn-button is-danger" type="button" data-force="hover">删除</button>
+  <button class="dn-button is-danger" type="button" data-force="active">删除</button>
+  <button class="dn-button is-danger" type="button" disabled>删除</button>
+  <button class="dn-button is-danger" type="button" aria-busy="true"><dn-loader name="spinner"></dn-loader>删除</button>
+  <span>危险确认</span>
+  <button class="dn-button is-primary is-danger" type="button">永久删除</button>
+  <button class="dn-button is-primary is-danger" type="button" data-force="hover">永久删除</button>
+  <button class="dn-button is-primary is-danger" type="button" data-force="active">永久删除</button>
+  <button class="dn-button is-primary is-danger" type="button" disabled>永久删除</button>
+  <button class="dn-button is-primary is-danger" type="button" aria-busy="true"><dn-loader name="spinner"></dn-loader>永久删除</button>
+  <span>图标按钮</span>
+  <button class="dn-icon-button" type="button" aria-label="搜索"><svg class="dn-icon" aria-hidden="true"><use href="#dn-search"/></svg></button>
+  <button class="dn-icon-button" type="button" aria-label="搜索" data-force="hover"><svg class="dn-icon" aria-hidden="true"><use href="#dn-search"/></svg></button>
+  <button class="dn-icon-button" type="button" aria-label="搜索" data-force="active"><svg class="dn-icon" aria-hidden="true"><use href="#dn-search"/></svg></button>
+  <button class="dn-icon-button" type="button" aria-label="搜索" disabled><svg class="dn-icon" aria-hidden="true"><use href="#dn-search"/></svg></button>
+  <button class="dn-icon-button" type="button" aria-label="搜索" aria-pressed="true"><svg class="dn-icon" aria-hidden="true"><use href="#dn-search"/></svg></button>
+</div>
+
+<!-- case: 三种尺寸 × 文字长短（一个字、两个字、带图标、英文、长标签） -->
+<div style="display:grid;gap:12px">
+  <div class="dn-actions">
+    <button class="dn-button is-sm" type="button">关</button>
+    <button class="dn-button is-sm" type="button">获取</button>
+    <button class="dn-button is-sm" type="button"><svg class="dn-icon" aria-hidden="true"><use href="#dn-plus"/></svg>添加</button>
+    <button class="dn-button is-sm" type="button">Open</button>
+    <button class="dn-button is-sm" type="button">导出为 Markdown</button>
+  </div>
+  <div class="dn-actions">
+    <button class="dn-button" type="button">关</button>
+    <button class="dn-button" type="button">保存</button>
+    <button class="dn-button" type="button"><svg class="dn-icon" aria-hidden="true"><use href="#dn-plus"/></svg>新建笔记</button>
+    <button class="dn-button" type="button">Save</button>
+    <button class="dn-button" type="button">导出为 Markdown</button>
+  </div>
+  <div class="dn-actions">
+    <button class="dn-button is-lg" type="button">关</button>
+    <button class="dn-button is-lg is-primary" type="button">开始</button>
+    <button class="dn-button is-lg" type="button"><svg class="dn-icon" aria-hidden="true"><use href="#dn-plus"/></svg>新建笔记</button>
+    <button class="dn-button is-lg" type="button">Get started</button>
+    <button class="dn-button is-lg" type="button">从文件导入 12,345 条</button>
+  </div>
+</div>
+
+<!-- case: 图标按钮组（工具栏、消息操作行），和小号图标按钮 -->
+<div style="display:grid;gap:16px">
+  <div class="dn-icon-group" role="toolbar" aria-label="视图">
+    <button class="dn-icon-button" type="button" aria-label="任务" aria-pressed="false"><svg class="dn-icon" aria-hidden="true"><use href="#dn-document"/></svg></button>
+    <button class="dn-icon-button" type="button" aria-label="终端" aria-pressed="true"><svg class="dn-icon" aria-hidden="true"><use href="#dn-terminal"/></svg></button>
+    <button class="dn-icon-button" type="button" aria-label="改动" aria-pressed="false"><svg class="dn-icon" aria-hidden="true"><use href="#dn-changes"/></svg></button>
+    <button class="dn-icon-button" type="button" aria-label="更多"><svg class="dn-icon" aria-hidden="true"><use href="#dn-more"/></svg></button>
+  </div>
+  <div class="dn-icon-group" aria-label="这条回答">
+    <button class="dn-icon-button is-sm" type="button" aria-label="复制"><svg class="dn-icon" aria-hidden="true"><use href="#dn-copy"/></svg></button>
+    <button class="dn-icon-button is-sm" type="button" aria-label="重新生成"><svg class="dn-icon" aria-hidden="true"><use href="#dn-regenerate"/></svg></button>
+    <button class="dn-icon-button is-sm" type="button" aria-label="有帮助"><svg class="dn-icon" aria-hidden="true"><use href="#dn-thumbs-up"/></svg></button>
+  </div>
+</div>
+
+<!-- case: 组合 · 弹窗底部：危险操作单独靠左，取消和主按钮靠右 -->
+<div style="max-width:480px;padding:16px;border-radius:12px;background:var(--surface-raised);box-shadow:var(--shadow-float)">
+  <p style="margin:0 0 16px;font:var(--type-body);color:var(--ink)">这份笔记有 3 处未保存的修改。</p>
+  <div class="dn-actions is-end">
+    <button class="dn-button is-danger is-apart" type="button">放弃修改</button>
+    <button class="dn-button" type="button">取消</button>
+    <button class="dn-button is-primary" type="button">保存</button>
+  </div>
+</div>
+
+<!-- case: 组合 · 卡片底部（靠左，和卡片文字对齐）和区块标题右侧的操作 -->
+<div style="display:grid;gap:24px;max-width:560px">
+  <article class="dn-card" style="display:grid;gap:4px">
+    <h3 class="dn-card-title">连接 GitHub</h3>
+    <p class="dn-card-summary">读取仓库里的 issue 和 PR，用来回答你的问题。</p>
+    <div class="dn-actions" style="margin-top:var(--space-4)">
+      <button class="dn-button is-primary" type="button">连接</button>
+      <button class="dn-button is-plain" type="button">了解权限</button>
+    </div>
+  </article>
+  <section>
+    <div style="display:flex;align-items:center;gap:var(--space-3);margin-bottom:var(--space-2)">
+      <h3 style="flex:1;margin:0;font:var(--type-headline);color:var(--ink)">成员</h3>
+      <div class="dn-actions"><button class="dn-button is-sm" type="button">导出</button><button class="dn-button is-sm is-primary" type="button">邀请</button></div>
+    </div>
+    <p style="margin:0;font:var(--type-callout);color:var(--ink-secondary)">5 位成员，2 个待接受的邀请。</p>
+  </section>
+</div>
+
+<!-- case: 组合 · 列表行里的小按钮（行跟着控件长高）和整行就是动作 -->
+<div style="max-width:560px">
+  <ul class="dn-list">
+    <li class="dn-list-row" style="min-height:calc(var(--button-height-sm) + var(--space-2) * 2)">GitHub<span class="dn-list-value">linyi</span><button class="dn-button is-sm" type="button">断开</button></li>
+    <li class="dn-list-row" style="min-height:calc(var(--button-height-sm) + var(--space-2) * 2)">Google Drive<span class="dn-list-value"></span><button class="dn-button is-sm" type="button">连接</button></li>
+  </ul>
+</div>
+
+<!-- case: 组合 · 工具行：搜索框、筛选、新建同一高度 -->
+<div class="dn-actions" style="max-width:640px">
+  <div class="dn-input-group" style="flex:1;min-width:160px"><svg class="dn-icon" aria-hidden="true"><use href="#dn-search"/></svg><input type="search" aria-label="搜索笔记" placeholder="搜索笔记"></div>
+  <button class="dn-button" type="button"><svg class="dn-icon" aria-hidden="true"><use href="#dn-filter"/></svg>筛选</button>
+  <button class="dn-button is-primary" type="button"><svg class="dn-icon" aria-hidden="true"><use href="#dn-plus"/></svg>新建</button>
+</div>
+
+<!-- case: 组合 · 空状态（居中，最多两个） -->
+<div class="dn-empty">
+  <svg class="dn-icon" aria-hidden="true"><use href="#dn-file"/></svg>
+  <h3 class="dn-empty-title">还没有笔记</h3>
+  <p class="dn-empty-body">写下第一条想法，它会同步到你所有的设备。</p>
+  <div class="dn-actions is-center">
+    <button class="dn-button is-primary is-lg" type="button">新建笔记</button>
+    <button class="dn-button is-lg" type="button">从文件导入</button>
+  </div>
+</div>
+
+<!-- case: 极端 · 窄容器（240px）里的一排按钮：换行，不撑破 -->
+<div style="width:240px;padding:12px;border-radius:12px;background:var(--surface)">
+  <div class="dn-actions is-end">
+    <button class="dn-button" type="button">以后再说</button>
+    <button class="dn-button is-primary" type="button">开启通知</button>
+  </div>
+</div>
+
+<!-- case: 触屏 · 底部按钮通栏，主按钮在上 -->
+<div data-density="touch" style="max-width:390px;padding:16px;border-radius:24px;background:var(--surface-raised)">
+  <p style="margin:0 0 16px;font:var(--type-body);color:var(--ink)">打开通知，别人提到你时会提醒你。</p>
+  <div class="dn-actions is-stack">
+    <button class="dn-button is-lg" type="button">以后再说</button>
+    <button class="dn-button is-primary is-lg" type="button">打开通知</button>
+  </div>
+</div>

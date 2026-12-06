@@ -42,17 +42,16 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 .dn-photos-group { margin: var(--space-5) 0 var(--space-2); color: var(--ink-secondary); font: var(--type-footnote); }
 .dn-photo { position: relative; aspect-ratio: 1; overflow: hidden; background: var(--surface-sunken); }
 .dn-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.dn-photo:focus-visible { outline: var(--stroke-focus) solid var(--focus-ring); outline-offset: var(--focus-offset); }
 .dn-viewer { position: relative; display: grid; grid-template-rows: var(--toolbar-height) minmax(0, 1fr) auto; height: 100%; background: var(--canvas); }
 .dn-viewer-bar { display: flex; align-items: center; gap: var(--space-3); padding: 0 var(--space-2) 0 var(--space-4); }
 .dn-viewer-name { min-width: 0; overflow: hidden; color: var(--ink); font: var(--weight-medium) var(--type-callout-size)/1 var(--font-sans); text-overflow: ellipsis; white-space: nowrap; }
 .dn-viewer-count { color: var(--ink-tertiary); font: var(--type-footnote); font-variant-numeric: tabular-nums; }
-.dn-viewer-bar > :last-child { display: flex; gap: 2px; margin-left: auto; }
+.dn-viewer-bar > :last-child { display: flex; gap: var(--gap-tight); margin-left: auto; }
 .dn-viewer-stage { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: minmax(0, 1fr); align-items: center; gap: var(--space-2); min-height: 0; overflow: hidden; padding: var(--space-6) var(--space-2); }
 .dn-viewer-stage img { width: 100%; height: 100%; min-width: 0; min-height: 0; object-fit: contain; }
 .dn-viewer-strip { display: flex; justify-content: center; gap: var(--space-1); padding: var(--space-2) var(--space-4) var(--space-4); }
 .dn-viewer-strip img { width: 44px; height: 44px; border-radius: var(--radius-xs); object-fit: cover; opacity: 0.6; }
-.dn-viewer-strip img[aria-current="true"] { outline: var(--stroke-focus) solid var(--ink); outline-offset: 1px; opacity: 1; }
+.dn-viewer-strip img[aria-current="true"] { outline: 2px solid var(--ink); outline-offset: 1px; opacity: 1; }
 @media (max-width: 760px) {
   .dn-photos { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; }
   .dn-viewer-stage { grid-template-columns: minmax(0, 1fr); padding-inline: 0; }

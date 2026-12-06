@@ -38,7 +38,7 @@
 ## 外框
 
 - `surface-raised` 底、1px（`stroke-line`）`line` 浅线、`composer-radius`、`shadow-float`。双行布局四周内边距 `space-2`；单行布局高 `composer-min-height`（桌面 44），所有按钮垂直居中在同一行。输入多行时向上长高，最多 8 行，超出后内部滚动。
-- 输入时外观不变，不画焦点环，也不加额外阴影；焦点在内部按钮上时，只给那个按钮画焦点环。
+- 输入时外观不变，不画焦点环，也不加额外阴影；焦点在内部按钮上时也一样。
 - 宽度和对话栏一致，不超过 `content-max`；固定在内容区底部时让出安全区（`env(safe-area-inset-bottom)`）。
 
 ## 文字和占位符
@@ -88,7 +88,9 @@
 
 ## 提示条和信息行
 
-- 提示条：宽度和输入框一致，`surface-raised` 底、`banner-radius`，单行高 `composer-min-height`，左边图标和一句话，右边关闭按钮；次要信息用 `ink-secondary`。和输入框之间 `space-2`。
+- 提示条：宽度和输入框一致，`surface-raised` 底、`banner-radius`，单行高 `composer-min-height`，左边图标和一句话，右边关闭按钮；次要信息用 `ink-secondary`。一句话折成两行时，上下留 `space-2`。和输入框之间 `space-2`。
+- 排队中的消息（见[消息](message.md)的「排队」）也在输入框正上方，每条一行（`dn-queue-item`）：`surface-raised` 底，文字截断成一行，后面是「排队中」和删除按钮；条与条之间 2px。
+- 输入框里、工具行里、信息行里，按钮之间都是 `space-1`。
 - 信息行：在输入框下方 `space-2`，靠右排列，右边缘和输入框对齐，`callout` 字号。从左到右是模型（含思考强度）、权限模式、上下文用量；当前值用 `ink`，说明用 `ink-secondary`；每一项都是可以点开选择的文字按钮，悬停出现 `fill-hover`。上下文用量用一个小圆环，悬停时显示具体数字。没有权限设置的应用就只放模型和上下文用量。
 - 免责提示：需要时放在信息行的最左端，文字和信息行按钮一样内缩 `space-2`，`caption`、`ink-tertiary`，不能点；设置项仍然靠右。单行布局的信息行左端已经有工具标签，或者一行放不下时，免责提示换到信息行下面单独一行，仍然靠左。整个界面只在这里出现一次。
 
@@ -106,7 +108,7 @@
   align-items: center;
   gap: var(--space-2);
   min-height: var(--composer-min-height);
-  padding: 0 var(--space-1) 0 var(--space-3);
+  padding: var(--space-2) var(--space-1) var(--space-2) var(--space-3); /* 一句话折成两行时，上下也留出空 */
   border-radius: var(--banner-radius);
   background: var(--surface-raised);
   color: var(--ink);
@@ -114,7 +116,14 @@
 }
 .dn-composer-notice > .dn-icon { width: var(--icon-size-sm); height: var(--icon-size-sm); color: var(--ink-secondary); }
 .dn-composer-notice .dn-muted { color: var(--ink-secondary); }
-.dn-composer-notice .dn-icon-button { margin-left: auto; }
+.dn-composer-notice > .dn-icon { flex: none; }
+.dn-composer-notice .dn-icon-button { flex: none; margin-block: calc(var(--space-2) * -1); margin-left: auto; }
+/* 排队中的消息：在 Composer 正上方，一条一行 */
+.dn-queue { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.dn-queue-item { display: flex; align-items: center; gap: var(--space-2); min-height: var(--button-height-md); padding: 0 var(--space-1) 0 var(--space-3); border-radius: var(--banner-radius); background: var(--surface-raised); color: var(--ink-secondary); font: var(--type-callout); }
+.dn-queue-text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dn-queue-state { flex: none; color: var(--ink-tertiary); font: var(--weight-regular) var(--type-caption-size)/1 var(--font-sans); }
+.dn-queue-item > .dn-icon-button { flex: none; }
 .dn-composer {
   display: flex;
   flex-wrap: wrap;
@@ -184,7 +193,6 @@
 .dn-attachment-remove::before { content: ""; position: absolute; inset: 50% auto auto 50%; width: max(100%, var(--hit-min)); height: max(100%, var(--hit-min)); transform: translate(-50%, -50%); }
 .dn-attachment-remove .dn-icon { width: var(--icon-size-sm); height: var(--icon-size-sm); }
 @media (hover: hover) { .dn-attachment-remove:hover { background: var(--fill-hover); color: var(--ink); } }
-.dn-attachment-remove:focus-visible { outline: var(--stroke-focus) solid var(--focus-ring); outline-offset: calc(-1 * var(--stroke-focus)); }
 .dn-attachment-thumb { position: relative; display: grid; place-items: center; flex: none; width: var(--composer-thumb-size); height: var(--composer-thumb-size); border-radius: var(--radius-sm); background: var(--surface-sunken); color: var(--ink-tertiary); outline: var(--stroke-line) solid var(--line); outline-offset: calc(var(--stroke-line) * -1); }
 .dn-attachment-thumb img { width: 100%; height: 100%; border-radius: inherit; object-fit: cover; }
 .dn-attachment-thumb > .dn-icon { width: var(--icon-size-md); height: var(--icon-size-md); }
@@ -217,7 +225,6 @@
 .dn-send:disabled { color: var(--ink-tertiary); cursor: default; }
 .dn-send:disabled::after { background-color: var(--fill-selected); }
 .dn-send.is-stop .dn-icon { fill: currentColor; stroke: none; }
-.dn-send:focus-visible { outline: var(--stroke-focus) solid var(--focus-ring); outline-offset: var(--focus-offset); }
 .dn-send::before {
   content: "";
   position: absolute;
@@ -227,7 +234,7 @@
   height: max(100%, var(--hit-min));
   transform: translate(-50%, -50%);
 }
-.dn-composer-meta { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 2px; }
+.dn-composer-meta { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: var(--space-1); }
 /* 有免责提示时：同一行放得下就左右排开，放不下（或信息行左端有工具标签）时免责提示换到下一行 */
 .dn-composer-footer { display: flex; flex-wrap: wrap-reverse; align-items: center; gap: var(--space-1) var(--space-3); }
 .dn-composer-footer > .dn-composer-meta { margin-left: auto; }
@@ -252,7 +259,6 @@
 .dn-meta-button b { color: var(--ink); font-weight: var(--weight-regular); }
 .dn-meta-button .dn-icon { width: var(--icon-size-sm); height: var(--icon-size-sm); margin-inline-start: -2px; color: var(--ink-tertiary); }
 .dn-meta-button[aria-expanded="true"] { background: var(--fill-selected); }
-.dn-meta-button:focus-visible { outline: var(--stroke-focus) solid var(--focus-ring); outline-offset: var(--focus-offset); }
 .dn-composer.is-stacked { flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: var(--space-1); padding: var(--space-2); }
 .dn-composer.is-stacked .dn-composer-attachments { flex-basis: auto; }
 .dn-composer.is-stacked textarea { flex: none; min-height: calc(var(--type-body-line) * 2 + var(--button-height-md) - var(--type-body-line)); padding-inline: calc((var(--button-height-md) - var(--icon-size-md)) / 2); }
@@ -277,7 +283,6 @@
 .dn-tool-chip .dn-icon { width: var(--icon-size-sm); height: var(--icon-size-sm); }
 @media (hover: hover) { .dn-tool-chip:hover { background-image: linear-gradient(var(--fill-hover), var(--fill-hover)); } }
 .dn-tool-chip:active { background-image: linear-gradient(var(--fill-selected), var(--fill-selected)); }
-.dn-tool-chip:focus-visible { outline: var(--stroke-focus) solid var(--focus-ring); outline-offset: var(--focus-offset); }
 .dn-recording { display: flex; flex: 1; align-items: center; gap: var(--space-2); min-width: 0; min-height: var(--button-height-md); padding: 0 var(--space-1); color: var(--ink-secondary); font: var(--type-body); font-variant-numeric: tabular-nums; }
 .dn-recording-dot { flex: none; width: var(--space-2); height: var(--space-2); border-radius: var(--radius-full); background: var(--danger); }
 .dn-context-ring {
@@ -353,11 +358,6 @@
   <div class="dn-composer-meta">
     <button class="dn-meta-button" type="button" aria-haspopup="menu"><b>Opus 5.5</b><svg class="dn-icon" aria-hidden="true"><use href="#dn-chevron-down"/></svg></button>
     <span class="dn-context-ring" role="img" aria-label="上下文已用 30%"></span>
-  </div>
-  <div class="dn-row">
-    <button class="dn-send" type="button" aria-label="发送" disabled><svg class="dn-icon" aria-hidden="true"><use href="#dn-send"/></svg></button>
-    <button class="dn-send" type="button" aria-label="发送"><svg class="dn-icon" aria-hidden="true"><use href="#dn-send"/></svg></button>
-    <button class="dn-send is-stop" type="button" aria-label="停止生成"><svg class="dn-icon" aria-hidden="true"><use href="#dn-stop"/></svg></button>
   </div>
   <div class="dn-composer">
     <div class="dn-recording" role="status"><span class="dn-recording-dot" aria-hidden="true"></span>录音中 0:12</div>

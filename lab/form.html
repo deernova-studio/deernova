@@ -1,0 +1,136 @@
+<!-- case: 标签在上：两个分组、必填和可选、下拉、复选框、多行、按钮区 -->
+<form class="dn-form" novalidate>
+  <fieldset class="dn-form-section">
+    <legend>基本信息</legend>
+    <div class="dn-field">
+      <label class="dn-field-label" for="lab-f-name">项目名称</label>
+      <input class="dn-input" id="lab-f-name" value="2026 年第四季度用户访谈" required>
+    </div>
+    <div class="dn-field">
+      <label class="dn-field-label" for="lab-f-desc">描述<span class="dn-optional">（可选）</span></label>
+      <textarea class="dn-input" id="lab-f-desc" placeholder="一句话说明这个项目做什么" aria-describedby="lab-f-desc-foot"></textarea>
+      <div class="dn-field-foot" id="lab-f-desc-foot"><p class="dn-field-help">会显示在项目列表里。</p><span class="dn-field-count">0 / 120</span></div>
+    </div>
+    <div class="dn-form-pair">
+      <div class="dn-field"><label class="dn-field-label" for="lab-f-start">开始日期</label><input class="dn-input" id="lab-f-start" value="2026-11-10"></div>
+      <div class="dn-field"><label class="dn-field-label" for="lab-f-end">结束日期</label><input class="dn-input" id="lab-f-end" value="2026-12-20"></div>
+    </div>
+  </fieldset>
+  <fieldset class="dn-form-section">
+    <legend>成员和权限</legend>
+    <p class="dn-form-desc">成员能看到项目里的全部笔记。</p>
+    <div class="dn-field">
+      <span class="dn-field-label" id="lab-f-role-label">默认权限</span>
+      <div class="dn-select"><button type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="lab-f-role-label">可编辑</button><svg class="dn-icon dn-select-chevron" aria-hidden="true"><use href="#dn-chevron-down"/></svg></div>
+    </div>
+    <label class="dn-choice"><span class="dn-choice-box"><input type="checkbox" checked><svg class="dn-icon is-check" aria-hidden="true"><use href="#dn-check"/></svg><svg class="dn-icon is-mixed" aria-hidden="true"><use href="#dn-minus"/></svg></span><span class="dn-choice-text"><span class="dn-choice-label">允许成员邀请其他人</span></span></label>
+  </fieldset>
+  <div class="dn-form-actions">
+    <button class="dn-button" type="button">取消</button>
+    <button class="dn-button is-primary" type="submit">创建项目</button>
+  </div>
+</form>
+
+<!-- case: 提交失败：横幅、两个出错的字段、长错误信息折行 -->
+<form class="dn-form" novalidate>
+  <div class="dn-banner" role="alert"><svg class="dn-icon" aria-hidden="true"><use href="#dn-error"/></svg><div class="dn-banner-text"><p class="dn-banner-title">有 2 处需要修改</p><p class="dn-banner-body">项目名称、邮箱</p></div></div>
+  <fieldset class="dn-form-section">
+    <legend>新项目</legend>
+    <div class="dn-field">
+      <label class="dn-field-label" for="lab-e-name">项目名称</label>
+      <input class="dn-input" id="lab-e-name" value="d" aria-invalid="true" aria-describedby="lab-e-name-help" required>
+      <p class="dn-field-help is-error" id="lab-e-name-help">名称至少需要 2 个字，还差 1 个。</p>
+    </div>
+    <div class="dn-field">
+      <label class="dn-field-label" for="lab-e-mail">负责人邮箱</label>
+      <input class="dn-input" id="lab-e-mail" value="linyi@deernova" aria-invalid="true" aria-describedby="lab-e-mail-help">
+      <p class="dn-field-help is-error" id="lab-e-mail-help">邮箱缺少域名后缀，例如 linyi@deernova.app。这个地址会收到项目的每周摘要和所有需要负责人确认的请求。</p>
+    </div>
+  </fieldset>
+  <div class="dn-form-actions">
+    <button class="dn-button" type="button">取消</button>
+    <button class="dn-button is-primary" type="submit">创建项目</button>
+  </div>
+</form>
+
+<!-- case: 提交中：主按钮宽度不变，字段不禁用 -->
+<form class="dn-form" novalidate>
+  <div class="dn-field">
+    <label class="dn-field-label" for="lab-s-name">显示名称</label>
+    <input class="dn-input" id="lab-s-name" value="林一">
+  </div>
+  <div class="dn-form-actions">
+    <button class="dn-button" type="button">取消</button>
+    <button class="dn-button is-primary" type="submit" aria-busy="true"><dn-loader name="spinner"></dn-loader>保存修改</button>
+  </div>
+</form>
+
+<!-- case: 标签在左（宽屏设置页）：标签对齐控件的第一行 [wide] -->
+<form class="dn-form is-aside" novalidate>
+  <div class="dn-field">
+    <label class="dn-field-label" for="lab-a-name">显示名称</label>
+    <input class="dn-input" id="lab-a-name" value="林一">
+  </div>
+  <div class="dn-field">
+    <label class="dn-field-label" for="lab-a-mail">邮箱</label>
+    <input class="dn-input" id="lab-a-mail" type="email" value="linyi@deernova.app" aria-describedby="lab-a-mail-help">
+    <p class="dn-field-help" id="lab-a-mail-help">修改后需要重新验证。</p>
+  </div>
+  <div class="dn-field">
+    <label class="dn-field-label" for="lab-a-bio">简介</label>
+    <textarea class="dn-input" id="lab-a-bio">做产品设计，也写一点前端。</textarea>
+  </div>
+  <div class="dn-field">
+    <span class="dn-field-label" id="lab-a-lang-label">界面语言</span>
+    <div class="dn-select"><button type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="lab-a-lang-label">简体中文</button><svg class="dn-icon dn-select-chevron" aria-hidden="true"><use href="#dn-chevron-down"/></svg></div>
+  </div>
+  <div class="dn-form-actions">
+    <button class="dn-button is-primary" type="submit">保存修改</button>
+  </div>
+</form>
+
+<!-- case: 弹窗里的表单 -->
+<div style="max-width:440px;padding:var(--space-5);border-radius:var(--radius-lg);background:var(--surface-raised);box-shadow:var(--shadow-float)">
+  <h3 style="margin:0 0 var(--space-4);font:var(--type-headline);color:var(--ink)">邀请成员</h3>
+  <form class="dn-form" novalidate>
+    <div class="dn-field">
+      <label class="dn-field-label" for="lab-d-mail">邮箱</label>
+      <input class="dn-input" id="lab-d-mail" type="email" placeholder="name@example.com" aria-describedby="lab-d-mail-help">
+      <p class="dn-field-help" id="lab-d-mail-help">多个邮箱用逗号隔开。</p>
+    </div>
+    <div class="dn-field">
+      <span class="dn-field-label" id="lab-d-role-label">权限</span>
+      <div class="dn-select"><button type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="lab-d-role-label">可编辑</button><svg class="dn-icon dn-select-chevron" aria-hidden="true"><use href="#dn-chevron-down"/></svg></div>
+    </div>
+    <div class="dn-form-actions">
+      <button class="dn-button" type="button">取消</button>
+      <button class="dn-button is-primary" type="submit">发送邀请</button>
+    </div>
+  </form>
+</div>
+
+<!-- case: 窄容器（300px）：成对的字段改成一栏 -->
+<div style="width:300px">
+  <form class="dn-form" novalidate>
+    <div class="dn-form-pair">
+      <div class="dn-field"><label class="dn-field-label" for="lab-n-start">开始日期</label><input class="dn-input" id="lab-n-start" value="2026-11-10"></div>
+      <div class="dn-field"><label class="dn-field-label" for="lab-n-end">结束日期</label><input class="dn-input" id="lab-n-end" value="2026-12-20"></div>
+    </div>
+    <div class="dn-form-actions">
+      <button class="dn-button" type="button">取消</button>
+      <button class="dn-button is-primary" type="submit">保存</button>
+    </div>
+  </form>
+</div>
+
+<!-- case: 触屏：44 高的输入框，按钮通栏 -->
+<div data-density="touch" style="max-width:390px">
+  <form class="dn-form" novalidate>
+    <div class="dn-field"><label class="dn-field-label" for="lab-t-name">名字</label><input class="dn-input" id="lab-t-name" value="林一"></div>
+    <div class="dn-field"><label class="dn-field-label" for="lab-t-mail">邮箱</label><input class="dn-input" id="lab-t-mail" type="email" placeholder="name@example.com" aria-describedby="lab-t-mail-help"><p class="dn-field-help" id="lab-t-mail-help">用于接收登录验证码。</p></div>
+    <div class="dn-form-actions is-stack">
+      <button class="dn-button is-lg" type="button">以后再说</button>
+      <button class="dn-button is-primary is-lg" type="submit">继续</button>
+    </div>
+  </form>
+</div>

@@ -28,38 +28,34 @@
 - **底色的形状和元素一样。** 悬停底色和元素同样大、同样的圆角（`row-radius`、`button-radius`、`menu-radius` 减内边距）。列表行在容器里左右缩进，不铺满整栏；命中区比可见尺寸大时，底色只画在可见范围里。
 - **只在能悬停的设备上。** `:hover` 一律写在 `@media (hover: hover)` 里，触屏上不会停在悬停状态。触屏没有悬停，按下时（`:active`）立即给 `fill-selected` 反馈。
 - **过渡要快。** 底色、文字颜色、描边在 `duration-instant` 内变化，进入和离开一样快，不加延迟。
-- **焦点独立于按下和选中。** 按下和选中只改底色或不透明度，聚焦不改底色。输入框聚焦时外观不变，光标就是提示；其他控件用键盘聚焦时画焦点环。具体区别见下文。
+- **聚焦不改外观。** 聚焦时什么都不变，见下文；按下和选中只改底色或不透明度。
 - **禁用没有反馈。** 禁用的元素整体降到 `opacity-disabled`，没有悬停和按下的变化，光标恢复默认；不要隐藏，保持在原位。
 - **光标。** 可以点的元素（按钮、行、标签、卡片、链接）用 `cursor: pointer`；文字输入用 `text`；可以拖动的用 `grab`，拖动中用 `grabbing`。
 - **拖放。** 拖起来的元素用 `shadow-float` 浮起；放进一块区域（上传文件、拖进文件夹）时，那块区域用 `fill-selected` 底或 `line-style-dropzone` 的虚线框；在列表里排顺序时，只在要插入的位置画一条 2px 墨线。
 
-## 聚焦：一处提示就够
+## 聚焦：没有聚焦样式
 
-| 控件 | 聚焦提示 |
+所有控件聚焦时外观都不变：不画焦点环，不换底色，不加阴影、描边或下划线。用鼠标点、用 Tab 和方向键进入都一样。
+
+| 控件 | 聚焦时 |
 | --- | --- |
-| 按钮、图标按钮、链接、卡片、开关、复选框、单选、滑块 | `:focus-visible` 时画焦点环：`stroke-focus`（2px）粗的 `focus-ring` 色，离控件 `focus-offset`（2px），形状跟着控件的圆角。底色、不透明度都不变 |
-| 侧边栏项、列表行、分段控件、选项行、输入框里的按钮 | 同样的焦点环，但向内画（偏移是负的 `stroke-focus`），不被滚动容器裁掉，也不压到相邻的元素 |
-| 菜单项、`@` 和 `/` 建议项、命令面板的结果 | 不画环。高亮底就是焦点位置：鼠标或方向键移到哪一项，高亮就跟到哪一项。菜单当前值仍用对勾区分 |
-| 输入框 | `surface-sunken` 底加 1px `line` 浅线，聚焦时完全不变：不换底色、不加阴影、不画焦点环，闪烁的光标就是提示。出错的保持 `danger-soft` 底 |
-| 下拉选择 | 外观和输入框一样，点开时也不变，选项列表在正下方展开。它是按钮，用键盘 Tab 进来时画焦点环，鼠标点开时不画 |
-| Composer | 有 1px `line` 浅线和 `shadow-float`，输入时外观不变，不画焦点环；内部按钮聚焦时，只给那个按钮画环 |
+| 按钮、图标按钮、链接、卡片、开关、复选框、单选、滑块、分段控件、侧边栏项、列表行、选项行 | 外观不变 |
+| 输入框、下拉选择、Composer | 外观不变，闪烁的光标就是提示；出错的保持 `danger-soft` 底 |
+| 菜单项、`@` 和 `/` 建议项、命令面板的结果 | 方向键移到的那一项铺 `fill-hover`，和鼠标悬停是同一个样子；这是「当前会选中哪一项」，不是聚焦样式。菜单当前值仍用对勾区分 |
+| 平时隐藏、悬停才出现的操作（消息下的复制、图片上的按钮） | 用 Tab 进到这一组时照样显示出来，和悬停一样，否则用键盘点不到；显示出来的按钮本身不加聚焦样式 |
 
-`:focus-visible` 由浏览器判断要不要显示焦点：用鼠标点按钮不会出现焦点环；用 Tab、方向键进入，或者用键盘关掉菜单、焦点回到按钮上时才出现。输入框例外，鼠标点入也会匹配，所以输入框不用焦点环，也不用别的聚焦样式。组件规则要替换浏览器和组件库默认的 outline、ring；错误状态保留 `danger-soft` 底色和错误说明，不被聚焦样式覆盖。
-
-焦点环是唯一的聚焦外圈：用 `outline` 画，不另加阴影，不改底色，不用零模糊的 box-shadow 冒充。SwiftUI 和系统原生控件用系统自己的焦点效果，不要用 `.focusEffectDisabled()` 关掉。
+组件规则要替换浏览器和组件库默认的 outline、ring（浏览器默认会给按钮、链接画一圈）。SwiftUI 自己画的控件加 `.focusEffectDisabled()`，不出现系统的焦点效果。
 
 ## Web
 
-前两条放在全局样式里：所有可操作的元素默认有焦点环，输入类控件除外。下面的 `.dn-state` 是通用写法，适合行、文字按钮这类「透明底、悬停出底色」的元素。按钮、卡片、分段控件的写法见各自的组件说明。示例里的 `.is-hover`、`.is-active` 只用来在文档里把状态画出来。
+第一条放在全局样式里：去掉浏览器给所有元素画的焦点外圈。下面的 `.dn-state` 是通用写法，适合行、文字按钮这类「透明底、悬停出底色」的元素。按钮、卡片、分段控件的写法见各自的组件说明。示例里的 `.is-hover`、`.is-active` 只用来在文档里把状态画出来。
 
 ```css
-:focus-visible { outline: var(--stroke-focus) solid var(--focus-ring); outline-offset: var(--focus-offset); }
-:is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="button"], [type="submit"], [type="reset"]), textarea, select, [contenteditable]):focus-visible { outline: none; }
+:focus, :focus-visible { outline: none; }
 .dn-state { cursor: pointer; transition: background-color var(--duration-instant) var(--ease-standard), color var(--duration-instant) var(--ease-standard); }
 @media (hover: hover) { .dn-state:hover { background-color: var(--fill-hover); color: var(--ink); } }
 .dn-state:active, .dn-state.is-active { background-color: var(--fill-selected); }
 .dn-state.is-hover { background-color: var(--fill-hover); color: var(--ink); }
-.dn-state:focus-visible { outline: var(--stroke-focus) solid var(--focus-ring); outline-offset: calc(-1 * var(--stroke-focus)); }
 .dn-state:is([aria-selected="true"], [aria-current="page"], [aria-current="true"], [aria-pressed="true"]) { background-color: var(--fill-selected); color: var(--ink); }
 .dn-state:is(:disabled, [aria-disabled="true"]) { background-color: transparent; opacity: var(--opacity-disabled); cursor: default; }
 .dn-state-row { display: flex; align-items: center; height: var(--row-height); padding: 0 var(--row-padding-x); border-radius: var(--row-radius); color: var(--ink-secondary); font: var(--weight-regular) var(--type-callout-size)/1 var(--font-sans); }
@@ -115,5 +111,5 @@ macOS 上自己画的行需要悬停底色时，用 `.onHover` 记下状态，�
 - 悬停时加阴影、上浮、放大、加粗，或者改变尺寸让布局跳动。
 - 把 `:hover` 写在 `@media (hover: hover)` 外面，让触屏停在悬停状态。
 - 选中项悬停时再叠一层变得更深；一个元素同时出现两种底色。
-- 用悬停底色代替键盘焦点提示；禁用的元素还有悬停效果。
-- 用外框表示按下和选中；鼠标点一下就出现焦点环；聚焦时既改底色又画环；输入框聚焦时换底色、加阴影或叠一圈焦点环。
+- 禁用的元素还有悬停效果。
+- 用外框表示按下和选中；给任何控件加聚焦样式：焦点环、换底色、阴影、描边、下划线，包括浏览器默认画的那一圈。

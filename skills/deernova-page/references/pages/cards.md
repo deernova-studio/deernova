@@ -17,8 +17,8 @@
 2. **标题**：一行，截断。
 3. **一个次要信息**：修改时间或作者，二选一。
 
-- 整张卡片是一个链接。卡片里不放主按钮；更多操作在悬停时出现在预览右上角，或者右键菜单。
-- 同一行的卡片顶部对齐。预览高度固定，所以整行自然等高；不要靠截断标题去凑。
+- 卡片用 style 的[带预览的卡片](../../../deernova-style/references/components/card.md#带预览的卡片)。整张卡片是一个链接。卡片里不放主按钮；更多操作在悬停时出现在预览右上角，或者右键菜单。
+- 同一行的卡片顶部对齐。一个网格只用一种预览比例，预览高度固定，所以整行自然等高；不要靠截断标题去凑。
 - 选中、拖动排序这些状态用 `fill-selected` 和描边表达，不加阴影。
 
 ## 网页
@@ -26,20 +26,6 @@
 HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机浏览器见本节最后。
 
 ```css
-.dn-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: var(--card-gap); align-items: start; }
-.dn-tile { display: grid; gap: var(--space-2); min-width: 0; color: var(--ink); text-decoration: none; }
-.dn-tile-preview { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border: var(--stroke-line) solid var(--line); border-radius: var(--card-radius); background: var(--surface); transition: border-color var(--duration-instant) var(--ease-standard); }
-.dn-tile-preview.is-photo { aspect-ratio: 1; }
-.dn-tile-preview.is-pending { background: var(--surface-sunken); }
-.dn-tile-excerpt { margin: 0; padding: var(--space-3); color: var(--ink-secondary); font: var(--weight-regular) var(--type-caption-size)/var(--type-caption-line) var(--font-serif); }
-.dn-tile-excerpt strong { display: block; margin-bottom: var(--space-1); color: var(--ink); font-weight: var(--weight-semibold); }
-.dn-tile-text { display: grid; gap: 2px; padding: 0 2px; }
-.dn-tile-title { overflow: hidden; font: var(--weight-medium) var(--type-callout-size)/var(--type-callout-line) var(--font-sans); text-overflow: ellipsis; white-space: nowrap; }
-.dn-tile-meta { color: var(--ink-tertiary); font: var(--type-caption); font-variant-numeric: tabular-nums; }
-@media (hover: hover) { .dn-tile:hover .dn-tile-preview { border-color: var(--line-control); } }
-.dn-tile[aria-current="true"] .dn-tile-preview { border-color: var(--ink); }
-.dn-tile:focus-visible { outline: none; }
-.dn-tile:focus-visible .dn-tile-preview { outline: var(--stroke-focus) solid var(--focus-ring); outline-offset: var(--focus-offset); }
 .dn-gallery-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--gap-stack); margin-bottom: var(--space-4); }
 .dn-gallery-bar > :last-child:not(:first-child) { margin-left: auto; }
 .dn-gallery-more { display: flex; justify-content: center; margin-top: var(--gap-group); }

@@ -62,6 +62,7 @@ npx @deernova/page@latest install --agent claude    # 写入 .claude/skills/deer
 - **按场景取值**：尺寸 token 用 `values` 给出三种密度（`desktop` Web 应用和 macOS 内容区、`touch` iOS / iPadOS / 触屏、`comfortable` 官网）的值，名字里不写平台。测试会拒绝带 `mac`、`ios`、`web` 这类平台名的 token。
 - **截图**：`assets/screens/` 里的图不会自动更新。源页面在 `art/screens/`（Mac 窗口、iPhone 页面、iOS 按钮尺寸，共用的手机机身在 `phone.css`），改了组件或规则后运行 `npm run screens` 重新渲染浅色和深色两张（文件名保持 `名字-light.png` / `名字-dark.png`）。
 - **网站**：页面在 `apps/website/`。网站的改动不会改变 skill 的内容哈希，不需要发新版本。
+- **样板页和验收**：`npm run dev` 后打开 `/lab.html`，每个组件一页，文档示例和 `lab/` 里的用例并排显示浅色、深色。`npm run check:ui -- <文件或网址>` 在无头 Chrome 里渲染页面，检查控件顶边、框中框、对齐、标题节奏、按钮间距、点击区、重叠和横向滚动，并输出桌面和手机两种宽度的截图。标准见 `skills/deernova-style/references/foundations/craft.md`。`lab.html` 只在开发服务里有，不发布。
 
 ## 开发
 

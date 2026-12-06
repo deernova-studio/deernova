@@ -1,0 +1,179 @@
+<!-- case: 一整页设置：账号、通知、外观、危险操作 [wide] -->
+<div style="max-width:var(--form-max);margin-inline:auto;display:grid">
+  <section class="dn-list-section">
+    <h3 class="dn-list-header">账号</h3>
+    <ul class="dn-list">
+      <li class="dn-list-row"><label for="lab-l-name">名字</label><input class="dn-input is-inline" id="lab-l-name" value="陈思远"></li>
+      <li class="dn-list-row"><label for="lab-l-mail">邮箱</label><input class="dn-input is-inline" id="lab-l-mail" type="email" value="siyuan.chen@icloud.com"></li>
+      <li><a class="dn-list-row" href="#list">订阅<span class="dn-list-value">个人版，按年</span><svg class="dn-icon dn-chevron" aria-hidden="true"><use href="#dn-chevron-right"/></svg></a></li>
+    </ul>
+  </section>
+  <section class="dn-list-section">
+    <h3 class="dn-list-header">通知</h3>
+    <ul class="dn-list">
+      <li><label class="dn-list-row"><span class="dn-item-text"><span class="dn-item-title">任务完成时</span><span class="dn-item-detail">后台运行的任务结束后发一条通知</span></span><input class="dn-switch" type="checkbox" role="switch" checked></label></li>
+      <li><label class="dn-list-row"><span class="dn-item-text"><span class="dn-item-title">需要我确认时</span></span><input class="dn-switch" type="checkbox" role="switch" checked></label></li>
+      <li><label class="dn-list-row"><span class="dn-item-text"><span class="dn-item-title">每日摘要</span></span><input class="dn-switch" type="checkbox" role="switch"></label></li>
+    </ul>
+    <p class="dn-list-footer">通知只发到这台设备。</p>
+  </section>
+  <section class="dn-list-section">
+    <h3 class="dn-list-header">外观</h3>
+    <ul class="dn-list">
+      <li class="dn-list-row"><span class="dn-item-text"><span class="dn-item-title" id="lab-l-theme">主题</span></span><span class="dn-list-control"><span class="dn-select"><button type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="lab-l-theme">跟随系统</button><svg class="dn-icon dn-select-chevron" aria-hidden="true"><use href="#dn-chevron-down"/></svg></span></span></li>
+      <li class="dn-list-row"><span class="dn-item-text"><span class="dn-item-title">字号</span><span class="dn-item-detail">只影响正文和回答</span></span><span class="dn-list-control"><span class="dn-segmented" role="group" aria-label="字号"><button type="button" aria-pressed="false">小</button><button type="button" aria-pressed="true">中</button><button type="button" aria-pressed="false">大</button></span></span></li>
+    </ul>
+  </section>
+  <section class="dn-list-section">
+    <ul class="dn-list">
+      <li><button class="dn-list-row is-action" type="button">退出登录</button></li>
+      <li><button class="dn-list-row is-action is-danger" type="button">删除账户…</button></li>
+    </ul>
+    <p class="dn-list-footer">删除后，笔记和对话会在 30 天后永久清除。</p>
+  </section>
+</div>
+
+<!-- case: 跳转行：图标、值、箭头；悬停和按下 -->
+<section class="dn-list-section" style="max-width:480px">
+  <ul class="dn-list">
+    <li><a class="dn-list-row has-icon" href="#list"><span class="dn-list-icon"><svg class="dn-icon" aria-hidden="true"><use href="#dn-user"/></svg></span>个人资料<span class="dn-list-value">林一</span><svg class="dn-icon dn-chevron" aria-hidden="true"><use href="#dn-chevron-right"/></svg></a></li>
+    <li><a class="dn-list-row has-icon" href="#list" data-force="hover"><span class="dn-list-icon"><svg class="dn-icon" aria-hidden="true"><use href="#dn-bell"/></svg></span>通知（悬停）<svg class="dn-icon dn-chevron" aria-hidden="true"><use href="#dn-chevron-right"/></svg></a></li>
+    <li><a class="dn-list-row has-icon" href="#list" data-force="active"><span class="dn-list-icon"><svg class="dn-icon" aria-hidden="true"><use href="#dn-cloud"/></svg></span>同步（按下）<span class="dn-list-value">2 分钟前</span><svg class="dn-icon dn-chevron" aria-hidden="true"><use href="#dn-chevron-right"/></svg></a></li>
+    <li><a class="dn-list-row has-icon" href="#list"><span class="dn-list-icon"><svg class="dn-icon" aria-hidden="true"><use href="#dn-permission"/></svg></span>隐私与权限<span class="dn-list-value">3</span><svg class="dn-icon dn-chevron" aria-hidden="true"><use href="#dn-chevron-right"/></svg></a></li>
+  </ul>
+</section>
+
+<!-- case: 极端 · 长名字、长值、数字 -->
+<section class="dn-list-section" style="max-width:420px">
+  <ul class="dn-list">
+    <li><a class="dn-list-row" href="#list"><span class="dn-item-text"><span class="dn-item-title">在所有设备之间同步笔记、对话记录和附件的设置项</span></span><span class="dn-list-value">已开启</span><svg class="dn-icon dn-chevron" aria-hidden="true"><use href="#dn-chevron-right"/></svg></a></li>
+    <li><a class="dn-list-row" href="#list">账单邮箱<span class="dn-list-value">finance.team.shanghai.office@deernova-enterprise.example.com</span><svg class="dn-icon dn-chevron" aria-hidden="true"><use href="#dn-chevron-right"/></svg></a></li>
+    <li class="dn-list-row">本月用量<span class="dn-list-value">12,345,678 tokens</span></li>
+    <li class="dn-list-row">余额<span class="dn-list-value">¥0.00</span></li>
+    <li class="dn-list-row">Automatically summarize meeting transcripts<span class="dn-list-value">Off</span></li>
+  </ul>
+  <p class="dn-list-footer">用量每小时更新一次。超过套餐的部分按实际用量计费，月底从绑定的付款方式里扣除；如果扣款失败，我们会提前 3 天发邮件提醒，并暂停后台运行的任务，直到付款方式更新。</p>
+</section>
+
+<!-- case: 设置行里的控件：下拉、按钮、分段、恢复默认、禁用 -->
+<section class="dn-list-section" style="max-width:560px">
+  <h3 class="dn-list-header">模型</h3>
+  <ul class="dn-list">
+    <li class="dn-list-row"><span class="dn-item-text"><span class="dn-item-title" id="lab-l-model">默认模型</span></span><span class="dn-list-control"><span class="dn-select"><button type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="lab-l-model">Claude Opus 5.5</button><svg class="dn-icon dn-select-chevron" aria-hidden="true"><use href="#dn-chevron-down"/></svg></span></span></li>
+    <li class="dn-list-row"><span class="dn-item-text"><span class="dn-item-title" id="lab-l-depth">思考深度<button class="dn-icon-button dn-list-reset" type="button" aria-label="恢复成默认"><svg class="dn-icon" aria-hidden="true"><use href="#dn-undo"/></svg></button></span><span class="dn-item-detail">单独设置，默认是「低」</span></span><span class="dn-list-control"><span class="dn-select"><button type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="lab-l-depth">中</button><svg class="dn-icon dn-select-chevron" aria-hidden="true"><use href="#dn-chevron-down"/></svg></span></span></li>
+    <li class="dn-list-row"><span class="dn-item-text"><span class="dn-item-title">地址</span><span class="dn-item-detail">服务商文档里的 Base URL</span></span><input class="dn-input is-inline" value="https://api.deepseek.com/v1" aria-label="地址"></li>
+    <li class="dn-list-row"><span class="dn-item-text"><span class="dn-item-title">连接</span><span class="dn-item-detail is-success">已连接，2 分钟前</span></span><span class="dn-list-control"><button class="dn-button is-sm" type="button">测试连接</button></span></li>
+    <li class="dn-list-row is-disabled"><span class="dn-item-text"><span class="dn-item-title">联网搜索</span><span class="dn-item-detail">这个模型不支持联网</span></span><input class="dn-switch" type="checkbox" role="switch" disabled aria-label="联网搜索"></li>
+  </ul>
+</section>
+
+<!-- case: 连接列表：标记、说明、行尾按钮、子项 -->
+<section class="dn-list-section" style="max-width:560px">
+  <h3 class="dn-list-header">连接</h3>
+  <ul class="dn-list">
+    <li class="dn-list-row has-lead"><span class="dn-mark" aria-hidden="true"><svg class="dn-icon"><use href="#dn-code"/></svg></span><span class="dn-item-text"><span class="dn-item-title">GitHub</span><span class="dn-item-detail">linyi，可以读写 3 个仓库</span></span><span class="dn-list-control"><button class="dn-button is-sm" type="button">断开</button></span></li>
+    <li class="dn-list-row is-sub"><span class="dn-item-text"><span class="dn-item-title">deernova/app</span></span><span class="dn-list-value">读写</span></li>
+    <li class="dn-list-row is-sub"><span class="dn-item-text"><span class="dn-item-title">deernova/website</span></span><span class="dn-list-value">只读</span></li>
+    <li class="dn-list-row has-lead"><span class="dn-mark" aria-hidden="true"><svg class="dn-icon"><use href="#dn-mail"/></svg></span><span class="dn-item-text"><span class="dn-item-title">邮箱</span><span class="dn-item-detail">还没有连接</span></span><span class="dn-list-control"><button class="dn-button is-sm" type="button">连接</button></span></li>
+  </ul>
+</section>
+
+<!-- case: 成员：头像、名字和邮箱、角色、更多 -->
+<section class="dn-list-section" style="max-width:560px">
+  <h3 class="dn-list-header">成员</h3>
+  <ul class="dn-list">
+    <li class="dn-list-row has-lead"><span class="dn-avatar is-lg" aria-hidden="true">林</span><span class="dn-item-text"><span class="dn-item-title">林一</span><span class="dn-item-detail">lin@deernova.me</span></span><span class="dn-list-value">所有者</span></li>
+    <li class="dn-list-row has-lead"><span class="dn-avatar is-lg" aria-hidden="true">陈</span><span class="dn-item-text"><span class="dn-item-title">陈思远</span><span class="dn-item-detail">siyuan.chen.product.design@deernova-enterprise.example.com</span></span><span class="dn-list-value">可编辑</span><button class="dn-icon-button" type="button" aria-label="更多"><svg class="dn-icon" aria-hidden="true"><use href="#dn-more"/></svg></button></li>
+  </ul>
+</section>
+
+<!-- case: 选一个：单选行和对勾行 -->
+<div style="display:grid;gap:var(--gap-group);max-width:480px">
+  <section class="dn-list-section">
+    <h3 class="dn-list-header">整体权限</h3>
+    <div class="dn-list" role="radiogroup" aria-label="整体权限">
+      <label class="dn-list-row"><span class="dn-choice-box"><input type="radio" name="lab-l-level"></span><span class="dn-item-text"><span class="dn-item-title">每次都问</span><span class="dn-item-detail">新建、修改、发送前都先问你</span></span></label>
+      <label class="dn-list-row"><span class="dn-choice-box"><input type="radio" name="lab-l-level" checked></span><span class="dn-item-text"><span class="dn-item-title">只在外发前问</span><span class="dn-item-detail">发送、付费、删除前问你</span></span></label>
+      <label class="dn-list-row"><span class="dn-choice-box"><input type="radio" name="lab-l-level"></span><span class="dn-item-text"><span class="dn-item-title">都不问</span></span></label>
+    </div>
+  </section>
+  <section class="dn-list-section">
+    <h3 class="dn-list-header">语言</h3>
+    <div class="dn-list" role="listbox" aria-label="语言">
+      <div class="dn-list-row is-option" role="option" aria-selected="true">简体中文<svg class="dn-icon dn-list-check" aria-hidden="true"><use href="#dn-check"/></svg></div>
+      <div class="dn-list-row is-option" role="option" aria-selected="false">English<svg class="dn-icon dn-list-check" aria-hidden="true"><use href="#dn-check"/></svg></div>
+      <div class="dn-list-row is-option" role="option" aria-selected="false">日本語<svg class="dn-icon dn-list-check" aria-hidden="true"><use href="#dn-check"/></svg></div>
+    </div>
+  </section>
+</div>
+
+<!-- case: 空分组和加载中 -->
+<div style="display:grid;gap:var(--gap-group);max-width:480px">
+  <section class="dn-list-section">
+    <h3 class="dn-list-header">已授权的设备</h3>
+    <ul class="dn-list"><li class="dn-list-empty">还没有其他设备登录这个账号。</li></ul>
+  </section>
+  <section class="dn-list-section">
+    <h3 class="dn-list-header">最近的登录</h3>
+    <ul class="dn-list" aria-busy="true">
+      <li class="dn-list-row"><span class="dn-skeleton-line" style="width:40%"></span><span class="dn-skeleton-line" style="width:20%;margin-left:auto"></span></li>
+      <li class="dn-list-row"><span class="dn-skeleton-line" style="width:55%"></span><span class="dn-skeleton-line" style="width:15%;margin-left:auto"></span></li>
+    </ul>
+  </section>
+</div>
+
+<!-- case: 触屏：44 高的行，28 的图标，51 的开关 -->
+<section class="dn-list-section" data-density="touch" style="max-width:390px">
+  <h3 class="dn-list-header">通用</h3>
+  <ul class="dn-list">
+    <li><a class="dn-list-row has-icon" href="#list"><span class="dn-list-icon"><svg class="dn-icon" aria-hidden="true"><use href="#dn-user"/></svg></span>个人资料<span class="dn-list-value">林一</span><svg class="dn-icon dn-chevron" aria-hidden="true"><use href="#dn-chevron-right"/></svg></a></li>
+    <li><label class="dn-list-row has-icon"><span class="dn-list-icon"><svg class="dn-icon" aria-hidden="true"><use href="#dn-cloud"/></svg></span>iCloud 同步<input class="dn-switch" type="checkbox" role="switch" checked></label></li>
+    <li class="dn-list-row has-icon"><span class="dn-list-icon"><svg class="dn-icon" aria-hidden="true"><use href="#dn-model"/></svg></span><span class="dn-item-text"><span class="dn-item-title">默认模型</span></span><span class="dn-list-control"><button class="dn-button is-sm" type="button">更换</button></span></li>
+  </ul>
+  <p class="dn-list-footer">关闭 iCloud 同步后，新笔记只保存在这台设备上。</p>
+</section>
+
+<!-- case: 平铺列表 · 状态：默认、悬停、按下、选中、完成 [wide] -->
+<ul class="dn-rows" style="max-width:640px">
+  <li class="dn-rows-item"><span class="dn-choice-box"><input type="checkbox" aria-label="完成：设置页先出交互稿"><svg class="dn-icon is-check" aria-hidden="true"><use href="#dn-check"/></svg></span><a class="dn-rows-text" href="#"><span class="dn-rows-title">默认</span><span class="dn-rows-detail">设置页改版</span></a><span class="dn-rows-meta">周五</span><button class="dn-icon-button dn-rows-actions" type="button" aria-label="更多"><svg class="dn-icon" aria-hidden="true"><use href="#dn-more"/></svg></button></li>
+  <li class="dn-rows-item" data-force="hover"><span class="dn-choice-box"><input type="checkbox" aria-label="完成：约设计组过一遍侧边栏"><svg class="dn-icon is-check" aria-hidden="true"><use href="#dn-check"/></svg></span><a class="dn-rows-text" href="#"><span class="dn-rows-title">悬停：行尾操作出现</span><span class="dn-rows-detail">首页改版</span></a><span class="dn-rows-meta">周三</span><button class="dn-icon-button dn-rows-actions" type="button" aria-label="更多"><svg class="dn-icon" aria-hidden="true"><use href="#dn-more"/></svg></button></li>
+  <li class="dn-rows-item"><span class="dn-choice-box"><input type="checkbox" aria-label="完成：支付超时复盘"><svg class="dn-icon is-check" aria-hidden="true"><use href="#dn-check"/></svg></span><a class="dn-rows-text" href="#" data-force="active"><span class="dn-rows-title">按下</span><span class="dn-rows-detail">支付</span></a><span class="dn-rows-meta">周二</span><button class="dn-icon-button dn-rows-actions" type="button" aria-label="更多"><svg class="dn-icon" aria-hidden="true"><use href="#dn-more"/></svg></button></li>
+  <li class="dn-rows-item"><span class="dn-choice-box"><input type="checkbox" aria-label="完成：整理 2027 年第一季度计划"><svg class="dn-icon is-check" aria-hidden="true"><use href="#dn-check"/></svg></span><a class="dn-rows-text" href="#" aria-current="true"><span class="dn-rows-title">选中（列表加详情里当前这一条）</span><span class="dn-rows-detail">规划</span></a><span class="dn-rows-meta">11 月 20 日</span><button class="dn-icon-button dn-rows-actions" type="button" aria-label="更多"><svg class="dn-icon" aria-hidden="true"><use href="#dn-more"/></svg></button></li>
+  <li class="dn-rows-item"><span class="dn-choice-box"><input type="checkbox" aria-label="完成：写周报" checked><svg class="dn-icon is-check" aria-hidden="true"><use href="#dn-check"/></svg></span><a class="dn-rows-text" href="#"><span class="dn-rows-title">完成</span><span class="dn-rows-detail">例行</span></a><span class="dn-rows-meta">昨天</span><button class="dn-icon-button dn-rows-actions" type="button" aria-label="更多"><svg class="dn-icon" aria-hidden="true"><use href="#dn-more"/></svg></button></li>
+</ul>
+
+<!-- case: 平铺列表 · 行首的几种东西：勾选框、状态图标、文件图标、头像、标记 [wide] -->
+<ul class="dn-rows" style="max-width:640px">
+  <li class="dn-rows-item"><span class="dn-choice-box"><input type="checkbox" aria-label="完成：设置页先出交互稿"><svg class="dn-icon is-check" aria-hidden="true"><use href="#dn-check"/></svg></span><a class="dn-rows-text" href="#"><span class="dn-rows-title">设置页先出交互稿</span><span class="dn-rows-detail">设置页改版</span></a><span class="dn-rows-meta">周五</span></li>
+  <li class="dn-rows-item"><svg class="dn-icon" aria-label="等你确认"><use href="#dn-waiting"/></svg><a class="dn-rows-text" href="#"><span class="dn-rows-title">给设置页加深色主题</span><span class="dn-rows-detail">等你确认：npm install --save-dev stylelint</span></a><span class="dn-rows-meta">2 分钟前</span></li>
+  <li class="dn-rows-item"><dn-loader name="spinner" aria-label="进行中"></dn-loader><a class="dn-rows-text" href="#"><span class="dn-rows-title">调研三家竞品的定价</span><span class="dn-rows-detail">第 2 步，共 5 步：读取官网定价页</span></a><span class="dn-rows-meta">已用 6 分钟</span></li>
+  <li class="dn-rows-item"><svg class="dn-icon" aria-hidden="true"><use href="#dn-document"/></svg><a class="dn-rows-text" href="#"><span class="dn-rows-title">发布清单</span><span class="dn-rows-detail">产品 / 发布</span></a><span class="dn-rows-meta">10:42</span></li>
+  <li class="dn-rows-item"><span class="dn-avatar is-lg" aria-hidden="true">沈</span><a class="dn-rows-text" href="#"><span class="dn-rows-title">沈遥在「发布清单」里提到你</span><span class="dn-rows-detail">灰度比例要不要从 5% 开始？@林一 你定一下。</span></a><span class="dn-rows-meta">09:15</span></li>
+  <li class="dn-rows-item"><span class="dn-mark" aria-hidden="true">票</span><a class="dn-rows-text" href="#"><span class="dn-rows-title">发票整理</span><span class="dn-rows-detail">每周一把邮箱里的发票归档到表格</span></a></li>
+  <li class="dn-rows-item"><span class="dn-mark" aria-hidden="true"><svg class="dn-icon"><use href="#dn-mail"/></svg></span><a class="dn-rows-text" href="#"><span class="dn-rows-title">邮件</span><span class="dn-rows-detail">lin@deernova.me，3 个智能体在用</span></a><button class="dn-button is-sm" type="button">管理</button></li>
+</ul>
+
+<!-- case: 平铺列表 · 极端：长标题、两行以上的备注、长的行尾值（360 宽） -->
+<ul class="dn-rows" style="width:360px">
+  <li class="dn-rows-item"><span class="dn-choice-box"><input type="checkbox" aria-label="完成：长标题"><svg class="dn-icon is-check" aria-hidden="true"><use href="#dn-check"/></svg></span><a class="dn-rows-text" href="#"><span class="dn-rows-title">首页改版第二轮用户访谈的完整记录、问题清单和下一步计划</span><span class="dn-rows-detail">设置页改版</span></a><span class="dn-rows-meta">2026 年 11 月 28 日</span><button class="dn-icon-button dn-rows-actions" type="button" aria-label="更多"><svg class="dn-icon" aria-hidden="true"><use href="#dn-more"/></svg></button></li>
+  <li class="dn-rows-item"><svg class="dn-icon" aria-label="等你确认"><use href="#dn-waiting"/></svg><a class="dn-rows-text" href="#"><span class="dn-rows-title">整理 10 月的发票</span><span class="dn-rows-detail">等你确认：把汇总表发给财务，抄送林一和沈遥，附上 10 月全部 38 张发票的扫描件和一份按项目拆分的统计表</span></a><span class="dn-rows-meta">15 分钟前</span></li>
+  <li class="dn-rows-item"><span class="dn-avatar is-lg" aria-hidden="true">W</span><a class="dn-rows-text" href="#"><span class="dn-rows-title">Webhook_retry_policy_exponential_backoff_with_jitter</span><span class="dn-rows-detail">https://docs.example.com/integrations/webhooks/retry-policy</span></a><span class="dn-rows-meta">¥12,480.00</span></li>
+  <li class="dn-rows-item"><svg class="dn-icon" aria-hidden="true"><use href="#dn-document"/></svg><a class="dn-rows-text" href="#"><span class="dn-rows-title">只有标题</span></a></li>
+</ul>
+
+<!-- case: 平铺列表 · 分组和空分组 -->
+<ul class="dn-rows" style="max-width:560px">
+  <li class="dn-rows-group">等你处理</li>
+  <li class="dn-rows-item"><svg class="dn-icon" aria-label="等你确认"><use href="#dn-waiting"/></svg><a class="dn-rows-text" href="#"><span class="dn-rows-title">整理 10 月的发票</span><span class="dn-rows-detail">等你确认：把汇总表发给财务</span></a><span class="dn-rows-meta">15 分钟前</span></li>
+  <li class="dn-rows-group">进行中</li>
+  <li class="dn-rows-empty">没有进行中的任务</li>
+  <li class="dn-rows-group">已完成</li>
+  <li class="dn-rows-item"><svg class="dn-icon" aria-label="已完成"><use href="#dn-success"/></svg><a class="dn-rows-text" href="#"><span class="dn-rows-title">修复支付超时</span><span class="dn-rows-detail">改了 3 个文件，测试全部通过</span></a><span class="dn-rows-meta">10:42</span></li>
+  <li class="dn-rows-item"><svg class="dn-icon" aria-label="已完成"><use href="#dn-success"/></svg><a class="dn-rows-text" href="#"><span class="dn-rows-title">第三季度经营分析</span><span class="dn-rows-detail">写好了一份 3 页的报告</span></a><span class="dn-rows-meta">09:15</span></li>
+</ul>
+
+<!-- case: 平铺列表 · 触屏 -->
+<ul class="dn-rows" data-density="touch" style="max-width:390px">
+  <li class="dn-rows-item"><span class="dn-choice-box"><input type="checkbox" aria-label="完成：设置页先出交互稿"><svg class="dn-icon is-check" aria-hidden="true"><use href="#dn-check"/></svg></span><a class="dn-rows-text" href="#"><span class="dn-rows-title">设置页先出交互稿</span><span class="dn-rows-detail">设置页改版</span></a><span class="dn-rows-meta">周五</span><button class="dn-icon-button dn-rows-actions" type="button" aria-label="更多"><svg class="dn-icon" aria-hidden="true"><use href="#dn-more"/></svg></button></li>
+  <li class="dn-rows-item"><span class="dn-avatar is-lg" aria-hidden="true">沈</span><a class="dn-rows-text" href="#"><span class="dn-rows-title">沈遥在「发布清单」里提到你</span><span class="dn-rows-detail">灰度比例要不要从 5% 开始？</span></a><span class="dn-rows-meta">09:15</span></li>
+</ul>

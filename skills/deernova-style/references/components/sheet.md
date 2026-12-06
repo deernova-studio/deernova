@@ -47,9 +47,10 @@
 
 - 标题用 `type-title`（衬线），一句话说清这个弹窗要做什么；说明用 `callout`、`ink-secondary`。popover 的标题用 `headline`。
 - 按钮文字以动词开头，说清点了会发生什么：「保存」「删除」「开启」，不用「确定」。
-- 桌面上：按钮靠右排成一行，主按钮在最右边，取消在它左边。
-- 触屏上：主操作是大号通栏按钮，下面是同样大小的文字按钮「取消」或「暂不需要」，两者间距 `space-1`。
-- 有「取消」按钮时，不在右上角放关闭按钮。只读、没有按钮的弹窗（预览、说明）在标题区右端放一个关闭图标按钮，`aria-label="关闭"`。
+- 桌面上：按钮靠右排成一行，主按钮在最右边，取消在它左边。取消用次按钮（灰底），不用文字按钮：和实色的主按钮放在一起，文字按钮太轻，像是不能点。
+- 编辑弹窗里的「删除」这类和保存无关的操作，单独靠到最左边（`is-apart`），和取消、保存隔开。
+- 触屏上：主操作是大号通栏按钮，下面是同样大小的「取消」或「暂不需要」，两者间距 `space-1`。
+- 有「取消」按钮时，不在右上角放关闭按钮。只读、没有按钮的弹窗（预览、说明）在标题区右端放一个关闭图标按钮，`aria-label="关闭"`，和标题第一行对齐；标题很长时折行，让开关闭按钮。没有按钮区时，内容区自己留出底部的 `sheet-padding`。
 - **危险确认**：标题写成问句并说出对象，例如「删除“周会记录”？」；说明写后果，例如「删除后无法恢复」。主按钮用实色的危险样式（`is-primary is-danger`），文字重复动词。默认焦点放在「取消」上，回车不会直接删除。后果很重、要求先输入名字确认的（删除账户、删除团队），焦点放在那个输入框，主按钮在输入正确前不可用，回车也不会提交。能撤销的操作不要确认，执行后给一个带「撤销」的轻提示。
 
 ## 打开与关闭
@@ -63,7 +64,8 @@
 
 ## 触屏上
 
-- 底部弹窗悬浮在屏幕底部，左、右、下各留 `sheet-margin`，下方再加上安全区（`env(safe-area-inset-bottom)`）。顶部有拖拽条，`sheet-grabber-width` × `sheet-grabber-height`，`line-control` 色。
+- 底部弹窗悬浮在屏幕底部，左、右、下各留 `sheet-margin`，下方再加上安全区（`env(safe-area-inset-bottom)`）。顶部有拖拽条，`sheet-grabber-width` × `sheet-grabber-height`，`line-control` 色，拖拽条到标题 `space-3`。
+- 网页里底部弹窗是一个写法（`is-bottom`），不跟着 `pointer` 自动切换：页面在触屏上（`matchMedia("(pointer: coarse)")`，或者强制了 `data-density="touch"`）打开弹窗时加上它。这样强制触屏密度的页面也会得到底部弹窗。
 - 高度档位：中等（跟随内容，最多半屏左右）和全高。可以支持向下拖动关闭，但仍要保留取消按钮。
 - 输入框聚焦、键盘弹起时，输入框要留在可见区域，不能被键盘挡住。
 - 手机上不用 popover，改成底部弹窗；iPad 和平板的大屏上不要弹出撑满全屏的底部弹窗。
@@ -146,7 +148,11 @@ dialog.dn-drawer:not([open])::backdrop { opacity: 0; transition-duration: var(--
 .dn-sheet-description { margin: var(--space-1) 0 0; color: var(--ink-secondary); font: var(--type-callout); }
 .dn-sheet-close { flex: none; margin: calc(var(--space-1) * -1) calc(var(--space-2) * -1) 0 0; }
 .dn-sheet-content { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: var(--space-4) var(--sheet-padding) 0; }
-.dn-sheet-actions { flex: none; display: flex; justify-content: flex-end; gap: var(--gap-stack); padding: var(--space-4) var(--sheet-padding) var(--sheet-padding); }
+/* 没有按钮区的弹窗（只读预览），最后一块自己留出底部内边距 */
+.dn-sheet-head:last-child, .dn-sheet-content:last-child { padding-bottom: var(--sheet-padding); }
+.dn-sheet-actions { flex: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--gap-stack); padding: var(--space-4) var(--sheet-padding) var(--sheet-padding); }
+/* 单独靠到左边的按钮：编辑弹窗里的「删除」 */
+.dn-sheet-actions > .is-apart { margin-inline-end: auto; }
 .dn-sheet.is-scrollable .dn-sheet-head { padding-bottom: var(--space-4); border-bottom: var(--stroke-line) solid var(--line); }
 .dn-sheet.is-scrollable .dn-sheet-content { padding-bottom: var(--space-4); }
 .dn-sheet.is-scrollable .dn-sheet-actions { border-top: var(--stroke-line) solid var(--line); }
@@ -170,20 +176,19 @@ dialog.dn-drawer:not([open])::backdrop { opacity: 0; transition-duration: var(--
 .dn-popover-text { margin: 0 0 var(--space-3); color: var(--ink-secondary); font: var(--type-callout); }
 .dn-popover-row { display: flex; gap: var(--gap-inline); }
 .dn-popover-row > .dn-button { flex: none; }
-@media (pointer: coarse) {
-  .dn-sheet { transition-timing-function: var(--ease-drawer); }
-  .dn-sheet[open] { margin: auto auto calc(var(--sheet-margin) + env(safe-area-inset-bottom)); }
-  dialog.dn-sheet:not([open]) { opacity: 1; transform: translateY(calc(100% + var(--sheet-margin) + env(safe-area-inset-bottom))); transition-timing-function: var(--ease-drawer); }
-  @starting-style { .dn-sheet[open] { opacity: 1; transform: translateY(calc(100% + var(--sheet-margin) + env(safe-area-inset-bottom))); } }
-  .dn-sheet-actions { flex-direction: column-reverse; gap: var(--space-1); }
-  .dn-sheet-actions .dn-button { width: 100%; height: var(--button-height-lg); }
-}
-@media (pointer: fine) { .dn-sheet-grabber { display: none; } }
+/* 底部弹窗：触屏上（pointer: coarse，或页面强制了 data-density="touch"）由页面加上 is-bottom */
+.dn-sheet.is-bottom { margin: auto auto calc(var(--sheet-margin) + env(safe-area-inset-bottom)); transition-timing-function: var(--ease-drawer); }
+dialog.dn-sheet.is-bottom:not([open]) { opacity: 1; transform: translateY(calc(100% + var(--sheet-margin) + env(safe-area-inset-bottom))); transition-timing-function: var(--ease-drawer); }
+@starting-style { .dn-sheet.is-bottom[open] { opacity: 1; transform: translateY(calc(100% + var(--sheet-margin) + env(safe-area-inset-bottom))); } }
+.dn-sheet:not(.is-bottom) > .dn-sheet-grabber { display: none; }
+.dn-sheet-grabber + .dn-sheet-head { padding-top: var(--space-3); }
+.dn-sheet.is-bottom .dn-sheet-actions { flex-direction: column-reverse; align-items: stretch; gap: var(--space-1); }
+.dn-sheet.is-bottom .dn-sheet-actions > .dn-button { width: 100%; height: var(--button-height-lg); margin: 0; }
 @media (prefers-reduced-motion: reduce) {
-  dialog.dn-sheet:not([open]), dialog.dn-drawer:not([open]) { opacity: 0; transform: none; }
+  dialog.dn-sheet:not([open]), dialog.dn-sheet.is-bottom:not([open]), dialog.dn-drawer:not([open]) { opacity: 0; transform: none; }
   .dn-popover[popover]:not(:popover-open) { transform: none; }
   @starting-style {
-    .dn-sheet[open], .dn-drawer[open] { opacity: 0; transform: none; }
+    .dn-sheet[open], .dn-sheet.is-bottom[open], .dn-drawer[open] { opacity: 0; transform: none; }
     .dn-popover:popover-open { transform: none; }
   }
 }
@@ -205,13 +210,13 @@ dialog.dn-drawer:not([open])::backdrop { opacity: 0; transition-duration: var(--
     </div>
   </div>
   <div class="dn-sheet-actions">
-    <button class="dn-button is-plain" type="button">取消</button>
+    <button class="dn-button" type="button">取消</button>
     <button class="dn-button is-primary" type="submit">保存</button>
   </div>
 </div>
 ```
 
-真实页面里外层用 `<dialog class="dn-sheet">`，内容和按钮放在 `<form>` 里，输入框加 `autofocus`，打开时调用 `dialog.showModal()`。内容能滚动时，由脚本给弹窗加上 `is-scrollable`。
+真实页面里外层用 `<dialog class="dn-sheet">`，内容和按钮放在 `<form>` 里，输入框加 `autofocus`，打开时调用 `dialog.showModal()`。内容能滚动时，由脚本给弹窗加上 `is-scrollable`；在触屏上打开时加上 `is-bottom`。
 
 危险确认用窄的一档，没有内容区：
 
@@ -225,7 +230,7 @@ dialog.dn-drawer:not([open])::backdrop { opacity: 0; transition-duration: var(--
     </div>
   </div>
   <div class="dn-sheet-actions">
-    <button class="dn-button is-plain" type="button">取消</button>
+    <button class="dn-button" type="button">取消</button>
     <button class="dn-button is-primary is-danger" type="button">删除</button>
   </div>
 </div>
@@ -294,4 +299,5 @@ popover 附着在打开它的按钮下方：
 - 按钮写「确定」「OK」；危险确认把默认焦点放在危险按钮上。
 - 用弹窗告诉用户“已保存”这类不需要回应的消息（用轻提示）。
 - 有输入的弹窗点遮罩就关闭，丢掉用户填的内容。
+- 取消用文字按钮，和实色主按钮放在一起时看不出能点。
 - 在手机上弹 popover，或者在 iPad 大屏上弹撑满全屏的底部弹窗。

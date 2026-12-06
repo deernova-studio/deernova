@@ -13,6 +13,7 @@ export function websitePlugin({ root = ROOT } = {}) {
   const pageSkill = normalizePath(join(root, PAGE_SKILL_DIR));
   const pagePackage = normalizePath(join(root, 'packages/page/package.json'));
   const logos = normalizePath(join(root, 'packages/material/logos'));
+  const lab = normalizePath(join(root, 'lab'));
   const tokensCss = `${skill}/assets/tokens.css`;
   const tokensJson = `${skill}/assets/tokens.json`;
   const assets = normalizePath(join(root, 'apps/website/assets'));
@@ -22,7 +23,7 @@ export function websitePlugin({ root = ROOT } = {}) {
     name: 'deernova-website',
     apply: 'serve',
     configureServer(server) {
-      server.watcher.add([skill, pageSkill, packageFile, pagePackage, logos]);
+      server.watcher.add([skill, pageSkill, packageFile, pagePackage, logos, lab]);
     },
     transformIndexHtml: {
       order: 'pre',
@@ -59,6 +60,10 @@ export function websitePlugin({ root = ROOT } = {}) {
       }
       if ((path.startsWith(`${pageSkill}/`) && path.endsWith('.md')) || path === pagePackage) {
         server.ws.send({ type: 'full-reload', path: '/page.html' });
+        return [];
+      }
+      if (path.startsWith(`${lab}/`)) {
+        server.ws.send({ type: 'full-reload', path: '/lab.html' });
         return [];
       }
       if (path.startsWith(`${logos}/`)) {

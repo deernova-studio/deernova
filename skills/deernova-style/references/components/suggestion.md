@@ -44,7 +44,7 @@ AI 主动给出的下一步：新对话首页的**起始建议**，以及回答�
 ```css
 .dn-home { display: grid; grid-template-rows: 2fr auto 3fr; min-height: 100%; }
 .dn-home-main { display: grid; grid-row: 2; justify-items: center; gap: var(--space-4); width: min(100%, var(--content-max)); margin-inline: auto; }
-.dn-home-title { margin: 0 0 calc(var(--space-6) - var(--space-4)); color: var(--ink); font: var(--type-display); text-align: center; }
+.dn-home-title { margin: 0 0 calc(var(--space-6) - var(--space-4)); color: var(--ink); font: var(--type-display); text-align: center; overflow-wrap: anywhere; }
 .dn-home-main > .dn-composer { width: 100%; }
 .dn-suggestions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2); }
 .dn-suggestion {
@@ -67,13 +67,11 @@ AI 主动给出的下一步：新对话首页的**起始建议**，以及回答�
 .dn-suggestion .dn-icon { flex: none; width: var(--icon-size-sm); height: var(--icon-size-sm); }
 @media (hover: hover) { .dn-suggestion:hover { background: var(--fill-hover); color: var(--ink); } }
 .dn-suggestion:active { background: var(--fill-selected); color: var(--ink); }
-.dn-suggestion:focus-visible { outline: var(--stroke-focus) solid var(--focus-ring); outline-offset: var(--focus-offset); }
 .dn-followups { display: grid; justify-items: start; gap: 2px; margin: var(--space-3) 0 0 calc(var(--space-2) * -1); padding: 0; list-style: none; }
-.dn-followup { display: inline-flex; align-items: center; gap: var(--space-2); height: var(--button-height-md); padding: 0 var(--space-2); border: 0; border-radius: var(--button-radius); background: transparent; color: var(--ink-secondary); font: var(--type-callout); cursor: pointer; }
-.dn-followup .dn-icon { width: var(--icon-size-sm); height: var(--icon-size-sm); color: var(--ink-tertiary); }
+.dn-followup { display: inline-flex; align-items: flex-start; gap: var(--space-2); min-height: var(--button-height-md); padding: calc((var(--button-height-md) - var(--type-callout-line)) / 2) var(--space-2); text-align: start; overflow-wrap: anywhere; border: 0; border-radius: var(--button-radius); background: transparent; color: var(--ink-secondary); font: var(--type-callout); cursor: pointer; }
+.dn-followup .dn-icon { flex: none; width: var(--icon-size-sm); height: var(--icon-size-sm); margin-top: calc((var(--type-callout-line) - var(--icon-size-sm)) / 2); color: var(--ink-tertiary); }
 @media (hover: hover) { .dn-followup:hover { background: var(--fill-hover); color: var(--ink); } }
 .dn-followup:active { background: var(--fill-selected); color: var(--ink); }
-.dn-followup:focus-visible { outline: var(--stroke-focus) solid var(--focus-ring); outline-offset: var(--focus-offset); }
 ```
 
 ```html

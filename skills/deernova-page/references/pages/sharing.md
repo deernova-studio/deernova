@@ -39,7 +39,7 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 .dn-access-general > .dn-icon { width: var(--icon-size-md); height: var(--icon-size-md); color: var(--ink-secondary); }
 .dn-access-general > p { grid-column: 2 / -1; margin: 0; color: var(--ink-tertiary); font: var(--type-footnote); }
 .dn-access .dn-access-general .dn-select > select { border-color: transparent; background: none; font-weight: var(--weight-medium); }
-.dn-access-foot { display: flex; align-items: center; gap: var(--space-2); }
+.dn-access-foot { display: flex; align-items: center; gap: var(--gap-stack); }
 .dn-access-foot > :last-child { margin-left: auto; }
 ```
 

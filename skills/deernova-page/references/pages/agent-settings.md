@@ -47,7 +47,7 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 .dn-builder-state { color: var(--ink-tertiary); font: var(--type-footnote); white-space: nowrap; }
 .dn-builder-name { width: 9em; min-width: 0; height: var(--button-height-sm); padding: 0 var(--space-2); border: 0; border-radius: var(--radius-sm); background: none; color: var(--ink); font: var(--weight-regular) var(--toolbar-title-size)/1.2 var(--font-sans); }
 @media (hover: hover) { .dn-builder-name:hover { background: var(--fill-hover); } }
-.dn-builder-name:focus { outline: none; background: var(--surface-sunken); }
+.dn-builder-name:focus { outline: none; }
 .dn-builder-summary { margin-bottom: var(--space-4); }
 .dn-prompt { flex: 1 0 auto; min-height: calc(var(--type-body-line) * 12); padding: var(--space-4) var(--space-5); border: var(--stroke-line) solid var(--line); border-radius: var(--radius-lg); background: var(--surface); color: var(--ink); font: var(--type-body); }
 .dn-prompt > p { margin: 0 0 var(--space-3); }
@@ -55,7 +55,7 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 .dn-builder-main > :is(.dn-list, .dn-list-section) + :is(.dn-list, .dn-list-section) { margin-top: var(--gap-group); }
 .dn-builder-main > .dn-list + .dn-builder-add { margin-top: var(--space-3); }
 .dn-builder-add { align-self: flex-start; width: auto; }
-.dn-builder-main .dn-input.is-code { font-family: var(--font-mono); font-size: var(--type-footnote-size); }
+.dn-builder-main :is(.dn-input, .dn-list-value).is-code { font-family: var(--font-mono); font-size: var(--type-footnote-size); }
 .dn-list-row.is-risky:has(input:checked) .dn-item-detail { color: var(--warning); }
 .dn-toolbar .dn-button.is-plain[aria-pressed="true"] { background: var(--fill-selected); }
 .dn-builder-try { display: flex; flex-direction: column; min-width: 0; min-height: 0; border-left: var(--stroke-line) solid var(--line); }
@@ -154,14 +154,14 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
         </ul>
         <ul class="dn-list">
           <li class="dn-list-row"><span class="dn-item-text"><span class="dn-item-title">接口格式</span><span class="dn-item-detail">大部分服务商兼容 OpenAI 格式</span></span><span class="dn-list-control"><span class="dn-segmented" role="group" aria-label="接口格式"><button type="button" aria-pressed="true">OpenAI</button><button type="button" aria-pressed="false">Anthropic</button></span></span></li>
-          <li class="dn-list-row"><span class="dn-item-text"><span class="dn-item-title">地址</span><span class="dn-item-detail">服务商文档里的 Base URL</span></span><span class="dn-list-control"><input class="dn-input is-code" value="https://api.deepseek.com/v1" aria-label="地址"></span></li>
-          <li class="dn-list-row"><span class="dn-item-text"><span class="dn-item-title">API Key</span><span class="dn-item-detail">只存在服务端，保存后只显示后四位</span></span><span class="dn-list-control"><input class="dn-input is-code" value="sk-••••••••3f9a" aria-label="API Key" readonly><button class="dn-button" type="button">更换</button></span></li>
-          <li class="dn-list-row"><span class="dn-item-text"><span class="dn-item-title">模型</span><span class="dn-item-detail">列表来自服务商，也可以直接输入</span></span><span class="dn-list-control"><input class="dn-input is-code" list="ex-ag-models" value="deepseek-chat" aria-label="模型"><datalist id="ex-ag-models"><option value="deepseek-chat">对话，快</option><option value="deepseek-reasoner">推理，慢一些，适合复杂的任务</option></datalist></span></li>
+          <li class="dn-list-row"><span class="dn-item-text"><span class="dn-item-title">地址</span><span class="dn-item-detail">服务商文档里的 Base URL</span></span><input class="dn-input is-inline is-code" value="https://api.deepseek.com/v1" aria-label="地址"></li>
+          <li class="dn-list-row"><span class="dn-item-text"><span class="dn-item-title">API Key</span><span class="dn-item-detail">只存在服务端，保存后只显示后四位</span></span><span class="dn-list-value is-code">sk-••••••••3f9a</span><span class="dn-list-control"><button class="dn-button is-sm" type="button">更换</button></span></li>
+          <li class="dn-list-row"><span class="dn-item-text"><span class="dn-item-title">模型</span><span class="dn-item-detail">列表来自服务商，也可以直接输入</span></span><input class="dn-input is-inline is-code" list="ex-ag-models" value="deepseek-chat" aria-label="模型"><datalist id="ex-ag-models"><option value="deepseek-chat">对话，快</option><option value="deepseek-reasoner">推理，慢一些，适合复杂的任务</option></datalist></li>
           <li class="dn-list-row"><span class="dn-item-text"><span class="dn-item-title">连接</span><span class="dn-item-detail is-success">已连接，找到 2 个模型，2 分钟前</span></span><span class="dn-list-control"><button class="dn-button is-sm" type="button">测试连接</button></span></li>
         </ul>
         <ul class="dn-list">
           <li class="dn-list-row"><span class="dn-item-text"><span class="dn-item-title">思考深度<button class="dn-icon-button dn-list-reset" type="button" aria-label="恢复成团队默认"><svg class="dn-icon" aria-hidden="true"><use href="#dn-undo"/></svg></button></span><span class="dn-item-detail">单独设置，团队默认是「低」</span></span><span class="dn-list-control"><span class="dn-select"><button type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="ex-agent-settings-1-options" aria-label="思考深度">中</button><svg class="dn-icon dn-select-chevron" aria-hidden="true"><use href="#dn-chevron-down"/></svg><div class="dn-menu" id="ex-agent-settings-1-options" role="listbox" hidden><div class="dn-menu-item" role="option" aria-selected="false"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">关</span></div><div class="dn-menu-item" role="option" aria-selected="false"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">低</span></div><div class="dn-menu-item" role="option" aria-selected="true"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">中</span></div><div class="dn-menu-item" role="option" aria-selected="false"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">高</span></div></div></span></span></li>
-          <li class="dn-list-row"><span class="dn-item-text"><span class="dn-item-title">回答最长</span><span class="dn-item-detail">团队默认</span></span><span class="dn-list-control"><input class="dn-input" value="4,000 token" aria-label="回答最长"></span></li>
+          <li class="dn-list-row"><span class="dn-item-text"><span class="dn-item-title">回答最长</span><span class="dn-item-detail">团队默认</span></span><input class="dn-input is-inline is-number" value="4,000 token" aria-label="回答最长"></li>
         </ul>
       </div>
     </div>

@@ -69,7 +69,7 @@ Web 上按钮“上下特别宽”几乎都是同一个原因：用内边距和�
 ## 控件
 
 - 用原生元素：`<button>`、`<a>`、`<input>`、`<dialog>`、`<details>`。下拉选择例外，不用原生 `<select>`。只有图标的按钮加 `aria-label`，并用 [tooltip](../components/tooltip.md) 显示名称，不用 `title` 属性。
-- 焦点：用键盘聚焦时画 2px 的 `focus-ring` 焦点环（用 `outline`，不用 box-shadow 冒充），鼠标点击不出现，聚焦不改底色。输入框和下拉选择有 1px `line` 浅线，聚焦时外观不变，不画焦点环；菜单和建议列表用高亮底。全局写法和完整规则见 [交互状态](../foundations/states.md)，它替换掉浏览器和组件库默认的 outline、ring。
+- 焦点：所有控件聚焦时外观都不变，不画焦点环，不改底色；全局样式里写 `:focus, :focus-visible { outline: none; }` 去掉浏览器默认的外圈。菜单和建议列表里方向键移到的那一项铺 `fill-hover`，和悬停一样。完整规则见 [交互状态](../foundations/states.md)。
 - 细线：`border: var(--stroke-line) solid var(--line);`。
 - 分段控件、开关这类有状态的控件，用 `aria-pressed`、`role="switch"` 或 `role="tab"` 标出当前状态。
 - 弹窗用 `<dialog>` 的 `showModal()`，自带焦点管理和 Esc 关闭；popover 用 `popover` 属性。打开、关闭和焦点规则见 [弹窗、抽屉与 popover](../components/sheet.md)。

@@ -37,15 +37,15 @@
 
 - 控件在左，标签在右，间距 `space-2`；控件和标签的第一行按中线对齐，标签折行时控件仍对齐第一行（见[布局与对齐](../foundations/layout.md)的「对齐第一行」）。
 - 整行都是点击区域：点标签等于点控件。行高至少 `hit-min`。
-- 一组选项竖排，项与项之间 `space-2`；组上方有一个组标签（`callout`、`weight-medium`、`ink-secondary`），下方可以有一句说明。只有 2–3 个很短的选项时可以横排，间距 `space-6`。
+- 一组选项竖排，项与项之间 `space-2`；组上方有一个组标签（`callout`、`weight-medium`、`ink-secondary`），下方可以有一句说明。只有 2–3 个很短的选项时可以横排（`is-row`），间距 `space-6`。
 - 选项需要解释时，标签下方加一行 `caption`、`ink-tertiary` 的说明，左边缘和标签对齐。
 - 开关放在行的最右边，标签在左（设置页的写法）；复选框和单选放在标签左边。
 
 ## 状态
 
 - 悬停：未选中的框描边变 `ink-secondary`；已选中的不透明度降到 `opacity-solid-hover`。
-- 键盘：Tab 进入一组单选时停在当前选中项，方向键在组内移动并选中；复选框用空格切换。用键盘聚焦时，复选框、单选的方框外面和滑块外面画焦点环，见[交互状态](../foundations/states.md)。
-- 禁用：整行 `opacity-disabled`，旁边或说明里写清为什么不能选。
+- 键盘：Tab 进入一组单选时停在当前选中项，方向键在组内移动并选中；复选框用空格切换。聚焦时外观不变，见[交互状态](../foundations/states.md)。
+- 禁用：整行 `opacity-disabled`，旁边或说明里写清为什么不能选。滑块禁用时，轨道、圆钮和右边的数值一起变淡。
 - 出错（必选没选）：组下方的说明换成 `danger` 色的错误信息，不把每个框都描红。
 
 ## Web
@@ -67,29 +67,34 @@
   cursor: pointer;
   transition: background-color var(--duration-instant) var(--ease-standard), border-color var(--duration-instant) var(--ease-standard);
 }
+/* 不在 label 里的勾选框（平铺列表的行首、表格的选择列）：看得见的框不变，点击区域补到 hit-min */
+.dn-choice-box > input::before { content: ""; position: absolute; inset: 50% auto auto 50%; width: max(100%, var(--hit-min)); height: max(100%, var(--hit-min)); transform: translate(-50%, -50%); }
 .dn-choice-box > input[type="radio"] { border-radius: var(--radius-full); }
-.dn-choice-box > input:is(:checked, :indeterminate) { border-color: var(--accent); background: var(--accent); }
+/* 只有复选框有「部分选中」；一组都没选的单选在浏览器里也算 :indeterminate，不能画成选中。 */
+.dn-choice-box > input:is(:checked, [type="checkbox"]:indeterminate) { border-color: var(--accent); background: var(--accent); }
 .dn-choice-box > input[type="radio"]:checked { box-shadow: inset 0 0 0 calc(var(--check-size) / 4) var(--surface-raised); }
 .dn-choice-box > .dn-icon { position: absolute; width: calc(var(--check-size) - 4px); height: calc(var(--check-size) - 4px); color: var(--on-accent); stroke-width: 2.4; opacity: 0; pointer-events: none; }
 .dn-choice-box > input:checked + .dn-icon.is-check, .dn-choice-box > input:indeterminate + .dn-icon.is-check + .dn-icon.is-mixed { opacity: 1; }
 .dn-choice-box > input:indeterminate + .dn-icon.is-check { opacity: 0; }
 @media (hover: hover) {
-  .dn-choice:hover .dn-choice-box > input:not(:checked, :indeterminate) { border-color: var(--ink-secondary); }
-  .dn-choice:hover .dn-choice-box > input:is(:checked, :indeterminate) { opacity: var(--opacity-solid-hover); }
+  .dn-choice:hover .dn-choice-box > input:not(:checked, [type="checkbox"]:indeterminate) { border-color: var(--ink-secondary); }
+  .dn-choice:hover .dn-choice-box > input:is(:checked, [type="checkbox"]:indeterminate) { opacity: var(--opacity-solid-hover); }
 }
-.dn-choice-box > input:focus-visible { outline: var(--stroke-focus) solid var(--focus-ring); outline-offset: var(--focus-offset); }
 .dn-choice:has(input:disabled) { opacity: var(--opacity-disabled); cursor: default; }
 .dn-choice-text { display: grid; gap: 2px; min-width: 0; }
 .dn-choice-help { color: var(--ink-tertiary); font: var(--weight-regular) var(--type-caption-size)/var(--type-caption-line) var(--font-sans); }
 .dn-choice-group { display: grid; gap: var(--space-2); margin: 0; padding: 0; border: 0; min-width: 0; }
 .dn-choice-group > legend { margin-bottom: var(--space-1); padding: 0; color: var(--ink-secondary); font: var(--weight-medium) var(--type-callout-size)/var(--type-callout-line) var(--font-sans); }
+/* 2–3 个很短的选项横排；说明和错误信息仍然在下面单独一行。 */
+.dn-choice-group.is-row { display: flex; flex-wrap: wrap; column-gap: var(--space-6); row-gap: var(--space-2); }
+.dn-choice-group.is-row > :is(.dn-field-help, .dn-choice-help) { flex-basis: 100%; }
 .dn-slider-row { display: flex; align-items: center; gap: var(--space-3); min-height: var(--hit-min); }
 .dn-slider-value { flex: none; min-width: 4ch; color: var(--ink); font: var(--type-callout); font-variant-numeric: tabular-nums; text-align: end; }
 .dn-slider {
   --value: 50%;
   flex: 1;
   min-width: 0;
-  height: var(--slider-thumb-size);
+  height: max(var(--slider-thumb-size), var(--hit-min)); /* 看得见的是细轨道和圆钮，能拖的高度不小于 hit-min */
   margin: 0;
   appearance: none;
   background: transparent;
@@ -100,7 +105,8 @@
 .dn-slider::-moz-range-progress { height: var(--slider-track-height); border-radius: var(--radius-full); background: var(--accent); }
 .dn-slider::-webkit-slider-thumb { appearance: none; width: var(--slider-thumb-size); height: var(--slider-thumb-size); margin-top: calc((var(--slider-track-height) - var(--slider-thumb-size)) / 2); border: 0; border-radius: var(--radius-full); background: var(--surface-raised); box-shadow: var(--shadow-control), 0 0 0 var(--stroke-line) var(--line); }
 .dn-slider::-moz-range-thumb { width: var(--slider-thumb-size); height: var(--slider-thumb-size); border: 0; border-radius: var(--radius-full); background: var(--surface-raised); box-shadow: var(--shadow-control), 0 0 0 var(--stroke-line) var(--line); }
-.dn-slider:focus-visible { outline: var(--stroke-focus) solid var(--focus-ring); outline-offset: var(--focus-offset); border-radius: var(--radius-full); }
+.dn-slider-row:has(> .dn-slider:disabled) { opacity: var(--opacity-disabled); }
+.dn-slider:disabled { cursor: default; }
 ```
 
 ```html
