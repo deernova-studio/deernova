@@ -64,6 +64,8 @@
 | `link` | 链接 | `link` |
 | `pin` | 固定 | `pin` |
 | `filter` | 筛选 | `line.3.horizontal.decrease` |
+| `eye` | 显示 | `eye` |
+| `eye-off` | 隐藏 | `eye.slash` |
 | `minus` | 减去 | `minus` |
 | `options` | 选项 | `slider.horizontal.3` |
 | `star` | 收藏 | `star` |
