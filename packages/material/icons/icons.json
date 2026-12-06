@@ -327,6 +327,27 @@
           "sf": "line.3.horizontal.decrease"
         },
         {
+          "name": "eye",
+          "label": "显示",
+          "source": "deernova",
+          "keywords": [
+            "显示密码",
+            "可见",
+            "预览"
+          ],
+          "sf": "eye"
+        },
+        {
+          "name": "eye-off",
+          "label": "隐藏",
+          "source": "deernova",
+          "keywords": [
+            "隐藏密码",
+            "不可见"
+          ],
+          "sf": "eye.slash"
+        },
+        {
           "name": "minus",
           "label": "减去",
           "source": "deernova",
