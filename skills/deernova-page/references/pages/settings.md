@@ -189,10 +189,13 @@ NavigationStack {
       <h3 class="ex-ios-large">设置</h3>
       <ul class="dn-list">
         <li class="dn-list-row">账户<span class="dn-list-value">林一</span><svg class="dn-icon dn-chevron" aria-hidden="true"><use href="#dn-chevron-right"/></svg></li>
+        <li class="dn-list-row">通知<span class="dn-list-value">只看提到我的</span><svg class="dn-icon dn-chevron" aria-hidden="true"><use href="#dn-chevron-right"/></svg></li>
         <li class="dn-list-row">外观<span class="dn-list-value">跟随系统</span><svg class="dn-icon dn-chevron" aria-hidden="true"><use href="#dn-chevron-right"/></svg></li>
+        <li class="dn-list-row">快捷键<svg class="dn-icon dn-chevron" aria-hidden="true"><use href="#dn-chevron-right"/></svg></li>
       </ul>
       <section class="dn-list-section"><ul class="dn-list"><li class="dn-list-row"><label for="ex-ios-sync">iCloud 同步</label><input class="dn-switch" id="ex-ios-sync" type="checkbox" role="switch" checked></li></ul><p class="dn-list-footer">关闭后，新笔记只保存在这台设备上。</p></section>
-      <ul class="dn-list"><li><button class="dn-list-row is-action is-danger" type="button">删除账户…</button></li></ul>
+      <ul class="dn-list"><li class="dn-list-row">隐私<svg class="dn-icon dn-chevron" aria-hidden="true"><use href="#dn-chevron-right"/></svg></li><li class="dn-list-row">关于<span class="dn-list-value">0.3.12</span><svg class="dn-icon dn-chevron" aria-hidden="true"><use href="#dn-chevron-right"/></svg></li></ul>
+      <ul class="dn-list"><li><button class="dn-list-row is-action" type="button">退出登录</button></li><li><button class="dn-list-row is-action is-danger" type="button">删除账户…</button></li></ul>
     </div>
   </div>
 </div>

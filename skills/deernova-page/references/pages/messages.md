@@ -147,14 +147,22 @@ NavigationSplitView {
   <div class="ex-mac-col">
     <a class="dn-dm-row" href="#" aria-current="true"><span class="dn-entry-avatar" aria-hidden="true">周</span><span class="dn-dm-name">周舟</span><span class="dn-dm-time">14:06</span><span class="dn-dm-last">好，那周五见</span></a>
     <a class="dn-dm-row is-unread" href="#"><span class="dn-entry-avatar" aria-hidden="true">沈</span><span class="dn-dm-name">沈遥</span><span class="dn-dm-time">11:20</span><span class="dn-dm-last">照片发你了</span><span class="dn-dot" aria-label="未读"></span></a>
+    <a class="dn-dm-row" href="#"><span class="dn-entry-avatar" aria-hidden="true">设</span><span class="dn-dm-name">设计组（5 人）</span><span class="dn-dm-time">周一</span><span class="dn-dm-last">陈澈：我先把侧边栏的稿子放上来</span></a>
+    <a class="dn-dm-row is-unread" href="#"><span class="dn-entry-avatar" aria-hidden="true">许</span><span class="dn-dm-name">许明</span><span class="dn-dm-time">周一</span><span class="dn-dm-last">深色主题的测试结果我整理好了</span><span class="dn-dot" aria-label="未读"></span></a>
+    <a class="dn-dm-row" href="#"><span class="dn-entry-avatar" aria-hidden="true">陈</span><span class="dn-dm-name">陈澈</span><span class="dn-dm-time">上周五</span><span class="dn-dm-last">你：好，下周一给你</span></a>
+    <a class="dn-dm-row" href="#"><span class="dn-entry-avatar" aria-hidden="true">D</span><span class="dn-dm-name">Deernova</span><span class="dn-dm-time">11月20日</span><span class="dn-dm-last">欢迎来到 Deernova，有问题可以直接问</span></a>
   </div>
   <div class="ex-mac-main">
     <div class="ex-mac-bar"><span class="ex-mac-title">周舟</span></div>
     <div class="ex-mac-body dn-dm-scroll">
-      <div class="dn-msg"><span class="dn-entry-avatar" aria-hidden="true">周</span><div class="dn-bubble">评审前能先聊十分钟吗？</div></div>
+      <span class="dn-dm-when">今天 13:58</span>
+      <div class="dn-msg"><span class="is-spacer"></span><div class="dn-bubble">评审前能先聊十分钟吗？</div></div>
+      <div class="dn-msg"><span class="dn-entry-avatar" aria-hidden="true">周</span><div class="dn-bubble">主要是分组那一块，我觉得「外观」应该单独一组<a class="dn-entry-link" href="#">设置页的交互稿周五评审，欢迎来挑刺。<span>林一的帖子</span></a></div></div>
       <div class="dn-msg is-mine"><div class="dn-bubble">可以，周五上午十点？</div></div>
+      <div class="dn-msg is-mine"><div class="dn-bubble">我把会议室订好</div></div>
       <span class="dn-dm-status">已读</span>
       <div class="dn-msg"><span class="dn-entry-avatar" aria-hidden="true">周</span><div class="dn-bubble">好，那周五见</div></div>
+      <p class="dn-dm-typing">周舟正在输入</p>
     </div>
     <div class="ex-mac-dock"><div class="dn-composer"><textarea rows="1" aria-label="消息" placeholder="发消息给周舟"></textarea><button class="dn-send" type="button" aria-label="发送" disabled><svg class="dn-icon" aria-hidden="true"><use href="#dn-send"/></svg></button></div></div>
   </div>
@@ -195,11 +203,13 @@ NavigationStack {
       <div class="ex-ios-nav"><button class="dn-icon-button" type="button" aria-label="返回"><svg class="dn-icon" aria-hidden="true"><use href="#dn-chevron-left"/></svg></button><span class="ex-ios-nav-title">周舟</span><button class="dn-icon-button" type="button" aria-label="更多"><svg class="dn-icon" aria-hidden="true"><use href="#dn-more"/></svg></button></div>
       <div class="dn-dm-scroll ex-dm-phone">
         <span class="dn-dm-when">今天 13:58</span>
-        <div class="dn-msg"><span class="dn-entry-avatar" aria-hidden="true">周</span><div class="dn-bubble">评审前能先聊十分钟吗？</div></div>
+        <div class="dn-msg"><span class="is-spacer"></span><div class="dn-bubble">评审前能先聊十分钟吗？</div></div>
+        <div class="dn-msg"><span class="dn-entry-avatar" aria-hidden="true">周</span><div class="dn-bubble">主要是分组那一块，我觉得「外观」应该单独一组<a class="dn-entry-link" href="#">设置页的交互稿周五评审，欢迎来挑刺。<span>林一的帖子</span></a></div></div>
         <div class="dn-msg is-mine"><div class="dn-bubble">可以，周五上午十点？</div></div>
         <div class="dn-msg is-mine"><div class="dn-bubble">我把会议室订好</div></div>
         <span class="dn-dm-status">已读</span>
         <div class="dn-msg"><span class="dn-entry-avatar" aria-hidden="true">周</span><div class="dn-bubble">好，那周五见</div></div>
+        <p class="dn-dm-typing">周舟正在输入</p>
       </div>
     </div>
     <div class="ex-ios-dock"><div class="dn-composer"><button class="dn-icon-button" type="button" aria-label="添加"><svg class="dn-icon" aria-hidden="true"><use href="#dn-plus"/></svg></button><textarea rows="1" aria-label="消息" placeholder="发消息"></textarea><button class="dn-send" type="button" aria-label="发送" disabled><svg class="dn-icon" aria-hidden="true"><use href="#dn-send"/></svg></button></div></div>

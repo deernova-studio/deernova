@@ -108,3 +108,24 @@ export async function renderPageLab(root) {
   }
   return { labPageCases: cases.join('\n'), labPageNav: nav.join('\n'), labPageCss: forceableCss(`${await referenceCss(root)}\n${pageCss.join('\n')}`) };
 }
+
+// The native lab (/lab-native.html, dev server only): a page doc's Mac and iPhone examples in the
+// device frames the page guide draws, one at a time, so check-ui can measure them. #<page>/mac and
+// #<page>/ios are the first example of each section, #<page>/ios-2 the second. The Mac frame stretches
+// with the guide's column (about 640 to 1030px wide), so it is checked at both ends.
+export const NATIVE_SECTIONS = [['mac', 'Mac 应用'], ['ios', 'iPhone 应用']];
+
+export async function renderNativeLab(root) {
+  const cases = [];
+  for (const name of await pageDocs(root)) {
+    const markdown = await read(join(root, PAGE_SKILL_DIR, `references/pages/${name}.md`));
+    for (const [id, heading] of NATIVE_SECTIONS) {
+      const examples = [...section(markdown, heading).matchAll(/```html\n([\s\S]*?)```/g)].map(([, html]) => html.trim());
+      examples.forEach((html, index) => {
+        const key = `${name}/${id}${index ? `-${index + 1}` : ''}`;
+        cases.push(`<article class="lab-native-case" id="${key}" data-title="${escape(`${titleOf(markdown)} · ${heading}`)}" hidden><div class="specimen" data-density="desktop">${html}</div></article>`);
+      });
+    }
+  }
+  return { labNativeCases: cases.join('\n') };
+}

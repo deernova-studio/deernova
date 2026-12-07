@@ -128,6 +128,10 @@ ResultsView(query: query, scope: scope)
         <li class="dn-results-group" role="presentation">笔记</li>
         <li><a class="dn-result" href="#" role="option" aria-selected="true"><svg class="dn-icon" aria-hidden="true"><use href="#dn-document"/></svg><span class="dn-result-title"><mark>设置页</mark>改版：账户分组</span><span class="dn-result-snippet">iCloud 同步的开关要写清楚关掉以后会怎样。</span></a></li>
         <li><a class="dn-result" href="#" role="option"><svg class="dn-icon" aria-hidden="true"><use href="#dn-document"/></svg><span class="dn-result-title">设计周会纪要</span><span class="dn-result-snippet"><mark>设置页</mark>先出交互稿，周五评审。</span></a></li>
+        <li><a class="dn-result" href="#" role="option"><svg class="dn-icon" aria-hidden="true"><use href="#dn-document"/></svg><span class="dn-result-title">深色主题检查清单</span><span class="dn-result-snippet"><mark>设置页</mark>里的分隔线在深色下看不见，换成 line 色。</span></a></li>
+        <li class="dn-results-group" role="presentation">任务</li>
+        <li><a class="dn-result" href="#" role="option"><svg class="dn-icon" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-result-title"><mark>设置页</mark>先出交互稿</span><span class="dn-result-snippet">林一负责，11月21日到期</span></a></li>
+        <li><a class="dn-result" href="#" role="option"><svg class="dn-icon" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-result-title">整理<mark>设置页</mark>的文案</span><span class="dn-result-snippet">许明负责，11月25日到期</span></a></li>
       </ul>
   </div>
 </div>
@@ -164,6 +168,9 @@ NavigationStack {
         <li class="dn-results-group" role="presentation">笔记</li>
         <li><a class="dn-result" href="#" role="option" aria-selected="true"><svg class="dn-icon" aria-hidden="true"><use href="#dn-document"/></svg><span class="dn-result-title"><mark>设置页</mark>改版：账户分组</span><span class="dn-result-snippet">iCloud 同步的开关要写清楚关掉以后会怎样。</span></a></li>
         <li><a class="dn-result" href="#" role="option"><svg class="dn-icon" aria-hidden="true"><use href="#dn-document"/></svg><span class="dn-result-title">设计周会纪要</span><span class="dn-result-snippet"><mark>设置页</mark>先出交互稿，周五评审。</span></a></li>
+        <li class="dn-results-group" role="presentation">任务</li>
+        <li><a class="dn-result" href="#" role="option"><svg class="dn-icon" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-result-title"><mark>设置页</mark>先出交互稿</span><span class="dn-result-snippet">林一负责，11月21日到期</span></a></li>
+        <li><a class="dn-result" href="#" role="option"><svg class="dn-icon" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-result-title">整理<mark>设置页</mark>的文案</span><span class="dn-result-snippet">许明负责，11月25日到期</span></a></li>
       </ul>
     </div>
   </div>

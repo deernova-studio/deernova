@@ -172,6 +172,8 @@ NavigationSplitView {
     <a class="dn-sidebar-item" href="#"><svg class="dn-icon" aria-hidden="true"><use href="#dn-code"/></svg><span class="dn-sidebar-label">代码审查</span></a>
     <a class="dn-sidebar-item" href="#"><svg class="dn-icon" aria-hidden="true"><use href="#dn-document"/></svg><span class="dn-sidebar-label">周报助手</span></a>
     <a class="dn-sidebar-item" href="#"><svg class="dn-icon" aria-hidden="true"><use href="#dn-mail"/></svg><span class="dn-sidebar-label">客服回复</span></a>
+    <a class="dn-sidebar-item" href="#"><svg class="dn-icon" aria-hidden="true"><use href="#dn-voice"/></svg><span class="dn-sidebar-label">会议记录</span></a>
+    <a class="dn-sidebar-item" href="#"><svg class="dn-icon" aria-hidden="true"><use href="#dn-calendar"/></svg><span class="dn-sidebar-label">日程安排</span></a>
   </nav>
   <div class="ex-mac-main">
     <div class="ex-mac-bar"><span class="ex-mac-title">全部智能体</span><button class="dn-glass dn-glass-button" type="button" aria-label="新建"><svg class="dn-icon" aria-hidden="true"><use href="#dn-plus"/></svg></button></div>
@@ -183,6 +185,8 @@ NavigationSplitView {
           <tr aria-selected="true"><td class="is-primary"><span class="dn-table-cell"><span class="dn-mark" aria-hidden="true"><svg class="dn-icon"><use href="#dn-code"/></svg></span><span class="dn-item-text"><a class="dn-item-title dn-table-link" href="#">代码审查</a><span class="dn-item-detail">看每个合并请求</span></span></span></td><td><span class="dn-agent-running"><dn-loader name="spinner"></dn-loader>运行中 2</span></td><td class="is-number">312</td></tr>
           <tr><td class="is-primary"><span class="dn-table-cell"><span class="dn-mark" aria-hidden="true">周</span><span class="dn-item-text"><a class="dn-item-title dn-table-link" href="#">周报助手</a><span class="dn-item-detail">每周五起草周报</span></span></span></td><td></td><td class="is-number">26</td></tr>
           <tr><td class="is-primary"><span class="dn-table-cell"><span class="dn-mark" aria-hidden="true"><svg class="dn-icon"><use href="#dn-mail"/></svg></span><span class="dn-item-text"><a class="dn-item-title dn-table-link" href="#">客服回复</a><span class="dn-item-detail">帮助中心连不上</span></span></span></td><td><span class="dn-tag is-danger"><span class="dn-dot"></span>出错</span></td><td class="is-number">1,208</td></tr>
+          <tr><td class="is-primary"><span class="dn-table-cell"><span class="dn-mark" aria-hidden="true">会</span><span class="dn-item-text"><a class="dn-item-title dn-table-link" href="#">会议记录</a><span class="dn-item-detail">整理成要点和待办</span></span></span></td><td></td><td class="is-number">48</td></tr>
+          <tr><td class="is-primary"><span class="dn-table-cell"><span class="dn-mark" aria-hidden="true"><svg class="dn-icon"><use href="#dn-calendar"/></svg></span><span class="dn-item-text"><a class="dn-item-title dn-table-link" href="#">日程安排</a><span class="dn-item-detail">把会议邀请排进日历</span></span></span></td><td></td><td class="is-number">9</td></tr>
         </tbody>
       </table></div>
     </div>
@@ -232,6 +236,8 @@ NavigationStack {
         <li class="dn-rows-item"><span class="dn-mark" aria-hidden="true"><svg class="dn-icon"><use href="#dn-code"/></svg></span><a class="dn-rows-text" href="#"><span class="dn-rows-title">代码审查</span><span class="dn-rows-detail">运行中 2</span></a></li>
         <li class="dn-rows-item"><span class="dn-mark" aria-hidden="true">周</span><a class="dn-rows-text" href="#"><span class="dn-rows-title">周报助手</span><span class="dn-rows-detail">每周五读本周的笔记和日程，起草周报</span></a></li>
         <li class="dn-rows-item"><span class="dn-mark" aria-hidden="true"><svg class="dn-icon"><use href="#dn-mail"/></svg></span><a class="dn-rows-text" href="#"><span class="dn-rows-title">客服回复</span><span class="dn-rows-detail">出错：帮助中心连不上</span></a></li>
+        <li class="dn-rows-item"><span class="dn-mark" aria-hidden="true">会</span><a class="dn-rows-text" href="#"><span class="dn-rows-title">会议记录</span><span class="dn-rows-detail">读会议录音，整理成要点和待办</span></a></li>
+        <li class="dn-rows-item"><span class="dn-mark" aria-hidden="true"><svg class="dn-icon"><use href="#dn-calendar"/></svg></span><a class="dn-rows-text" href="#"><span class="dn-rows-title">日程安排</span><span class="dn-rows-detail">看邮件里的会议邀请，排进日历</span></a></li>
       </ul>
     </div>
   </div>

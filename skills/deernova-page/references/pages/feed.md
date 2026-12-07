@@ -249,7 +249,16 @@ NavigationSplitView {
         <div>
           <div class="dn-entry-head"><span class="dn-entry-name">沈遥</span><span class="dn-entry-meta">1 小时</span></div>
           <p class="dn-entry-text">周末在龙井村走了一圈，九点前到人还很少。谢谢 <a href="#">@林一</a> 推荐的路线。</p>
+          <div class="dn-entry-media"><img src="assets/examples/halftone-light.png" alt="龙井村的茶田"></div>
           <div class="dn-entry-actions"><button class="dn-entry-action" type="button" aria-label="回复，6"><svg class="dn-icon" aria-hidden="true"><use href="#dn-chat"/></svg>6</button><button class="dn-entry-action" type="button" aria-label="转发，2"><svg class="dn-icon" aria-hidden="true"><use href="#dn-repost"/></svg>2</button><button class="dn-entry-action" type="button" aria-label="喜欢，1.2 万"><svg class="dn-icon" aria-hidden="true"><use href="#dn-heart"/></svg>1.2 万</button><button class="dn-entry-action" type="button" aria-label="分享"><svg class="dn-icon" aria-hidden="true"><use href="#dn-share"/></svg></button></div>
+        </div>
+      </article>
+      <article class="dn-entry">
+        <span class="dn-entry-avatar" aria-hidden="true">许</span>
+        <div>
+          <div class="dn-entry-head"><span class="dn-entry-name">许明</span><span class="dn-entry-meta">3 小时</span></div>
+          <p class="dn-entry-text">新版本的同步终于不用等了，改完一个字，另一台设备上就有了。</p>
+          <div class="dn-entry-actions"><button class="dn-entry-action" type="button" aria-label="回复，3"><svg class="dn-icon" aria-hidden="true"><use href="#dn-chat"/></svg>3</button><button class="dn-entry-action" type="button" aria-label="转发，0"><svg class="dn-icon" aria-hidden="true"><use href="#dn-repost"/></svg></button><button class="dn-entry-action" type="button" aria-label="喜欢，41"><svg class="dn-icon" aria-hidden="true"><use href="#dn-heart"/></svg>41</button><button class="dn-entry-action" type="button" aria-label="分享"><svg class="dn-icon" aria-hidden="true"><use href="#dn-share"/></svg></button></div>
         </div>
       </article>
     </div>

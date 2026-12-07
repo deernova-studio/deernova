@@ -164,12 +164,22 @@ TaskDetail(task: task)
       <div>
         <h3 class="dn-detail-title">设置页先出交互稿</h3>
         <div class="dn-detail-status"><span class="dn-tag is-warning"><span class="dn-dot"></span>今天 18:00 到期</span></div>
-        <p>覆盖账户、通知、外观三组。iCloud 同步的开关要写清楚关掉以后会怎样。</p>
+        <p>覆盖账户、通知、外观三组。iCloud 同步的开关要写清楚关掉以后会怎样，其余设置不加说明。</p>
+        <p>评审前发到设计组，评审只看结构，不看视觉。</p>
+        <section class="dn-detail-section">
+          <h3 class="dn-detail-heading">清单<span>2 / 4</span></h3>
+          <ul class="dn-rows">
+            <li class="dn-rows-item"><span class="dn-choice-box"><input type="checkbox" aria-label="完成：列出现在设置页的全部选项" checked><svg class="dn-icon is-check" aria-hidden="true"><use href="#dn-check"/></svg></span><span class="dn-rows-text"><span class="dn-rows-title">列出现在设置页的全部选项</span></span></li>
+            <li class="dn-rows-item"><span class="dn-choice-box"><input type="checkbox" aria-label="完成：按账户、通知、外观分组" checked><svg class="dn-icon is-check" aria-hidden="true"><use href="#dn-check"/></svg></span><span class="dn-rows-text"><span class="dn-rows-title">按账户、通知、外观分组</span></span></li>
+            <li class="dn-rows-item"><span class="dn-choice-box"><input type="checkbox" aria-label="完成：写清 iCloud 同步关掉以后会怎样"><svg class="dn-icon is-check" aria-hidden="true"><use href="#dn-check"/></svg></span><span class="dn-rows-text"><span class="dn-rows-title">写清 iCloud 同步关掉以后会怎样</span></span></li>
+            <li class="dn-rows-item"><span class="dn-choice-box"><input type="checkbox" aria-label="完成：发给设计组"><svg class="dn-icon is-check" aria-hidden="true"><use href="#dn-check"/></svg></span><span class="dn-rows-text"><span class="dn-rows-title">发给设计组</span></span></li>
+          </ul>
+        </section>
       </div>
     </div>
   </div>
   <aside class="ex-mac-inspector" aria-label="属性">
-    <dl class="dn-props"><dt>负责人</dt><dd>林一</dd><dt>截止</dt><dd>今天 18:00</dd><dt>项目</dt><dd>设置页改版</dd></dl>
+    <dl class="dn-props"><dt>负责人</dt><dd>林一</dd><dt>截止</dt><dd>今天 18:00</dd><dt>项目</dt><dd>设置页改版</dd><dt>优先级</dt><dd>高</dd></dl>
   </aside>
 </div>
 ```
@@ -212,6 +222,15 @@ ScrollView {
         <li class="dn-list-row">全部属性<svg class="dn-icon dn-chevron" aria-hidden="true"><use href="#dn-chevron-right"/></svg></li>
       </ul>
       <p>覆盖账户、通知、外观三组。iCloud 同步的开关要写清楚关掉以后会怎样，其余设置不加说明。</p>
+      <section class="dn-detail-section">
+        <h3 class="dn-detail-heading">清单<span>2 / 4</span></h3>
+        <ul class="dn-rows">
+          <li class="dn-rows-item"><span class="dn-choice-box"><input type="checkbox" aria-label="完成：列出现在设置页的全部选项" checked><svg class="dn-icon is-check" aria-hidden="true"><use href="#dn-check"/></svg></span><span class="dn-rows-text"><span class="dn-rows-title">列出现在设置页的全部选项</span></span></li>
+          <li class="dn-rows-item"><span class="dn-choice-box"><input type="checkbox" aria-label="完成：按账户、通知、外观分组" checked><svg class="dn-icon is-check" aria-hidden="true"><use href="#dn-check"/></svg></span><span class="dn-rows-text"><span class="dn-rows-title">按账户、通知、外观分组</span></span></li>
+          <li class="dn-rows-item"><span class="dn-choice-box"><input type="checkbox" aria-label="完成：写清 iCloud 同步关掉以后会怎样"><svg class="dn-icon is-check" aria-hidden="true"><use href="#dn-check"/></svg></span><span class="dn-rows-text"><span class="dn-rows-title">写清 iCloud 同步关掉以后会怎样</span></span></li>
+          <li class="dn-rows-item"><span class="dn-choice-box"><input type="checkbox" aria-label="完成：发给设计组"><svg class="dn-icon is-check" aria-hidden="true"><use href="#dn-check"/></svg></span><span class="dn-rows-text"><span class="dn-rows-title">发给设计组</span></span></li>
+        </ul>
+      </section>
     </div>
   </div>
 </div>

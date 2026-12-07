@@ -233,7 +233,7 @@ ScrollView {
         <span class="dn-profile-avatar" aria-hidden="true">林</span>
         <div><h2 class="dn-profile-name">林一</h2><p class="dn-profile-handle">@linyi</p></div>
         <div class="dn-profile-actions"><button class="dn-button" type="button">编辑资料</button></div>
-        <p class="dn-profile-bio">做笔记应用的设计。周末在山里。</p>
+        <p class="dn-profile-bio">做笔记应用的设计。周末在山里。写过 <a href="#">#设计复盘</a> 和 <a href="#">#深色主题</a>。</p>
         <div class="dn-profile-stats"><a href="#"><b>212</b>关注</a><a href="#"><b>3,480</b>被关注</a></div>
       </div>
       <article class="dn-entry">
@@ -241,6 +241,20 @@ ScrollView {
         <div>
           <div class="dn-entry-head"><span class="dn-entry-name">林一</span><span class="dn-entry-meta">昨天</span></div>
           <p class="dn-entry-text">设置页的交互稿周五评审，欢迎来挑刺。</p>
+        </div>
+      </article>
+      <article class="dn-entry">
+        <span class="dn-entry-avatar" aria-hidden="true">林</span>
+        <div>
+          <div class="dn-entry-head"><span class="dn-entry-name">林一</span><span class="dn-entry-meta">周二</span></div>
+          <p class="dn-entry-text">0.4.0 发布：按钮按下时会轻轻一缩，深色主题的对比度也重新调过。</p>
+        </div>
+      </article>
+      <article class="dn-entry">
+        <span class="dn-entry-avatar" aria-hidden="true">林</span>
+        <div>
+          <div class="dn-entry-head"><span class="dn-entry-name">林一</span><span class="dn-entry-meta">11月16日</span></div>
+          <p class="dn-entry-text">找不到「归档」的人从 5/7 降到 1/7。比我们想的重要得多。<a href="#">#设计复盘</a></p>
         </div>
       </article>
     </div>
@@ -294,6 +308,9 @@ ScrollView {
         <a class="dn-video-tile" href="#"><img src="assets/examples/halftone-dark.png" alt="雪原上的麋鹿" style="object-position: 30% 20%"><span><svg class="dn-icon" aria-hidden="true"><use href="#dn-play"/></svg>8.6 万</span></a>
         <a class="dn-video-tile" href="#"><img src="assets/examples/halftone-light.png" alt="茶田里的小路" style="object-position: 60% 40%"><span><svg class="dn-icon" aria-hidden="true"><use href="#dn-play"/></svg>1.2 万</span></a>
         <a class="dn-video-tile" href="#"><img src="assets/examples/halftone-dark.png" alt="清晨的树林" style="object-position: 90% 70%"><span><svg class="dn-icon" aria-hidden="true"><use href="#dn-play"/></svg>3,402</span></a>
+        <a class="dn-video-tile" href="#"><img src="assets/examples/halftone-light.png" alt="雪地里的麋鹿" style="object-position: 10% 80%"><span><svg class="dn-icon" aria-hidden="true"><use href="#dn-play"/></svg>2.1 万</span></a>
+        <a class="dn-video-tile" href="#"><img src="assets/examples/halftone-dark.png" alt="树林里的晨光" style="object-position: 50% 10%"><span><svg class="dn-icon" aria-hidden="true"><use href="#dn-play"/></svg>968</span></a>
+        <a class="dn-video-tile" href="#"><img src="assets/examples/halftone-light.png" alt="清晨的茶田" style="object-position: 80% 60%"><span><svg class="dn-icon" aria-hidden="true"><use href="#dn-play"/></svg>5,210</span></a>
       </div>
     </div>
   </div>

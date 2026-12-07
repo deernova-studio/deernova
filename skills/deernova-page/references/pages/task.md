@@ -229,6 +229,7 @@ NavigationSplitView {
     <a class="dn-sidebar-item" href="#"><dn-loader class="dn-agent-state" name="spinner"></dn-loader><span class="dn-sidebar-label">调研三家竞品的定价</span></a>
     <p class="dn-sidebar-heading">已完成</p>
     <a class="dn-sidebar-item" href="#"><svg class="dn-icon" aria-hidden="true"><use href="#dn-success"/></svg><span class="dn-sidebar-label">修复支付超时</span></a>
+    <a class="dn-sidebar-item" href="#"><svg class="dn-icon" aria-hidden="true"><use href="#dn-success"/></svg><span class="dn-sidebar-label">第三季度经营分析</span></a>
   </nav>
   <div class="ex-mac-col">
     <div class="dn-steps">
@@ -252,8 +253,14 @@ NavigationSplitView {
       <div class="dn-diff">
         <div class="dn-diff-line"><span>24</span><span> </span><span>.settings-row {</span></div>
         <div class="dn-diff-line is-del"><span>25</span><span>−</span><span>  background: #ffffff;</span></div>
+        <div class="dn-diff-line is-del"><span>26</span><span>−</span><span>  color: #1c1c1c;</span></div>
         <div class="dn-diff-line is-add"><span>25</span><span>+</span><span>  background: var(--surface);</span></div>
-        <div class="dn-diff-line"><span>26</span><span> </span><span>}</span></div>
+        <div class="dn-diff-line is-add"><span>26</span><span>+</span><span>  color: var(--ink);</span></div>
+        <div class="dn-diff-line"><span>27</span><span> </span><span>}</span></div>
+        <div class="dn-diff-line"><span>68</span><span> </span><span>.settings-hint {</span></div>
+        <div class="dn-diff-line is-del"><span>69</span><span>−</span><span>  color: #8a8a8a;</span></div>
+        <div class="dn-diff-line is-add"><span>69</span><span>+</span><span>  color: var(--ink-tertiary);</span></div>
+        <div class="dn-diff-line"><span>70</span><span> </span><span>}</span></div>
       </div>
     </div>
   </div>
@@ -297,10 +304,12 @@ NavigationStack {
       <ul class="dn-rows">
         <li class="dn-rows-group">等你处理</li>
         <li class="dn-rows-item"><svg class="dn-icon dn-agent-state is-waiting" aria-label="等你确认"><use href="#dn-waiting"/></svg><a class="dn-rows-text" href="#"><span class="dn-rows-title">给设置页加深色主题</span><span class="dn-rows-detail">等你确认：安装 stylelint</span></a></li>
+        <li class="dn-rows-item"><svg class="dn-icon dn-agent-state is-waiting" aria-label="等你确认"><use href="#dn-waiting"/></svg><a class="dn-rows-text" href="#"><span class="dn-rows-title">整理 10 月的发票</span><span class="dn-rows-detail">等你确认：把汇总表发给财务</span></a></li>
         <li class="dn-rows-group">进行中</li>
         <li class="dn-rows-item"><dn-loader class="dn-agent-state" name="spinner" aria-label="进行中"></dn-loader><a class="dn-rows-text" href="#"><span class="dn-rows-title">调研三家竞品的定价</span><span class="dn-rows-detail">第 2 步，共 5 步</span></a></li>
         <li class="dn-rows-group">已完成</li>
-        <li class="dn-rows-item"><svg class="dn-icon dn-agent-state is-done" aria-label="已完成"><use href="#dn-success"/></svg><a class="dn-rows-text" href="#"><span class="dn-rows-title">修复支付超时</span><span class="dn-rows-detail">改了 3 个文件</span></a></li>
+        <li class="dn-rows-item"><svg class="dn-icon dn-agent-state is-done" aria-label="已完成"><use href="#dn-success"/></svg><a class="dn-rows-text" href="#"><span class="dn-rows-title">修复支付超时</span><span class="dn-rows-detail">改了 3 个文件，测试全部通过</span></a></li>
+        <li class="dn-rows-item"><svg class="dn-icon dn-agent-state is-done" aria-label="已完成"><use href="#dn-success"/></svg><a class="dn-rows-text" href="#"><span class="dn-rows-title">第三季度经营分析</span><span class="dn-rows-detail">写好了一份 3 页的报告</span></a></li>
       </ul>
     </div>
     <div class="ex-ios-dock"><div class="dn-composer"><textarea rows="1" aria-label="新任务" placeholder="交代一件事"></textarea><button class="dn-send" type="button" aria-label="开始" disabled><svg class="dn-icon" aria-hidden="true"><use href="#dn-send"/></svg></button></div></div>

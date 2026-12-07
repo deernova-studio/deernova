@@ -221,6 +221,35 @@ function inspectPage() {
     if (el.scrollWidth > el.clientWidth + 1 && el.clientWidth > 0) add('text-overflow', 'warning', `文字超出自己的框 ${el.scrollWidth - el.clientWidth}px`, el);
   }
 
+  // Text squeezed into a sliver (a title wrapping one character per line), and text an overflow:hidden
+  // box cuts off at the side. Rows cut at the bottom of a scrolled list are normal, so only the sides count.
+  const texts = all('body *').filter(el => !el.matches('svg, svg *, input, textarea, select') && [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()));
+  for (const el of texts) {
+    const s = getComputedStyle(el);
+    const r = rect(el);
+    const size = parseFloat(s.fontSize);
+    const line = parseFloat(s.lineHeight) || size * 1.4;
+    const length = el.textContent.trim().length;
+    if (length >= 4 && r.width < size * 2.2 && r.height > line * 2.5) add('squeezed', 'error', `文字被挤成 ${Math.round(r.width)}px 宽的一条`, el);
+    if (el.closest('[style*="text-overflow"]') || s.textOverflow === 'ellipsis') continue;
+    for (const node of el.childNodes) {
+      if (node.nodeType !== 3 || !node.textContent.trim()) continue;
+      const range = document.createRange();
+      range.selectNodeContents(node);
+      const t = range.getBoundingClientRect();
+      for (let a = el; a && a !== document.body; a = a.parentElement) {
+        const as = getComputedStyle(a);
+        if (as.textOverflow === 'ellipsis') break;
+        if (as.overflowX !== 'hidden' && as.overflowX !== 'clip') continue;
+        const ar = rect(a);
+        if (ar.width < 4) break; // visually hidden text
+        const cut = Math.max(t.right - ar.right, ar.left - t.left);
+        if (cut > 2 && t.bottom > ar.top && t.top < ar.bottom) add('clipped', 'warning', `文字被 ${describe(a)} 裁掉 ${Math.round(cut)}px`, el);
+        break;
+      }
+    }
+  }
+
   // Content huddled in the middle of a wide main area.
   if (innerWidth >= 1024) {
     const main = document.querySelector('main, [role="main"], .dn-app-main') || document.body;

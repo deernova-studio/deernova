@@ -196,18 +196,32 @@ VStack(alignment: .leading, spacing: Deernova.space8) {
         <div class="dn-kpi"><dt>对话</dt><dd class="dn-kpi-value">1,610</dd></div>
         <div class="dn-kpi"><dt>费用</dt><dd class="dn-kpi-value">¥1,284.60</dd></div>
       </dl>
-      <section class="dn-usage-section">
-        <h3>每天的对话</h3>
-        <div class="dn-heatmap" role="img" aria-label="过去 20 周每天的对话次数">
-          <div class="dn-heatmap-days" aria-hidden="true"><span>一</span><span></span><span>三</span><span></span><span>五</span><span></span><span></span></div>
-          <div class="dn-heatmap-scroll">
-            <div class="dn-heatmap-body">
-              <div class="dn-heatmap-months" aria-hidden="true"><span style="grid-column: span 4">7月</span><span style="grid-column: span 5">8月</span><span style="grid-column: span 4">9月</span><span style="grid-column: span 4">10月</span><span style="grid-column: span 3">11月</span></div>
-              <div class="dn-heatmap-grid"><i></i><i></i><i class="is-1"></i><i></i><i class="is-1"></i><i></i><i></i><i class="is-1"></i><i></i><i class="is-1"></i><i></i><i></i><i></i><i class="is-1"></i><i></i><i></i><i class="is-1"></i><i class="is-2"></i><i class="is-1"></i><i></i><i class="is-1"></i><i></i><i class="is-2"></i><i></i><i></i><i></i><i></i><i class="is-1"></i><i></i><i class="is-1"></i><i class="is-1"></i><i class="is-1"></i><i class="is-1"></i><i></i><i></i><i class="is-1"></i><i class="is-2"></i><i class="is-1"></i><i class="is-1"></i><i class="is-1"></i><i></i><i></i><i class="is-2"></i><i class="is-2"></i><i class="is-1"></i><i class="is-1"></i><i class="is-1"></i><i class="is-1"></i><i class="is-1"></i><i class="is-1"></i><i class="is-2"></i><i class="is-1"></i><i class="is-1"></i><i class="is-2"></i><i></i><i></i><i></i><i class="is-2"></i><i class="is-2"></i><i class="is-2"></i><i class="is-2"></i><i></i><i class="is-1"></i><i class="is-2"></i><i class="is-2"></i><i class="is-1"></i><i class="is-2"></i><i class="is-3"></i><i></i><i class="is-1"></i><i class="is-1"></i><i class="is-2"></i><i class="is-2"></i><i class="is-3"></i><i class="is-2"></i><i></i><i></i><i class="is-2"></i><i class="is-1"></i><i class="is-2"></i><i class="is-1"></i><i class="is-1"></i><i></i><i class="is-1"></i><i class="is-1"></i><i class="is-1"></i><i class="is-2"></i><i class="is-1"></i><i></i><i></i><i></i><i class="is-1"></i><i class="is-1"></i><i class="is-1"></i><i class="is-2"></i><i class="is-2"></i><i></i><i class="is-2"></i><i class="is-3"></i><i class="is-1"></i><i class="is-1"></i><i class="is-2"></i><i class="is-2"></i><i class="is-1"></i><i class="is-1"></i><i class="is-2"></i><i class="is-1"></i><i class="is-2"></i><i class="is-2"></i><i class="is-2"></i><i class="is-2"></i><i class="is-1"></i><i class="is-2"></i><i class="is-3"></i><i class="is-3"></i><i class="is-1"></i><i class="is-3"></i><i class="is-1"></i><i class="is-2"></i><i class="is-3"></i><i class="is-2"></i><i class="is-2"></i><i class="is-2"></i><i class="is-3"></i><i></i><i></i><i class="is-2"></i><i class="is-2"></i><i class="is-2"></i><i class="is-2"></i><i class="is-1"></i><i></i><i></i><i class="is-2"></i><i class="is-2"></i></div>
+      <div class="dn-usage-pair">
+        <section class="dn-usage-section">
+          <h3>每天的对话<span class="dn-heatmap-legend" aria-hidden="true"><span>少</span><i></i><i class="is-1"></i><i class="is-2"></i><i class="is-3"></i><i class="is-4"></i><span>多</span></span></h3>
+          <div class="dn-heatmap" role="img" aria-label="过去 20 周每天的对话次数">
+            <div class="dn-heatmap-days" aria-hidden="true"><span>一</span><span></span><span>三</span><span></span><span>五</span><span></span><span></span></div>
+            <div class="dn-heatmap-scroll">
+              <div class="dn-heatmap-body">
+                <div class="dn-heatmap-months" aria-hidden="true"><span style="grid-column: span 4">7月</span><span style="grid-column: span 5">8月</span><span style="grid-column: span 4">9月</span><span style="grid-column: span 4">10月</span><span style="grid-column: span 3">11月</span></div>
+                <div class="dn-heatmap-grid"><i></i><i></i><i class="is-1"></i><i></i><i class="is-1"></i><i></i><i></i><i class="is-1"></i><i></i><i class="is-1"></i><i></i><i></i><i></i><i class="is-1"></i><i></i><i></i><i class="is-1"></i><i class="is-2"></i><i class="is-1"></i><i></i><i class="is-1"></i><i></i><i class="is-2"></i><i></i><i></i><i></i><i></i><i class="is-1"></i><i></i><i class="is-1"></i><i class="is-1"></i><i class="is-1"></i><i class="is-1"></i><i></i><i></i><i class="is-1"></i><i class="is-2"></i><i class="is-1"></i><i class="is-1"></i><i class="is-1"></i><i></i><i></i><i class="is-2"></i><i class="is-2"></i><i class="is-1"></i><i class="is-1"></i><i class="is-1"></i><i class="is-1"></i><i class="is-1"></i><i class="is-1"></i><i class="is-2"></i><i class="is-1"></i><i class="is-1"></i><i class="is-2"></i><i></i><i></i><i></i><i class="is-2"></i><i class="is-2"></i><i class="is-2"></i><i class="is-2"></i><i></i><i class="is-1"></i><i class="is-2"></i><i class="is-2"></i><i class="is-1"></i><i class="is-2"></i><i class="is-3"></i><i></i><i class="is-1"></i><i class="is-1"></i><i class="is-2"></i><i class="is-2"></i><i class="is-3"></i><i class="is-2"></i><i></i><i></i><i class="is-2"></i><i class="is-1"></i><i class="is-2"></i><i class="is-1"></i><i class="is-1"></i><i></i><i class="is-1"></i><i class="is-1"></i><i class="is-1"></i><i class="is-2"></i><i class="is-1"></i><i></i><i></i><i></i><i class="is-1"></i><i class="is-1"></i><i class="is-1"></i><i class="is-2"></i><i class="is-2"></i><i></i><i class="is-2"></i><i class="is-3"></i><i class="is-1"></i><i class="is-1"></i><i class="is-2"></i><i class="is-2"></i><i class="is-1"></i><i class="is-1"></i><i class="is-2"></i><i class="is-1"></i><i class="is-2"></i><i class="is-2"></i><i class="is-2"></i><i class="is-2"></i><i class="is-1"></i><i class="is-2"></i><i class="is-3"></i><i class="is-3"></i><i class="is-1"></i><i class="is-3"></i><i class="is-1"></i><i class="is-2"></i><i class="is-3"></i><i class="is-2"></i><i class="is-2"></i><i class="is-2"></i><i class="is-3"></i><i></i><i></i><i class="is-2"></i><i class="is-2"></i><i class="is-2"></i><i class="is-2"></i><i class="is-1"></i><i></i><i></i><i class="is-2"></i><i class="is-2"></i></div>
+              </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+        <section class="dn-usage-section">
+          <h3>按智能体</h3>
+          <table class="dn-table dn-usage-table">
+            <thead><tr><th scope="col">智能体</th><th class="is-number" scope="col">对话</th><th class="is-number" scope="col" aria-sort="descending">费用</th></tr></thead>
+            <tbody>
+            <tr><td class="is-primary">代码审查</td><td class="is-number" data-label="对话">312</td><td class="is-number is-cost">¥642.30</td></tr>
+            <tr><td class="is-primary">客服回复</td><td class="is-number" data-label="对话">1,208</td><td class="is-number is-cost">¥398.20</td></tr>
+            <tr><td class="is-primary">发票整理</td><td class="is-number" data-label="对话">64</td><td class="is-number is-cost">¥186.40</td></tr>
+            <tr><td class="is-primary">周报助手</td><td class="is-number" data-label="对话">26</td><td class="is-number is-cost">¥57.70</td></tr>
+            </tbody>
+          </table>
+        </section>
+      </div>
     </div>
   </div>
 </div>
@@ -263,6 +277,18 @@ ScrollView {
             </div>
           </div>
         </div>
+      </section>
+      <section class="dn-usage-section">
+        <h3>按智能体</h3>
+        <table class="dn-table dn-usage-table">
+          <thead><tr><th scope="col">智能体</th><th class="is-number" scope="col">对话</th><th class="is-number" scope="col" aria-sort="descending">费用</th></tr></thead>
+          <tbody>
+          <tr><td class="is-primary">代码审查</td><td class="is-number" data-label="对话">312</td><td class="is-number is-cost">¥642.30</td></tr>
+          <tr><td class="is-primary">客服回复</td><td class="is-number" data-label="对话">1,208</td><td class="is-number is-cost">¥398.20</td></tr>
+          <tr><td class="is-primary">发票整理</td><td class="is-number" data-label="对话">64</td><td class="is-number is-cost">¥186.40</td></tr>
+          <tr><td class="is-primary">周报助手</td><td class="is-number" data-label="对话">26</td><td class="is-number is-cost">¥57.70</td></tr>
+          </tbody>
+        </table>
       </section>
     </div>
   </div>

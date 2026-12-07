@@ -153,12 +153,15 @@ Table(sources, selection: $selected) {
     <div class="ex-mac-bar"><div class="ex-lights" aria-hidden="true"><i></i><i></i><i></i></div><span class="ex-mac-title">资料库</span><button class="dn-glass dn-glass-button" type="button" aria-label="添加"><svg class="dn-icon" aria-hidden="true"><use href="#dn-plus"/></svg></button></div>
     <div class="ex-mac-body dn-library-main">
       <table class="dn-table">
-        <thead><tr><th scope="col">名称</th><th scope="col">状态</th></tr></thead>
+        <thead><tr><th scope="col">名称</th><th class="is-number" scope="col">多少</th><th scope="col">状态</th></tr></thead>
         <tbody>
-          <tr aria-selected="true"><td class="is-primary"><span class="dn-table-cell"><svg class="dn-icon" aria-hidden="true"><use href="#dn-web"/></svg><span>帮助中心</span></span></td><td>同步于 10 分钟前</td></tr>
-          <tr><td class="is-primary"><span class="dn-table-cell"><svg class="dn-icon" aria-hidden="true"><use href="#dn-folder"/></svg><span>笔记 / 工作</span></span></td><td>同步于刚刚</td></tr>
-          <tr><td class="is-primary"><span class="dn-table-cell"><svg class="dn-icon" aria-hidden="true"><use href="#dn-folder"/></svg><span>2026 年发票</span></span></td><td>正在处理 32 / 120</td></tr>
-          <tr><td class="is-primary"><span class="dn-table-cell"><svg class="dn-icon" aria-hidden="true"><use href="#dn-file"/></svg><span>产品规格.pdf</span></span></td><td><span class="dn-tag is-warning"><span class="dn-dot"></span>3 页读不出</span></td></tr>
+          <tr aria-selected="true"><td class="is-primary"><span class="dn-table-cell"><svg class="dn-icon" aria-hidden="true"><use href="#dn-web"/></svg><span>帮助中心</span></span></td><td class="is-meta is-number">1,284 篇</td><td>同步于 10 分钟前</td></tr>
+          <tr><td class="is-primary"><span class="dn-table-cell"><svg class="dn-icon" aria-hidden="true"><use href="#dn-table"/></svg><span>订单数据库</span></span></td><td class="is-meta is-number">4.2 万条</td><td>同步于今天 6:00</td></tr>
+          <tr><td class="is-primary"><span class="dn-table-cell"><svg class="dn-icon" aria-hidden="true"><use href="#dn-folder"/></svg><span>笔记 / 工作</span></span></td><td class="is-meta is-number">64 篇</td><td>同步于刚刚</td></tr>
+          <tr><td class="is-primary"><span class="dn-table-cell"><svg class="dn-icon" aria-hidden="true"><use href="#dn-folder"/></svg><span>2026 年发票</span></span></td><td class="is-meta is-number">120 个文件</td><td>正在处理 32 / 120</td></tr>
+          <tr><td class="is-primary"><span class="dn-table-cell"><svg class="dn-icon" aria-hidden="true"><use href="#dn-file"/></svg><span>产品规格.pdf</span></span></td><td class="is-meta is-number">48 页</td><td><span class="dn-tag is-warning"><span class="dn-dot"></span>3 页读不出</span></td></tr>
+          <tr><td class="is-primary"><span class="dn-table-cell"><svg class="dn-icon" aria-hidden="true"><use href="#dn-folder"/></svg><span>会议记录</span></span></td><td class="is-meta is-number">212 个文件</td><td><span class="dn-tag is-warning"><span class="dn-dot"></span>12 个文件没有读取</span></td></tr>
+          <tr><td class="is-primary"><span class="dn-table-cell"><svg class="dn-icon" aria-hidden="true"><use href="#dn-folder"/></svg><span>设计规范</span></span></td><td class="is-meta is-number">36 篇</td><td>同步于 3 天前</td></tr>
         </tbody>
       </table>
     </div>
@@ -211,7 +214,9 @@ NavigationStack {
       <h3 class="ex-ios-large">资料库</h3>
       <ul class="dn-rows">
         <li class="dn-rows-item"><svg class="dn-icon dn-agent-state is-waiting" aria-hidden="true"><use href="#dn-warning"/></svg><a class="dn-rows-text" href="#"><span class="dn-rows-title">产品规格.pdf</span><span class="dn-rows-detail">3 页是扫描件，读不出文字</span></a></li>
+        <li class="dn-rows-item"><svg class="dn-icon dn-agent-state is-waiting" aria-hidden="true"><use href="#dn-warning"/></svg><a class="dn-rows-text" href="#"><span class="dn-rows-title">会议记录</span><span class="dn-rows-detail">12 个文件超过 50 MB，没有读取</span></a></li>
         <li class="dn-rows-item"><svg class="dn-icon dn-agent-state" aria-hidden="true"><use href="#dn-web"/></svg><a class="dn-rows-text" href="#"><span class="dn-rows-title">帮助中心</span><span class="dn-rows-detail">1,284 篇，同步于 10 分钟前</span></a></li>
+        <li class="dn-rows-item"><svg class="dn-icon dn-agent-state" aria-hidden="true"><use href="#dn-table"/></svg><a class="dn-rows-text" href="#"><span class="dn-rows-title">订单数据库</span><span class="dn-rows-detail">4.2 万条，同步于今天 6:00</span></a></li>
         <li class="dn-rows-item"><svg class="dn-icon dn-agent-state" aria-hidden="true"><use href="#dn-folder"/></svg><a class="dn-rows-text" href="#"><span class="dn-rows-title">2026 年发票</span><span class="dn-rows-detail">正在处理 32 / 120</span></a></li>
         <li class="dn-rows-item"><svg class="dn-icon dn-agent-state" aria-hidden="true"><use href="#dn-folder"/></svg><a class="dn-rows-text" href="#"><span class="dn-rows-title">笔记 / 工作</span><span class="dn-rows-detail">64 篇，同步于刚刚</span></a></li>
       </ul>

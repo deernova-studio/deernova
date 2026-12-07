@@ -162,22 +162,30 @@ body.guide-page { background: var(--surface); font: var(--type-body); }
 .specimen .ex-phone { position: relative; display: flex; flex-direction: column; width: 340px; height: 700px; overflow: hidden; border: 8px solid #1d1d1f; border-radius: 52px; background: var(--canvas); color: var(--ink); }
 .specimen .ex-phone-status { display: flex; justify-content: space-between; padding: 14px 30px 4px; font: var(--weight-semibold) 15px/1 var(--font-sans); }
 .specimen .ex-phone-body { display: flex; flex-direction: column; gap: var(--space-3); flex: 1; min-height: 0; overflow: hidden; padding: 0 var(--space-4) 96px; }
+/* The phone body clips like a scrolled screen: content keeps its size instead of shrinking to fit. */
+.specimen .ex-phone-body > * { flex-shrink: 0; }
 .specimen .ex-ios-nav { display: flex; align-items: center; gap: var(--space-2); min-height: 44px; }
 .specimen .ex-ios-nav > :last-child:not(:first-child) { margin-left: auto; }
 .specimen .ex-ios-nav-title { flex: 1; text-align: center; font: var(--weight-semibold) 17px/1.2 var(--font-sans); }
-.specimen .ex-ios-large { margin: 0; font: var(--weight-semibold) 32px/1.15 var(--font-sans); }
+.specimen .ex-ios-large { margin: var(--space-1) 0 0; font: var(--weight-semibold) 32px/1.15 var(--font-sans); }
 .specimen .ex-ios-dock { position: absolute; left: var(--space-4); right: var(--space-4); bottom: 22px; display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); }
 .specimen .ex-ios-dock .dn-composer { flex: 1; }
 .specimen .ex-phone-body > .dn-segmented { display: flex; }
 .specimen .ex-phone-body > .dn-segmented > button { flex: 1; }
-.specimen .ex-mac { display: grid; grid-template-columns: 220px minmax(0, 1fr); height: 480px; overflow: hidden; border: var(--stroke-line) solid var(--line); border-radius: 14px; background: var(--canvas); box-shadow: var(--shadow-float); }
+.specimen .ex-mac { display: grid; grid-template-columns: 220px minmax(0, 1fr); height: 480px; overflow: hidden; border: var(--stroke-line) solid var(--line); border-radius: 14px; background: var(--canvas); color: var(--ink); box-shadow: var(--shadow-float); }
 .specimen .ex-mac.has-list { grid-template-columns: 200px 250px minmax(0, 1fr); }
-.specimen .ex-mac.has-log { grid-template-columns: 190px 280px minmax(0, 1fr); }
+.specimen .ex-mac.has-log { grid-template-columns: 230px 280px minmax(0, 1fr); }
 .specimen .ex-mac.has-log .ex-mac-col { gap: var(--space-3); }
 .specimen .ex-mac.has-inspector { grid-template-columns: minmax(0, 1fr) 240px; }
 .specimen .ex-mac.has-aside { grid-template-columns: 190px minmax(0, 1fr) 220px; }
+/* A Mac window has a minimum size: three columns scroll sideways in a narrow guide column instead of squeezing. */
+.specimen .ex-mac:not(.is-settings, .is-small) { min-width: 600px; }
+.specimen .ex-mac:is(.has-list, .has-log, .has-aside, .has-inspector, .is-roomy) { min-width: 860px; }
 .specimen .ex-mac .dn-board { padding: var(--space-2) var(--space-4) var(--space-4); }
+.specimen .ex-mac .dn-board-col { flex-basis: 220px; }
+.specimen .ex-mac .dn-entry-media { max-width: 400px; }
 .specimen .ex-page .dn-board { padding-inline: var(--space-4); }
+.specimen .ex-mac.is-tall { height: 600px; }
 .specimen .ex-mac.is-settings { display: flex; flex-direction: column; width: 520px; height: auto; margin: 0 auto; }
 .specimen .ex-mac-sidebar { display: flex; flex-direction: column; gap: var(--row-gap); min-height: 0; margin: 8px; padding: 10px 8px; border: var(--stroke-line) solid var(--glass-stroke); border-radius: 16px; background: var(--glass-fill); }
 .specimen .ex-mac-pad > .dn-chart { margin-top: var(--space-6); }
@@ -190,7 +198,10 @@ body.guide-page { background: var(--surface); font: var(--type-body); }
 .specimen .ex-mac-bar > .dn-glass-group, .specimen .ex-mac-bar > .dn-glass:last-child, .specimen .ex-mac-bar > .dn-button:last-child { margin-left: auto; }
 .specimen .ex-mac-title { font: var(--weight-semibold) 15px/1.2 var(--font-sans); }
 .specimen .ex-mac-col { display: flex; flex-direction: column; gap: 2px; min-height: 0; overflow: hidden; padding: 52px var(--space-2) var(--space-2); border-right: var(--stroke-line) solid var(--line); }
-.specimen .ex-mac-body { flex: 1; min-height: 0; overflow: hidden; padding: var(--space-2) var(--space-6); }
+.specimen .ex-mac-body { flex: 1; width: 100%; min-height: 0; overflow: hidden; align-content: start; padding: var(--space-2) var(--space-6); }
+.specimen .ex-phone-body > .dn-usage-section + .dn-usage-section { margin-top: var(--space-4); }
+.specimen .ex-phone-body > .dn-detail-title { margin-top: var(--space-3); }
+.specimen .ex-phone-body > .dn-chart { margin-top: var(--space-4); }
 .specimen .ex-mac-dock { padding: 0 var(--space-6) var(--space-4); }
 .specimen .ex-mac-inspector { padding: 52px var(--space-4) var(--space-4); border-left: var(--stroke-line) solid var(--line); }
 .specimen .ex-mac.is-settings .ex-mac-bar { position: relative; justify-content: center; }
@@ -243,8 +254,8 @@ body.guide-page { background: var(--surface); font: var(--type-body); }
 .specimen .ex-gallery-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .specimen .ex-sheet-panel { position: absolute; left: 0; right: 0; bottom: 0; display: grid; gap: var(--space-3); padding: var(--space-4) var(--space-4) var(--space-8); border-radius: 24px 24px 0 0; background: var(--surface); box-shadow: var(--shadow-float); }
 .specimen .ex-sheet-panel > .dn-menu-heading { margin: 0; padding: 0; }
-.specimen .ex-block-menu { position: absolute; top: 76px; left: 180px; width: 220px; }
-.specimen .ex-mac-pad:has(.ex-block-menu) { position: relative; min-height: 220px; }
+.specimen .ex-block-menu { position: absolute; top: 190px; left: 180px; width: 220px; }
+.specimen .ex-mac-pad:has(.ex-block-menu) { position: relative; min-height: 330px; }
 .specimen .ex-mac-search { width: 240px; margin-left: auto; }
 .specimen .ex-stack-actions { flex-direction: column; align-items: stretch; }
 .specimen .ex-stack-actions .dn-button { justify-content: center; margin: 0; }

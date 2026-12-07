@@ -61,6 +61,7 @@ export function websitePlugin({ root = ROOT } = {}) {
       if ((path.startsWith(`${pageSkill}/`) && path.endsWith('.md')) || path === pagePackage) {
         server.ws.send({ type: 'full-reload', path: '/page.html' });
         server.ws.send({ type: 'full-reload', path: '/lab-page.html' });
+        server.ws.send({ type: 'full-reload', path: '/lab-native.html' });
         return [];
       }
       if (path.startsWith(`${lab}/`)) {

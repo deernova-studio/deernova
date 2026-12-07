@@ -322,24 +322,30 @@ NavigationSplitView {
 侧边栏是分类，中间是「权限」：
 
 ```html
-<div class="ex-mac">
+<div class="ex-mac is-tall">
   <nav class="ex-mac-sidebar" aria-label="配置分类">
     <div class="ex-lights" aria-hidden="true"><i></i><i></i><i></i></div>
     <a class="dn-sidebar-item" href="#"><svg class="dn-icon" aria-hidden="true"><use href="#dn-document"/></svg><span class="dn-sidebar-label">指令</span></a>
     <a class="dn-sidebar-item" href="#"><svg class="dn-icon" aria-hidden="true"><use href="#dn-model"/></svg><span class="dn-sidebar-label">模型</span><span class="dn-sidebar-count">deepseek-chat</span></a>
     <a class="dn-sidebar-item" href="#"><svg class="dn-icon" aria-hidden="true"><use href="#dn-tool"/></svg><span class="dn-sidebar-label">工具</span><span class="dn-sidebar-count">3</span></a>
-    <a class="dn-sidebar-item" href="#" aria-current="page"><svg class="dn-icon" aria-hidden="true"><use href="#dn-permission"/></svg><span class="dn-sidebar-label">权限</span></a>
+    <a class="dn-sidebar-item" href="#" aria-current="page"><svg class="dn-icon" aria-hidden="true"><use href="#dn-permission"/></svg><span class="dn-sidebar-label">权限</span><span class="dn-sidebar-count">外发前问</span></a>
     <a class="dn-sidebar-item" href="#"><svg class="dn-icon" aria-hidden="true"><use href="#dn-calendar"/></svg><span class="dn-sidebar-label">定时任务</span><span class="dn-sidebar-count">1 个</span></a>
   </nav>
   <div class="ex-mac-main">
     <div class="ex-mac-bar"><span class="ex-mac-title">周报助手</span><span class="dn-builder-state">草稿</span><button class="dn-button is-primary is-sm" type="button">发布</button></div>
-    <div class="ex-mac-body">
+    <div class="ex-mac-body dn-builder-main">
+      <h3>权限</h3>
+      <p class="dn-builder-lede">它做事前什么时候停下来问你。只读的操作都不问。</p>
       <div class="dn-list" role="radiogroup" aria-label="整体权限">
         <label class="dn-list-row"><span class="dn-choice-box"><input type="radio" name="ex-mac-level"></span><span class="dn-item-text"><span class="dn-item-title">每次都问</span><span class="dn-item-detail">新建、修改、发送前都先问你。</span></span></label>
-        <label class="dn-list-row"><span class="dn-choice-box"><input type="radio" name="ex-mac-level" checked></span><span class="dn-item-text"><span class="dn-item-title">只在外发前问</span><span class="dn-item-detail">新建和修改直接做；发送、付费、删除前问你。</span></span></label>
+        <label class="dn-list-row"><span class="dn-choice-box"><input type="radio" name="ex-mac-level" checked></span><span class="dn-item-text"><span class="dn-item-title">只在外发前问</span><span class="dn-item-detail">新建和修改直接做；发送、付费、删除前问你。团队默认。</span></span></label>
         <label class="dn-list-row"><span class="dn-choice-box"><input type="radio" name="ex-mac-level"></span><span class="dn-item-text"><span class="dn-item-title">自动</span><span class="dn-item-detail">只在它拿不准、或者要付费时问你。</span></span></label>
       </div>
-      <p class="dn-list-footer">团队默认</p>
+      <h4>例外</h4>
+      <ul class="dn-list">
+        <li class="dn-list-row"><span class="dn-item-text"><span class="dn-item-title">发送邮件</span><span class="dn-item-detail">邮箱 lin@deernova.me</span></span><span class="dn-list-control"><span class="dn-select"><button type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-label="发送邮件的权限">不允许</button><svg class="dn-icon dn-select-chevron" aria-hidden="true"><use href="#dn-chevron-down"/></svg></span></span></li>
+        <li class="dn-list-row"><span class="dn-item-text"><span class="dn-item-title">新建日程</span><span class="dn-item-detail">日历：工作</span></span><span class="dn-list-control"><span class="dn-select"><button type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-label="新建日程的权限">每次询问</button><svg class="dn-icon dn-select-chevron" aria-hidden="true"><use href="#dn-chevron-down"/></svg></span></span></li>
+      </ul>
     </div>
   </div>
 </div>
