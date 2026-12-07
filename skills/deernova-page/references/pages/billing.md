@@ -36,9 +36,10 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 .dn-billing-plan > p:first-child { color: var(--ink); font: var(--type-title); }
 .dn-billing-plan > p strong { color: var(--ink); font-weight: var(--weight-semibold); }
 .dn-billing-plan > .dn-button { grid-column: 2; grid-row: 1; }
-.dn-meters { display: grid; gap: var(--space-4); margin: 0; }
+/* One grid for all meters, so every bar starts and ends at the same place. */
+.dn-meters { display: grid; grid-template-columns: 96px minmax(0, 1fr) auto; gap: var(--space-4); margin: 0; }
 .dn-meters.is-grouped { padding: var(--space-3) var(--card-padding-x); border-radius: var(--card-radius); background: var(--surface-raised); }
-.dn-meter { display: grid; grid-template-columns: 96px minmax(0, 1fr) auto; align-items: center; gap: var(--space-4); }
+.dn-meter { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; }
 .dn-meter > dt { color: var(--ink-secondary); font: var(--type-callout); }
 .dn-meter > dd { display: contents; }
 .dn-meter-text { color: var(--ink); font: var(--type-callout); font-variant-numeric: tabular-nums; text-align: right; }
@@ -46,6 +47,25 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 .dn-billing-end { padding-top: var(--space-5); border-top: var(--stroke-line) solid var(--line); }
 .dn-billing-end > p { margin: 0; max-width: var(--form-max); color: var(--ink-secondary); font: var(--type-callout); }
 .dn-billing-end > .dn-button { justify-self: start; }
+
+@media (max-width: 760px) {
+  .dn-billing { gap: var(--space-6); }
+  .dn-billing-plan { grid-template-columns: minmax(0, 1fr); }
+  .dn-billing-plan > .dn-button { grid-column: 1; grid-row: auto; width: 100%; margin-top: var(--space-3); }
+  /* Name and numbers on one line, the bar under them at full width. */
+  .dn-meters { grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-4) var(--space-3); }
+  .dn-meter { row-gap: var(--space-2); }
+  .dn-meter > dd > .dn-progress-track { grid-column: 1 / -1; grid-row: 2; }
+  /* One row per bill: what and when on the left, amount and status on the right; the row opens the invoice. */
+  .dn-billing-bills :is(table, tbody) { display: block; }
+  .dn-billing-bills :is(thead, td.is-actions) { display: none; }
+  .dn-billing-bills tbody tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--space-1) var(--space-4); padding: var(--space-3) var(--table-cell-padding-x); border-bottom: var(--stroke-line) solid var(--line); }
+  .dn-billing-bills tbody td { display: block; width: auto; height: auto; padding: 0; border: 0; }
+  .dn-billing-bills td.is-primary { grid-column: 1; grid-row: 1; }
+  .dn-billing-bills td.is-date { grid-column: 1; grid-row: 2; color: var(--ink-tertiary); font: var(--type-footnote); }
+  .dn-billing-bills td.is-number { grid-column: 2; grid-row: 1; color: var(--ink); }
+  .dn-billing-bills td.is-status { grid-column: 2; grid-row: 2; justify-self: end; font: var(--type-footnote); }
+}
 ```
 
 团队版按年付：先写下次扣款，然后是用量、付款方式和账单；有一笔失败过，后来补扣成功了；取消在最后：
@@ -66,22 +86,23 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
           <dl class="dn-meters">
             <div class="dn-meter"><dt>席位</dt><dd><div class="dn-progress-track" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100" aria-label="席位"><div class="dn-progress-bar" style="width: 80%"></div></div><span class="dn-meter-text">8 / 10</span></dd></div>
             <div class="dn-meter"><dt>存储</dt><dd><div class="dn-progress-track" role="progressbar" aria-valuenow="34" aria-valuemin="0" aria-valuemax="100" aria-label="存储"><div class="dn-progress-bar" style="width: 34%"></div></div><span class="dn-meter-text">34 GB / 100 GB</span></dd></div>
+            <div class="dn-meter"><dt>AI 额度</dt><dd><div class="dn-progress-track" role="progressbar" aria-valuenow="62" aria-valuemin="0" aria-valuemax="100" aria-label="AI 额度"><div class="dn-progress-bar" style="width: 62%"></div></div><span class="dn-meter-text">本月 3,100 / 5,000 次</span></dd></div>
           </dl>
         </section>
         <section aria-label="付款方式">
           <h3>付款方式</h3>
-          <div class="dn-pay dn-item"><svg class="dn-icon" aria-hidden="true"><use href="#dn-card"/></svg><span class="dn-item-text"><span class="dn-item-title">招商银行储蓄卡，尾号 4242</span><span class="dn-item-detail">2028年3月到期</span></span><button class="dn-button is-plain is-sm dn-item-end" type="button">更换</button></div>
+          <div class="dn-pay dn-item"><svg class="dn-icon" aria-hidden="true"><use href="#dn-card"/></svg><span class="dn-item-text"><span class="dn-item-title">招商银行储蓄卡</span><span class="dn-item-detail">尾号 4242</span></span><button class="dn-button is-plain is-sm dn-item-end" type="button">更换</button></div>
         </section>
         <section aria-label="账单">
           <h3>账单</h3>
-          <div class="dn-table-wrap">
+          <div class="dn-table-wrap dn-billing-bills">
             <table class="dn-table">
               <thead><tr><th scope="col">日期</th><th scope="col">说明</th><th class="is-number" scope="col">金额</th><th scope="col">状态</th><th class="is-actions" scope="col"><span class="sr-only">发票</span></th></tr></thead>
               <tbody>
-                <tr><td>2026年11月3日</td><td class="is-primary">增加 2 个席位</td><td class="is-number">¥120</td><td>已支付</td><td class="is-actions"><span class="dn-table-cell"><button class="dn-button is-plain is-sm" type="button"><svg class="dn-icon" aria-hidden="true"><use href="#dn-download"/></svg>发票</button></span></td></tr>
-                <tr><td>2026年1月4日</td><td class="is-primary">团队版，2026 年</td><td class="is-number">¥2,880</td><td>已支付</td><td class="is-actions"><span class="dn-table-cell"><button class="dn-button is-plain is-sm" type="button"><svg class="dn-icon" aria-hidden="true"><use href="#dn-download"/></svg>发票</button></span></td></tr>
-                <tr><td>2026年1月1日</td><td class="is-primary">团队版，2026 年</td><td class="is-number">¥2,880</td><td><span class="dn-tag is-danger"><span class="dn-dot"></span>失败：余额不足</span></td><td class="is-actions"></td></tr>
-                <tr><td>2025年1月1日</td><td class="is-primary">团队版，2025 年</td><td class="is-number">¥2,880</td><td>已支付</td><td class="is-actions"><span class="dn-table-cell"><button class="dn-button is-plain is-sm" type="button"><svg class="dn-icon" aria-hidden="true"><use href="#dn-download"/></svg>发票</button></span></td></tr>
+                <tr><td class="is-date">2026年11月3日</td><td class="is-primary">增加 2 个席位</td><td class="is-number">¥120</td><td class="is-status">已支付</td><td class="is-actions"><span class="dn-table-cell"><button class="dn-button is-plain is-sm" type="button"><svg class="dn-icon" aria-hidden="true"><use href="#dn-download"/></svg>发票</button></span></td></tr>
+                <tr><td class="is-date">2026年1月4日</td><td class="is-primary">团队版，2026 年</td><td class="is-number">¥2,880</td><td class="is-status">已支付</td><td class="is-actions"><span class="dn-table-cell"><button class="dn-button is-plain is-sm" type="button"><svg class="dn-icon" aria-hidden="true"><use href="#dn-download"/></svg>发票</button></span></td></tr>
+                <tr><td class="is-date">2026年1月1日</td><td class="is-primary">团队版，2026 年</td><td class="is-number">¥2,880</td><td class="is-status"><span class="dn-tag is-danger"><span class="dn-dot"></span>失败：余额不足</span></td><td class="is-actions"></td></tr>
+                <tr><td class="is-date">2025年1月1日</td><td class="is-primary">团队版，2025 年</td><td class="is-number">¥2,880</td><td class="is-status">已支付</td><td class="is-actions"><span class="dn-table-cell"><button class="dn-button is-plain is-sm" type="button"><svg class="dn-icon" aria-hidden="true"><use href="#dn-download"/></svg>发票</button></span></td></tr>
               </tbody>
             </table>
           </div>
@@ -132,7 +153,7 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 
 ### 窄屏和手机浏览器
 
-- 各区块排成一列；账单表换成一行一笔：说明和日期在左，金额和状态在右，点一行下载发票。
+- 各区块排成一列；用量每项名字和数字一行，进度条在下面占满宽度；账单表换成一行一笔：说明和日期在左，金额和状态在右，点一行下载发票。
 - 方案卡片里「更换方案」放到文字下面，占满宽度。
 - 付款跳到支付宝或微信时，回来后停在这一页，顶部写结果。
 

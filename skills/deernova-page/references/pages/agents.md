@@ -31,6 +31,18 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 .dn-agent-running { display: inline-flex; align-items: center; gap: var(--space-1); color: var(--ink-secondary); white-space: nowrap; }
 .dn-agent-running > dn-loader { --loader-size: var(--icon-size-sm); color: var(--brand); }
 .dn-agents tr.is-off :is(.dn-mark, .dn-item-text) { opacity: 0.5; }
+/* 窄屏：一行一个智能体。标记在左，名字一行，下面一行有状态写状态、没有写说明；模型和次数不显示，「设置」收进「更多」 */
+@media (max-width: 760px) {
+  .dn-agents :is(table, tbody) { display: block; }
+  .dn-agents :is(thead, .is-meta), .dn-agents td.is-actions .dn-button { display: none; }
+  .dn-agents tbody tr { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; column-gap: var(--space-3); padding: var(--space-2) var(--space-2); border-bottom: var(--stroke-line) solid var(--line); }
+  .dn-agents tbody td, .dn-agents td.is-primary :is(.dn-table-cell, .dn-item-text) { display: contents; }
+  .dn-agents .dn-mark { grid-column: 1; grid-row: 1 / span 2; }
+  .dn-agents .dn-item-title { grid-column: 2; grid-row: 1; }
+  .dn-agents :is(.dn-item-detail, td.is-status > *) { grid-column: 2; grid-row: 2; justify-self: start; max-width: 100%; }
+  .dn-agents tr:has(> td.is-status > *) .dn-item-detail { display: none; }
+  .dn-agents td.is-actions > .dn-table-cell { display: flex; grid-column: 3; grid-row: 1 / span 2; }
+}
 ```
 
 等你确认的排在最前，空闲的不写状态，出错的写原因；点名字去用，行尾是设置：
@@ -53,40 +65,52 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
             <thead><tr>
               <th scope="col">智能体</th>
               <th scope="col">状态</th>
-              <th scope="col">模型</th>
-              <th class="is-number" scope="col">30 天对话</th>
-              <th scope="col" aria-sort="descending"><button class="dn-sort" type="button">最近使用<svg class="dn-icon" aria-hidden="true"><use href="#dn-arrow-down"/></svg></button></th>
+              <th class="is-meta" scope="col">模型</th>
+              <th class="is-meta is-number" scope="col">30 天对话</th>
+              <th class="is-meta" scope="col" aria-sort="descending"><button class="dn-sort" type="button">最近使用<svg class="dn-icon" aria-hidden="true"><use href="#dn-arrow-down"/></svg></button></th>
               <th class="is-actions" scope="col"><span class="sr-only">操作</span></th>
             </tr></thead>
             <tbody>
               <tr>
                 <td class="is-primary"><span class="dn-table-cell"><span class="dn-mark" aria-hidden="true">票</span><span class="dn-item-text"><a class="dn-item-title dn-table-link" href="#">发票整理</a><span class="dn-item-detail">读邮箱里的发票，按月汇总成表格</span></span></span></td>
-                <td><span class="dn-tag is-warning"><span class="dn-dot"></span>等你确认 1</span></td>
-                <td>标准</td><td class="is-number">64</td><td>15 分钟前</td>
+                <td class="is-status"><span class="dn-tag is-warning"><span class="dn-dot"></span>等你确认 1</span></td>
+                <td class="is-meta">deepseek-chat</td><td class="is-meta is-number">64</td><td class="is-meta">15 分钟前</td>
                 <td class="is-actions"><span class="dn-table-cell"><button class="dn-button is-plain is-sm" type="button">设置</button><button class="dn-icon-button is-sm" type="button" aria-label="更多操作"><svg class="dn-icon" aria-hidden="true"><use href="#dn-more"/></svg></button></span></td>
               </tr>
               <tr>
                 <td class="is-primary"><span class="dn-table-cell"><span class="dn-mark" aria-hidden="true"><svg class="dn-icon"><use href="#dn-code"/></svg></span><span class="dn-item-text"><a class="dn-item-title dn-table-link" href="#">代码审查</a><span class="dn-item-detail">看每个合并请求，指出可能出错的地方</span></span></span></td>
-                <td><span class="dn-agent-running"><dn-loader name="spinner"></dn-loader>运行中 2</span></td>
-                <td>深度</td><td class="is-number">312</td><td>刚刚</td>
-                <td class="is-actions"><span class="dn-table-cell"><button class="dn-button is-plain is-sm" type="button">设置</button><button class="dn-icon-button is-sm" type="button" aria-label="更多操作"><svg class="dn-icon" aria-hidden="true"><use href="#dn-more"/></svg></button></span></td>
-              </tr>
-              <tr>
-                <td class="is-primary"><span class="dn-table-cell"><span class="dn-mark" aria-hidden="true">周</span><span class="dn-item-text"><a class="dn-item-title dn-table-link" href="#">周报助手</a><span class="dn-item-detail">每周五读本周的笔记和日程，起草周报</span></span></span></td>
-                <td></td>
-                <td>标准</td><td class="is-number">26</td><td>周五</td>
+                <td class="is-status"><span class="dn-agent-running"><dn-loader name="spinner"></dn-loader>运行中 2</span></td>
+                <td class="is-meta">deepseek-reasoner</td><td class="is-meta is-number">312</td><td class="is-meta">刚刚</td>
                 <td class="is-actions"><span class="dn-table-cell"><button class="dn-button is-plain is-sm" type="button">设置</button><button class="dn-icon-button is-sm" type="button" aria-label="更多操作"><svg class="dn-icon" aria-hidden="true"><use href="#dn-more"/></svg></button></span></td>
               </tr>
               <tr>
                 <td class="is-primary"><span class="dn-table-cell"><span class="dn-mark" aria-hidden="true"><svg class="dn-icon"><use href="#dn-mail"/></svg></span><span class="dn-item-text"><a class="dn-item-title dn-table-link" href="#">客服回复</a><span class="dn-item-detail">按帮助中心的文档起草回复，发送前给人看</span></span></span></td>
-                <td><span class="dn-tag is-danger"><span class="dn-dot"></span>出错：帮助中心连不上</span></td>
-                <td>快速</td><td class="is-number">1,208</td><td>昨天</td>
+                <td class="is-status"><span class="dn-tag is-danger"><span class="dn-dot"></span>出错：帮助中心连不上</span></td>
+                <td class="is-meta">qwen-plus</td><td class="is-meta is-number">1,208</td><td class="is-meta">昨天</td>
+                <td class="is-actions"><span class="dn-table-cell"><button class="dn-button is-plain is-sm" type="button">设置</button><button class="dn-icon-button is-sm" type="button" aria-label="更多操作"><svg class="dn-icon" aria-hidden="true"><use href="#dn-more"/></svg></button></span></td>
+              </tr>
+              <tr>
+                <td class="is-primary"><span class="dn-table-cell"><span class="dn-mark" aria-hidden="true">周</span><span class="dn-item-text"><a class="dn-item-title dn-table-link" href="#">周报助手</a><span class="dn-item-detail">每周五读本周的笔记和日程，起草周报</span></span></span></td>
+                <td class="is-status"></td>
+                <td class="is-meta">deepseek-chat</td><td class="is-meta is-number">26</td><td class="is-meta">11月29日</td>
+                <td class="is-actions"><span class="dn-table-cell"><button class="dn-button is-plain is-sm" type="button">设置</button><button class="dn-icon-button is-sm" type="button" aria-label="更多操作"><svg class="dn-icon" aria-hidden="true"><use href="#dn-more"/></svg></button></span></td>
+              </tr>
+              <tr>
+                <td class="is-primary"><span class="dn-table-cell"><span class="dn-mark" aria-hidden="true">会</span><span class="dn-item-text"><a class="dn-item-title dn-table-link" href="#">会议记录</a><span class="dn-item-detail">读会议录音，整理成要点和待办</span></span></span></td>
+                <td class="is-status"></td>
+                <td class="is-meta">deepseek-chat</td><td class="is-meta is-number">48</td><td class="is-meta">11月27日</td>
+                <td class="is-actions"><span class="dn-table-cell"><button class="dn-button is-plain is-sm" type="button">设置</button><button class="dn-icon-button is-sm" type="button" aria-label="更多操作"><svg class="dn-icon" aria-hidden="true"><use href="#dn-more"/></svg></button></span></td>
+              </tr>
+              <tr>
+                <td class="is-primary"><span class="dn-table-cell"><span class="dn-mark" aria-hidden="true"><svg class="dn-icon"><use href="#dn-calendar"/></svg></span><span class="dn-item-text"><a class="dn-item-title dn-table-link" href="#">日程安排</a><span class="dn-item-detail">看邮件里的会议邀请，排进日历</span></span></span></td>
+                <td class="is-status"></td>
+                <td class="is-meta">qwen-plus</td><td class="is-meta is-number">9</td><td class="is-meta">11月20日</td>
                 <td class="is-actions"><span class="dn-table-cell"><button class="dn-button is-plain is-sm" type="button">设置</button><button class="dn-icon-button is-sm" type="button" aria-label="更多操作"><svg class="dn-icon" aria-hidden="true"><use href="#dn-more"/></svg></button></span></td>
               </tr>
               <tr class="is-off">
                 <td class="is-primary"><span class="dn-table-cell"><span class="dn-mark" aria-hidden="true">研</span><span class="dn-item-text"><a class="dn-item-title dn-table-link" href="#">竞品调研</a><span class="dn-item-detail">已停用</span></span></span></td>
-                <td></td>
-                <td>深度</td><td class="is-number">0</td><td>10月3日</td>
+                <td class="is-status"></td>
+                <td class="is-meta">deepseek-reasoner</td><td class="is-meta is-number">0</td><td class="is-meta">10月3日</td>
                 <td class="is-actions"><span class="dn-table-cell"><button class="dn-button is-plain is-sm" type="button">设置</button><button class="dn-icon-button is-sm" type="button" aria-label="更多操作"><svg class="dn-icon" aria-hidden="true"><use href="#dn-more"/></svg></button></span></td>
               </tr>
             </tbody>

@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>设置</title>
+<link rel="stylesheet" href="../../../../skills/deernova-style/assets/tokens.css">
+<style>
+/* ---------- 全局 ---------- */
+html, body { height: 100%; margin: 0; }
+body { background: var(--canvas); color: var(--ink); font: var(--type-body); -webkit-font-smoothing: antialiased; }
+:focus, :focus-visible { outline: none; }
+::selection { background: var(--fill-selected); }
+@supports selector(::-webkit-scrollbar) {
+  ::-webkit-scrollbar { width: var(--scrollbar-size); height: var(--scrollbar-size); }
+  ::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
+  ::-webkit-scrollbar-thumb { border: calc((var(--scrollbar-size) - var(--scrollbar-thumb-size)) / 2) solid transparent; border-radius: var(--radius-full); background: var(--line-control) padding-box; }
+  ::-webkit-scrollbar-thumb:hover, ::-webkit-scrollbar-thumb:active { background-color: var(--ink-tertiary); }
+  ::-webkit-scrollbar-button { display: none; }
+}
+@supports not selector(::-webkit-scrollbar) {
+  * { scrollbar-width: thin; scrollbar-color: var(--line-control) transparent; }
+}
+
+/* ---------- 图标 ---------- */
+.dn-icon { width: var(--icon-size-md); height: var(--icon-size-md); flex: none; fill: none; stroke: currentColor; stroke-width: var(--icon-stroke); stroke-linecap: var(--line-cap); stroke-linejoin: var(--line-join); }
+
+/* ---------- 页面骨架：顶栏 ---------- */
+.dn-app { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; height: 100dvh; background: var(--canvas); color: var(--ink); }
+.dn-app > .dn-app-main:only-child { grid-column: 1 / -1; }
+.dn-app-main { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.dn-toolbar { position: sticky; top: 0; z-index: var(--z-sticky); display: flex; align-items: center; gap: var(--space-2); box-sizing: border-box; height: var(--toolbar-height); padding: 0 var(--space-2) 0 var(--space-3); border-bottom: var(--stroke-line) solid var(--line); background: var(--canvas); }
+.dn-toolbar-title { display: inline-flex; align-items: center; gap: var(--space-1); min-width: 0; height: var(--button-height-md); margin: 0; padding: 0 var(--space-2); border: 0; border-radius: var(--button-radius); background: transparent; color: var(--ink); font: var(--weight-regular) var(--toolbar-title-size)/1 var(--font-sans); }
+.dn-toolbar-title span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ---------- 设置页（deernova-page：设置页） ---------- */
+.dn-settings { display: grid; grid-template-columns: var(--sidebar-width-min) minmax(0, 1fr); flex: 1; min-height: 0; }
+.dn-settings-nav { display: flex; flex-direction: column; gap: var(--row-gap); min-height: 0; overflow-y: auto; padding: var(--space-3) var(--space-2); border-right: var(--stroke-line) solid var(--line); }
+/* 顶部留白 space-8、标题到第一组 gap-group：按 style 的「组合与间距」 */
+.dn-settings-main { min-width: 0; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: var(--space-8) max(var(--page-margin), calc((100% - var(--form-max)) / 2)) var(--space-12); }
+.dn-settings-main > :is(.dn-list, .dn-list-section) + :is(.dn-list, .dn-list-section) { margin-top: var(--gap-group); }
+.dn-settings-main h2 { margin: 0 0 var(--gap-group); font: var(--type-title); }
+@media (max-width: 960px) {
+  .dn-settings { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  .dn-settings-nav { border-right: 0; border-bottom: var(--stroke-line) solid var(--line); }
+}
+
+/* ---------- 侧边栏项（分类栏用） ---------- */
+.dn-sidebar-item { display: flex; align-items: center; gap: var(--space-2); min-width: 0; min-height: var(--row-height); padding: 0 var(--row-padding-x); border-radius: var(--row-radius); color: var(--ink); font: var(--type-body); text-decoration: none; transition: background-color var(--duration-instant) var(--ease-standard); }
+.dn-sidebar-item .dn-icon { width: var(--icon-size-md); height: var(--icon-size-md); color: var(--ink-secondary); }
+@media (hover: hover) { .dn-sidebar-item:hover { background: var(--fill-hover); } }
+.dn-sidebar-item:active { background: var(--fill-selected); }
+.dn-sidebar-item[aria-current="page"] { background: var(--fill-selected); }
+.dn-sidebar-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ---------- 头像 ---------- */
+.dn-avatar { display: grid; place-items: center; flex: none; width: var(--button-height-sm); height: var(--button-height-sm); overflow: hidden; border-radius: var(--radius-full); background: var(--fill-selected) center / cover no-repeat; color: var(--ink); font: var(--weight-medium) var(--type-caption-size)/1 var(--font-sans); }
+.dn-avatar.is-lg { width: var(--button-height-md); height: var(--button-height-md); font-size: var(--type-footnote-size); }
+
+/* ---------- 名字加一行说明 ---------- */
+.dn-item-text { display: grid; gap: 2px; flex: 1; min-width: 0; }
+.dn-item-title { margin: 0; color: var(--ink); font: inherit; overflow-wrap: anywhere; }
+.dn-item-detail { margin: 0; color: var(--ink-secondary); font: var(--type-footnote); overflow-wrap: anywhere; }
+
+/* ---------- 分组列表 ---------- */
+.dn-list-section { display: grid; gap: var(--space-2); }
+.dn-list-section + .dn-list-section { margin-top: var(--gap-group); }
+.dn-list-header, .dn-list-footer { margin: 0; padding: 0 var(--row-padding-x); font: var(--weight-regular) var(--type-footnote-size)/var(--type-footnote-line) var(--font-sans); }
+.dn-list-header { color: var(--ink-secondary); }
+.dn-list-footer { color: var(--ink-tertiary); }
+.dn-list { margin: 0; padding: 0; overflow: hidden; list-style: none; border-radius: var(--card-radius); background: var(--surface-raised); }
+.dn-list-row { --separator-inset: var(--row-padding-x); position: relative; display: flex; align-items: center; gap: var(--space-3); box-sizing: border-box; width: 100%; min-height: var(--row-height); margin: 0; padding: 0 var(--row-padding-x); border: 0; background: transparent; color: var(--ink); font: var(--type-body); text-align: start; text-decoration: none; }
+.dn-list > * + .dn-list-row::before, .dn-list > * + * > .dn-list-row::before { content: ""; position: absolute; top: 0; right: 0; left: var(--separator-inset); border-top: var(--stroke-line) var(--line-style-divider) var(--line); }
+:is(a, button, label).dn-list-row, .dn-list-row.is-option { cursor: pointer; }
+:is(a, button).dn-list-row, .dn-list-row.is-option { transition: background-color var(--duration-instant) var(--ease-standard); }
+@media (hover: hover) {
+  :is(a, button).dn-list-row:hover, .dn-list-row.is-option:hover { background: var(--fill-hover); }
+  :is(a, button).dn-list-row:hover::before, .dn-list-row.is-option:hover::before,
+  .dn-list > :has(> :is(a, button).dn-list-row:hover) + * > .dn-list-row::before, .dn-list > .dn-list-row.is-option:hover + .dn-list-row::before { border-top-color: transparent; }
+}
+:is(a, button).dn-list-row:active, .dn-list-row.is-option:active { background: var(--fill-selected); }
+:is(a, button).dn-list-row:active::before, .dn-list > :has(> :is(a, button).dn-list-row:active) + * > .dn-list-row::before { border-top-color: transparent; }
+.dn-list-row.is-action.is-danger { color: var(--danger); }
+.dn-list-value { flex: 0 1 auto; min-width: 0; max-width: 60%; margin-left: auto; overflow: hidden; color: var(--ink-secondary); font-variant-numeric: tabular-nums; text-overflow: ellipsis; white-space: nowrap; }
+.dn-list-row .dn-chevron { flex: none; width: var(--icon-size-sm); height: var(--icon-size-sm); margin-left: auto; color: var(--ink-tertiary); }
+.dn-list-value + .dn-chevron { margin-left: 0; }
+.dn-list-row:has(> .dn-item-text > .dn-item-detail) { padding-block: var(--space-2); }
+.dn-list-row > .dn-item-text { flex: 1; min-width: 9em; }
+.dn-list-row > :is(.dn-avatar, .dn-mark) { flex: none; }
+.dn-list-row.has-lead { --separator-inset: calc(var(--row-padding-x) + var(--button-height-md) + var(--space-3)); }
+.dn-list-check { flex: none; width: var(--icon-size-sm); height: var(--icon-size-sm); margin-left: auto; color: var(--ink); visibility: hidden; }
+.dn-list-row[aria-selected="true"] > .dn-list-check { visibility: visible; }
+.dn-list-control { display: flex; flex: 0 1 auto; align-items: center; justify-content: flex-end; gap: var(--space-2); min-width: 0; max-width: 300px; margin-left: auto; padding-block: var(--space-2); }
+.dn-list-control > :is(.dn-switch, .dn-button, .dn-icon-button) { flex: none; margin-left: 0; }
+/* 保存失败、填错：组下面一句 danger 色的话，必要时跟一个「重试」 */
+.dn-list-footer.is-error { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--gap-stack); color: var(--danger); }
+.dn-list-footer.is-error[hidden] { display: none; }
+.dn-list-footer.is-error > .dn-button { margin-block: calc((var(--type-footnote-line) - var(--button-height-sm)) / 2); }
+
+/* ---------- 开关 ---------- */
+.dn-switch { position: relative; flex: none; width: var(--switch-width); height: var(--switch-height); margin: 0 0 0 auto; border-radius: var(--radius-full); background: var(--fill-selected); appearance: none; cursor: pointer; transition: background-color var(--duration-base) var(--ease-standard); }
+.dn-switch::after { content: ""; position: absolute; top: 2px; left: 2px; width: calc(var(--switch-height) - 4px); height: calc(var(--switch-height) - 4px); border-radius: var(--radius-full); background: var(--knob); box-shadow: var(--shadow-control); transition: transform var(--duration-base) var(--ease-standard); }
+.dn-switch::before { content: ""; position: absolute; inset: 50% auto auto 50%; width: max(100%, var(--hit-min)); height: max(100%, var(--hit-min)); transform: translate(-50%, -50%); }
+.dn-switch:checked { background: var(--accent); }
+.dn-switch:checked::after { background: var(--on-accent); transform: translateX(calc(var(--switch-width) - var(--switch-height))); }
+
+/* ---------- 按钮 ---------- */
+.dn-button { position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; gap: var(--gap-inline); box-sizing: border-box; height: var(--button-height-md); min-width: calc(var(--button-height-md) * 2); padding: 0 var(--button-padding-x-md); border: 0; border-radius: var(--button-radius); background: none; color: var(--ink); font: calc(var(--button-font-weight) + var(--weight-shift)) var(--button-font-size-md)/1 var(--font-sans); white-space: nowrap; text-decoration: none; cursor: pointer; transition: color var(--duration-instant) var(--ease-standard), opacity var(--duration-instant) var(--ease-standard); }
+.dn-button:disabled { opacity: var(--opacity-disabled); cursor: default; pointer-events: none; }
+.dn-button.is-primary { color: var(--on-accent); }
+.dn-button.is-primary::after { background-color: var(--accent); }
+@media (hover: hover) { .dn-button.is-primary:hover:not(:disabled) { opacity: var(--opacity-solid-hover); } }
+.dn-button.is-primary:active:not(:disabled) { opacity: var(--opacity-solid-hover); }
+.dn-button.is-plain { color: var(--ink-secondary); }
+.dn-button.is-plain::after { background-color: transparent; }
+@media (hover: hover) { .dn-button.is-plain:hover:not(:disabled) { color: var(--ink); } }
+.dn-button.is-plain:active:not(:disabled) { color: var(--ink); }
+.dn-button.is-primary.is-danger { color: var(--on-accent); }
+.dn-button.is-primary.is-danger::after { background-color: var(--danger); }
+.dn-button.is-sm { height: var(--button-height-sm); min-width: calc(var(--button-height-sm) * 2); padding: 0 var(--button-padding-x-sm); border-radius: var(--button-radius-sm); font-size: var(--button-font-size-sm); }
+.dn-button::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background-color: var(--fill-selected); transition: background-color var(--duration-instant) var(--ease-standard), transform var(--duration-release) var(--ease-release); }
+@media (hover: hover) {
+  .dn-button:hover:not(:disabled)::after { background-image: linear-gradient(var(--fill-hover), var(--fill-hover)); }
+  .dn-button.is-primary:hover::after, .dn-button.is-primary.is-danger:hover::after { background-image: none; }
+  .dn-button.is-plain:hover:not(:disabled)::after { background-color: var(--fill-hover); background-image: none; }
+}
+.dn-button:active:not(:disabled)::after { background-image: linear-gradient(var(--fill-selected), var(--fill-selected)); }
+.dn-button.is-primary:active::after { background-image: none; }
+.dn-button.is-plain:active:not(:disabled)::after { background-color: var(--fill-selected); background-image: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .dn-button:active:not(:disabled)::after { transform: scale(var(--press-scale)); transition: background-color var(--duration-instant) var(--ease-standard), transform var(--duration-press) var(--ease-standard); }
+}
+.dn-button::before { content: ""; position: absolute; top: 50%; left: 50%; width: max(100%, var(--hit-min)); height: max(100%, var(--hit-min)); transform: translate(-50%, -50%); }
+
+/* ---------- 文本框 ---------- */
+.dn-field { display: grid; gap: var(--space-2); min-width: 0; }
+.dn-field-label { color: var(--ink-secondary); font: var(--weight-medium) var(--type-callout-size)/var(--type-callout-line) var(--font-sans); }
+.dn-input { box-sizing: border-box; width: 100%; height: var(--field-height); padding: 0 var(--field-padding-x); border: var(--stroke-line) solid var(--line); border-radius: var(--field-radius); background: var(--surface-sunken); color: var(--ink); font: var(--weight-regular) var(--field-font-size)/1.2 var(--font-sans); text-overflow: ellipsis; }
+.dn-input::placeholder { color: var(--ink-tertiary); }
+.dn-input:focus { outline: none; }
+.dn-input[aria-invalid="true"] { background: var(--danger-soft); }
+.dn-input:autofill { box-shadow: inset 0 0 0 100vmax var(--surface-sunken); -webkit-text-fill-color: var(--ink); caret-color: var(--ink); }
+.dn-input.is-inline { width: auto; min-width: 4em; max-width: 60%; height: max(var(--hit-min), calc(var(--row-height) - var(--space-2) * 2)); padding-inline: var(--space-1); margin-inline: auto calc(-1 * var(--space-1)); border-color: transparent; border-radius: var(--radius-sm); background: transparent; color: var(--ink-secondary); text-align: end; field-sizing: content; }
+@media (hover: hover) { .dn-input.is-inline:hover { background: var(--fill-hover); } }
+.dn-input.is-inline[aria-invalid="true"] { background: var(--danger-soft); }
+
+/* ---------- 弹窗 ---------- */
+.dn-sheet { box-sizing: border-box; display: flex; flex-direction: column; width: min(100% - 2 * var(--sheet-margin), var(--sheet-width-md)); max-width: none; max-height: calc(100dvh - 2 * var(--sheet-margin)); padding: 0; overflow: hidden; border: var(--stroke-line) solid var(--line); border-radius: var(--sheet-radius); background: var(--surface-raised); color: var(--ink); box-shadow: var(--shadow-float); transition: opacity var(--duration-slow) var(--ease-enter), transform var(--duration-slow) var(--ease-enter), overlay var(--duration-slow) allow-discrete, display var(--duration-slow) allow-discrete; }
+dialog.dn-sheet:not([open]) { display: none; opacity: 0; transform: scale(0.96); transition-duration: var(--duration-base); transition-timing-function: var(--ease-exit); }
+.dn-sheet.is-sm { width: min(100% - 2 * var(--sheet-margin), var(--sheet-width-sm)); }
+.dn-sheet::backdrop { background: var(--scrim); transition: opacity var(--duration-slow) var(--ease-enter), overlay var(--duration-slow) allow-discrete, display var(--duration-slow) allow-discrete; }
+dialog.dn-sheet:not([open])::backdrop { opacity: 0; transition-duration: var(--duration-base); transition-timing-function: var(--ease-exit); }
+@starting-style {
+  .dn-sheet[open] { opacity: 0; transform: scale(0.96); }
+  .dn-sheet[open]::backdrop { opacity: 0; }
+}
+:root:has(.dn-sheet:modal) { overflow: hidden; }
+.dn-sheet > form { display: contents; }
+.dn-sheet-head { flex: none; display: flex; align-items: flex-start; gap: var(--space-3); padding: var(--sheet-padding) var(--sheet-padding) 0; }
+.dn-sheet-heading { flex: 1; min-width: 0; }
+.dn-sheet-title { margin: 0; font: var(--type-title); overflow-wrap: anywhere; }
+.dn-sheet-description { margin: var(--space-1) 0 0; color: var(--ink-secondary); font: var(--type-callout); }
+.dn-sheet-content { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: var(--space-4) var(--sheet-padding) 0; }
+.dn-sheet-actions { flex: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--gap-stack); padding: var(--space-4) var(--sheet-padding) var(--sheet-padding); }
+@media (prefers-reduced-motion: reduce) {
+  dialog.dn-sheet:not([open]) { opacity: 0; transform: none; }
+  @starting-style { .dn-sheet[open] { opacity: 0; transform: none; } }
+}
+
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="dn-user" viewBox="0 0 24 24"><path d="M8.25 7.75a3.75 3.75 0 1 0 7.5 0a3.75 3.75 0 1 0 -7.5 0"/><path d="M4.75 20.25C4.75 16.6 7.9 14.25 12 14.25S19.25 16.6 19.25 20.25"/></symbol>
+  <symbol id="dn-bell" viewBox="0 0 24 24"><path d="M6.75 9.25a5.25 5.25 0 0 1 10.5 0V13.5L19.25 16.75H4.75L6.75 13.5Z"/><path d="M10.25 20a2 2 0 0 0 3.5 0"/></symbol>
+  <symbol id="dn-options" viewBox="0 0 24 24"><path d="M4 7H12.75"/><path d="M17.75 7H20"/><path d="M4 17H6.25"/><path d="M11.25 17H20"/><path d="M12.75 7a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0"/><path d="M6.25 17a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0"/></symbol>
+  <symbol id="dn-permission" viewBox="0 0 24 24"><path d="M12 3.5L19 6.25V11.5c0 4.2-2.9 7.6-7 9-4.1-1.4-7-4.8-7-9V6.25Z"/><path d="M9 12L11 14L15 10"/></symbol>
+  <symbol id="dn-chevron-right" viewBox="0 0 24 24"><path d="M9.75 7l4.5 5-4.5 5"/></symbol>
+  <symbol id="dn-check" viewBox="0 0 24 24"><path d="M19.5 6.5L9.25 16.75L4.5 12"/></symbol>
+</svg>
+
+<div class="dn-app">
+  <div class="dn-app-main">
+    <header class="dn-toolbar"><h1 class="dn-toolbar-title"><span>设置</span></h1></header>
+    <div class="dn-settings">
+      <nav class="dn-settings-nav" aria-label="设置分类">
+        <a class="dn-sidebar-item" href="#account" data-pane="account" aria-current="page"><svg class="dn-icon" aria-hidden="true"><use href="#dn-user"/></svg><span class="dn-sidebar-label">账户</span></a>
+        <a class="dn-sidebar-item" href="#notifications" data-pane="notifications"><svg class="dn-icon" aria-hidden="true"><use href="#dn-bell"/></svg><span class="dn-sidebar-label">通知</span></a>
+        <a class="dn-sidebar-item" href="#appearance" data-pane="appearance"><svg class="dn-icon" aria-hidden="true"><use href="#dn-options"/></svg><span class="dn-sidebar-label">外观</span></a>
+        <a class="dn-sidebar-item" href="#privacy" data-pane="privacy"><svg class="dn-icon" aria-hidden="true"><use href="#dn-permission"/></svg><span class="dn-sidebar-label">隐私</span></a>
+      </nav>
+
+      <!-- 账户 -->
+      <section class="dn-settings-main" id="pane-account" aria-labelledby="account-title">
+        <h2 id="account-title">账户</h2>
+        <ul class="dn-list">
+          <li class="dn-list-row has-lead">
+            <span class="dn-avatar is-lg" id="account-avatar" aria-hidden="true">林</span>
+            <span class="dn-item-text"><span class="dn-item-title" id="account-card-name">林一</span><span class="dn-item-detail">linyi.notes@icloud.com</span></span>
+            <span class="dn-list-control">
+              <button class="dn-button is-sm" type="button" id="avatar-button">更换头像</button>
+              <input type="file" id="avatar-file" accept="image/*" hidden>
+            </span>
+          </li>
+        </ul>
+        <section class="dn-list-section">
+          <ul class="dn-list">
+            <li class="dn-list-row"><label for="account-name">名字</label><input class="dn-input is-inline" id="account-name" value="林一" maxlength="32" autocomplete="name" spellcheck="false" aria-describedby="account-name-error"></li>
+            <li><a class="dn-list-row" href="#account-email">邮箱<span class="dn-list-value">linyi.notes@icloud.com</span><svg class="dn-icon dn-chevron" aria-hidden="true"><use href="#dn-chevron-right"/></svg></a></li>
+            <li><a class="dn-list-row" href="#account-plan">订阅<span class="dn-list-value">个人版，按年</span><svg class="dn-icon dn-chevron" aria-hidden="true"><use href="#dn-chevron-right"/></svg></a></li>
+          </ul>
+          <p class="dn-list-footer is-error" id="account-name-error" role="alert" hidden></p>
+        </section>
+        <section class="dn-list-section">
+          <ul class="dn-list">
+            <li><label class="dn-list-row">iCloud 同步<input class="dn-switch" id="account-sync" type="checkbox" role="switch" checked aria-describedby="account-sync-note"></label></li>
+          </ul>
+          <p class="dn-list-footer is-error" role="alert" hidden data-error-for="account-sync"></p>
+          <p class="dn-list-footer" id="account-sync-note">关闭后，新笔记只保存在这台设备上。</p>
+        </section>
+        <section class="dn-list-section">
+          <ul class="dn-list">
+            <li><button class="dn-list-row is-action" type="button" id="sign-out">退出登录</button></li>
+            <li><button class="dn-list-row is-action is-danger" type="button" id="delete-account">删除账户…</button></li>
+          </ul>
+        </section>
+      </section>
+
+      <!-- 通知 -->
+      <section class="dn-settings-main" id="pane-notifications" aria-labelledby="notifications-title" hidden>
+        <h2 id="notifications-title">通知</h2>
+        <section class="dn-list-section">
+          <ul class="dn-list">
+            <li><label class="dn-list-row">笔记提醒<input class="dn-switch" id="notify-reminders" type="checkbox" role="switch" checked></label></li>
+            <li><label class="dn-list-row">共享笔记里的新评论<input class="dn-switch" id="notify-comments" type="checkbox" role="switch" checked></label></li>
+            <li><label class="dn-list-row">通知声音<input class="dn-switch" id="notify-sound" type="checkbox" role="switch"></label></li>
+          </ul>
+          <p class="dn-list-footer is-error" role="alert" hidden data-error-for="notify-reminders notify-comments notify-sound"></p>
+        </section>
+      </section>
+
+      <!-- 外观 -->
+      <section class="dn-settings-main" id="pane-appearance" aria-labelledby="appearance-title" hidden>
+        <h2 id="appearance-title">外观</h2>
+        <div class="dn-list" role="listbox" aria-labelledby="appearance-title" id="appearance-options">
+          <div class="dn-list-row is-option" role="option" tabindex="0" aria-selected="true" data-theme-value="">跟随系统<svg class="dn-icon dn-list-check" aria-hidden="true"><use href="#dn-check"/></svg></div>
+          <div class="dn-list-row is-option" role="option" tabindex="-1" aria-selected="false" data-theme-value="light">浅色<svg class="dn-icon dn-list-check" aria-hidden="true"><use href="#dn-check"/></svg></div>
+          <div class="dn-list-row is-option" role="option" tabindex="-1" aria-selected="false" data-theme-value="dark">深色<svg class="dn-icon dn-list-check" aria-hidden="true"><use href="#dn-check"/></svg></div>
+        </div>
+      </section>
+
+      <!-- 隐私 -->
+      <section class="dn-settings-main" id="pane-privacy" aria-labelledby="privacy-title" hidden>
+        <h2 id="privacy-title">隐私</h2>
+        <section class="dn-list-section">
+          <ul class="dn-list">
+            <li><a class="dn-list-row" href="#privacy-lock">锁定笔记的密码<span class="dn-list-value">已设置</span><svg class="dn-icon dn-chevron" aria-hidden="true"><use href="#dn-chevron-right"/></svg></a></li>
+          </ul>
+        </section>
+        <section class="dn-list-section">
+          <ul class="dn-list">
+            <li><label class="dn-list-row">发送使用数据<input class="dn-switch" id="privacy-analytics" type="checkbox" role="switch" aria-describedby="privacy-analytics-note"></label></li>
+          </ul>
+          <p class="dn-list-footer is-error" role="alert" hidden data-error-for="privacy-analytics"></p>
+          <p class="dn-list-footer" id="privacy-analytics-note">只发送崩溃和性能数据，不包含笔记内容。</p>
+        </section>
+      </section>
+    </div>
+  </div>
+</div>
+
+<dialog class="dn-sheet is-sm" id="delete-dialog" role="alertdialog" aria-labelledby="delete-title" aria-describedby="delete-desc">
+  <form method="dialog" id="delete-form">
+    <div class="dn-sheet-head">
+      <div class="dn-sheet-heading">
+        <h3 class="dn-sheet-title" id="delete-title">删除账户“林一”？</h3>
+        <p class="dn-sheet-description" id="delete-desc">1,284 条笔记和附件会从 iCloud 和所有设备上删除，无法恢复。</p>
+      </div>
+    </div>
+    <div class="dn-sheet-content">
+      <div class="dn-field">
+        <label class="dn-field-label" for="delete-confirm">输入 linyi.notes@icloud.com 确认</label>
+        <input class="dn-input" id="delete-confirm" type="email" autocomplete="off" spellcheck="false" autofocus>
+      </div>
+    </div>
+    <div class="dn-sheet-actions">
+      <button class="dn-button" type="button" id="delete-cancel">取消</button>
+      <button class="dn-button is-primary is-danger" type="button" id="delete-submit" disabled>删除账户</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+(() => {
+  const ACCOUNT_EMAIL = 'linyi.notes@icloud.com';
+
+  /* 分类切换：按地址里的 #分类 显示对应的一组 */
+  const panes = ['account', 'notifications', 'appearance', 'privacy'];
+  const navItems = document.querySelectorAll('.dn-settings-nav [data-pane]');
+  const showPane = () => {
+    const name = location.hash.slice(1);
+    const current = panes.includes(name) ? name : 'account';
+    for (const pane of panes) document.getElementById(`pane-${pane}`).hidden = pane !== current;
+    navItems.forEach(item => item.dataset.pane === current ? item.setAttribute('aria-current', 'page') : item.removeAttribute('aria-current'));
+  };
+  addEventListener('hashchange', showPane);
+  showPane();
+
+  /* 保存：断网时控件回到原来的值，组下面写原因和「重试」 */
+  const save = () => navigator.onLine;
+  const showSaveError = (footer, retry) => {
+    footer.replaceChildren('没有保存，网络断开了。');
+    const button = document.createElement('button');
+    button.className = 'dn-button is-plain is-sm';
+    button.type = 'button';
+    button.textContent = '重试';
+    button.addEventListener('click', retry);
+    footer.append(button);
+    footer.hidden = false;
+  };
+
+  for (const toggle of document.querySelectorAll('.dn-switch')) {
+    const footer = document.querySelector(`[data-error-for~="${toggle.id}"]`);
+    toggle.addEventListener('change', () => {
+      const wanted = toggle.checked;
+      if (save()) { if (footer) footer.hidden = true; return; }
+      toggle.checked = !wanted;
+      if (footer) showSaveError(footer, () => { toggle.checked = wanted; toggle.dispatchEvent(new Event('change')); });
+    });
+  }
+
+  /* 名字：在原位改，失焦时保存；空着时在这一组下面说明 */
+  const nameInput = document.getElementById('account-name');
+  const nameError = document.getElementById('account-name-error');
+  const cardName = document.getElementById('account-card-name');
+  const avatar = document.getElementById('account-avatar');
+  const deleteTitle = document.getElementById('delete-title');
+  let savedName = nameInput.value;
+  const commitName = () => {
+    const value = nameInput.value.trim();
+    if (value === savedName) { nameInput.removeAttribute('aria-invalid'); nameError.hidden = true; nameInput.value = value; return; }
+    if (!value) {
+      nameInput.setAttribute('aria-invalid', 'true');
+      nameError.replaceChildren('名字不能为空。');
+      nameError.hidden = false;
+      return;
+    }
+    if (!save()) {
+      nameInput.value = savedName;
+      showSaveError(nameError, () => { nameInput.value = value; commitName(); });
+      return;
+    }
+    savedName = value;
+    nameInput.value = value;
+    nameInput.removeAttribute('aria-invalid');
+    nameError.hidden = true;
+    cardName.textContent = value;
+    if (!avatar.style.backgroundImage) avatar.textContent = [...value][0];
+    deleteTitle.textContent = `删除账户“${value}”？`;
+  };
+  nameInput.addEventListener('blur', commitName);
+  nameInput.addEventListener('keydown', event => {
+    if (event.key === 'Enter' && !event.isComposing) nameInput.blur();
+    if (event.key === 'Escape') { nameInput.value = savedName; nameInput.removeAttribute('aria-invalid'); nameError.hidden = true; nameInput.blur(); }
+  });
+
+  /* 更换头像：选一张图，立即换上 */
+  const avatarFile = document.getElementById('avatar-file');
+  document.getElementById('avatar-button').addEventListener('click', () => avatarFile.click());
+  avatarFile.addEventListener('change', () => {
+    const file = avatarFile.files[0];
+    if (!file) return;
+    avatar.style.backgroundImage = `url("${URL.createObjectURL(file)}")`;
+    avatar.textContent = '';
+  });
+
+  /* 外观：选中立即生效 */
+  const options = [...document.querySelectorAll('#appearance-options [role="option"]')];
+  const choose = option => {
+    options.forEach(item => { const on = item === option; item.setAttribute('aria-selected', on); item.tabIndex = on ? 0 : -1; });
+    const theme = option.dataset.themeValue;
+    theme ? document.documentElement.setAttribute('data-theme', theme) : document.documentElement.removeAttribute('data-theme');
+  };
+  options.forEach((option, i) => {
+    option.addEventListener('click', () => choose(option));
+    option.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); choose(option); }
+      if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+        event.preventDefault();
+        const next = options[(i + (event.key === 'ArrowDown' ? 1 : options.length - 1)) % options.length];
+        next.focus();
+        choose(next);
+      }
+    });
+  });
+
+  /* 退出登录：不确认，直接退出 */
+  document.getElementById('sign-out').addEventListener('click', () => { location.href = '#signed-out'; });
+
+  /* 删除账户：先确认，输入邮箱正确前「删除账户」不可用，回车不提交 */
+  const dialog = document.getElementById('delete-dialog');
+  const confirmInput = document.getElementById('delete-confirm');
+  const submit = document.getElementById('delete-submit');
+  document.getElementById('delete-account').addEventListener('click', () => {
+    confirmInput.value = '';
+    submit.disabled = true;
+    dialog.showModal();
+    confirmInput.focus();
+  });
+  confirmInput.addEventListener('input', () => { submit.disabled = confirmInput.value.trim().toLowerCase() !== ACCOUNT_EMAIL; });
+  confirmInput.addEventListener('keydown', event => { if (event.key === 'Enter') event.preventDefault(); });
+  document.getElementById('delete-form').addEventListener('submit', event => event.preventDefault());
+  document.getElementById('delete-cancel').addEventListener('click', () => dialog.close());
+  submit.addEventListener('click', () => { if (!submit.disabled) { dialog.close(); location.href = '#account-deleted'; } });
+})();
+</script>
+</body>
+</html>

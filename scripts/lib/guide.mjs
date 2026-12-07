@@ -275,11 +275,11 @@ const screens = name => (SCREENS[name] || []).map(([file, alt]) => `<figure clas
 
 // Reference CSS from the component docs, applied to the live specimens on the page.
 export async function referenceCss(root) {
-  const files = [...SECTIONS[1].docs.map(name => docPath(SECTIONS[1], name)), 'references/foundations/states.md', 'references/foundations/layout.md', 'references/foundations/motion.md', 'references/foundations/iconography.md'];
+  const files = [...SECTIONS[1].docs.map(name => docPath(SECTIONS[1], name)), 'references/foundations/states.md', 'references/foundations/layout.md', 'references/foundations/motion.md', 'references/foundations/iconography.md', 'references/foundations/accessibility.md'];
   const out = [];
   for (const file of files) {
     const markdown = await read(join(root, SKILL_DIR, file));
-    for (const [, css] of markdown.matchAll(/```css\n([\s\S]*?)```/g)) if (css.includes('.dn-')) out.push(`/* ${file} */\n${css}`);
+    for (const [, css] of markdown.matchAll(/```css\n([\s\S]*?)```/g)) if (/\.(dn-|sr-only)/.test(css)) out.push(`/* ${file} */\n${css}`);
   }
   return out.join('\n');
 }

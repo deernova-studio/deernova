@@ -23,7 +23,9 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 
 ```css
 .dn-dash { display: grid; gap: var(--space-8); max-width: var(--wide-max); margin-inline: auto; }
-.dn-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); margin: 0; }
+.dn-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: var(--space-5); margin: 0; }
+.dn-kpis.is-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.dn-kpis.is-2 > .dn-kpi:nth-child(odd) { padding-left: 0; border-left: 0; }
 .dn-kpi { display: grid; gap: var(--space-1); padding: 0 var(--space-6); border-left: var(--stroke-line) solid var(--line); }
 .dn-kpi:first-child { padding-left: 0; border-left: 0; }
 .dn-kpi dt { color: var(--ink-secondary); font: var(--type-callout); }
@@ -32,15 +34,32 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 .dn-kpi-delta { color: var(--ink-tertiary); font: var(--type-footnote); font-variant-numeric: tabular-nums; }
 .dn-chart { display: grid; gap: var(--space-3); }
 .dn-chart-title { margin: 0; font: var(--type-headline); }
-.dn-chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+/* 线画在拉伸的 SVG 里，文字是盖在上面的 HTML：图多宽，字都是 caption 大小 */
+.dn-chart-plot { position: relative; height: 220px; margin: var(--space-6) 80px var(--space-6) 0; }
+.dn-chart-plot > svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.dn-chart-plot :is(line, polyline) { fill: none; vector-effect: non-scaling-stroke; }
 .dn-chart .is-grid { stroke: var(--line); stroke-width: 1; }
-.dn-chart .is-main { fill: none; stroke: var(--ink); stroke-width: 2; }
-.dn-chart .is-ref { fill: none; stroke: var(--ink-tertiary); stroke-width: 1.5; stroke-dasharray: 4 4; }
-.dn-chart text { fill: var(--ink-tertiary); font: var(--type-caption); font-variant-numeric: tabular-nums; }
-.dn-chart text.is-label { fill: var(--ink); font-weight: var(--weight-medium); }
+.dn-chart .is-event { stroke: var(--line-control); stroke-width: 1; stroke-dasharray: 2 3; }
+.dn-chart .is-main { stroke: var(--ink); stroke-width: 2; }
+.dn-chart .is-ref { stroke: var(--ink-tertiary); stroke-width: 1.5; stroke-dasharray: 4 4; }
+.dn-chart-note { position: absolute; color: var(--ink-tertiary); font: var(--type-caption); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.dn-chart-note.is-label { color: var(--ink); font-weight: var(--weight-medium); }
+.dn-chart-note.is-end { left: calc(100% + var(--space-2)); translate: 0 -50%; }
+.dn-chart-note.is-y { left: 0; translate: 0 calc(-100% - 2px); }
+.dn-chart-note.is-x { top: calc(100% + var(--space-1)); }
+.dn-chart-note.is-x:last-child { translate: -100% 0; }
+.dn-chart-note.is-event { top: 0; translate: var(--space-1) calc(-100% - 2px); }
+.dn-dash-table h3 { margin: 0 0 var(--space-2); font: var(--type-headline); }
+@media (max-width: 960px) {
+  .dn-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dn-kpi:nth-child(odd) { padding-left: 0; border-left: 0; }
+}
+@media (max-width: 760px) {
+  .dn-dash-table .is-meta { display: none; }
+}
 ```
 
-一行四个数，每个都有对比，数与数之间一条竖线；主图只用墨色，线的名字和事件直接写在图上：
+一行四个数，每个都有对比，数与数之间一条竖线；主图只用墨色，线的名字和事件直接写在图上；下面的明细按月收入排，三个方案加起来就是上面的总数：
 
 ```html
 <div class="dn-app ex-page is-tall">
@@ -49,6 +68,7 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
       <h2 class="dn-toolbar-title"><span>订阅概览</span></h2>
       <div class="dn-toolbar-actions">
         <div class="dn-segmented" role="group" aria-label="时间范围"><button type="button" aria-pressed="false">7 天</button><button type="button" aria-pressed="true">30 天</button><button type="button" aria-pressed="false">90 天</button></div>
+        <button class="dn-icon-button" type="button" aria-label="导出"><svg class="dn-icon" aria-hidden="true"><use href="#dn-download"/></svg></button>
       </div>
     </header>
     <div class="dn-app-content">
@@ -61,17 +81,33 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
         </dl>
         <figure class="dn-chart">
           <figcaption class="dn-chart-title">年付占比在 9 月调价后上升</figcaption>
-          <svg viewBox="0 0 640 200" role="img" aria-label="年付占比从 31% 升到 44%，月付占比从 69% 降到 56%">
-            <line class="is-grid" x1="0" y1="180" x2="560" y2="180"/><line class="is-grid" x1="0" y1="100" x2="560" y2="100"/><line class="is-grid" x1="0" y1="20" x2="560" y2="20"/>
-            <line class="is-grid" x1="250" y1="14" x2="250" y2="180" stroke-dasharray="2 3"/>
-            <text x="252" y="10">9月1日 调价</text>
-            <polyline class="is-ref" points="0,70 60,69 120,70 180,70 250,70 310,76 370,82 430,86 490,89 560,90"/>
-            <polyline class="is-main" points="0,130 60,131 120,130 180,130 250,130 310,124 370,118 430,114 490,111 560,110"/>
-            <text class="is-label" x="568" y="114">年付 44%</text>
-            <text x="568" y="94">月付 56%</text>
-            <text x="0" y="196">7月</text><text x="250" y="196">9月</text><text x="530" y="196">11月</text>
-          </svg>
+          <div class="dn-chart-plot" role="img" aria-label="年付占比从 31% 升到 44%，月付占比从 69% 降到 56%">
+            <svg viewBox="0 0 560 160" preserveAspectRatio="none" aria-hidden="true">
+              <line class="is-grid" x1="0" y1="0" x2="560" y2="0"/><line class="is-grid" x1="0" y1="80" x2="560" y2="80"/><line class="is-grid" x1="0" y1="160" x2="560" y2="160"/>
+              <line class="is-event" x1="250" y1="0" x2="250" y2="160"/>
+              <polyline class="is-ref" points="0,29 60,27 120,29 180,29 250,29 310,40 370,48 430,56 490,61 560,64"/>
+              <polyline class="is-main" points="0,131 60,133 120,131 180,131 250,131 310,120 370,109 430,101 490,98 560,96"/>
+            </svg>
+            <span class="dn-chart-note is-y" style="top: 0">80%</span><span class="dn-chart-note is-y" style="top: 50%">50%</span><span class="dn-chart-note is-y" style="top: 100%">20%</span>
+            <span class="dn-chart-note is-event" style="left: 44.6%">9月1日 调价</span>
+            <span class="dn-chart-note is-end" style="top: 40%">月付 56%</span>
+            <span class="dn-chart-note is-end is-label" style="top: 60%">年付 44%</span>
+            <span class="dn-chart-note is-x" style="left: 0">7月</span><span class="dn-chart-note is-x" style="left: 44.6%">9月</span><span class="dn-chart-note is-x" style="left: 100%">11月</span>
+          </div>
         </figure>
+        <section class="dn-dash-table">
+          <h3>按方案</h3>
+          <div class="dn-table-wrap">
+            <table class="dn-table">
+              <thead><tr><th scope="col">方案</th><th class="is-number is-meta" scope="col">付费用户</th><th class="is-number is-meta" scope="col">较上 30 天</th><th class="is-number is-meta" scope="col">年付占比</th><th class="is-number" scope="col" aria-sort="descending">月收入</th></tr></thead>
+              <tbody>
+                <tr><td class="is-primary">团队版</td><td class="is-number is-meta">3,000</td><td class="is-number is-meta">+18%</td><td class="is-number is-meta">56%</td><td class="is-number">¥82,800</td></tr>
+                <tr><td class="is-primary">个人版</td><td class="is-number is-meta">9,200</td><td class="is-number is-meta">+11%</td><td class="is-number is-meta">39%</td><td class="is-number">¥64,400</td></tr>
+                <tr><td class="is-primary">大客户</td><td class="is-number is-meta">280</td><td class="is-number is-meta">+12%</td><td class="is-number is-meta">71%</td><td class="is-number">¥39,000</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
       </div>
     </div>
   </div>
@@ -81,8 +117,9 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 ### 窄屏和手机浏览器
 
 - 窄于 `breakpoint-md`：关键数字两个一行；主图保留，横轴的刻度变少。
-- 窄于 `breakpoint-sm`：明细表只留名字和最重要的一列，其余点进去看。
-- 时间范围收进一个下拉选择。
+- 窄于 `breakpoint-sm`：明细表只留名字和最重要的一列（其余列标 `is-meta`），其余点进去看。
+- 主图的线画在拉伸的 SVG 里（`preserveAspectRatio="none"`，线宽不随缩放），刻度、事件和线名是盖在上面的 HTML，图多窄字都一样大。
+- 顶栏放不下时，时间范围收进一个下拉选择。
 
 ## Mac 应用
 
@@ -114,18 +151,21 @@ DashboardView()
       <div class="dn-kpi"><dt>退订率</dt><dd class="dn-kpi-value">2.1%</dd><dd class="dn-kpi-delta">−0.4 个百分点</dd></div>
     </dl>
     <figure class="dn-chart">
-            <figcaption class="dn-chart-title">年付占比在 9 月调价后上升</figcaption>
-            <svg viewBox="0 0 640 200" role="img" aria-label="年付占比从 31% 升到 44%，月付占比从 69% 降到 56%">
-              <line class="is-grid" x1="0" y1="180" x2="560" y2="180"/><line class="is-grid" x1="0" y1="100" x2="560" y2="100"/><line class="is-grid" x1="0" y1="20" x2="560" y2="20"/>
-              <line class="is-grid" x1="250" y1="14" x2="250" y2="180" stroke-dasharray="2 3"/>
-              <text x="252" y="10">9月1日 调价</text>
-              <polyline class="is-ref" points="0,70 60,69 120,70 180,70 250,70 310,76 370,82 430,86 490,89 560,90"/>
-              <polyline class="is-main" points="0,130 60,131 120,130 180,130 250,130 310,124 370,118 430,114 490,111 560,110"/>
-              <text class="is-label" x="568" y="114">年付 44%</text>
-              <text x="568" y="94">月付 56%</text>
-              <text x="0" y="196">7月</text><text x="250" y="196">9月</text><text x="530" y="196">11月</text>
+          <figcaption class="dn-chart-title">年付占比在 9 月调价后上升</figcaption>
+          <div class="dn-chart-plot" role="img" aria-label="年付占比从 31% 升到 44%，月付占比从 69% 降到 56%">
+            <svg viewBox="0 0 560 160" preserveAspectRatio="none" aria-hidden="true">
+              <line class="is-grid" x1="0" y1="0" x2="560" y2="0"/><line class="is-grid" x1="0" y1="80" x2="560" y2="80"/><line class="is-grid" x1="0" y1="160" x2="560" y2="160"/>
+              <line class="is-event" x1="250" y1="0" x2="250" y2="160"/>
+              <polyline class="is-ref" points="0,29 60,27 120,29 180,29 250,29 310,40 370,48 430,56 490,61 560,64"/>
+              <polyline class="is-main" points="0,131 60,133 120,131 180,131 250,131 310,120 370,109 430,101 490,98 560,96"/>
             </svg>
-          </figure>
+            <span class="dn-chart-note is-y" style="top: 0">80%</span><span class="dn-chart-note is-y" style="top: 50%">50%</span><span class="dn-chart-note is-y" style="top: 100%">20%</span>
+            <span class="dn-chart-note is-event" style="left: 44.6%">9月1日 调价</span>
+            <span class="dn-chart-note is-end" style="top: 40%">月付 56%</span>
+            <span class="dn-chart-note is-end is-label" style="top: 60%">年付 44%</span>
+            <span class="dn-chart-note is-x" style="left: 0">7月</span><span class="dn-chart-note is-x" style="left: 44.6%">9月</span><span class="dn-chart-note is-x" style="left: 100%">11月</span>
+          </div>
+        </figure>
   </div>
 </div>
 ```
@@ -157,7 +197,7 @@ ScrollView {
       <div class="ex-ios-nav"></div>
       <h3 class="ex-ios-large">订阅概览</h3>
       <div class="dn-segmented" role="group" aria-label="时间范围"><button type="button" aria-pressed="false">7 天</button><button type="button" aria-pressed="true">30 天</button><button type="button" aria-pressed="false">90 天</button></div>
-      <dl class="dn-kpis">
+      <dl class="dn-kpis is-2">
         <div class="dn-kpi"><dt>付费用户</dt><dd class="dn-kpi-value">12,480</dd><dd class="dn-kpi-delta">+13%</dd></div>
         <div class="dn-kpi"><dt>年付占比</dt><dd class="dn-kpi-value">44%</dd><dd class="dn-kpi-delta">+13 个百分点</dd></div>
         <div class="dn-kpi"><dt>月收入</dt><dd class="dn-kpi-value">¥186,200</dd><dd class="dn-kpi-delta">+9%</dd></div>

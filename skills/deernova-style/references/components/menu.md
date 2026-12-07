@@ -75,7 +75,8 @@
   - 触发器是 `.dn-select` 里的 `<button type="button" role="combobox" aria-haspopup="listbox" aria-expanded aria-controls>`，外观和输入框一样。名字来自标签（`<label for>`、`aria-labelledby` 或 `aria-label`），按钮里的文字就是当前值，读屏会读出「标签、当前值」。还没选时按钮里写提示（「选择地区」），加 `is-placeholder` 显示成占位符的颜色；出错加 `aria-invalid="true"`，禁用用 `disabled`，样子都和输入框一致。
   - 面板是 `.dn-menu`，加 `role="listbox"`，放在 `.dn-select` 里、触发器后面，收起时加 `hidden`。下拉常放在列表、表格和弹窗里，这些容器会裁掉超出的部分，所以打开时给面板加 `popover` 放到顶层，再按框的位置定位，页面滚动时关闭；项用 `role="option"` 加 `aria-selected`，当前值打对勾。面板在框的正下方 `menu-offset` 处展开，左边对齐，和框一样宽（选项更长时可以更宽），下方放不下时才翻到上方。
   - 打开时高亮当前值；焦点留在触发器上，用 `aria-activedescendant` 指向高亮的项，并给那一项加 `is-highlighted`。↑↓ 移动，Enter 或点击选中并关闭，Esc 关闭、不改值，输入字母跳到以它开头的项。
-  - 表单要提交这个值时，旁边放一个 `<input type="hidden">` 同步它。选项多到要搜索时，触发器换成能输入的框（可编辑的 combobox）。
+  - 表单要提交这个值时，旁边放一个 `<input type="hidden">` 同步它。
+  - 既能直接输入、也能从列表里挑的值（模型名、标签），或选项多到要搜索时，触发器换成能输入的框：`.dn-select` 里的 `<input role="combobox" aria-autocomplete="list" aria-expanded aria-controls>`，面板和上面一样。输入时按前缀筛选列表，焦点一直在输入框里。不用 `<datalist>`：它的列表也由浏览器画。
 - 祖先元素有 `overflow: hidden`、会把菜单裁掉时，给面板加 `popover` 属性放到顶层，或者把面板挂到 `body` 下面再定位。
 
 ```css
@@ -174,6 +175,9 @@
 }
 /* 还没选的时候，按钮里的提示文字和输入框的占位符一样淡；出错、禁用也和输入框一样，箭头跟着一起变。 */
 .dn-select > button.is-placeholder { color: var(--ink-tertiary); }
+/* 能输入的触发器放在设置行里（is-inline）：整个下拉按值的宽度靠右，最宽占行的 60%，和别的行的值对齐 */
+.dn-select:has(> .dn-input.is-inline) { flex: 0 1 auto; max-width: 60%; margin-left: auto; }
+.dn-select > .dn-input.is-inline { max-width: none; margin-left: 0; }
 .dn-select > button[aria-invalid="true"] { background: var(--danger-soft); }
 .dn-select:has(> button:disabled) { opacity: var(--opacity-disabled); }
 .dn-select > button:disabled { cursor: default; }
@@ -259,7 +263,7 @@ iOS 上选项很多（例如选择国家）或者需要搜索时，推入一个�
 - 把一屏的主要操作藏进菜单；主要操作放在按钮上。
 - 悬停时就打开菜单；子菜单超过一层。
 - 只有 2–4 个选项还用下拉（改用分段控件）；十几个以上的选项不提供搜索。
-- 给导航链接加 `role="menu"`；在 Web 上用原生 `select` 选值。
+- 给导航链接加 `role="menu"`；在 Web 上用原生 `select` 或 `datalist` 选值。
 - 在菜单里放段落、输入框或开关；需要这些时改用 [popover 或弹窗](sheet.md)。
 - 用彩色图标或彩色底色区分选项；颜色只留给危险操作的文字。
 - 在 macOS、iOS 上自己画菜单，或者给系统菜单加实色背景。

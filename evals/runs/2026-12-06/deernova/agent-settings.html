@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>周报助手 · 配置</title>
+<link rel="stylesheet" href="../../../../skills/deernova-style/assets/tokens.css">
+<style>
+/* ---------- 全局 ---------- */
+:focus, :focus-visible { outline: none; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--canvas); color: var(--ink); font: var(--type-body); -webkit-font-smoothing: antialiased; }
+@supports selector(::-webkit-scrollbar) {
+  ::-webkit-scrollbar { width: var(--scrollbar-size); height: var(--scrollbar-size); }
+  ::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
+  ::-webkit-scrollbar-thumb { border: calc((var(--scrollbar-size) - var(--scrollbar-thumb-size)) / 2) solid transparent; border-radius: var(--radius-full); background: var(--line-control) padding-box; }
+  ::-webkit-scrollbar-thumb:hover, ::-webkit-scrollbar-thumb:active { background-color: var(--ink-tertiary); }
+  ::-webkit-scrollbar-button { display: none; }
+}
+@supports not selector(::-webkit-scrollbar) {
+  * { scrollbar-width: thin; scrollbar-color: var(--line-control) transparent; }
+}
+.dn-icon { width: var(--icon-size-md); height: var(--icon-size-md); flex: none; fill: none; stroke: currentColor; stroke-width: var(--icon-stroke); stroke-linecap: var(--line-cap); stroke-linejoin: var(--line-join); }
+
+/* ---------- 按钮 ---------- */
+.dn-button { position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; gap: var(--gap-inline); height: var(--button-height-md); padding: 0 var(--button-padding-x-md); border: 0; border-radius: var(--button-radius); background: none; color: var(--ink); font: calc(var(--button-font-weight) + var(--weight-shift)) var(--button-font-size-md)/1 var(--font-sans); min-width: calc(var(--button-height-md) * 2); white-space: nowrap; text-decoration: none; cursor: pointer; transition: color var(--duration-instant) var(--ease-standard), opacity var(--duration-instant) var(--ease-standard); }
+.dn-button:has(> .dn-icon) { padding-inline: calc(var(--button-padding-x-md) - var(--space-1) / 2); }
+.dn-button:disabled, .dn-icon-button:disabled { opacity: var(--opacity-disabled); cursor: default; pointer-events: none; }
+.dn-button.is-primary { color: var(--on-accent); }
+.dn-button.is-primary::after { background-color: var(--accent); }
+@media (hover: hover) { .dn-button.is-primary:hover:not(:disabled) { opacity: var(--opacity-solid-hover); } }
+.dn-button.is-primary:active:not(:disabled) { opacity: var(--opacity-solid-hover); }
+.dn-button.is-plain { color: var(--ink-secondary); }
+.dn-button.is-plain::after { background-color: transparent; }
+@media (hover: hover) { .dn-button.is-plain:hover:not(:disabled) { color: var(--ink); } }
+.dn-button.is-plain:active:not(:disabled) { color: var(--ink); }
+.dn-button.is-sm { height: var(--button-height-sm); min-width: calc(var(--button-height-sm) * 2); padding: 0 var(--button-padding-x-sm); border-radius: var(--button-radius-sm); font-size: var(--button-font-size-sm); }
+.dn-button.is-sm:has(> .dn-icon) { padding-inline: calc(var(--button-padding-x-sm) - var(--space-1) / 2); }
+.dn-button .dn-icon { width: var(--icon-size-sm); height: var(--icon-size-sm); }
+.dn-icon-button { position: relative; isolation: isolate; display: inline-grid; place-items: center; flex: none; width: var(--button-height-md); height: var(--button-height-md); padding: 0; border: 0; border-radius: var(--button-radius); background: none; color: var(--ink-secondary); cursor: pointer; transition: color var(--duration-instant) var(--ease-standard); }
+.dn-icon-button.is-sm { width: var(--button-height-sm); height: var(--button-height-sm); }
+@media (hover: hover) { .dn-icon-button:hover { color: var(--ink); } }
+.dn-icon-button:active { color: var(--ink); }
+.dn-button::after, .dn-icon-button::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background-color: var(--fill-selected); transition: background-color var(--duration-instant) var(--ease-standard), transform var(--duration-release) var(--ease-release); }
+.dn-icon-button::after { background-color: transparent; }
+@media (hover: hover) {
+  .dn-button:hover:not(:disabled)::after { background-image: linear-gradient(var(--fill-hover), var(--fill-hover)); }
+  .dn-button.is-primary:hover::after { background-image: none; }
+  .dn-button.is-plain:hover:not(:disabled)::after, .dn-icon-button:hover::after { background-color: var(--fill-hover); background-image: none; }
+}
+.dn-button:active:not(:disabled)::after { background-image: linear-gradient(var(--fill-selected), var(--fill-selected)); }
+.dn-button.is-primary:active::after { background-image: none; }
+.dn-button.is-plain:active:not(:disabled)::after, .dn-icon-button:active::after { background-color: var(--fill-selected); background-image: none; }
+@media (prefers-reduced-motion: no-preference) {
+  :is(.dn-button, .dn-icon-button):active:not(:disabled)::after { transform: scale(var(--press-scale)); transition: background-color var(--duration-instant) var(--ease-standard), transform var(--duration-press) var(--ease-standard); }
+}
+.dn-button::before, .dn-icon-button::before { content: ""; position: absolute; top: 50%; left: 50%; width: max(100%, var(--hit-min)); height: max(100%, var(--hit-min)); transform: translate(-50%, -50%); }
+
+/* ---------- 顶栏 ---------- */
+.dn-app { display: grid; grid-template-columns: minmax(0, 1fr); height: 100dvh; background: var(--canvas); color: var(--ink); }
+.dn-app-main { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.dn-toolbar { position: sticky; top: 0; z-index: var(--z-sticky); display: flex; align-items: center; gap: var(--space-2); height: var(--toolbar-height); padding: 0 var(--space-2) 0 var(--space-3); border-bottom: var(--stroke-line) solid var(--line); background: var(--canvas); flex: none; }
+.dn-toolbar-actions { display: flex; align-items: center; gap: var(--gap-tight); margin-left: auto; }
+.dn-toolbar-actions > :not(.dn-icon-button) + *, .dn-toolbar-actions > * + :not(.dn-icon-button) { margin-inline-start: calc(var(--gap-stack) - var(--gap-tight)); }
+
+/* ---------- 分类栏（侧边栏的项） ---------- */
+.dn-sidebar-item { display: flex; align-items: center; gap: var(--space-2); min-width: 0; min-height: var(--row-height); padding: 0 var(--row-padding-x); border-radius: var(--row-radius); color: var(--ink); font: var(--type-body); text-decoration: none; transition: background-color var(--duration-instant) var(--ease-standard); }
+.dn-sidebar-item .dn-icon { width: var(--icon-size-md); height: var(--icon-size-md); color: var(--ink-secondary); }
+@media (hover: hover) { .dn-sidebar-item:hover { background: var(--fill-hover); } }
+.dn-sidebar-item:active { background: var(--fill-selected); }
+.dn-sidebar-item[aria-current="page"] { background: var(--fill-selected); }
+.dn-sidebar-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dn-sidebar-count { color: var(--ink-tertiary); font: var(--weight-regular) var(--type-caption-size)/1 var(--font-sans); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.dn-settings-nav { display: flex; flex-direction: column; gap: var(--row-gap); min-height: 0; overflow-y: auto; padding: var(--space-3) var(--space-2); border-right: var(--stroke-line) solid var(--line); }
+.dn-mark { display: grid; place-items: center; flex: none; width: var(--button-height-md); height: var(--button-height-md); padding: 0; border: var(--stroke-line) solid var(--line); border-radius: var(--radius-sm); background: var(--surface); color: var(--ink); font: var(--weight-semibold) var(--type-headline-size)/1 var(--font-display); }
+.dn-mark > .dn-icon { width: var(--icon-size-md); height: var(--icon-size-md); }
+.dn-mark.is-sm { width: var(--button-height-sm); height: var(--button-height-sm); font-size: var(--type-footnote-size); }
+button.dn-mark { cursor: pointer; }
+@media (hover: hover) { button.dn-mark:hover { background: var(--fill-hover); } }
+
+/* ---------- 名字加一行说明 ---------- */
+.dn-item-text { display: grid; gap: 2px; flex: 1; min-width: 0; }
+.dn-item-title { margin: 0; color: var(--ink); font: inherit; text-decoration: none; overflow-wrap: anywhere; }
+.dn-item-detail { margin: 0; color: var(--ink-secondary); font: var(--type-footnote); }
+.dn-item-detail.is-success { color: var(--success); }
+.dn-item-detail.is-warning { color: var(--warning); }
+.dn-item-detail.is-danger { color: var(--danger); }
+
+/* ---------- 分组列表 ---------- */
+.dn-list-section { display: grid; gap: var(--space-2); }
+.dn-list-footer { margin: 0; padding: 0 var(--row-padding-x); color: var(--ink-tertiary); font: var(--weight-regular) var(--type-footnote-size)/var(--type-footnote-line) var(--font-sans); }
+.dn-list { margin: 0; padding: 0; overflow: hidden; list-style: none; border-radius: var(--card-radius); background: var(--surface-raised); }
+.dn-list-row { --separator-inset: var(--row-padding-x); position: relative; display: flex; align-items: center; gap: var(--space-3); box-sizing: border-box; width: 100%; min-height: var(--row-height); margin: 0; padding: 0 var(--row-padding-x); border: 0; background: transparent; color: var(--ink); font: var(--type-body); text-align: start; text-decoration: none; }
+.dn-list > * + .dn-list-row::before, .dn-list > * + * > .dn-list-row::before { content: ""; position: absolute; top: 0; right: 0; left: var(--separator-inset); border-top: var(--stroke-line) var(--line-style-divider) var(--line); }
+:is(a, button, label).dn-list-row { cursor: pointer; }
+.dn-list-value { flex: 0 1 auto; min-width: 0; max-width: 60%; margin-left: auto; overflow: hidden; color: var(--ink-secondary); font-variant-numeric: tabular-nums; text-overflow: ellipsis; white-space: nowrap; }
+.dn-list-row:has(> .dn-item-text > .dn-item-detail) { padding-block: var(--space-2); }
+.dn-list-row > .dn-item-text { flex: 1; min-width: 9em; }
+.dn-list-row > :is(.dn-avatar, .dn-mark) { flex: none; }
+.dn-list-row.has-lead { --separator-inset: calc(var(--row-padding-x) + var(--button-height-md) + var(--space-3)); }
+.dn-list-row.is-sub { --separator-inset: calc(var(--row-padding-x) + var(--button-height-md) + var(--space-3)); padding-left: var(--separator-inset); }
+.dn-list-row:has(> .dn-item-text > .dn-item-detail) > .dn-choice-box { align-self: flex-start; margin-top: calc((var(--type-body-line) - var(--check-size)) / 2); }
+.dn-list-control { display: flex; flex: 0 1 auto; align-items: center; justify-content: flex-end; gap: var(--space-2); min-width: 0; max-width: 300px; margin-left: auto; padding-block: var(--space-2); }
+.dn-list-control > :is(.dn-select, .dn-segmented) { min-width: 0; }
+.dn-list-control > .dn-select { margin-inline-end: calc(-1 * var(--space-1)); }
+.dn-list-control > .dn-select > button { height: max(var(--hit-min), calc(var(--row-height) - var(--space-2) * 2)); padding-inline: var(--space-1) calc(var(--space-1) + var(--icon-size-sm) + var(--space-1)); border-color: transparent; background: transparent; color: var(--ink-secondary); font: var(--type-body); text-align: end; }
+.dn-list-control > .dn-select > .dn-select-chevron { right: var(--space-1); }
+.dn-list-control:has(> .dn-select) { padding-block: 0; }
+@media (hover: hover) { .dn-list-control > .dn-select > button:hover { background: var(--fill-hover); color: var(--ink); } }
+.dn-list-control > .dn-select > button[aria-expanded="true"] { background: var(--fill-selected); color: var(--ink); }
+.dn-list-control > :is(.dn-switch, .dn-button, .dn-icon-button) { flex: none; margin-left: 0; }
+.dn-list-reset { width: var(--button-height-sm); height: var(--button-height-sm); margin-block: calc(-1 * var(--space-1)); color: var(--ink-tertiary); vertical-align: middle; }
+.dn-list-reset .dn-icon { width: var(--icon-size-sm); height: var(--icon-size-sm); }
+.dn-switch { position: relative; flex: none; width: var(--switch-width); height: var(--switch-height); margin: 0 0 0 auto; border-radius: var(--radius-full); background: var(--fill-selected); appearance: none; cursor: pointer; transition: background-color var(--duration-base) var(--ease-standard); }
+.dn-switch::after { content: ""; position: absolute; top: 2px; left: 2px; width: calc(var(--switch-height) - 4px); height: calc(var(--switch-height) - 4px); border-radius: var(--radius-full); background: var(--knob); box-shadow: var(--shadow-control); transition: transform var(--duration-base) var(--ease-standard); }
+.dn-switch::before { content: ""; position: absolute; inset: 50% auto auto 50%; width: max(100%, var(--hit-min)); height: max(100%, var(--hit-min)); transform: translate(-50%, -50%); }
+.dn-switch:checked { background: var(--accent); }
+.dn-switch:checked::after { background: var(--on-accent); transform: translateX(calc(var(--switch-width) - var(--switch-height))); }
+
+/* ---------- 单选 ---------- */
+.dn-choice-box { position: relative; display: grid; place-items: center; flex: none; width: var(--check-size); height: var(--check-size); }
+.dn-choice-box > input { appearance: none; box-sizing: border-box; width: 100%; height: 100%; margin: 0; border: var(--stroke-control) solid var(--line-control); border-radius: var(--radius-full); background: var(--surface-raised); cursor: pointer; transition: background-color var(--duration-instant) var(--ease-standard), border-color var(--duration-instant) var(--ease-standard); }
+.dn-choice-box > input:checked { border-color: var(--accent); background: var(--accent); box-shadow: inset 0 0 0 calc(var(--check-size) / 4) var(--surface-raised); }
+
+/* ---------- 文本框 ---------- */
+.dn-field { display: grid; gap: var(--space-2); min-width: 0; }
+.dn-field-label { color: var(--ink-secondary); font: var(--weight-medium) var(--type-callout-size)/var(--type-callout-line) var(--font-sans); }
+.dn-input { box-sizing: border-box; width: 100%; height: var(--field-height); padding: 0 var(--field-padding-x); border: var(--stroke-line) solid var(--line); border-radius: var(--field-radius); background: var(--surface-sunken); color: var(--ink); font: var(--weight-regular) var(--field-font-size)/1.2 var(--font-sans); text-overflow: ellipsis; }
+.dn-input::placeholder { color: var(--ink-tertiary); }
+.dn-input:focus { outline: none; }
+.dn-input.is-inline { width: auto; min-width: 4em; max-width: 60%; height: max(var(--hit-min), calc(var(--row-height) - var(--space-2) * 2)); padding-inline: var(--space-1); margin-inline: auto calc(-1 * var(--space-1)); border-color: transparent; background: transparent; color: var(--ink-secondary); text-align: end; field-sizing: content; }
+@media (hover: hover) { .dn-input.is-inline:hover { background: var(--fill-hover); } }
+.dn-input.is-number { text-align: end; font-variant-numeric: tabular-nums; }
+
+/* ---------- 分段控件 ---------- */
+.dn-segmented { display: inline-flex; gap: 2px; padding: var(--segmented-padding); border-radius: var(--segmented-radius); background: var(--fill-selected); }
+.dn-segmented button { position: relative; height: var(--segmented-height); padding: 0 var(--segmented-padding-x); border: 0; border-radius: calc(var(--segmented-radius) - var(--segmented-padding)); background: transparent; color: var(--ink-secondary); font: var(--weight-medium) var(--segmented-font-size)/1 var(--font-sans); white-space: nowrap; cursor: pointer; transition: background-color var(--duration-instant) var(--ease-standard), color var(--duration-instant) var(--ease-standard); }
+@media (hover: hover) { .dn-segmented button:hover { color: var(--ink); } }
+.dn-segmented button[aria-pressed="true"] { background: var(--surface-raised); color: var(--ink); box-shadow: var(--shadow-control); }
+
+/* ---------- 菜单与下拉 ---------- */
+.dn-menu { box-sizing: border-box; flex: none; min-width: var(--menu-min-width); max-width: min(var(--menu-max-width), 100vw - 2 * var(--space-2)); max-height: min(24rem, 100dvh - 2 * var(--space-2)); overflow-y: auto; overscroll-behavior: contain; padding: var(--menu-padding); border: var(--stroke-line) solid var(--line); border-radius: var(--menu-radius); background: var(--surface-raised); color: var(--ink); box-shadow: var(--shadow-float); transform-origin: top right; transition: opacity var(--duration-base) var(--ease-enter), transform var(--duration-base) var(--ease-enter), display var(--duration-base) allow-discrete, overlay var(--duration-base) allow-discrete; }
+.dn-menu[hidden] { display: none; opacity: 0; transform: scale(0.96); transition-duration: var(--duration-instant); transition-timing-function: var(--ease-exit); }
+@starting-style { .dn-menu:not([hidden]) { opacity: 0; transform: scale(0.96); } }
+.dn-menu-item { box-sizing: border-box; display: flex; align-items: center; gap: var(--space-2); width: 100%; height: var(--menu-item-height); padding: 0 var(--menu-item-padding-x); border: 0; border-radius: calc(var(--menu-radius) - var(--menu-padding)); background: none; color: var(--ink); font: var(--weight-regular) var(--menu-font-size)/1 var(--font-sans); text-align: start; white-space: nowrap; cursor: pointer; }
+.dn-menu-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.dn-menu-item > .dn-menu-check { flex: none; width: var(--icon-size-sm); height: var(--icon-size-sm); visibility: hidden; }
+.dn-menu-item[aria-selected="true"] > .dn-menu-check { visibility: visible; }
+@media (hover: hover) { .dn-menu-item:hover { background: var(--fill-hover); } }
+.dn-menu-item:active { background: var(--fill-selected); }
+.dn-menu-item.is-highlighted { background: var(--fill-hover); }
+.dn-select { position: relative; display: grid; min-width: 0; }
+.dn-select > button { box-sizing: border-box; width: 100%; height: var(--field-height); padding: 0 calc(var(--field-padding-x) + var(--icon-size-sm) + var(--space-1)) 0 var(--field-padding-x); border: var(--stroke-line) solid var(--line); border-radius: var(--field-radius); background: var(--surface-sunken); color: var(--ink); font: var(--weight-regular) var(--field-font-size)/1.2 var(--font-sans); text-align: start; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; appearance: none; cursor: pointer; }
+.dn-select > .dn-select-chevron { position: absolute; top: 50%; right: var(--field-padding-x); width: var(--icon-size-sm); height: var(--icon-size-sm); color: var(--ink-tertiary); translate: 0 -50%; pointer-events: none; }
+/* 在会裁切的列表里：打开时用 popover 放到顶层，由脚本按框的位置写 top、left */
+.dn-menu:popover-open { position: fixed; inset: auto; margin: 0; }
+
+/* ---------- 提及 ---------- */
+.dn-mention { display: inline-flex; align-items: center; gap: 3px; height: var(--mention-height); padding: 0 var(--mention-padding-x); border-radius: var(--mention-radius); background: var(--link-soft); color: var(--link); font: inherit; line-height: 1; white-space: nowrap; vertical-align: baseline; user-select: all; max-width: 100%; overflow: hidden; }
+.dn-mention > .dn-icon { flex: none; width: var(--icon-size-sm); height: var(--icon-size-sm); color: inherit; }
+
+/* ---------- 消息与 Composer ---------- */
+.dn-thread { display: flex; flex-direction: column; gap: var(--space-4); max-width: var(--content-max); }
+.dn-thread > .dn-message-user:not(:first-child) { margin-top: calc(var(--space-6) - var(--space-4)); }
+.dn-message-user { align-self: flex-end; max-width: 80%; padding: var(--space-3) var(--space-4); border-radius: var(--radius-lg); background: var(--surface-raised); color: var(--ink); font: var(--weight-regular) var(--message-font-size)/var(--type-body-line) var(--font-sans); overflow-wrap: anywhere; }
+.dn-message-assistant { color: var(--ink); font: var(--type-body); overflow-wrap: anywhere; }
+.dn-message-assistant p:not([class]) { margin: 0 0 var(--space-3); }
+.dn-message-assistant p:not([class]):last-of-type { margin-bottom: 0; }
+.dn-message-assistant :is(ul, ol):not([class]) { margin: 0 0 var(--space-3); padding-left: 1.4em; }
+.dn-message-assistant :is(ul, ol):not([class]) > li + li { margin-top: var(--space-1); }
+.dn-message-assistant strong { font-weight: var(--weight-semibold); }
+.dn-composer { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space-1); min-width: 0; min-height: var(--composer-min-height); padding: calc((var(--composer-min-height) - var(--button-height-md)) / 2 - var(--stroke-line)) var(--space-2); border: var(--stroke-line) solid var(--line); border-radius: var(--composer-radius); background: var(--surface-raised); box-shadow: var(--shadow-float); }
+.dn-composer textarea { flex: 1; min-width: 0; min-height: var(--button-height-md); max-height: calc(var(--type-body-line) * 8 + 4px); padding: calc((var(--button-height-md) - var(--type-body-line)) / 2) var(--space-1); border: 0; outline: none; resize: none; field-sizing: content; background: transparent; color: var(--ink); font: var(--type-body); box-sizing: border-box; }
+.dn-composer textarea::placeholder { color: var(--ink-tertiary); }
+.dn-send { position: relative; display: grid; place-items: center; flex: none; width: var(--button-height-md); height: var(--button-height-md); padding: 0; border: 0; border-radius: var(--radius-full); isolation: isolate; background: none; color: var(--on-accent); cursor: pointer; }
+.dn-send::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background-color: var(--accent); transition: transform var(--duration-release) var(--ease-release); }
+@media (prefers-reduced-motion: no-preference) {
+  .dn-send:active:not(:disabled)::after { transform: scale(var(--press-scale)); transition: transform var(--duration-press) var(--ease-standard); }
+}
+.dn-send .dn-icon { width: var(--icon-size-sm); height: var(--icon-size-sm); stroke-width: 2.2; }
+.dn-send:disabled { color: var(--ink-tertiary); cursor: default; }
+.dn-send:disabled::after { background-color: var(--fill-selected); }
+.dn-send::before { content: ""; position: absolute; top: 50%; left: 50%; width: max(100%, var(--hit-min)); height: max(100%, var(--hit-min)); transform: translate(-50%, -50%); }
+
+/* ---------- 智能体配置（页面骨架，来自 deernova-page 的智能体配置） ---------- */
+.dn-builder { display: grid; grid-template-columns: var(--sidebar-width-min) minmax(0, 1fr) minmax(300px, 360px); flex: 1; min-height: 0; }
+.dn-builder.is-solo { grid-template-columns: var(--sidebar-width-min) minmax(0, 1fr); }
+.dn-builder > .dn-settings-nav .dn-sidebar-count.is-warning { color: var(--warning); }
+.dn-builder-main { display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow-y: auto; padding: var(--space-6) max(var(--space-8), calc((100% - var(--content-max)) / 2)) var(--space-10); }
+.dn-builder-main[hidden] { display: none; }
+.dn-builder-main > * { flex-shrink: 0; }
+.dn-builder-main > h3 { margin: 0 0 var(--space-1); font: var(--type-title); }
+.dn-builder-main > h4 { margin: var(--space-8) 0 var(--space-2); font: var(--type-headline); }
+.dn-builder-lede { margin: 0 0 var(--space-5); color: var(--ink-secondary); font: var(--type-callout); }
+.dn-builder-state { color: var(--ink-tertiary); font: var(--type-footnote); white-space: nowrap; }
+.dn-builder-name { width: 9em; min-width: 0; height: var(--button-height-sm); padding: 0 var(--space-2); border: 0; border-radius: var(--radius-sm); background: none; color: var(--ink); font: var(--weight-regular) var(--toolbar-title-size)/1.2 var(--font-sans); }
+@media (hover: hover) { .dn-builder-name:hover { background: var(--fill-hover); } }
+.dn-builder-name:focus { outline: none; }
+.dn-builder-summary { margin-bottom: var(--space-4); }
+.dn-prompt { flex: 1 0 auto; min-height: calc(var(--type-body-line) * 12); padding: var(--space-4) var(--space-5); border: var(--stroke-line) solid var(--line); border-radius: var(--radius-lg); background: var(--surface); color: var(--ink); font: var(--type-body); }
+.dn-prompt > p { margin: 0 0 var(--space-3); }
+.dn-prompt-foot { display: flex; justify-content: space-between; gap: var(--space-4); margin-top: var(--space-2); color: var(--ink-tertiary); font: var(--type-footnote); }
+.dn-builder-main > :is(.dn-list, .dn-list-section) + :is(.dn-list, .dn-list-section) { margin-top: var(--gap-group); }
+.dn-builder-main > .dn-list + .dn-builder-add { margin-top: var(--space-3); }
+.dn-builder-add { align-self: flex-start; width: auto; }
+.dn-builder-main :is(.dn-input, .dn-list-value).is-code { font-family: var(--font-mono); font-size: var(--type-footnote-size); }
+.dn-list-row.is-risky:has(input:checked) .dn-item-detail { color: var(--warning); }
+.dn-toolbar .dn-button.is-plain[aria-pressed="true"] { color: var(--ink); }
+.dn-toolbar .dn-button.is-plain[aria-pressed="true"]::after { background: var(--fill-selected); }
+.dn-builder-try { display: flex; flex-direction: column; min-width: 0; min-height: 0; border-left: var(--stroke-line) solid var(--line); }
+.dn-builder-try[hidden] { display: none; }
+.dn-builder-try-head { display: flex; align-items: center; justify-content: space-between; height: var(--toolbar-height); padding: 0 var(--space-2) 0 var(--space-4); border-bottom: var(--stroke-line) solid var(--line); color: var(--ink-secondary); font: var(--type-callout); flex: none; box-sizing: border-box; }
+.dn-builder-try > .dn-thread { flex: 1; min-height: 0; overflow-y: auto; padding: var(--space-4); }
+.dn-builder-try-dock { padding: 0 var(--space-4) var(--space-4); }
+/* 页面文件写的是 max-width: 1280px，但它的说明是「窄于 1280 时收起」：1280 正好的桌面宽度仍然显示试用栏。 */
+@media (max-width: 1279.98px) {
+  .dn-builder { grid-template-columns: var(--sidebar-width-min) minmax(0, 1fr); }
+  .dn-builder-try { display: none; }
+}
+@media (max-width: 760px) {
+  .dn-builder { grid-template-columns: minmax(0, 1fr); }
+  /* 窄屏：行尾放不下的控件换到名字下面一行，仍然靠右 */
+  .dn-builder-main .dn-list-row:has(> .dn-item-text > .dn-item-detail) { flex-wrap: wrap; row-gap: 0; }
+  .dn-builder-main .dn-list-row:has(> .dn-item-text > .dn-item-detail) > .dn-item-text { flex-basis: 100%; }
+  .dn-builder-main .dn-list-row > :is(.dn-input.is-inline, .dn-list-value, .dn-list-control) { max-width: 100%; }
+  .dn-builder > .dn-settings-nav { display: none; }
+  .dn-builder-state { display: none; }
+}
+
+/* ---------- 这一页自己的 ---------- */
+/* 模型名：可以输入、也可以从服务商的列表里选。平时和别的行的值一样是靠右的字加一个向下的箭头，打开时 fill-selected。 */
+.dn-list-control:has(> .ag-combo) { padding-block: 0; }
+.ag-combo { position: relative; display: flex; align-items: center; min-width: 0; min-height: var(--hit-min); cursor: text; }
+.ag-combo > input { box-sizing: border-box; min-width: 4em; max-width: 100%; height: var(--button-height-sm); padding: 0 calc(var(--space-1) + var(--icon-size-sm) + var(--space-1)) 0 var(--space-1); border: 0; border-radius: var(--field-radius); background: transparent; color: var(--ink-secondary); font: var(--weight-regular) var(--type-footnote-size)/1.2 var(--font-mono); text-align: end; field-sizing: content; cursor: text; }
+@media (hover: hover) { .ag-combo > input:hover { background: var(--fill-hover); color: var(--ink); } }
+.ag-combo > input[aria-expanded="true"] { background: var(--fill-selected); color: var(--ink); }
+.ag-combo > .dn-select-chevron { position: absolute; top: 50%; right: var(--space-1); width: var(--icon-size-sm); height: var(--icon-size-sm); color: var(--ink-tertiary); translate: 0 -50%; pointer-events: none; }
+.ag-option-name { flex: none; font-family: var(--font-mono); font-size: calc(var(--menu-font-size) - 1px); }
+.ag-option-note { flex: 1; min-width: 0; margin-inline-start: var(--space-4); overflow: hidden; color: var(--ink-tertiary); text-align: end; text-overflow: ellipsis; }
+.ag-version-meta { display: flex; gap: var(--space-3); }
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<symbol id="dn-chevron-left" viewBox="0 0 24 24"><path d="M14.25 7l-4.5 5 4.5 5"/></symbol>
+<symbol id="dn-chevron-down" viewBox="0 0 24 24"><path d="M7 9.75l5 4.5 5-4.5"/></symbol>
+<symbol id="dn-chevron-right" viewBox="0 0 24 24"><path d="M9.75 7l4.5 5-4.5 5"/></symbol>
+<symbol id="dn-model" viewBox="0 0 24 24"><path d="M13.09 4.12L18.41 7.13Q19.5 7.75 19.5 9L19.5 15Q19.5 16.25 18.41 16.87L13.09 19.88Q12 20.5 10.91 19.88L5.59 16.87Q4.5 16.25 4.5 15L4.5 9Q4.5 7.75 5.59 7.13L10.91 4.12Q12 3.5 13.09 4.12Z"/><path d="M4.75 7.9L12 12L19.25 7.9"/><path d="M12 12V20.25"/></symbol>
+<symbol id="dn-document" viewBox="0 0 24 24"><path d="M14 3H6.75A1.75 1.75 0 0 0 5 4.75V19.25A1.75 1.75 0 0 0 6.75 21H17.25A1.75 1.75 0 0 0 19 19.25V8Z"/><path d="M8.5 9H11"/><path d="M8.5 13H15.5"/><path d="M8.5 17H15.5"/></symbol>
+<symbol id="dn-folder" viewBox="0 0 24 24"><path d="M16.75 8L20.75 12V17.5a1.75 1.75 0 0 1-1.75 1.75H5a1.75 1.75 0 0 1-1.75-1.75V6.5A1.75 1.75 0 0 1 5 4.75H8.9l2.1 3.25Z"/></symbol>
+<symbol id="dn-tool" viewBox="0 0 24 24"><path d="M16.85 4.42a5.12 5.12 0 0 0-6.59 6.59l-5.61 5.61a1.95 1.95 0 0 0 2.81 2.81l5.61-5.61a5.12 5.12 0 0 0 6.59-6.59l-2.93 2.93-2.68-.37-.37-2.68z"/></symbol>
+<symbol id="dn-permission" viewBox="0 0 24 24"><path d="M12 3.5L19 6.25V11.5c0 4.2-2.9 7.6-7 9-4.1-1.4-7-4.8-7-9V6.25Z"/><path d="M9 12L11 14L15 10"/></symbol>
+<symbol id="dn-calendar" viewBox="0 0 24 24"><path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/></symbol>
+<symbol id="dn-history" viewBox="0 0 24 24"><path d="M4 12A8 8 0 1 0 12 4C9.6 4 7.5 5 6 6.6L4.25 8.5"/><path d="M4 4.5V8.75H8.25"/><path d="M12 8V12L14.75 13.75"/></symbol>
+<symbol id="dn-regenerate" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3l2.2 2.3"/><path d="M19.5 4.5V9H15"/></symbol>
+<symbol id="dn-send" viewBox="0 0 24 24"><path d="M12 19.5V5"/><path d="M6.5 10.5L12 5l5.5 5.5"/></symbol>
+<symbol id="dn-check" viewBox="0 0 24 24"><path d="M19.5 6.5L9.25 16.75L4.5 12"/></symbol>
+<symbol id="dn-undo" viewBox="0 0 24 24"><path d="M9 14L4 9L9 4"/><path d="M4 9H14.25a5.25 5.25 0 0 1 0 10.5H11"/></symbol>
+<symbol id="dn-plus" viewBox="0 0 24 24"><path d="M5 12H19"/><path d="M12 5V19"/></symbol>
+<symbol id="dn-mail" viewBox="0 0 24 24"><path d="M17 5L21 9V16.75a2.25 2.25 0 0 1 -2.25 2.25H5.25a2.25 2.25 0 0 1 -2.25 -2.25V7.25a2.25 2.25 0 0 1 2.25 -2.25Z"/><path d="M3.96 8.04L12 13.25L20.04 8.04"/></symbol>
+<symbol id="dn-more" viewBox="0 0 24 24"><circle cx="5.5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="18.5" cy="12" r="1"/></symbol>
+</svg>
+<div class="dn-app">
+  <div class="dn-app-main">
+    <header class="dn-toolbar">
+      <button class="dn-icon-button" type="button" aria-label="返回智能体列表"><svg class="dn-icon" aria-hidden="true"><use href="#dn-chevron-left"/></svg></button>
+      <button class="dn-mark is-sm" type="button" aria-label="更换标记">周</button>
+      <input class="dn-builder-name" value="周报助手" aria-label="名字">
+      <span class="dn-builder-state" id="ag-state">草稿，已自动保存</span>
+      <div class="dn-toolbar-actions">
+        <button class="dn-button is-plain" type="button" aria-pressed="true" id="ag-try-toggle" aria-controls="ag-try">试用</button>
+        <button class="dn-button is-primary" type="button">发布</button>
+      </div>
+    </header>
+
+    <div class="dn-builder" id="ag-builder">
+      <nav class="dn-settings-nav" aria-label="配置分类">
+        <a class="dn-sidebar-item" href="#instructions" data-section="instructions"><svg class="dn-icon" aria-hidden="true"><use href="#dn-document"/></svg><span class="dn-sidebar-label">指令</span></a>
+        <a class="dn-sidebar-item" href="#model" data-section="model" aria-current="page"><svg class="dn-icon" aria-hidden="true"><use href="#dn-model"/></svg><span class="dn-sidebar-label">模型</span><span class="dn-sidebar-count" id="ag-nav-model">deepseek-chat</span></a>
+        <a class="dn-sidebar-item" href="#knowledge" data-section="knowledge"><svg class="dn-icon" aria-hidden="true"><use href="#dn-folder"/></svg><span class="dn-sidebar-label">资料</span><span class="dn-sidebar-count">2 个</span></a>
+        <a class="dn-sidebar-item" href="#tools" data-section="tools"><svg class="dn-icon" aria-hidden="true"><use href="#dn-tool"/></svg><span class="dn-sidebar-label">工具</span><span class="dn-sidebar-count is-warning">1 个要登录</span></a>
+        <a class="dn-sidebar-item" href="#permissions" data-section="permissions"><svg class="dn-icon" aria-hidden="true"><use href="#dn-permission"/></svg><span class="dn-sidebar-label">权限</span><span class="dn-sidebar-count">外发前问</span></a>
+        <a class="dn-sidebar-item" href="#schedule" data-section="schedule"><svg class="dn-icon" aria-hidden="true"><use href="#dn-calendar"/></svg><span class="dn-sidebar-label">定时任务</span><span class="dn-sidebar-count">每周五</span></a>
+        <a class="dn-sidebar-item" href="#versions" data-section="versions"><svg class="dn-icon" aria-hidden="true"><use href="#dn-history"/></svg><span class="dn-sidebar-label">版本</span><span class="dn-sidebar-count">v4</span></a>
+      </nav>
+
+      <!-- 指令 -->
+      <div class="dn-builder-main" id="sec-instructions" data-section="instructions" hidden>
+        <h3>指令</h3>
+        <p class="dn-builder-lede">写它要做什么、按什么格式交、什么时候停下来问你。</p>
+        <div class="dn-field dn-builder-summary"><label class="dn-field-label" for="ag-desc">一句话说明</label><input class="dn-input" id="ag-desc" value="读本周的笔记和日程，起草周报"></div>
+        <div class="dn-prompt" id="ag-prompt" role="textbox" contenteditable="true" aria-multiline="true" aria-label="指令">
+          <p>读我本周的 <span class="dn-mention" contenteditable="false"><svg class="dn-icon" aria-hidden="true"><use href="#dn-folder"/></svg>笔记本：工作</span> 和 <span class="dn-mention" contenteditable="false"><svg class="dn-icon" aria-hidden="true"><use href="#dn-calendar"/></svg>日历：工作</span>，起草一份周报。</p>
+          <p>先写三件最重要的进展，每件一句话，带上数字；再写下周要做的事。不写客套话，不评价自己做得怎样。</p>
+          <p>拿不准的地方标出来问我。写好后用 <span class="dn-mention" contenteditable="false"><svg class="dn-icon" aria-hidden="true"><use href="#dn-tool"/></svg>新建笔记</span> 存进「周报」文件夹，不要发给任何人。</p>
+        </div>
+        <div class="dn-prompt-foot"><span>输入 @ 引用资料和工具</span><span id="ag-prompt-count">142 字</span></div>
+      </div>
+
+      <!-- 模型：截图里正在编辑的这一类 -->
+      <div class="dn-builder-main" id="sec-model" data-section="model">
+        <h3>模型</h3>
+        <p class="dn-builder-lede">填一个兼容 OpenAI 或 Anthropic 格式的接口。团队设过默认的，跟随团队就不用填。</p>
+        <ul class="dn-list">
+          <li><label class="dn-list-row"><span class="dn-item-text"><span class="dn-item-title">跟随团队</span><span class="dn-item-detail">团队默认：Anthropic 格式，团队自己的 Key</span></span><input class="dn-switch" type="checkbox" role="switch" id="ag-follow"></label></li>
+        </ul>
+        <ul class="dn-list" id="ag-model-fields">
+          <li class="dn-list-row"><span class="dn-item-text"><span class="dn-item-title" id="ag-format-label">接口格式</span><span class="dn-item-detail">大部分服务商兼容 OpenAI 格式</span></span><span class="dn-list-control"><span class="dn-segmented" role="group" aria-labelledby="ag-format-label"><button type="button" aria-pressed="true">OpenAI</button><button type="button" aria-pressed="false">Anthropic</button></span></span></li>
+          <li class="dn-list-row"><span class="dn-item-text"><label class="dn-item-title" for="ag-base-url">地址</label><span class="dn-item-detail">服务商文档里的 Base URL</span></span><input class="dn-input is-inline is-code" id="ag-base-url" value="https://api.deepseek.com/v1" spellcheck="false"></li>
+          <li class="dn-list-row"><span class="dn-item-text"><span class="dn-item-title">API Key</span><span class="dn-item-detail">只存在服务端，保存后只显示后四位</span></span><span class="dn-list-value is-code">sk-••••••••3f9a</span><span class="dn-list-control"><button class="dn-button is-sm" type="button">更换</button></span></li>
+          <li class="dn-list-row"><span class="dn-item-text"><label class="dn-item-title" for="ag-model">模型</label><span class="dn-item-detail">列表来自服务商，也可以直接输入</span></span><span class="dn-list-control"><span class="ag-combo"><input id="ag-model" value="deepseek-chat" role="combobox" aria-autocomplete="list" aria-haspopup="listbox" aria-expanded="false" aria-controls="ag-model-options" spellcheck="false" autocomplete="off"><svg class="dn-icon dn-select-chevron" aria-hidden="true"><use href="#dn-chevron-down"/></svg></span></span>
+            <div class="dn-menu" id="ag-model-options" role="listbox" aria-label="模型" popover="manual" hidden>
+              <div class="dn-menu-item" role="option" id="ag-model-opt-1" data-value="deepseek-chat" aria-selected="true"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="ag-option-name">deepseek-chat</span><span class="ag-option-note">对话，快</span></div>
+              <div class="dn-menu-item" role="option" id="ag-model-opt-2" data-value="deepseek-reasoner" aria-selected="false"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="ag-option-name">deepseek-reasoner</span><span class="ag-option-note">推理，较慢</span></div>
+            </div>
+          </li>
+          <li class="dn-list-row"><span class="dn-item-text"><span class="dn-item-title">连接</span><span class="dn-item-detail is-success" id="ag-conn">已连接，找到 2 个模型，2 分钟前</span></span><span class="dn-list-control"><button class="dn-button is-sm" type="button" id="ag-test">测试连接</button></span></li>
+        </ul>
+        <ul class="dn-list">
+          <li class="dn-list-row"><span class="dn-item-text"><span class="dn-item-title"><span id="ag-depth-label">思考深度</span><button class="dn-icon-button dn-list-reset" type="button" aria-label="恢复成团队默认"><svg class="dn-icon" aria-hidden="true"><use href="#dn-undo"/></svg></button></span><span class="dn-item-detail">单独设置，团队默认是「低」</span></span><span class="dn-list-control"><span class="dn-select"><button type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="ag-depth-options" aria-labelledby="ag-depth-label">中</button><svg class="dn-icon dn-select-chevron" aria-hidden="true"><use href="#dn-chevron-down"/></svg><div class="dn-menu" id="ag-depth-options" role="listbox" popover="manual" hidden><div class="dn-menu-item" role="option" aria-selected="false"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">关</span></div><div class="dn-menu-item" role="option" aria-selected="false"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">低</span></div><div class="dn-menu-item" role="option" aria-selected="true"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">中</span></div><div class="dn-menu-item" role="option" aria-selected="false"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">高</span></div></div></span></span></li>
+          <li class="dn-list-row"><span class="dn-item-text"><label class="dn-item-title" for="ag-max">回答最长</label><span class="dn-item-detail">团队默认</span></span><input class="dn-input is-inline is-number" id="ag-max" value="4,000 token"></li>
+        </ul>
+      </div>
+
+      <!-- 资料 -->
+      <div class="dn-builder-main" id="sec-knowledge" data-section="knowledge" hidden>
+        <h3>资料</h3>
+        <p class="dn-builder-lede">它能读哪些笔记和日程。只读的资料它改不了。</p>
+        <ul class="dn-list">
+          <li class="dn-list-row has-lead"><span class="dn-mark" aria-hidden="true"><svg class="dn-icon"><use href="#dn-folder"/></svg></span><span class="dn-item-text"><span class="dn-item-title">笔记本：工作</span><span class="dn-item-detail">312 条笔记，只读</span></span><span class="dn-list-control"><button class="dn-icon-button" type="button" aria-label="笔记本：工作的更多操作"><svg class="dn-icon" aria-hidden="true"><use href="#dn-more"/></svg></button></span></li>
+          <li class="dn-list-row has-lead"><span class="dn-mark" aria-hidden="true"><svg class="dn-icon"><use href="#dn-calendar"/></svg></span><span class="dn-item-text"><span class="dn-item-title">日历：工作</span><span class="dn-item-detail">本周 9 个日程，只读</span></span><span class="dn-list-control"><button class="dn-icon-button" type="button" aria-label="日历：工作的更多操作"><svg class="dn-icon" aria-hidden="true"><use href="#dn-more"/></svg></button></span></li>
+        </ul>
+        <button class="dn-button is-plain is-sm dn-builder-add" type="button"><svg class="dn-icon" aria-hidden="true"><use href="#dn-plus"/></svg>添加资料</button>
+      </div>
+
+      <!-- 工具 -->
+      <div class="dn-builder-main" id="sec-tools" data-section="tools" hidden>
+        <h3>工具</h3>
+        <p class="dn-builder-lede">它能用哪些连接。连接本身在「工具与连接」里接入，这里只决定这个智能体用不用。</p>
+        <ul class="dn-list">
+          <li class="dn-list-row has-lead"><span class="dn-mark" aria-hidden="true"><svg class="dn-icon"><use href="#dn-document"/></svg></span><span class="dn-item-text"><span class="dn-item-title">笔记</span><span class="dn-item-detail">已连接，5 个操作</span></span><input class="dn-switch" type="checkbox" role="switch" checked aria-label="使用笔记"></li>
+          <li class="dn-list-row is-sub"><span class="dn-item-text"><span class="dn-item-title">搜索笔记</span></span><span class="dn-list-control"><span class="dn-select"><button type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="ag-tool-1" aria-label="搜索笔记的权限">跟随整体</button><svg class="dn-icon dn-select-chevron" aria-hidden="true"><use href="#dn-chevron-down"/></svg><div class="dn-menu" id="ag-tool-1" role="listbox" popover="manual" hidden><div class="dn-menu-item" role="option" aria-selected="true"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">跟随整体</span></div><div class="dn-menu-item" role="option" aria-selected="false"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">每次询问</span></div><div class="dn-menu-item" role="option" aria-selected="false"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">不允许</span></div></div></span></span></li>
+          <li class="dn-list-row is-sub"><span class="dn-item-text"><span class="dn-item-title">新建笔记</span></span><span class="dn-list-control"><span class="dn-select"><button type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="ag-tool-2" aria-label="新建笔记的权限">跟随整体</button><svg class="dn-icon dn-select-chevron" aria-hidden="true"><use href="#dn-chevron-down"/></svg><div class="dn-menu" id="ag-tool-2" role="listbox" popover="manual" hidden><div class="dn-menu-item" role="option" aria-selected="true"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">跟随整体</span></div><div class="dn-menu-item" role="option" aria-selected="false"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">总是允许</span></div><div class="dn-menu-item" role="option" aria-selected="false"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">每次询问</span></div><div class="dn-menu-item" role="option" aria-selected="false"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">不允许</span></div></div></span></span></li>
+          <li class="dn-list-row has-lead"><span class="dn-mark" aria-hidden="true"><svg class="dn-icon"><use href="#dn-calendar"/></svg></span><span class="dn-item-text"><span class="dn-item-title">日历</span><span class="dn-item-detail">已连接，只读</span></span><input class="dn-switch" type="checkbox" role="switch" checked aria-label="使用日历"></li>
+          <li class="dn-list-row has-lead"><span class="dn-mark" aria-hidden="true"><svg class="dn-icon"><use href="#dn-mail"/></svg></span><span class="dn-item-text"><span class="dn-item-title">邮箱</span><span class="dn-item-detail is-warning">授权过期，要重新登录</span></span><span class="dn-list-control"><button class="dn-button is-sm" type="button">重新登录</button></span></li>
+        </ul>
+      </div>
+
+      <!-- 权限 -->
+      <div class="dn-builder-main" id="sec-permissions" data-section="permissions" hidden>
+        <h3>权限</h3>
+        <p class="dn-builder-lede">它做事前什么时候停下来问你。只读的操作都不问。</p>
+        <div class="dn-list" role="radiogroup" aria-label="整体权限">
+          <label class="dn-list-row"><span class="dn-choice-box"><input type="radio" name="ag-level"></span><span class="dn-item-text"><span class="dn-item-title">每次都问</span><span class="dn-item-detail">新建、修改、发送前都先问你。</span></span></label>
+          <label class="dn-list-row"><span class="dn-choice-box"><input type="radio" name="ag-level" checked></span><span class="dn-item-text"><span class="dn-item-title">只在外发前问</span><span class="dn-item-detail">新建和修改直接做；发送、付费、删除前问你。团队默认。</span></span></label>
+          <label class="dn-list-row"><span class="dn-choice-box"><input type="radio" name="ag-level"></span><span class="dn-item-text"><span class="dn-item-title">自动</span><span class="dn-item-detail">只在它拿不准、或者要付费时问你。</span></span></label>
+          <label class="dn-list-row is-risky"><span class="dn-choice-box"><input type="radio" name="ag-level"></span><span class="dn-item-text"><span class="dn-item-title">完全放开</span><span class="dn-item-detail">它会直接发邮件、删除笔记，不再问你。</span></span></label>
+        </div>
+        <h4>例外</h4>
+        <ul class="dn-list">
+          <li class="dn-list-row"><span class="dn-item-text"><span class="dn-item-title">发送邮件</span><span class="dn-item-detail">邮箱 lin@deernova.me</span></span><span class="dn-list-control"><span class="dn-select"><button type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="ag-ex-1" aria-label="发送邮件的权限">不允许</button><svg class="dn-icon dn-select-chevron" aria-hidden="true"><use href="#dn-chevron-down"/></svg><div class="dn-menu" id="ag-ex-1" role="listbox" popover="manual" hidden><div class="dn-menu-item" role="option" aria-selected="false"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">跟随整体</span></div><div class="dn-menu-item" role="option" aria-selected="false"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">总是允许</span></div><div class="dn-menu-item" role="option" aria-selected="false"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">每次询问</span></div><div class="dn-menu-item" role="option" aria-selected="true"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">不允许</span></div></div></span></span></li>
+          <li class="dn-list-row"><span class="dn-item-text"><span class="dn-item-title">修改笔记</span><span class="dn-item-detail">笔记本：工作</span></span><span class="dn-list-control"><span class="dn-select"><button type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="ag-ex-2" aria-label="修改笔记的权限">每次询问</button><svg class="dn-icon dn-select-chevron" aria-hidden="true"><use href="#dn-chevron-down"/></svg><div class="dn-menu" id="ag-ex-2" role="listbox" popover="manual" hidden><div class="dn-menu-item" role="option" aria-selected="false"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">跟随整体</span></div><div class="dn-menu-item" role="option" aria-selected="false"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">总是允许</span></div><div class="dn-menu-item" role="option" aria-selected="true"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">每次询问</span></div><div class="dn-menu-item" role="option" aria-selected="false"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">不允许</span></div></div></span></span></li>
+        </ul>
+        <button class="dn-button is-plain is-sm dn-builder-add" type="button"><svg class="dn-icon" aria-hidden="true"><use href="#dn-plus"/></svg>添加例外</button>
+      </div>
+
+      <!-- 定时任务 -->
+      <div class="dn-builder-main" id="sec-schedule" data-section="schedule" hidden>
+        <h3>定时任务</h3>
+        <p class="dn-builder-lede">到点了它自己开始，结果放进对话里等你看。</p>
+        <ul class="dn-list">
+          <li class="dn-list-row"><span class="dn-item-text"><span class="dn-item-title">起草周报</span><span class="dn-item-detail">每周五 16:00，每次新开一个对话</span></span><span class="dn-list-control"><input class="dn-switch" type="checkbox" role="switch" checked aria-label="启用起草周报"><button class="dn-icon-button" type="button" aria-label="起草周报的更多操作"><svg class="dn-icon" aria-hidden="true"><use href="#dn-more"/></svg></button></span></li>
+        </ul>
+        <button class="dn-button is-plain is-sm dn-builder-add" type="button"><svg class="dn-icon" aria-hidden="true"><use href="#dn-plus"/></svg>新建定时任务</button>
+        <h4>最近运行</h4>
+        <ul class="dn-list">
+          <li class="dn-list-row"><span class="dn-item-text"><span class="dn-item-title">12月4日 16:00</span><span class="dn-item-detail">起草了周报，问了 1 个问题</span></span><span class="dn-list-control"><a class="dn-button is-plain is-sm" href="#">查看</a></span></li>
+          <li class="dn-list-row"><span class="dn-item-text"><span class="dn-item-title">11月27日 16:00</span><span class="dn-item-detail">起草了周报</span></span><span class="dn-list-control"><a class="dn-button is-plain is-sm" href="#">查看</a></span></li>
+        </ul>
+      </div>
+
+      <!-- 版本 -->
+      <div class="dn-builder-main" id="sec-versions" data-section="versions" hidden>
+        <h3>版本</h3>
+        <p class="dn-builder-lede">选一版打开成新的草稿，已发布的版本不会被覆盖。</p>
+        <ul class="dn-list">
+          <li class="dn-list-row"><span class="dn-item-text"><span class="dn-item-title">周报改成三件进展加下周计划</span><span class="dn-item-detail ag-version-meta"><span>v4</span><span>11月27日</span><span>正在使用</span></span></span><span class="dn-list-control"><button class="dn-button is-plain is-sm" type="button">打开成草稿</button></span></li>
+          <li class="dn-list-row"><span class="dn-item-text"><span class="dn-item-title">加上日历，按日程补全进展</span><span class="dn-item-detail ag-version-meta"><span>v3</span><span>11月13日</span></span></span><span class="dn-list-control"><button class="dn-button is-plain is-sm" type="button">打开成草稿</button></span></li>
+          <li class="dn-list-row"><span class="dn-item-text"><span class="dn-item-title">换成 DeepSeek</span><span class="dn-item-detail ag-version-meta"><span>v2</span><span>10月30日</span></span></span><span class="dn-list-control"><button class="dn-button is-plain is-sm" type="button">打开成草稿</button></span></li>
+        </ul>
+      </div>
+
+      <!-- 试用 -->
+      <section class="dn-builder-try" id="ag-try" aria-label="试用">
+        <div class="dn-builder-try-head">试用草稿<button class="dn-icon-button" type="button" aria-label="清空试用对话" id="ag-try-clear"><svg class="dn-icon" aria-hidden="true"><use href="#dn-regenerate"/></svg></button></div>
+        <div class="dn-thread" id="ag-thread">
+          <div class="dn-message-user">按这周的笔记和日程起草</div>
+          <div class="dn-message-assistant">
+            <p><strong>本周进展</strong></p>
+            <ul>
+              <li>设置页交互稿定稿，七位受访者里五位找不到的「归档」移到了侧边栏。</li>
+              <li>支付超时从 1.2% 降到 0.3%，周三全量上线。</li>
+              <li>和法务对完隐私条款，周四提交了新版。</li>
+            </ul>
+            <p><strong>下周</strong></p>
+            <ul>
+              <li>设置页交给开发，周二前拆好任务。</li>
+            </ul>
+            <p>「设置页交互稿」的截止日期，日历写周五，笔记写下周一，按哪个？</p>
+          </div>
+        </div>
+        <div class="dn-builder-try-dock"><div class="dn-composer"><textarea rows="1" aria-label="试用消息" placeholder="问一句试试" id="ag-try-input"></textarea><button class="dn-send" type="button" aria-label="发送" disabled id="ag-try-send"><svg class="dn-icon" aria-hidden="true"><use href="#dn-send"/></svg></button></div></div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const builder = $('#ag-builder');
+
+  /* 分类：一次只看一类 */
+  const showSection = name => {
+    const target = $(`.dn-builder-main[data-section="${name}"]`);
+    if (!target) return;
+    closeAll();
+    $$('.dn-builder-main').forEach(el => { el.hidden = el !== target; });
+    $$('.dn-settings-nav a').forEach(a => { if (a.dataset.section === name) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  };
+  $$('.dn-settings-nav a').forEach(a => a.addEventListener('click', e => { e.preventDefault(); showSection(a.dataset.section); history.replaceState(null, '', `#${a.dataset.section}`); }));
+  if (location.hash) showSection(location.hash.slice(1));
+
+  /* 试用栏开合 */
+  const tryToggle = $('#ag-try-toggle');
+  tryToggle.addEventListener('click', () => {
+    const open = tryToggle.getAttribute('aria-pressed') !== 'true';
+    tryToggle.setAttribute('aria-pressed', String(open));
+    $('#ag-try').hidden = !open;
+    builder.classList.toggle('is-solo', !open);
+  });
+  $('#ag-try-clear').addEventListener('click', () => { $('#ag-thread').replaceChildren(); });
+  const tryInput = $('#ag-try-input');
+  tryInput.addEventListener('input', () => { $('#ag-try-send').disabled = !tryInput.value.trim(); });
+
+  /* 分段控件 */
+  $$('.dn-segmented').forEach(group => group.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    $$('button', group).forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  }));
+
+  /* 指令字数 */
+  const prompt = $('#ag-prompt');
+  const count = () => { $('#ag-prompt-count').textContent = `${prompt.textContent.replace(/\s/g, '').length} 字`; };
+  prompt.addEventListener('input', count); count();
+
+  /* 下拉和模型名：列表用 popover 放到顶层，贴着触发器下方、右边对齐 */
+  let open = null; // { trigger, menu }
+  const place = (trigger, menu) => {
+    const r = trigger.getBoundingClientRect();
+    const offset = parseFloat(getComputedStyle(menu).getPropertyValue('--menu-offset')) || 4;
+    const w = Math.max(menu.offsetWidth, r.width);
+    menu.style.minWidth = `${r.width}px`;
+    let left = r.right - w;
+    left = Math.max(8, Math.min(left, innerWidth - w - 8));
+    let top = r.bottom + offset;
+    if (top + menu.offsetHeight > innerHeight - 8) top = r.top - offset - menu.offsetHeight;
+    menu.style.left = `${left}px`; menu.style.top = `${top}px`;
+  };
+  const openMenu = (trigger, menu) => {
+    if (open && open.menu === menu) return;
+    closeAll();
+    menu.hidden = false; menu.showPopover(); place(trigger, menu);
+    trigger.setAttribute('aria-expanded', 'true');
+    const cur = $('[aria-selected="true"]', menu) || $('[role="option"]', menu);
+    highlight(menu, cur, trigger);
+    open = { trigger, menu };
+  };
+  function closeAll() {
+    if (!open) return;
+    const { trigger, menu } = open;
+    if (menu.matches(':popover-open')) menu.hidePopover();
+    menu.hidden = true;
+    trigger.setAttribute('aria-expanded', 'false');
+    trigger.removeAttribute('aria-activedescendant');
+    open = null;
+  }
+  const highlight = (menu, item, trigger) => {
+    $$('.is-highlighted', menu).forEach(x => x.classList.remove('is-highlighted'));
+    if (!item) return;
+    item.classList.add('is-highlighted');
+    if (!item.id) item.id = `${menu.id}-${$$('[role="option"]', menu).indexOf(item)}`;
+    trigger.setAttribute('aria-activedescendant', item.id);
+  };
+  const choose = (menu, item, trigger) => {
+    $$('[role="option"]', menu).forEach(x => x.setAttribute('aria-selected', String(x === item)));
+    if (trigger.tagName === 'INPUT') {
+      trigger.value = item.dataset.value;
+      $('#ag-nav-model').textContent = item.dataset.value;
+    } else {
+      trigger.textContent = $('.dn-menu-label', item).textContent;
+    }
+    closeAll(); trigger.focus();
+  };
+  const keyNav = (e, trigger, menu) => {
+    const items = $$('[role="option"]', menu).filter(x => !x.hidden);
+    const cur = $('.is-highlighted', menu);
+    const i = items.indexOf(cur);
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      if (!open) { openMenu(trigger, menu); return; }
+      const next = items[(i + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length];
+      highlight(menu, next, trigger);
+    } else if (e.key === 'Enter' && open && cur) { e.preventDefault(); choose(menu, cur, trigger); }
+    else if (e.key === 'Escape' && open) { e.preventDefault(); closeAll(); }
+  };
+  $$('.dn-select').forEach(sel => {
+    const trigger = $('button', sel), menu = $('.dn-menu', sel);
+    trigger.addEventListener('click', () => (open && open.menu === menu) ? closeAll() : openMenu(trigger, menu));
+    trigger.addEventListener('keydown', e => keyNav(e, trigger, menu));
+    menu.addEventListener('click', e => { const it = e.target.closest('[role="option"]'); if (it) choose(menu, it, trigger); });
+    menu.addEventListener('pointermove', e => { const it = e.target.closest('[role="option"]'); if (it) highlight(menu, it, trigger); });
+  });
+  const model = $('#ag-model'), modelMenu = $('#ag-model-options');
+  model.parentElement.addEventListener('click', () => { openMenu(model, modelMenu); model.focus(); });
+  model.addEventListener('keydown', e => keyNav(e, model, modelMenu));
+  model.addEventListener('input', () => {
+    const q = model.value.trim().toLowerCase();
+    $$('[role="option"]', modelMenu).forEach(it => { it.hidden = q && !it.dataset.value.includes(q); });
+    $('#ag-nav-model').textContent = model.value.trim() || '未填写';
+    openMenu(model, modelMenu);
+  });
+  modelMenu.addEventListener('click', e => { const it = e.target.closest('[role="option"]'); if (it) choose(modelMenu, it, model); });
+  modelMenu.addEventListener('pointermove', e => { const it = e.target.closest('[role="option"]'); if (it) highlight(modelMenu, it, model); });
+  document.addEventListener('pointerdown', e => {
+    if (!open) return;
+    if (open.menu.contains(e.target) || open.trigger.contains(e.target) || open.trigger.parentElement.contains(e.target)) return;
+    closeAll();
+  });
+  $$('.dn-builder-main').forEach(el => el.addEventListener('scroll', closeAll, { passive: true }));
+  addEventListener('resize', closeAll);
+
+  /* 跟随团队：打开后模型这一组跟着团队，不用填 */
+  const follow = $('#ag-follow');
+  follow.addEventListener('change', () => {
+    const fields = $('#ag-model-fields');
+    fields.style.opacity = follow.checked ? 'var(--opacity-disabled)' : '';
+    fields.inert = follow.checked;
+  });
+
+  /* 测试连接：结果写在这一行 */
+  $('#ag-test').addEventListener('click', () => {
+    const conn = $('#ag-conn');
+    conn.className = 'dn-item-detail';
+    conn.textContent = '正在测试…';
+    setTimeout(() => { conn.className = 'dn-item-detail is-success'; conn.textContent = '已连接，找到 2 个模型，刚刚'; }, 900);
+  });
+
+  /* 截图状态：模型这一类正在编辑，模型名的列表展开 */
+  if (!location.hash || location.hash === '#model') requestAnimationFrame(() => openMenu(model, modelMenu));
+})();
+</script>
+</body>
+</html>

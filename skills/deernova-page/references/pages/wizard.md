@@ -49,14 +49,28 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 .dn-wizard-invite > .dn-button { height: var(--field-height); }
 .dn-people { display: grid; margin: 0; padding: 0; list-style: none; }
 .dn-people > li { display: grid; grid-template-columns: auto minmax(0, 1fr) 128px auto; align-items: center; gap: var(--space-3); min-height: calc(var(--row-height) + var(--space-4)); border-bottom: var(--stroke-line) solid var(--line); }
-.dn-people-pending { color: var(--ink-tertiary); font: var(--type-footnote); }
+.dn-people .dn-item-detail { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dn-people-role { grid-column: 3 / -1; justify-self: end; padding-right: var(--space-2); color: var(--ink-tertiary); font: var(--type-callout); }
+.dn-wizard-save { padding-inline: var(--space-2); color: var(--ink-tertiary); font: var(--type-footnote); white-space: nowrap; }
+.dn-wizard-progress { display: none; margin-bottom: var(--space-1); color: var(--ink-tertiary); font: var(--type-footnote); }
 .dn-recap { display: grid; gap: var(--space-5); }
 .dn-recap > section { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-2) var(--space-4); padding-bottom: var(--space-5); border-bottom: var(--stroke-line) solid var(--line); }
 .dn-recap h4 { margin: 0; font: var(--type-headline); }
-.dn-recap .dn-props { grid-column: 1 / -1; }
+.dn-recap .dn-props { grid-column: 1 / -1; grid-template-columns: 5em minmax(0, 1fr); }
+.dn-recap .dn-props dd { padding-inline: 0; }
+@media (hover: hover) { .dn-recap .dn-props dd:hover { background: none; } }
+/* 窄屏：步骤列收起，这一步的标题上面写「第 2 步，共 4 步」；成员的角色换到名字下面一行 */
 @media (max-width: 760px) {
   .dn-wizard { grid-template-columns: minmax(0, 1fr); }
   .dn-wizard-steps { display: none; }
+  .dn-wizard-progress { display: block; }
+  .dn-people > li { grid-template-columns: auto minmax(0, 1fr) auto; row-gap: var(--space-1); padding-block: var(--space-3); }
+  .dn-people > li > .dn-avatar { grid-row: 1 / span 2; align-self: start; }
+  .dn-people > li > .dn-select { grid-column: 2; grid-row: 2; justify-self: start; }
+  .dn-people-role { grid-column: 3; grid-row: 1; }
+  .dn-people > li > .dn-select { width: 128px; }
+  .dn-people-role { padding-right: 0; }
+  .dn-people > li > .dn-icon-button { grid-column: 3; grid-row: 1; }
 }
 ```
 
@@ -68,7 +82,7 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
     <header class="dn-toolbar">
       <button class="dn-icon-button" type="button" aria-label="关闭"><svg class="dn-icon" aria-hidden="true"><use href="#dn-close"/></svg></button>
       <h2 class="dn-toolbar-title"><span>新建项目</span></h2>
-      <div class="dn-toolbar-actions"><span class="dn-save-state">草稿已保存</span></div>
+      <div class="dn-toolbar-actions"><span class="dn-wizard-save">草稿已保存</span></div>
     </header>
     <div class="dn-wizard">
       <ol class="dn-wizard-steps" aria-label="步骤">
@@ -79,7 +93,7 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
       </ol>
       <div class="dn-wizard-main">
         <div class="dn-wizard-body">
-          <h3 class="dn-wizard-title">成员</h3>
+          <h3 class="dn-wizard-title"><span class="dn-wizard-progress">第 2 步，共 4 步</span>成员</h3>
           <p class="dn-wizard-lede">谁一起做「发布 2.0」。以后在项目设置里还能加人。</p>
           <div class="dn-form">
             <div class="dn-field">
@@ -88,7 +102,7 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
               <p class="dn-field-help" id="ex-wiz-invite-help">对方会收到一封邮件，7 天内有效。</p>
             </div>
             <ul class="dn-people" aria-label="已添加的成员">
-              <li><span class="dn-avatar is-lg" aria-hidden="true">林</span><span class="dn-item-text"><span class="dn-item-title">林一（你）</span><span class="dn-item-detail">lin@deernova.me</span></span><span class="dn-people-pending">所有者</span><span></span></li>
+              <li><span class="dn-avatar is-lg" aria-hidden="true">林</span><span class="dn-item-text"><span class="dn-item-title">林一（你）</span><span class="dn-item-detail">lin@deernova.me</span></span><span class="dn-people-role">所有者</span></li>
               <li><span class="dn-avatar is-lg" aria-hidden="true">周</span><span class="dn-item-text"><span class="dn-item-title">周舟</span><span class="dn-item-detail">zhou@deernova.me</span></span><span class="dn-select"><button type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="ex-wizard-1-options" aria-label="周舟的角色">可以编辑</button><svg class="dn-icon dn-select-chevron" aria-hidden="true"><use href="#dn-chevron-down"/></svg><div class="dn-menu" id="ex-wizard-1-options" role="listbox" hidden><div class="dn-menu-item" role="option" aria-selected="true"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">可以编辑</span></div><div class="dn-menu-item" role="option" aria-selected="false"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">只能查看</span></div></div></span><button class="dn-icon-button" type="button" aria-label="移除周舟"><svg class="dn-icon" aria-hidden="true"><use href="#dn-close"/></svg></button></li>
               <li><span class="dn-avatar is-lg" aria-hidden="true">s</span><span class="dn-item-text"><span class="dn-item-title">shen@studio.cn</span><span class="dn-item-detail">还没有账户，会收到注册邀请</span></span><span class="dn-select"><button type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="ex-wizard-2-options" aria-label="shen@studio.cn 的角色">可以编辑</button><svg class="dn-icon dn-select-chevron" aria-hidden="true"><use href="#dn-chevron-down"/></svg><div class="dn-menu" id="ex-wizard-2-options" role="listbox" hidden><div class="dn-menu-item" role="option" aria-selected="true"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">可以编辑</span></div><div class="dn-menu-item" role="option" aria-selected="false"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">只能查看</span></div></div></span><button class="dn-icon-button" type="button" aria-label="移除 shen@studio.cn"><svg class="dn-icon" aria-hidden="true"><use href="#dn-close"/></svg></button></li>
             </ul>
@@ -114,7 +128,7 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
     <header class="dn-toolbar">
       <button class="dn-icon-button" type="button" aria-label="关闭"><svg class="dn-icon" aria-hidden="true"><use href="#dn-close"/></svg></button>
       <h2 class="dn-toolbar-title"><span>新建项目</span></h2>
-      <div class="dn-toolbar-actions"><span class="dn-save-state">草稿已保存</span></div>
+      <div class="dn-toolbar-actions"><span class="dn-wizard-save">草稿已保存</span></div>
     </header>
     <div class="dn-wizard">
       <ol class="dn-wizard-steps" aria-label="步骤">
@@ -125,10 +139,10 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
       </ol>
       <div class="dn-wizard-main">
         <div class="dn-wizard-body">
-          <h3 class="dn-wizard-title">确认</h3>
+          <h3 class="dn-wizard-title"><span class="dn-wizard-progress">第 4 步，共 4 步</span>确认</h3>
           <p class="dn-wizard-lede">创建后会给 2 个人发邀请。</p>
           <div class="dn-recap">
-            <section><h4>基本信息</h4><a class="dn-button is-plain is-sm" href="#">修改</a><dl class="dn-props"><dt>名称</dt><dd>发布 2.0</dd><dt>开始</dt><dd>11月10日</dd><dt>结束</dt><dd>12月20日</dd></dl></section>
+            <section><h4>基本信息</h4><a class="dn-button is-plain is-sm" href="#">修改</a><dl class="dn-props"><dt>名称</dt><dd>发布 2.0</dd><dt>开始</dt><dd>12月7日</dd><dt>结束</dt><dd>2027年1月29日</dd></dl></section>
             <section><h4>成员</h4><a class="dn-button is-plain is-sm" href="#">修改</a><dl class="dn-props"><dt>成员</dt><dd>林一、周舟、shen@studio.cn</dd><dt>可见范围</dt><dd>只有成员</dd></dl></section>
             <section><h4>权限</h4><a class="dn-button is-plain is-sm" href="#">修改</a><dl class="dn-props"><dt>邀请他人</dt><dd>只有所有者</dd><dt>分享链接</dt><dd>关闭</dd></dl></section>
           </div>
@@ -142,8 +156,8 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 
 ### 窄屏和手机浏览器
 
-- 左边的步骤列收起，顶栏标题下面一行小字「第 2 步，共 4 步：成员」。
-- 底部操作吸在屏幕底部，跟着键盘升起；「上一步」换成顶栏的返回。
+- 左边的步骤列收起，这一步的标题上面一行小字「第 2 步，共 4 步」（`.dn-wizard-progress`，宽屏时隐藏）。
+- 底部操作吸在屏幕底部，跟着键盘升起；「上一步」和主按钮都留在这一条里，拇指够得到。
 - 确认清单一组一块，「修改」放在组标题的同一行。
 
 ## Mac 应用
@@ -183,7 +197,7 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
       <div class="dn-wizard-invite"><input class="dn-input" id="ex-mac-wiz-invite" type="email" placeholder="邮箱，多个用逗号隔开"><button class="dn-button" type="button">添加</button></div>
     </div>
     <ul class="dn-people" aria-label="已添加的成员">
-      <li><span class="dn-avatar is-lg" aria-hidden="true">林</span><span class="dn-item-text"><span class="dn-item-title">林一（你）</span><span class="dn-item-detail">lin@deernova.me</span></span><span class="dn-people-pending">所有者</span><span></span></li>
+      <li><span class="dn-avatar is-lg" aria-hidden="true">林</span><span class="dn-item-text"><span class="dn-item-title">林一（你）</span><span class="dn-item-detail">lin@deernova.me</span></span><span class="dn-people-role">所有者</span></li>
       <li><span class="dn-avatar is-lg" aria-hidden="true">周</span><span class="dn-item-text"><span class="dn-item-title">周舟</span><span class="dn-item-detail">zhou@deernova.me</span></span><span class="dn-select"><button type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="ex-wizard-3-options" aria-label="周舟的角色">可以编辑</button><svg class="dn-icon dn-select-chevron" aria-hidden="true"><use href="#dn-chevron-down"/></svg><div class="dn-menu" id="ex-wizard-3-options" role="listbox" hidden><div class="dn-menu-item" role="option" aria-selected="true"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">可以编辑</span></div><div class="dn-menu-item" role="option" aria-selected="false"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">只能查看</span></div></div></span><button class="dn-icon-button" type="button" aria-label="移除周舟"><svg class="dn-icon" aria-hidden="true"><use href="#dn-close"/></svg></button></li>
     </ul>
     <div class="dn-form-actions"><button class="dn-button" type="button">取消</button><button class="dn-button" type="button">上一步</button><button class="dn-button is-primary" type="button">下一步</button></div>

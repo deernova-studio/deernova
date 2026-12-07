@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN" data-density="desktop">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>页面样板 · Deernova Page</title>
+  <meta name="robots" content="noindex">
+  <script>{ const theme = new URLSearchParams(location.search).get('theme'); if (theme) document.documentElement.dataset.theme = theme; }</script>
+  <link rel="stylesheet" href="assets/tokens.css">
+  <style>
+    /* Only what any app would have: a reset. Everything else comes from the style and page skills. */
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--canvas); color: var(--ink); font: var(--type-body); -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, h4, p, ul, ol, figure { margin: 0; }
+    ul, ol { padding: 0; }
+    :focus, :focus-visible { outline: none; }
+    /* The example fills the window the way the page would. */
+    .lab-page-case > .ex-page { height: 100dvh; }
+    .lab-page-case > .ex-page.is-auto { height: auto; min-height: 100dvh; }
+  </style>
+  <style>
+{{labPageCss}}
+  </style>
+  <script type="module">
+{{loaderScript}}
+defineLoaderElement();
+  </script>
+</head>
+<body>
+{{iconSprite}}
+{{labPageCases}}
+<script type="module">
+  // #<page>/<n> picks one case; ?theme=dark forces a theme.
+  const cases = [...document.querySelectorAll('.lab-page-case')];
+  function show() {
+    let id = decodeURIComponent(location.hash.slice(1));
+    if (id && !id.includes('/')) id += '/1';
+    const target = cases.find(item => item.id === id) ?? cases[0];
+    for (const item of cases) item.hidden = item !== target;
+    document.title = `${target.dataset.title} · 页面样板`;
+  }
+  addEventListener('hashchange', show);
+  show();
+</script>
+</body>
+</html>

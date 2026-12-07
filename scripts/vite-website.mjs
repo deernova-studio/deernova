@@ -60,10 +60,12 @@ export function websitePlugin({ root = ROOT } = {}) {
       }
       if ((path.startsWith(`${pageSkill}/`) && path.endsWith('.md')) || path === pagePackage) {
         server.ws.send({ type: 'full-reload', path: '/page.html' });
+        server.ws.send({ type: 'full-reload', path: '/lab-page.html' });
         return [];
       }
       if (path.startsWith(`${lab}/`)) {
         server.ws.send({ type: 'full-reload', path: '/lab.html' });
+        server.ws.send({ type: 'full-reload', path: '/lab-page.html' });
         return [];
       }
       if (path.startsWith(`${logos}/`)) {

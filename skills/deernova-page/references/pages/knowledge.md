@@ -6,11 +6,11 @@
 
 | 区块 | 放什么 | 必须 |
 | --- | --- | --- |
-| 顶栏 | 「资料库」、添加（上传文件、连接文件夹、同步数据源）；整页可以直接拖文件进来 | 是 |
-| 筛选行 | 搜索、类型（文件、文件夹、数据源）、只看有问题的 | 多于一屏时 |
+| 顶栏 | 「资料库」、添加（一个菜单：上传文件、连接文件夹、同步数据源）；整页可以直接拖文件进来 | 是 |
+| 筛选行 | 搜索、类型（全部、文件、文件夹、数据源）、只看有问题的（带个数） | 多于一屏时 |
 | 列表 | [表格](../../../deernova-style/references/components/table.md)：名称、多少（篇、页、条）、用在哪些智能体、状态 | 是 |
-| 状态 | 正常时写「同步于 10 分钟前」；处理中写进度「正在处理 32 / 120」；有问题写清哪里（「3 页是扫描件，读不出文字」） | 是 |
-| 详情 | 右边一栏，选中的那一个：来源、同步频率、谁能看、用在哪些智能体；「立即同步」「移除」 | 是 |
+| 状态 | 正常时写「同步于 10 分钟前」；处理中写进度「正在处理 32 / 120」，前面一根短条；有问题写清哪里（「3 页是扫描件，读不出文字」） | 是 |
+| 详情 | 右边一栏，选中的那一个：来源、同步频率、上次同步新增和更新了多少、谁能看、用在哪些智能体；「立即同步」「移除」 | 是 |
 | 检索试试 | 详情里一个输入框：问一句，列出它会找到的几段原文和出处 | 是 |
 
 - **状态写最近一次同步。** 资料过时了，智能体就会答错；「同步于 3 天前」比一个绿点有用。处理中的写进度，不只转圈。
@@ -26,7 +26,14 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 ```css
 .dn-library { display: grid; grid-template-columns: minmax(0, 1fr) var(--pane-width); flex: 1; min-height: 0; }
 .dn-library-main { min-width: 0; min-height: 0; overflow: auto; padding: var(--space-3) var(--page-margin) var(--space-8); }
+.dn-library-filters { display: flex; flex-wrap: wrap; align-items: center; gap: var(--gap-stack); padding-block: var(--space-2) var(--space-3); }
+.dn-library-filters > .dn-input-group { flex: 0 1 240px; }
+.dn-library-filters > .dn-library-problems { margin-left: auto; }
 .dn-library td.is-unused { color: var(--ink-tertiary); }
+/* 处理中：一根短条加进度的字，不把整列铺满 */
+.dn-library-progress { display: inline-flex; align-items: center; gap: var(--space-2); font-variant-numeric: tabular-nums; }
+.dn-library-progress > .dn-progress-track { flex: none; width: 64px; }
+.dn-library-progress .dn-progress-bar { display: block; }
 .dn-library-aside { display: flex; flex-direction: column; gap: var(--space-5); min-height: 0; overflow-y: auto; padding: var(--space-4); border-left: var(--stroke-line) solid var(--line); }
 .dn-library-aside h3 { margin: 0; font: var(--type-headline); }
 .dn-library-aside h4 { margin: 0 0 var(--space-2); color: var(--ink-secondary); font: var(--type-footnote); }
@@ -39,28 +46,51 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
   .dn-library { grid-template-columns: minmax(0, 1fr); }
   .dn-library-aside { display: none; }
 }
+@media (max-width: 760px) {
+  /* 只留搜索和「只看有问题的」，排成一行；类型筛选不显示 */
+  .dn-library-filters { flex-wrap: nowrap; }
+  .dn-library-filters > .dn-input-group { flex: 1 1 0; min-width: 0; }
+  .dn-library-filters > .dn-segmented { display: none; }
+  /* 一行一份资料：图标、名称，下面一行是状态；多少、用在和来源说明不显示 */
+  .dn-library :is(table, tbody) { display: block; }
+  .dn-library :is(thead, td.is-number, td.is-used, .dn-item-detail) { display: none; }
+  .dn-library tbody tr { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--space-1) var(--space-3); padding: var(--space-3) var(--table-cell-padding-x); border-bottom: var(--stroke-line) solid var(--line); }
+  .dn-library tbody td, .dn-library td.is-primary :is(.dn-table-cell, .dn-item-text) { display: contents; }
+  .dn-library .dn-table-cell > .dn-icon { grid-column: 1; grid-row: 1 / span 2; }
+  .dn-library .dn-item-title { grid-column: 2; grid-row: 1; }
+  .dn-library td.is-status > * { grid-column: 2; grid-row: 2; justify-self: start; max-width: 100%; }
+  .dn-library td.is-status > :not(.dn-tag) { color: var(--ink-tertiary); font: var(--type-footnote); }
+}
 ```
 
-每一行写同步到什么时候、谁在用；选中帮助中心，右边看它的来源，并问一句试试它能找到什么：
+每一行写同步到什么时候、谁在用；有问题的两份写清哪里有问题，筛选行可以只看它们。选中帮助中心，右边看它的来源和上次同步改了什么，并问一句试试它能找到什么：
 
 ```html
 <div class="dn-app ex-page is-tall">
   <div class="dn-app-main">
     <header class="dn-toolbar">
       <h2 class="dn-toolbar-title"><span>资料库</span></h2>
-      <div class="dn-toolbar-actions"><button class="dn-button is-primary" type="button"><svg class="dn-icon" aria-hidden="true"><use href="#dn-plus"/></svg>添加</button></div>
+      <div class="dn-toolbar-actions"><button class="dn-button is-primary" type="button" aria-haspopup="menu" aria-expanded="false"><svg class="dn-icon" aria-hidden="true"><use href="#dn-plus"/></svg>添加<svg class="dn-icon" aria-hidden="true"><use href="#dn-chevron-down"/></svg></button></div>
     </header>
     <div class="dn-library">
       <div class="dn-library-main">
+        <div class="dn-library-filters">
+          <label class="dn-input-group"><svg class="dn-icon" aria-hidden="true"><use href="#dn-search"/></svg><input type="search" placeholder="搜索资料" aria-label="搜索资料"></label>
+          <div class="dn-segmented" role="group" aria-label="类型"><button type="button" aria-pressed="true">全部</button><button type="button" aria-pressed="false">文件</button><button type="button" aria-pressed="false">文件夹</button><button type="button" aria-pressed="false">数据源</button></div>
+          <button class="dn-button is-plain dn-library-problems" type="button" aria-pressed="false"><svg class="dn-icon" aria-hidden="true"><use href="#dn-warning"/></svg>只看有问题的 2</button>
+        </div>
         <div class="dn-table-wrap">
           <table class="dn-table is-tall">
             <thead><tr><th scope="col">名称</th><th class="is-number" scope="col">多少</th><th scope="col">用在</th><th scope="col">状态</th></tr></thead>
             <tbody>
-              <tr aria-selected="true"><td class="is-primary"><span class="dn-table-cell"><svg class="dn-icon" aria-hidden="true"><use href="#dn-web"/></svg><span class="dn-item-text"><span class="dn-item-title">帮助中心</span><span class="dn-item-detail">每小时同步</span></span></span></td><td class="is-number">1,284 篇</td><td>客服回复</td><td>同步于 10 分钟前</td></tr>
-              <tr><td class="is-primary"><span class="dn-table-cell"><svg class="dn-icon" aria-hidden="true"><use href="#dn-folder"/></svg><span class="dn-item-text"><span class="dn-item-title">笔记 / 工作</span><span class="dn-item-detail">连接的文件夹</span></span></span></td><td class="is-number">64 篇</td><td>周报助手</td><td>同步于刚刚</td></tr>
-              <tr><td class="is-primary"><span class="dn-table-cell"><svg class="dn-icon" aria-hidden="true"><use href="#dn-folder"/></svg><span class="dn-item-text"><span class="dn-item-title">2026 年发票</span><span class="dn-item-detail">上传的文件夹</span></span></span></td><td class="is-number">120 个文件</td><td>发票整理</td><td><div class="dn-progress"><div class="dn-progress-track" role="progressbar" aria-valuenow="27" aria-valuemin="0" aria-valuemax="100" aria-label="处理进度"><div class="dn-progress-bar" style="width: 27%"></div></div><span class="dn-progress-label">32 / 120</span></div></td></tr>
-              <tr><td class="is-primary"><span class="dn-table-cell"><svg class="dn-icon" aria-hidden="true"><use href="#dn-file"/></svg><span class="dn-item-text"><span class="dn-item-title">产品规格.pdf</span><span class="dn-item-detail">上传的文件</span></span></span></td><td class="is-number">48 页</td><td>代码审查、客服回复</td><td><span class="dn-tag is-warning"><span class="dn-dot"></span>3 页是扫描件，读不出文字</span></td></tr>
-              <tr><td class="is-primary"><span class="dn-table-cell"><svg class="dn-icon" aria-hidden="true"><use href="#dn-folder"/></svg><span class="dn-item-text"><span class="dn-item-title">竞品资料</span><span class="dn-item-detail">上传的文件夹</span></span></span></td><td class="is-number">18 个文件</td><td class="is-unused">没有智能体在用</td><td>10月3日上传</td></tr>
+              <tr aria-selected="true"><td class="is-primary"><span class="dn-table-cell"><svg class="dn-icon" aria-hidden="true"><use href="#dn-web"/></svg><span class="dn-item-text"><span class="dn-item-title">帮助中心</span><span class="dn-item-detail">每小时同步</span></span></span></td><td class="is-number">1,284 篇</td><td class="is-used">客服回复</td><td class="is-status"><span>同步于 10 分钟前</span></td></tr>
+              <tr><td class="is-primary"><span class="dn-table-cell"><svg class="dn-icon" aria-hidden="true"><use href="#dn-table"/></svg><span class="dn-item-text"><span class="dn-item-title">订单数据库</span><span class="dn-item-detail">每天 6:00 同步</span></span></span></td><td class="is-number">4.2 万条</td><td class="is-used">客服回复、发票整理</td><td class="is-status"><span>同步于今天 6:00</span></td></tr>
+              <tr><td class="is-primary"><span class="dn-table-cell"><svg class="dn-icon" aria-hidden="true"><use href="#dn-folder"/></svg><span class="dn-item-text"><span class="dn-item-title">笔记 / 工作</span><span class="dn-item-detail">连接的文件夹</span></span></span></td><td class="is-number">64 篇</td><td class="is-used">周报助手</td><td class="is-status"><span>同步于刚刚</span></td></tr>
+              <tr><td class="is-primary"><span class="dn-table-cell"><svg class="dn-icon" aria-hidden="true"><use href="#dn-folder"/></svg><span class="dn-item-text"><span class="dn-item-title">2026 年发票</span><span class="dn-item-detail">上传的文件夹</span></span></span></td><td class="is-number">120 个文件</td><td class="is-used">发票整理</td><td class="is-status"><span class="dn-library-progress"><span class="dn-progress-track" role="progressbar" aria-valuenow="27" aria-valuemin="0" aria-valuemax="100" aria-label="处理进度"><span class="dn-progress-bar" style="width: 27%"></span></span>正在处理 32 / 120</span></td></tr>
+              <tr><td class="is-primary"><span class="dn-table-cell"><svg class="dn-icon" aria-hidden="true"><use href="#dn-file"/></svg><span class="dn-item-text"><span class="dn-item-title">产品规格.pdf</span><span class="dn-item-detail">上传的文件</span></span></span></td><td class="is-number">48 页</td><td class="is-used">代码审查、客服回复</td><td class="is-status"><span class="dn-tag is-warning"><span class="dn-dot"></span>3 页是扫描件，读不出文字</span></td></tr>
+              <tr><td class="is-primary"><span class="dn-table-cell"><svg class="dn-icon" aria-hidden="true"><use href="#dn-folder"/></svg><span class="dn-item-text"><span class="dn-item-title">会议记录</span><span class="dn-item-detail">上传的文件夹</span></span></span></td><td class="is-number">212 个文件</td><td class="is-used">周报助手</td><td class="is-status"><span class="dn-tag is-warning"><span class="dn-dot"></span>12 个文件超过 50 MB，没有读取</span></td></tr>
+              <tr><td class="is-primary"><span class="dn-table-cell"><svg class="dn-icon" aria-hidden="true"><use href="#dn-folder"/></svg><span class="dn-item-text"><span class="dn-item-title">设计规范</span><span class="dn-item-detail">连接的文件夹</span></span></span></td><td class="is-number">36 篇</td><td class="is-used">代码审查</td><td class="is-status"><span>同步于 3 天前</span></td></tr>
+              <tr><td class="is-primary"><span class="dn-table-cell"><svg class="dn-icon" aria-hidden="true"><use href="#dn-folder"/></svg><span class="dn-item-text"><span class="dn-item-title">竞品资料</span><span class="dn-item-detail">上传的文件夹</span></span></span></td><td class="is-number">18 个文件</td><td class="is-used is-unused">没有智能体在用</td><td class="is-status"><span>10月3日上传</span></td></tr>
             </tbody>
           </table>
         </div>
@@ -68,7 +98,7 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
       <aside class="dn-library-aside" aria-label="帮助中心">
         <div>
           <h3>帮助中心</h3>
-          <dl class="dn-props"><dt>来源</dt><dd>help.deernova.me</dd><dt>同步</dt><dd>每小时，10 分钟前</dd><dt>谁能看</dt><dd>团队</dd><dt>用在</dt><dd>客服回复</dd></dl>
+          <dl class="dn-props"><dt>来源</dt><dd>help.deernova.me</dd><dt>同步</dt><dd>每小时，10 分钟前</dd><dt>上次</dt><dd>新增 6 篇，更新 14 篇</dd><dt>谁能看</dt><dd>团队里的人都能让智能体读它</dd><dt>用在</dt><dd>客服回复</dd></dl>
         </div>
         <div class="dn-library-actions"><button class="dn-button is-sm" type="button"><svg class="dn-icon" aria-hidden="true"><use href="#dn-regenerate"/></svg>立即同步</button><button class="dn-button is-plain is-sm" type="button">移除</button></div>
         <section>
@@ -87,7 +117,8 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 
 ### 窄屏和手机浏览器
 
-- 表格换成一行一份资料：名称，下面一行是状态；有问题的状态替换「同步于」。
+- 筛选行只留搜索和「只看有问题的」，排成一行；类型筛选不显示。
+- 表格换成一行一份资料：图标和名称，下面一行是状态；有问题的状态替换「同步于」。多少和用在哪些智能体放到详情页里。
 - 点一行进入它的详情页，检索试试在详情页的最后。
 - 添加只留「上传文件」和「同步数据源」；连接本地文件夹在手机浏览器里不出现。
 

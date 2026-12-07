@@ -28,7 +28,7 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 .dn-templates-main { min-width: 0; overflow-y: auto; padding: var(--space-6) var(--page-margin) var(--space-10); }
 .dn-templates-main h3 { margin: 0 0 var(--space-3); color: var(--ink-tertiary); font: var(--weight-medium) var(--type-footnote-size)/var(--type-footnote-line) var(--font-sans); }
 .dn-templates-main .dn-gallery { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); margin-bottom: var(--space-8); }
-.dn-mini-doc { display: grid; align-content: start; gap: var(--space-1); height: 100%; padding: var(--space-3) var(--space-4); color: var(--ink-tertiary); font: var(--weight-regular) calc(var(--type-caption-size) * 0.75)/1.4 var(--font-sans); }
+.dn-mini-doc { display: grid; align-content: start; gap: var(--space-1); box-sizing: border-box; height: 100%; overflow: hidden; -webkit-mask-image: linear-gradient(var(--ink) calc(100% - var(--space-6)), transparent); mask-image: linear-gradient(var(--ink) calc(100% - var(--space-6)), transparent); padding: var(--space-3) var(--space-4); color: var(--ink-tertiary); font: var(--weight-regular) calc(var(--type-caption-size) * 0.75)/1.4 var(--font-sans); }
 .dn-mini-doc > strong { margin-bottom: 2px; color: var(--ink); font: var(--weight-semibold) var(--type-caption-size)/1.3 var(--font-serif); }
 .dn-mini-doc > b { margin-top: 3px; color: var(--ink-secondary); font-weight: var(--weight-semibold); }
 .dn-mini-doc > i { display: block; height: 5px; border-radius: var(--radius-full); background: var(--fill-selected); font-style: normal; }
@@ -36,10 +36,20 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 .dn-tile-preview.is-blank { display: grid; place-items: center; color: var(--ink-tertiary); }
 .dn-tile-preview.is-blank > .dn-icon { width: var(--icon-size-md); height: var(--icon-size-md); }
 .dn-doc .dn-placeholder { color: var(--ink-tertiary); }
-.dn-template-note { margin: 0 0 var(--space-6); padding: var(--space-2) var(--space-3); border-radius: var(--radius-md); background: var(--surface-sunken); color: var(--ink-secondary); font: var(--type-footnote); }
+.dn-doc > .dn-template-note { margin: 0 0 var(--space-12); padding: var(--space-2) var(--space-3); border-radius: var(--radius-md); background: var(--surface-sunken); color: var(--ink-secondary); font: var(--type-footnote); }
+/* Narrow-only: the categories as a row of short tabs that scrolls sideways; a bar holding the use button. */
+.dn-template-tabs, .dn-template-narrow, .dn-template-bar { display: none; }
+.dn-template-tabs { gap: var(--space-2); margin: 0 calc(-1 * var(--page-margin)) var(--space-6); padding: 0 var(--page-margin); overflow-x: auto; scrollbar-width: none; }
+.dn-template-tabs > a { flex: none; display: inline-flex; align-items: center; height: var(--button-height-sm); padding: 0 var(--space-3); border: var(--stroke-line) solid var(--line); border-radius: var(--radius-full); color: var(--ink-secondary); font: var(--type-footnote); text-decoration: none; white-space: nowrap; }
+.dn-template-tabs > a[aria-current="page"] { border-color: transparent; background: var(--fill-selected); color: var(--ink); font-weight: var(--weight-medium); }
 @media (max-width: 760px) {
   .dn-templates { grid-template-columns: minmax(0, 1fr); }
-  .dn-templates > .dn-settings-nav { display: none; }
+  .dn-templates > .dn-settings-nav, .dn-template-wide { display: none; }
+  .dn-template-tabs { display: flex; }
+  .dn-template-narrow { display: inline-flex; }
+  .dn-templates-main .dn-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: var(--space-6); }
+  .dn-template-bar { display: block; flex: none; padding: var(--space-2) var(--page-margin) calc(var(--space-2) + env(safe-area-inset-bottom)); border-top: var(--stroke-line) solid var(--line); background: var(--canvas); }
+  .dn-template-bar > .dn-button { width: 100%; }
 }
 ```
 
@@ -48,7 +58,7 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 ```html
 <div class="dn-app ex-page is-tall">
   <div class="dn-app-main">
-    <header class="dn-toolbar"><button class="dn-icon-button" type="button" aria-label="关闭"><svg class="dn-icon" aria-hidden="true"><use href="#dn-close"/></svg></button><h2 class="dn-toolbar-title"><span>从模板开始</span></h2></header>
+    <header class="dn-toolbar"><button class="dn-icon-button" type="button" aria-label="关闭"><svg class="dn-icon" aria-hidden="true"><use href="#dn-close"/></svg></button><h2 class="dn-toolbar-title"><span>从模板开始</span></h2><div class="dn-toolbar-actions"><button class="dn-icon-button dn-template-narrow" type="button" aria-label="搜索模板"><svg class="dn-icon" aria-hidden="true"><use href="#dn-search"/></svg></button></div></header>
     <div class="dn-templates">
       <nav class="dn-settings-nav" aria-label="模板分类">
         <label class="dn-input-group"><svg class="dn-icon" aria-hidden="true"><use href="#dn-search"/></svg><input type="search" placeholder="搜索模板" aria-label="搜索模板"></label>
@@ -60,17 +70,29 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
         <a class="dn-sidebar-item" href="#"><span class="dn-sidebar-label">写作</span></a>
       </nav>
       <div class="dn-templates-main">
+        <nav class="dn-template-tabs" aria-label="模板分类">
+          <a href="#" aria-current="page">全部</a><a href="#">团队模板 4</a><a href="#">我的模板 2</a><a href="#">会议</a><a href="#">项目</a><a href="#">写作</a>
+        </nav>
         <h3>鹿野工作室</h3>
         <div class="dn-gallery">
           <a class="dn-tile" href="#"><div class="dn-tile-preview is-blank"><svg class="dn-icon" aria-hidden="true"><use href="#dn-plus"/></svg></div><div class="dn-tile-text"><span class="dn-tile-title">空白页</span><span class="dn-tile-meta">从零开始</span></div></a>
-          <a class="dn-tile" href="#" aria-current="true"><div class="dn-tile-preview"><div class="dn-mini-doc"><strong>需求文档</strong>背景<i></i><i class="is-short"></i><b>范围</b><i></i><i class="is-short"></i><b>不做什么</b><i class="is-short"></i></div></div><div class="dn-tile-text"><span class="dn-tile-title">需求文档</span><span class="dn-tile-meta">评审前写清做什么、不做什么</span></div></a>
+          <a class="dn-tile" href="#" aria-current="true"><div class="dn-tile-preview"><div class="dn-mini-doc"><strong>需求文档</strong>背景<i></i><i class="is-short"></i><b>范围</b><i></i><i class="is-short"></i><b>不做什么</b><i class="is-short"></i></div></div><div class="dn-tile-text"><span class="dn-tile-title">需求文档</span><span class="dn-tile-meta">写清做什么、不做什么</span></div></a>
           <a class="dn-tile" href="#"><div class="dn-tile-preview"><div class="dn-mini-doc"><strong>周会记录</strong><b>上周说要做的</b><i></i><i class="is-short"></i><b>这周的决定</b><i></i><b>待办</b><i class="is-short"></i></div></div><div class="dn-tile-text"><span class="dn-tile-title">周会记录</span><span class="dn-tile-meta">每周一，30 分钟</span></div></a>
           <a class="dn-tile" href="#"><div class="dn-tile-preview"><div class="dn-mini-doc"><strong>发布复盘</strong><b>发生了什么</b><i></i><i></i><b>为什么</b><i class="is-short"></i><b>下次怎么避免</b><i class="is-short"></i></div></div><div class="dn-tile-text"><span class="dn-tile-title">发布复盘</span><span class="dn-tile-meta">出问题后一周内写</span></div></a>
+          <a class="dn-tile" href="#"><div class="dn-tile-preview"><div class="dn-mini-doc"><strong>设计评审</strong><b>要看的稿子</b><i class="is-short"></i><b>想要的意见</b><i></i><i class="is-short"></i><b>结论</b><i class="is-short"></i></div></div><div class="dn-tile-text"><span class="dn-tile-title">设计评审</span><span class="dn-tile-meta">每次评审前一天发出</span></div></a>
+        </div>
+        <h3>我的</h3>
+        <div class="dn-gallery">
+          <a class="dn-tile" href="#"><div class="dn-tile-preview"><div class="dn-mini-doc"><strong>周报</strong><b>这周做完的</b><i></i><i class="is-short"></i><b>下周</b><i></i><b>需要支持</b><i class="is-short"></i></div></div><div class="dn-tile-text"><span class="dn-tile-title">周报</span><span class="dn-tile-meta">每周五写</span></div></a>
+          <a class="dn-tile" href="#"><div class="dn-tile-preview"><div class="dn-mini-doc"><strong>一对一</strong><b>最近</b><i class="is-short"></i><b>想聊的</b><i></i><i></i><b>说好的事</b><i class="is-short"></i></div></div><div class="dn-tile-text"><span class="dn-tile-title">一对一</span><span class="dn-tile-meta">和组里每个人，两周一次</span></div></a>
         </div>
         <h3>内置</h3>
         <div class="dn-gallery">
           <a class="dn-tile" href="#"><div class="dn-tile-preview"><div class="dn-mini-doc"><strong>读书笔记</strong><b>一句话</b><i class="is-short"></i><b>摘抄</b><i></i><i></i></div></div><div class="dn-tile-text"><span class="dn-tile-title">读书笔记</span><span class="dn-tile-meta">读完一本书</span></div></a>
           <a class="dn-tile" href="#"><div class="dn-tile-preview"><div class="dn-mini-doc"><strong>项目计划</strong><b>目标</b><i class="is-short"></i><b>里程碑</b><i></i><i></i></div></div><div class="dn-tile-text"><span class="dn-tile-title">项目计划</span><span class="dn-tile-meta">带一个任务数据库</span></div></a>
+          <a class="dn-tile" href="#"><div class="dn-tile-preview"><div class="dn-mini-doc"><strong>会议记录</strong><b>来的人</b><i class="is-short"></i><b>决定</b><i></i><i></i><b>待办</b><i class="is-short"></i></div></div><div class="dn-tile-text"><span class="dn-tile-title">会议记录</span><span class="dn-tile-meta">谁来了、定了什么</span></div></a>
+          <a class="dn-tile" href="#"><div class="dn-tile-preview"><div class="dn-mini-doc"><strong>每日记录</strong><b>今天</b><i></i><i class="is-short"></i><b>明天</b><i class="is-short"></i></div></div><div class="dn-tile-text"><span class="dn-tile-title">每日记录</span><span class="dn-tile-meta">一天一页</span></div></a>
+          <a class="dn-tile" href="#"><div class="dn-tile-preview"><div class="dn-mini-doc"><strong>年度目标</strong><b>目标</b><i class="is-short"></i><b>每月</b><i></i><i></i><i class="is-short"></i></div></div><div class="dn-tile-text"><span class="dn-tile-title">年度目标</span><span class="dn-tile-meta">分到每个月</span></div></a>
         </div>
       </div>
     </div>
@@ -85,7 +107,7 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
   <div class="dn-app-main">
     <header class="dn-toolbar">
       <button class="dn-button is-plain" type="button"><svg class="dn-icon" aria-hidden="true"><use href="#dn-chevron-left"/></svg>模板</button>
-      <div class="dn-toolbar-actions"><button class="dn-button is-primary" type="button">使用这个模板</button></div>
+      <div class="dn-toolbar-actions"><button class="dn-button is-primary dn-template-wide" type="button">使用这个模板</button></div>
     </header>
     <div class="dn-editor">
       <div class="dn-editor-scroll">
@@ -98,9 +120,12 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
           <p class="dn-placeholder">（这一版要做完的事，每条一句，能验收）</p>
           <h2>不做什么</h2>
           <p class="dn-placeholder">（容易被顺手加进来、但这一版不做的事）</p>
+          <h2>待决问题</h2>
+          <p class="dn-placeholder">（这里是一个数据库：问题、谁来定、最晚哪天定）</p>
         </article>
       </div>
     </div>
+    <div class="dn-template-bar"><button class="dn-button is-primary" type="button">使用这个模板</button></div>
   </div>
 </div>
 ```

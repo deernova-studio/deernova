@@ -37,20 +37,36 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 .dn-filter > b { color: var(--ink); font-weight: var(--weight-medium); }
 .dn-filter > .dn-icon-button { width: calc(var(--button-height-sm) - var(--space-2)); height: calc(var(--button-height-sm) - var(--space-2)); }
 .dn-db .dn-table-cell { gap: var(--space-2); }
+.dn-db .dn-table-wrap { max-width: none; }
+.dn-db-view-more { display: none; }
 .dn-db td.is-empty { color: transparent; }
 .dn-db tr:hover td.is-empty, .dn-db td.is-empty:focus-within { color: var(--ink-tertiary); }
 .dn-db td.is-active { box-shadow: inset 0 0 0 var(--stroke-line) var(--ink); }
 .dn-db-add > td { color: var(--ink-tertiary); }
-.dn-db-add button { display: inline-flex; align-items: center; gap: var(--space-1); padding: 0; border: 0; background: none; color: inherit; font: var(--type-callout); cursor: pointer; }
+.dn-db-add button { display: inline-flex; align-items: center; gap: var(--space-1); min-height: var(--hit-min); padding: 0; border: 0; background: none; color: inherit; font: var(--type-callout); cursor: pointer; }
 .dn-db-sum > td { color: var(--ink-tertiary); font: var(--type-footnote); font-variant-numeric: tabular-nums; }
 .dn-db-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 36%); flex: 1; min-height: 0; }
 .dn-db-split > .dn-app-content { min-width: 0; }
 .dn-peek { display: flex; flex-direction: column; gap: var(--space-4); min-height: 0; overflow-y: auto; padding: var(--space-3) var(--space-6) var(--space-8); border-left: var(--stroke-line) solid var(--line); background: var(--surface); }
 .dn-peek-bar { display: flex; gap: var(--space-1); margin-inline: calc(-1 * var(--space-3)); }
 .dn-peek-bar > :last-child { margin-left: auto; }
-.dn-peek h2 { margin: 0; font: var(--type-title); }
+.dn-peek h2 { margin: var(--space-3) 0 0; font: var(--type-title); }
 .dn-peek .dn-props { padding-bottom: var(--space-4); border-bottom: var(--stroke-line) solid var(--line); }
 .dn-peek p { margin: 0; font: var(--type-body); }
+@media (max-width: 760px) {
+  /* Views fold into the current tab with a chevron; unsaved-filter actions wait for a wider window. */
+  .dn-db .dn-panel-tabs [role="tab"]:not([aria-selected="true"]), .dn-db .dn-panel-tabs > .dn-icon-button, .dn-db-unsaved, .dn-db .dn-panel-actions > .dn-button.is-plain { display: none; }
+  .dn-db-view-more { display: block; }
+  /* The table becomes a list: the title on its own line, the key properties under it. */
+  .dn-db .dn-table-wrap :is(table, tbody) { display: block; }
+  .dn-db .dn-table thead { display: none; }
+  .dn-db .dn-table tbody tr { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-3); padding: var(--space-3) var(--table-cell-padding-x); border-bottom: var(--stroke-line) solid var(--line); }
+  .dn-db .dn-table tbody td { display: block; width: auto; height: auto; padding: 0; border: 0; box-shadow: none; }
+  .dn-db .dn-table tbody :is(td.is-empty, td.is-est), .dn-db .dn-table .dn-db-sum > td:not(:first-child) { display: none; }
+  .dn-db td.is-primary { flex: 1 0 100%; color: var(--ink); }
+  .dn-db :is(td.is-owner, td.is-due) { font: var(--type-footnote); }
+  .dn-db td.is-owner .dn-avatar { display: none; }
+}
 @media (max-width: 960px) {
   .dn-db-split { grid-template-columns: minmax(0, 1fr); }
   .dn-peek { position: fixed; inset: 0; z-index: var(--z-overlay); border-left: 0; box-shadow: var(--shadow-float); }
@@ -71,7 +87,7 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
         <h2 class="dn-db-title">需求池</h2>
         <p class="dn-db-lede">所有提过的需求，排期在评审会上定。</p>
         <div class="dn-panel-tabs is-plain" role="tablist" aria-label="视图">
-            <button type="button" role="tab" aria-selected="true" id="ex-db-view-tab" aria-controls="ex-db-view-tab-panel"><svg class="dn-icon" aria-hidden="true"><use href="#dn-table"/></svg>全部</button>
+            <button type="button" role="tab" aria-selected="true" id="ex-db-view-tab" aria-controls="ex-db-view-tab-panel"><svg class="dn-icon" aria-hidden="true"><use href="#dn-table"/></svg>全部<svg class="dn-icon dn-db-view-more" aria-hidden="true"><use href="#dn-chevron-down"/></svg></button>
             <button type="button" role="tab" aria-selected="false"><svg class="dn-icon" aria-hidden="true"><use href="#dn-board"/></svg>按状态</button>
             <button type="button" role="tab" aria-selected="false"><svg class="dn-icon" aria-hidden="true"><use href="#dn-calendar"/></svg>排期</button>
             <button class="dn-icon-button" type="button" aria-label="新建视图"><svg class="dn-icon" aria-hidden="true"><use href="#dn-plus"/></svg></button>
@@ -91,12 +107,15 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
           <table class="dn-table">
             <thead><tr><th scope="col">名称</th><th scope="col">状态</th><th scope="col">负责人</th><th class="is-number" scope="col">截止</th><th class="is-number" scope="col">估时（天）</th></tr></thead>
             <tbody>
-              <tr><td class="is-primary"><a href="#">导入时保留附件</a></td><td><span class="dn-tag">进行中</span></td><td><span class="dn-table-cell"><span class="dn-avatar is-sm" aria-hidden="true">周</span>周舟</span></td><td class="is-number">11月28日</td><td class="is-number">5</td></tr>
-              <tr><td class="is-primary"><a href="#">分享链接设置有效期</a></td><td><span class="dn-tag">进行中</span></td><td><span class="dn-table-cell"><span class="dn-avatar is-sm" aria-hidden="true">林</span>林一</span></td><td class="is-number is-active">11月21日</td><td class="is-number">3</td></tr>
-              <tr><td class="is-primary"><a href="#">同步冲突时保留两份</a></td><td><span class="dn-tag is-danger"><span class="dn-dot"></span>阻塞</span></td><td><span class="dn-table-cell"><span class="dn-avatar is-sm" aria-hidden="true">周</span>周舟</span></td><td class="is-number">12月2日</td><td class="is-number">8</td></tr>
-              <tr><td class="is-primary"><a href="#">命令面板支持拼音</a></td><td><span class="dn-tag">待评审</span></td><td class="is-empty">添加</td><td class="is-empty">添加</td><td class="is-number">2</td></tr>
+              <tr><td class="is-primary"><a class="dn-table-link" href="#">导入时保留附件</a></td><td class="is-status"><span class="dn-tag">进行中</span></td><td class="is-owner"><span class="dn-table-cell"><span class="dn-avatar is-sm" aria-hidden="true">周</span>周舟</span></td><td class="is-due is-number">12月11日</td><td class="is-est is-number">5</td></tr>
+              <tr><td class="is-primary"><a class="dn-table-link" href="#">分享链接设置有效期</a></td><td class="is-status"><span class="dn-tag">进行中</span></td><td class="is-owner"><span class="dn-table-cell"><span class="dn-avatar is-sm" aria-hidden="true">林</span>林一</span></td><td class="is-due is-number is-active">12月9日</td><td class="is-est is-number">3</td></tr>
+              <tr><td class="is-primary"><a class="dn-table-link" href="#">同步冲突时保留两份</a></td><td class="is-status"><span class="dn-tag is-danger"><span class="dn-dot"></span>阻塞</span></td><td class="is-owner"><span class="dn-table-cell"><span class="dn-avatar is-sm" aria-hidden="true">周</span>周舟</span></td><td class="is-due is-number">12月18日</td><td class="is-est is-number">8</td></tr>
+              <tr><td class="is-primary"><a class="dn-table-link" href="#">命令面板支持拼音</a></td><td class="is-status"><span class="dn-tag">待评审</span></td><td class="is-owner is-empty">添加</td><td class="is-due is-empty">添加</td><td class="is-est is-number">2</td></tr>
+              <tr><td class="is-primary"><a class="dn-table-link" href="#">导出为 Markdown</a></td><td class="is-status"><span class="dn-tag">进行中</span></td><td class="is-owner"><span class="dn-table-cell"><span class="dn-avatar is-sm" aria-hidden="true">沈</span>沈遥</span></td><td class="is-due is-number">12月12日</td><td class="is-est is-number">3</td></tr>
+              <tr><td class="is-primary"><a class="dn-table-link" href="#">离线时也能搜索</a></td><td class="is-status"><span class="dn-tag">待评审</span></td><td class="is-owner"><span class="dn-table-cell"><span class="dn-avatar is-sm" aria-hidden="true">沈</span>沈遥</span></td><td class="is-due is-empty">添加</td><td class="is-est is-number">4</td></tr>
+              <tr><td class="is-primary"><a class="dn-table-link" href="#">附件预览支持 PDF</a></td><td class="is-status"><span class="dn-tag">待评审</span></td><td class="is-owner is-empty">添加</td><td class="is-due is-empty">添加</td><td class="is-est is-number">2</td></tr>
               <tr class="dn-db-add"><td colspan="5"><button type="button"><svg class="dn-icon" aria-hidden="true"><use href="#dn-plus"/></svg>新建</button></td></tr>
-              <tr class="dn-db-sum"><td>4 条</td><td></td><td></td><td></td><td class="is-number">合计 18</td></tr>
+              <tr class="dn-db-sum"><td>7 条</td><td></td><td></td><td></td><td class="is-number">合计 27</td></tr>
             </tbody>
           </table>
         </div>
@@ -119,10 +138,13 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
             <table class="dn-table">
               <thead><tr><th scope="col">名称</th><th scope="col">状态</th></tr></thead>
               <tbody>
-                <tr><td class="is-primary"><a href="#">导入时保留附件</a></td><td><span class="dn-tag">进行中</span></td></tr>
-                <tr aria-selected="true"><td class="is-primary"><a href="#">分享链接设置有效期</a></td><td><span class="dn-tag">进行中</span></td></tr>
-                <tr><td class="is-primary"><a href="#">同步冲突时保留两份</a></td><td><span class="dn-tag is-danger"><span class="dn-dot"></span>阻塞</span></td></tr>
-                <tr><td class="is-primary"><a href="#">命令面板支持拼音</a></td><td><span class="dn-tag">待评审</span></td></tr>
+                <tr><td class="is-primary"><a class="dn-table-link" href="#">导入时保留附件</a></td><td><span class="dn-tag">进行中</span></td></tr>
+                <tr aria-selected="true"><td class="is-primary"><a class="dn-table-link" href="#">分享链接设置有效期</a></td><td><span class="dn-tag">进行中</span></td></tr>
+                <tr><td class="is-primary"><a class="dn-table-link" href="#">同步冲突时保留两份</a></td><td><span class="dn-tag is-danger"><span class="dn-dot"></span>阻塞</span></td></tr>
+                <tr><td class="is-primary"><a class="dn-table-link" href="#">命令面板支持拼音</a></td><td><span class="dn-tag">待评审</span></td></tr>
+                <tr><td class="is-primary"><a class="dn-table-link" href="#">导出为 Markdown</a></td><td><span class="dn-tag">进行中</span></td></tr>
+                <tr><td class="is-primary"><a class="dn-table-link" href="#">离线时也能搜索</a></td><td><span class="dn-tag">待评审</span></td></tr>
+                <tr><td class="is-primary"><a class="dn-table-link" href="#">附件预览支持 PDF</a></td><td><span class="dn-tag">待评审</span></td></tr>
               </tbody>
             </table>
           </div>
@@ -138,7 +160,7 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
         <dl class="dn-props">
           <dt>状态</dt><dd><span class="dn-tag">进行中</span></dd>
           <dt>负责人</dt><dd>林一</dd>
-          <dt>截止</dt><dd>11月21日</dd>
+          <dt>截止</dt><dd>12月9日</dd>
           <dt>估时</dt><dd>3 天</dd>
           <dt>版本</dt><dd>2.0</dd>
         </dl>
@@ -188,15 +210,15 @@ Table(rows, selection: $selection, sortOrder: $sortOrder, columnCustomization: $
       <div class="dn-db"><table class="dn-table">
         <thead><tr><th scope="col">名称</th><th scope="col">状态</th><th class="is-number" scope="col">截止</th></tr></thead>
         <tbody>
-          <tr><td class="is-primary"><a href="#">导入时保留附件</a></td><td><span class="dn-tag">进行中</span></td><td class="is-number">11月28日</td></tr>
-          <tr aria-selected="true"><td class="is-primary"><a href="#">分享链接设置有效期</a></td><td><span class="dn-tag">进行中</span></td><td class="is-number">11月21日</td></tr>
-          <tr><td class="is-primary"><a href="#">同步冲突时保留两份</a></td><td><span class="dn-tag is-danger"><span class="dn-dot"></span>阻塞</span></td><td class="is-number">12月2日</td></tr>
+          <tr><td class="is-primary"><a class="dn-table-link" href="#">导入时保留附件</a></td><td><span class="dn-tag">进行中</span></td><td class="is-number">12月11日</td></tr>
+          <tr aria-selected="true"><td class="is-primary"><a class="dn-table-link" href="#">分享链接设置有效期</a></td><td><span class="dn-tag">进行中</span></td><td class="is-number">12月9日</td></tr>
+          <tr><td class="is-primary"><a class="dn-table-link" href="#">同步冲突时保留两份</a></td><td><span class="dn-tag is-danger"><span class="dn-dot"></span>阻塞</span></td><td class="is-number">12月18日</td></tr>
         </tbody>
       </table></div>
     </div>
   </div>
   <aside class="ex-mac-inspector" aria-label="分享链接设置有效期">
-    <dl class="dn-props"><dt>状态</dt><dd>进行中</dd><dt>负责人</dt><dd>林一</dd><dt>截止</dt><dd>11月21日</dd><dt>估时</dt><dd>3 天</dd></dl>
+    <dl class="dn-props"><dt>状态</dt><dd>进行中</dd><dt>负责人</dt><dd>林一</dd><dt>截止</dt><dd>12月9日</dd><dt>估时</dt><dd>3 天</dd></dl>
   </aside>
 </div>
 ```

@@ -27,7 +27,7 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 ```css
 .dn-thread-page { max-width: var(--content-max); margin-inline: auto; }
 .dn-entry.is-parent { position: relative; border-bottom: 0; }
-.dn-entry.is-parent::before { content: ""; position: absolute; top: calc(var(--space-4) + 44px); bottom: -4px; left: 19px; width: 2px; border-radius: 1px; background: var(--line); }
+.dn-entry.is-parent::before { content: ""; position: absolute; top: calc(var(--space-4) + 44px); bottom: calc(var(--space-2) * -1); left: 19px; width: 2px; border-radius: 1px; background: var(--line); }
 .dn-thread-fold { display: flex; align-items: center; gap: var(--space-3); padding: 0 0 var(--space-2); color: var(--link); font: var(--type-callout); text-decoration: none; }
 .dn-thread-fold::before { content: ""; width: 40px; height: 2px; }
 .dn-focus { padding: var(--space-3) 0; border-bottom: var(--stroke-line) solid var(--line); }
@@ -36,12 +36,22 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 .dn-focus-text { margin: var(--space-3) 0 0; color: var(--ink); font: var(--weight-regular) var(--type-headline-size)/1.6 var(--font-sans); }
 .dn-focus-text a { color: var(--link); text-decoration: none; }
 .dn-focus-time { margin: var(--space-3) 0 0; color: var(--ink-tertiary); font: var(--type-footnote); font-variant-numeric: tabular-nums; }
-.dn-focus-stats { display: flex; flex-wrap: wrap; gap: var(--space-4); margin-top: var(--space-3); padding: var(--space-3) 0; border-block: var(--stroke-line) solid var(--line); }
-.dn-focus-stats a { color: var(--ink-secondary); font: var(--type-callout); text-decoration: none; }
+.dn-focus-stats { display: flex; flex-wrap: wrap; gap: 0 var(--space-4); margin-top: var(--space-3); padding: var(--space-1) 0; border-block: var(--stroke-line) solid var(--line); }
+.dn-focus-stats a { display: inline-flex; align-items: center; min-height: var(--hit-min); color: var(--ink-secondary); font: var(--type-callout); text-decoration: none; }
 .dn-focus-stats b { margin-right: var(--space-1); color: var(--ink); font-weight: var(--weight-semibold); font-variant-numeric: tabular-nums; }
 .dn-replies-bar { display: flex; align-items: center; justify-content: space-between; padding: var(--space-3) 0 var(--space-1); color: var(--ink-secondary); font: var(--type-callout); }
 .dn-thread-page .dn-entry .dn-entry-actions { justify-content: flex-start; gap: var(--space-5); }
-.dn-replies-more { display: block; margin: 0 0 var(--space-2) 52px; padding: var(--space-1) 0; color: var(--link); font: var(--type-callout); text-decoration: none; }
+.dn-focus .dn-entry-actions { justify-content: space-between; gap: 0; }
+/* Narrow-only: the context folded to one line, and the reply box as a bar under the page. */
+.dn-thread-context-fold, .dn-thread-reply { display: none; }
+@media (max-width: 760px) {
+  .dn-entry.is-context { display: none; }
+  .dn-thread-context-fold { display: flex; }
+  .dn-focus-text { font: var(--type-body); }
+  .dn-thread-reply { display: grid; flex: none; padding: var(--space-2) var(--page-margin) calc(var(--space-2) + env(safe-area-inset-bottom)); border-top: var(--stroke-line) solid var(--line); background: var(--canvas); }
+  .dn-thread-reply > .dn-feed-compose { display: grid; padding: 0; border: 0; }
+}
+.dn-replies-more { display: block; margin: 0 0 var(--space-2) calc(var(--button-height-md) + var(--space-3)); padding: var(--space-1) 0; color: var(--link); font: var(--type-callout); text-decoration: none; }
 ```
 
 上文和主帖之间一条竖线；主帖字大一档，有完整时间和可以点开的计数；回复里作者的那条标「作者」，更深的回复折叠起来：
@@ -52,7 +62,8 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
     <header class="dn-toolbar"><button class="dn-button is-plain" type="button"><svg class="dn-icon" aria-hidden="true"><use href="#dn-chevron-left"/></svg>帖子</button></header>
     <div class="dn-app-content">
       <div class="dn-thread-page">
-        <article class="dn-entry is-parent">
+        <a class="dn-thread-fold dn-thread-context-fold" href="#">回复给 @林一</a>
+        <article class="dn-entry is-parent is-context">
           <span class="dn-entry-avatar" aria-hidden="true">林</span>
           <div>
             <div class="dn-entry-head"><span class="dn-entry-name">林一</span><span class="dn-entry-meta">@linyi</span><span class="dn-entry-meta">3 小时</span></div>
@@ -90,8 +101,17 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
           </div>
         </article>
         <a class="dn-replies-more" href="#">展开 3 条回复</a>
+        <article class="dn-entry">
+          <span class="dn-entry-avatar" aria-hidden="true">沈</span>
+          <div>
+            <div class="dn-entry-head"><span class="dn-entry-name">沈遥</span><span class="dn-entry-meta">40 分钟</span></div>
+            <p class="dn-entry-text">外观放前面我同意。另外「通知」里的开关太多了，能不能先只留三个？</p>
+            <div class="dn-entry-actions"><button class="dn-entry-action" type="button" aria-label="回复，1"><svg class="dn-icon" aria-hidden="true"><use href="#dn-chat"/></svg>1</button><button class="dn-entry-action" type="button" aria-label="喜欢，6"><svg class="dn-icon" aria-hidden="true"><use href="#dn-heart"/></svg>6</button></div>
+          </div>
+        </article>
       </div>
     </div>
+    <div class="dn-thread-reply"><div class="dn-feed-compose"><span class="dn-entry-avatar" aria-hidden="true">林</span><input type="text" placeholder="回复周舟" aria-label="回复周舟"><button class="dn-button is-primary is-sm" type="button" disabled>回复</button></div></div>
   </div>
 </div>
 ```

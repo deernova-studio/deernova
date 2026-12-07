@@ -41,6 +41,36 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 .dn-plan ul { display: grid; gap: var(--space-2); align-content: start; margin: var(--space-4) 0 0; padding: var(--space-4) 0 0; border-top: var(--stroke-line) solid var(--line); list-style: none; font: var(--type-callout); }
 .dn-plan li { display: flex; align-items: center; gap: var(--space-2); }
 .dn-plan li .dn-icon { flex: none; width: var(--icon-size-sm); height: var(--icon-size-sm); color: var(--ink-secondary); }
+.dn-pricing-section { margin-top: var(--space-16); }
+.dn-pricing-section > h3 { margin: 0 0 var(--space-4); font: var(--weight-semibold) var(--type-title-size)/var(--type-title-line) var(--font-display); }
+.dn-compare-wrap { overflow-x: auto; overscroll-behavior-x: contain; }
+.dn-compare { min-width: 560px; table-layout: fixed; }
+.dn-compare col:first-child { width: 34%; }
+.dn-compare :is(th, td):not(:first-child) { text-align: center; }
+.dn-compare :is(th, td):first-child { padding-left: 0; }
+.dn-compare thead th:not(:first-child) { color: var(--ink); font: var(--weight-semibold) var(--type-callout-size)/1 var(--font-sans); }
+.dn-compare tbody th { color: var(--ink); font: inherit; }
+.dn-compare .dn-compare-group > th { height: auto; padding-top: var(--space-6); padding-bottom: var(--space-2); color: var(--ink-tertiary); font: var(--type-footnote); }
+.dn-compare td .dn-icon { width: var(--icon-size-sm); height: var(--icon-size-sm); vertical-align: middle; color: var(--ink); }
+.dn-compare td.is-none { color: var(--ink-tertiary); }
+.dn-faq { border-top: var(--stroke-line) solid var(--line); }
+.dn-faq details { border-bottom: var(--stroke-line) solid var(--line); }
+.dn-faq summary { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); min-height: calc(var(--hit-min) + var(--space-5)); font: var(--weight-medium) var(--type-body-size)/var(--type-body-line) var(--font-sans); list-style: none; cursor: pointer; }
+.dn-faq summary::-webkit-details-marker { display: none; }
+.dn-faq summary .dn-icon { flex: none; color: var(--ink-tertiary); transition: transform var(--duration-base) var(--ease-standard); }
+.dn-faq details[open] summary .dn-icon { transform: rotate(90deg); }
+.dn-faq details p { margin: 0 0 var(--space-5); color: var(--ink-secondary); font: var(--type-body); }
+@media (max-width: 960px) {
+  .dn-plans { grid-template-columns: minmax(0, 1fr); }
+  .dn-plan.is-recommended { order: -1; }
+}
+@media (max-width: 760px) {
+  .dn-pricing-period { margin-left: 0; }
+  .dn-pricing-period > .dn-segmented { order: -1; }
+  .dn-compare { min-width: 0; }
+  .dn-compare col:first-child { width: 40%; }
+  .dn-compare :is(th, td) { padding-inline: var(--space-1); white-space: normal; }
+}
 ```
 
 三个等宽的方案，只有一个推荐，用描边和一个标签标出；价格的单位和付法分两行，区别写成具体的量：
@@ -50,6 +80,7 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
   <header class="dn-site-header">
     <a class="dn-site-mark" href="#">deernova<span>.</span></a>
     <nav class="dn-site-nav" aria-label="主导航"><a href="#">文档</a><a href="#">更新记录</a><a href="#" aria-current="page">定价</a></nav>
+    <button class="dn-icon-button dn-site-menu" type="button" aria-label="菜单"><svg class="dn-icon" aria-hidden="true"><use href="#dn-sidebar"/></svg></button>
   </header>
   <main class="dn-pricing">
     <div class="dn-pricing-head">
@@ -91,6 +122,36 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
         <ul><li><svg class="dn-icon" aria-hidden="true"><use href="#dn-check"/></svg>个人版的全部</li><li><svg class="dn-icon" aria-hidden="true"><use href="#dn-check"/></svg>共享文件夹和权限</li><li><svg class="dn-icon" aria-hidden="true"><use href="#dn-check"/></svg>管理后台</li></ul>
       </section>
     </div>
+    <section class="dn-pricing-section">
+      <h3>方案对比</h3>
+      <div class="dn-compare-wrap">
+        <table class="dn-table dn-compare">
+          <colgroup><col><col><col><col></colgroup>
+          <thead><tr><th scope="col">功能</th><th scope="col">免费版</th><th scope="col">个人版</th><th scope="col">团队版</th></tr></thead>
+          <tbody>
+          <tr class="dn-compare-group"><th colspan="4" scope="colgroup">笔记</th></tr>
+          <tr><th scope="row">笔记数量</th><td>500 条</td><td>无限</td><td>无限</td></tr>
+          <tr><th scope="row">每人附件</th><td>1 GB</td><td>100 GB</td><td>100 GB</td></tr>
+          <tr><th scope="row">版本历史</th><td>30 天</td><td>1 年</td><td>1 年</td></tr>
+          <tr class="dn-compare-group"><th colspan="4" scope="colgroup">设备</th></tr>
+          <tr><th scope="row">多台设备同步</th><td class="is-none" aria-label="不包含">—</td><td><svg class="dn-icon" role="img" aria-label="包含"><use href="#dn-check"/></svg></td><td><svg class="dn-icon" role="img" aria-label="包含"><use href="#dn-check"/></svg></td></tr>
+          <tr><th scope="row">离线编辑</th><td><svg class="dn-icon" role="img" aria-label="包含"><use href="#dn-check"/></svg></td><td><svg class="dn-icon" role="img" aria-label="包含"><use href="#dn-check"/></svg></td><td><svg class="dn-icon" role="img" aria-label="包含"><use href="#dn-check"/></svg></td></tr>
+          <tr class="dn-compare-group"><th colspan="4" scope="colgroup">团队</th></tr>
+          <tr><th scope="row">共享文件夹和权限</th><td class="is-none" aria-label="不包含">—</td><td class="is-none" aria-label="不包含">—</td><td><svg class="dn-icon" role="img" aria-label="包含"><use href="#dn-check"/></svg></td></tr>
+          <tr><th scope="row">管理后台</th><td class="is-none" aria-label="不包含">—</td><td class="is-none" aria-label="不包含">—</td><td><svg class="dn-icon" role="img" aria-label="包含"><use href="#dn-check"/></svg></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section class="dn-pricing-section">
+      <h3>常见问题</h3>
+      <div class="dn-faq">
+        <details open><summary>可以退款吗？<svg class="dn-icon" aria-hidden="true"><use href="#dn-chevron-right"/></svg></summary><p>付款后 14 天内可以全额退款，在「设置 › 账单」里申请。</p></details>
+        <details><summary>能开发票吗？<svg class="dn-icon" aria-hidden="true"><use href="#dn-chevron-right"/></svg></summary><p>可以。在账单页填好开票信息，每次付款后会自动开出。</p></details>
+        <details><summary>换方案怎么收费？<svg class="dn-icon" aria-hidden="true"><use href="#dn-chevron-right"/></svg></summary><p>升级立即生效，差价按剩下的天数算；降级从下一个周期开始。</p></details>
+        <details><summary>可以随时取消吗？<svg class="dn-icon" aria-hidden="true"><use href="#dn-chevron-right"/></svg></summary><p>可以。取消后用到这个周期结束，笔记一条都不会删除。</p></details>
+      </div>
+    </section>
   </main>
 </div>
 ```
@@ -98,7 +159,7 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 ### 窄屏和手机浏览器
 
 - 窄于 `breakpoint-md`：方案竖排，推荐的方案排第一个；计费周期的控件固定在方案上方。
-- 对比表改成只比两个方案，用顶上的两个下拉选择切换要比哪两个；或者在表格内部横向滚动，第一列固定。
+- 对比表：三个方案时收窄列宽、格子里允许换行，第一列占 40%；方案更多放不下时，改成只比两个方案，用顶上的两个下拉选择切换要比哪两个。
 
 手机上方案竖排，推荐的方案排第一个：
 
@@ -108,7 +169,7 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
     <div class="ex-phone-status" aria-hidden="true"><span>9:41</span><span>100%</span></div>
     <div class="ex-phone-body is-web">
       <div class="dn-site" data-density="comfortable">
-        <header class="dn-site-header"><a class="dn-site-mark" href="#">deernova<span>.</span></a><nav class="dn-site-nav" aria-label="主导航"><a href="#">文档</a></nav><button class="dn-icon-button" type="button" aria-label="菜单"><svg class="dn-icon" aria-hidden="true"><use href="#dn-sidebar"/></svg></button></header>
+        <header class="dn-site-header"><a class="dn-site-mark" href="#">deernova<span>.</span></a><nav class="dn-site-nav" aria-label="主导航"><a href="#">文档</a></nav><button class="dn-icon-button dn-site-menu" type="button" aria-label="菜单"><svg class="dn-icon" aria-hidden="true"><use href="#dn-sidebar"/></svg></button></header>
         <main class="dn-pricing">
           <div class="dn-pricing-head"><div><h2>定价</h2><p>个人免费，团队按人数。</p></div>
             <div class="dn-pricing-period"><div class="dn-segmented" role="group" aria-label="计费周期"><button type="button" aria-pressed="false">按月</button><button type="button" aria-pressed="true">按年</button></div>按年付省 ¥48</div></div>

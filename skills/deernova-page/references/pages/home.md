@@ -33,10 +33,10 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 .dn-site-header { position: sticky; top: 0; z-index: var(--z-sticky); display: flex; align-items: center; gap: var(--space-6); height: var(--toolbar-height); padding: 0 var(--page-margin); border-bottom: var(--stroke-line) solid var(--line); background: var(--canvas); }
 .dn-site-header.is-floating { top: var(--space-4); height: var(--toolbar-height); margin: var(--space-4) var(--page-margin) calc(-1 * (var(--toolbar-height) + var(--space-4))); padding: 0 var(--space-3) 0 var(--space-6); border: var(--stroke-line) solid var(--glass-stroke); border-radius: var(--radius-full); background: var(--glass-fill); box-shadow: var(--shadow-glass); -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate)); backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate)); }
 @media (prefers-reduced-transparency: reduce) { .dn-site-header.is-floating { background: var(--surface-raised); -webkit-backdrop-filter: none; backdrop-filter: none; } }
-.dn-site-mark { color: var(--ink); font: var(--weight-semibold) var(--type-headline-size)/1 var(--font-serif); text-decoration: none; }
+.dn-site-mark { display: inline-flex; align-items: center; min-height: var(--hit-min); color: var(--ink); font: var(--weight-semibold) var(--type-headline-size)/1 var(--font-serif); text-decoration: none; }
 .dn-site-mark > span { color: var(--brand); }
 .dn-site-nav { display: flex; align-items: center; gap: var(--space-5); margin-left: auto; }
-.dn-site-nav a { color: var(--ink-secondary); font: var(--type-callout); text-decoration: none; }
+.dn-site-nav a { display: inline-flex; align-items: center; min-height: var(--hit-min); color: var(--ink-secondary); font: var(--type-callout); text-decoration: none; }
 .dn-site-nav a[aria-current="page"] { color: var(--ink); }
 @media (hover: hover) { .dn-site-nav a:hover { color: var(--ink); } }
 .dn-hero { container-type: inline-size; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); min-height: min(100svh, 760px); }
@@ -56,18 +56,23 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 .dn-section { width: min(100% - 2 * var(--page-margin), var(--wide-max)); margin: var(--space-16) auto 0; }
 .dn-section-title { max-width: 16em; margin: 0 0 var(--space-3); font: var(--weight-semibold) var(--type-title-size)/var(--type-title-line) var(--font-display); text-wrap: balance; }
 .dn-section-text { max-width: 30em; margin: 0 0 var(--space-8); color: var(--ink-secondary); font: var(--type-prose); }
-.dn-shot { overflow: hidden; border: var(--stroke-line) solid var(--line); border-bottom: 0; border-radius: var(--radius-lg) var(--radius-lg) 0 0; background: var(--surface); }
+.dn-shot { height: clamp(360px, 60svh, 560px); overflow: hidden; border: var(--stroke-line) solid var(--line); border-bottom: 0; border-radius: var(--radius-lg) var(--radius-lg) 0 0; background: var(--surface); }
+.dn-shot > .dn-app { height: 100%; }
+.dn-site-menu { display: none; }
 .dn-closing { display: grid; justify-items: start; gap: var(--space-5); width: min(100% - 2 * var(--page-margin), var(--wide-max)); margin: var(--space-16) auto; }
 .dn-site-footer { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); margin-top: auto; padding: var(--space-6) max(var(--page-margin), (100% - var(--wide-max)) / 2); border-top: var(--stroke-line) solid var(--line); color: var(--ink-tertiary); font: var(--type-footnote); }
-.dn-site-footer a { color: inherit; }
+.dn-site-footer { align-items: center; }
+.dn-site-footer a { display: inline-flex; align-items: center; min-height: var(--hit-min); color: inherit; }
 @media (max-width: 960px) {
   .dn-site-nav a { display: none; }
+  .dn-site-menu { display: inline-flex; margin-right: calc(var(--space-2) * -1); }
   .dn-hero { grid-template-columns: minmax(0, 1fr); }
   .dn-hero-art { order: -1; height: 50svh; }
   .dn-hero-copy { padding-top: var(--space-8); }
 }
 @media (max-width: 760px) {
   .dn-hero-actions { flex-direction: column; align-items: stretch; justify-self: stretch; }
+  .dn-hero-title { font-size: clamp(var(--type-title-size), 8.4cqi, var(--type-display-size)); }
 }
 ```
 
@@ -80,6 +85,7 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
     <nav class="dn-site-nav" aria-label="主导航">
       <a href="#">文档</a><a href="#">更新记录</a><a href="#">定价</a>
     </nav>
+    <button class="dn-icon-button dn-site-menu" type="button" aria-label="菜单"><svg class="dn-icon" aria-hidden="true"><use href="#dn-sidebar"/></svg></button>
   </header>
   <section class="dn-hero">
     <div class="dn-hero-copy">
@@ -111,11 +117,18 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
           <div class="dn-sidebar-section">
             <a class="dn-sidebar-item" href="#" aria-current="page"><svg class="dn-icon" aria-hidden="true"><use href="#dn-document"/></svg><span class="dn-sidebar-label">全部笔记</span><span class="dn-sidebar-count">128</span></a>
             <a class="dn-sidebar-item" href="#"><svg class="dn-icon" aria-hidden="true"><use href="#dn-star"/></svg><span class="dn-sidebar-label">收藏</span><span class="dn-sidebar-count">24</span></a>
+            <a class="dn-sidebar-item" href="#"><svg class="dn-icon" aria-hidden="true"><use href="#dn-folder"/></svg><span class="dn-sidebar-label">首页改版</span><span class="dn-sidebar-count">9</span></a>
+            <a class="dn-sidebar-item" href="#"><svg class="dn-icon" aria-hidden="true"><use href="#dn-folder"/></svg><span class="dn-sidebar-label">设置页</span><span class="dn-sidebar-count">6</span></a>
           </div>
         </nav>
         <div class="dn-app-main">
           <header class="dn-toolbar"><h4 class="dn-toolbar-title"><span>首页改版：第二轮反馈</span></h4></header>
-          <div class="dn-app-content"><p>导航层级是这轮反馈最集中的地方：七位受访者里有五位没找到「归档」。下一版把它移到侧边栏底部，和「回收站」放在一起。</p></div>
+          <div class="dn-app-content"><article class="dn-doc">
+            <h1>首页改版：第二轮反馈</h1>
+            <p>导航层级是这轮反馈最集中的地方：七位受访者里有五位没找到「归档」。下一版把它移到侧边栏底部，和「回收站」放在一起。</p>
+            <h2>这一轮看到的</h2>
+            <ul><li>五位没找到「归档」，都先去了「更多」菜单。</li><li>三位把「最近」当成了「收藏」。</li><li>搜索框太小，两位以为那是标题。</li></ul>
+          </article></div>
         </div>
       </div>
     </div>

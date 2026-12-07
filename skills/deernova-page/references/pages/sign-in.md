@@ -43,8 +43,17 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 .dn-auth-form { grid-row: 2; display: grid; gap: var(--space-4); width: min(100%, 360px); margin-inline: auto; }
 .dn-auth-title { margin: 0 0 var(--space-2); font: var(--weight-semibold) var(--type-display-size)/var(--type-display-line) var(--font-display); letter-spacing: var(--type-display-tracking); }
 .dn-auth-form > .dn-button { width: 100%; justify-content: center; }
-.dn-auth-or { margin: var(--space-2) 0 0; color: var(--ink-tertiary); font: var(--type-footnote); }
-.dn-auth-switch { display: flex; align-items: center; gap: var(--space-1); margin: var(--space-4) 0 0; color: var(--ink-secondary); font: var(--type-callout); }
+.dn-auth-or { display: flex; align-items: center; gap: var(--space-3); margin: var(--space-1) 0; color: var(--ink-tertiary); font: var(--type-footnote); }
+.dn-auth-or::before, .dn-auth-or::after { content: ""; flex: 1; border-top: var(--stroke-line) solid var(--line); }
+.dn-auth-switch { display: flex; align-items: center; justify-content: center; margin: var(--space-2) 0 0; color: var(--ink-secondary); font: var(--type-callout); }
+.dn-auth-switch > .dn-button.is-plain { min-width: 0; margin-left: calc(var(--button-padding-x-sm) * -1 + var(--space-1)); color: var(--ink); }
+.dn-auth-legal { margin: 0; color: var(--ink-tertiary); font: var(--type-footnote); text-align: center; }
+.dn-auth-legal a { color: inherit; }
+.dn-first-menu, .dn-first-more { display: none; }
+@media (max-width: 760px) {
+  .dn-first-menu, .dn-first-more { display: grid; }
+  .dn-first-import { display: none; }
+}
 ```
 
 登录：只有字标、宋体标题、一个邮箱框和一个主按钮；其他方式在下面，注册和登录是同一个入口：
@@ -60,9 +69,10 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
         <input class="dn-input" id="ex-auth-email" type="email" autocomplete="username" value="lin@deernova.me">
       </div>
       <button class="dn-button is-primary is-lg" type="submit">继续</button>
-      <p class="dn-auth-or">也可以</p>
+      <p class="dn-auth-or">或者</p>
       <button class="dn-button is-lg" type="button">用 Apple 账号继续</button>
       <p class="dn-auth-switch">还没有账号？<button class="dn-button is-plain is-sm" type="button">注册</button></p>
+      <p class="dn-auth-legal">继续即表示你同意<a href="#">服务条款</a>和<a href="#">隐私说明</a>。</p>
     </form>
   </main>
 </div>
@@ -76,10 +86,16 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
     <div class="dn-sidebar-section">
       <a class="dn-sidebar-item" href="#"><svg class="dn-icon" aria-hidden="true"><use href="#dn-search"/></svg><span class="dn-sidebar-label">搜索</span><span class="dn-sidebar-count">⌘K</span></a>
       <a class="dn-sidebar-item" href="#" aria-current="page"><svg class="dn-icon" aria-hidden="true"><use href="#dn-document"/></svg><span class="dn-sidebar-label">全部笔记</span></a>
+      <a class="dn-sidebar-item" href="#"><svg class="dn-icon" aria-hidden="true"><use href="#dn-star"/></svg><span class="dn-sidebar-label">收藏</span></a>
+      <a class="dn-sidebar-item" href="#"><svg class="dn-icon" aria-hidden="true"><use href="#dn-trash"/></svg><span class="dn-sidebar-label">回收站</span></a>
     </div>
   </nav>
   <div class="dn-app-main">
-    <header class="dn-toolbar"><h2 class="dn-toolbar-title"><span>全部笔记</span></h2></header>
+    <header class="dn-toolbar">
+      <button class="dn-icon-button dn-first-menu" type="button" aria-label="打开侧边栏"><svg class="dn-icon" aria-hidden="true"><use href="#dn-sidebar"/></svg></button>
+      <h2 class="dn-toolbar-title"><span>全部笔记</span></h2>
+      <div class="dn-toolbar-actions"><button class="dn-icon-button dn-first-more" type="button" aria-label="更多"><svg class="dn-icon" aria-hidden="true"><use href="#dn-more"/></svg></button></div>
+    </header>
     <div class="dn-app-content">
       <div class="dn-centered">
         <div class="dn-empty">
@@ -88,7 +104,7 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
           <p class="dn-empty-body">标题和待办会在你打字时自动成形。</p>
           <div class="dn-empty-actions">
             <button class="dn-button is-primary is-lg" type="button">新建笔记</button>
-            <button class="dn-button is-lg" type="button">导入…</button>
+            <button class="dn-button is-lg dn-first-import" type="button">导入…</button>
           </div>
         </div>
       </div>

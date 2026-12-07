@@ -10,7 +10,7 @@
 | 标题 | 记录的名字，可以直接点进去改；下面一行状态，用[标签](../../../deernova-style/references/components/tag.md)，只放一个 | 是 |
 | 正文 | 定义这条记录的内容：描述、清单、附件。宽不超过 `content-max` | 是 |
 | 属性栏 | 右边一栏：负责人、日期、所属项目这类可以单独改的字段，一行一项，标签在左、值在右 | 内容有属性时 |
-| 动态 | 正文下面：评论和修改记录，按时间排，最新的在下面，输入框在最后 | 否 |
+| 动态 | 正文下面：评论和修改记录，按时间排，最新的在下面，输入框在最后。修改记录一行灰字，和评论的正文对齐；评论有头像、名字和时间 | 否 |
 
 - 主内容占左边，属性栏宽 `pane-width`，两栏各自滚动。属性是辅助信息，不要把它们堆在标题下面挤占正文。
 - 改了就存：字段失焦或开关切换时保存，不放「保存」按钮；保存失败时字段下面说明，保留用户填的内容。需要一次提交的整张表单，按[表单](../../../deernova-style/references/components/form.md)的规则做。
@@ -33,22 +33,41 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 .dn-props dt { color: var(--ink-tertiary); font: var(--type-callout); }
 .dn-props dd { display: flex; align-items: center; min-height: var(--row-height); margin: 0; padding: 0 var(--space-2); border-radius: var(--row-radius); color: var(--ink); font: var(--type-callout); }
 @media (hover: hover) { .dn-props dd:hover { background: var(--fill-hover); } }
-.dn-activity-log { display: grid; gap: var(--space-3); margin-top: var(--space-10); padding-top: var(--space-6); border-top: var(--stroke-line) solid var(--line); }
-.dn-activity-log p { margin: 0; color: var(--ink-secondary); font: var(--type-callout); }
+.dn-props dd > .dn-avatar { margin-right: var(--space-2); }
+.dn-detail-summary { display: none; }
+.dn-detail-section { margin-top: var(--space-8); }
+.dn-detail-heading { display: flex; align-items: baseline; gap: var(--space-2); margin: 0 0 var(--space-2); color: var(--ink); font: var(--type-headline); }
+.dn-detail-heading > span { color: var(--ink-tertiary); font: var(--type-footnote); font-variant-numeric: tabular-nums; }
+.dn-activity-log { display: grid; gap: var(--space-4); margin: var(--space-3) 0 var(--space-5); padding: 0; list-style: none; }
 .dn-activity-log time { margin-left: var(--space-2); color: var(--ink-tertiary); font: var(--type-footnote); font-variant-numeric: tabular-nums; }
+.dn-activity-change { display: grid; padding-left: calc(var(--icon-size-lg) + var(--space-3)); color: var(--ink-secondary); font: var(--type-callout); }
+.dn-activity-comment { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px var(--space-3); }
+.dn-activity-comment > .dn-avatar { grid-row: span 2; }
+.dn-activity-comment > b { color: var(--ink); font: var(--type-callout); font-weight: var(--weight-medium); }
+.dn-detail-main .dn-activity-comment > p { justify-self: start; margin: 0; }
+.dn-detail-section > .dn-rows { margin-inline: calc(-1 * var(--row-padding-x)); }
+.dn-comment-box { display: flex; align-items: center; gap: var(--space-3); }
+/* 窄屏：属性栏收起，标题下面只留两项和「全部属性」；更窄时评论框贴在底部 */
 @media (max-width: 960px) {
   .dn-detail { grid-template-columns: minmax(0, 1fr); }
-  .dn-detail-aside { border-left: 0; border-top: var(--stroke-line) solid var(--line); }
+  .dn-detail-aside { display: none; }
+  .dn-detail-status { margin-bottom: var(--space-3); }
+  .dn-detail-summary { display: grid; justify-items: start; gap: var(--space-1); margin-bottom: var(--space-6); }
+  .dn-detail-summary > .dn-props { justify-self: stretch; }
+}
+@media (max-width: 760px) {
+  .dn-detail-main { padding-bottom: 0; }
+  .dn-comment-box { position: sticky; bottom: 0; margin-inline: calc(-1 * var(--page-margin)); padding: var(--space-2) var(--page-margin) calc(var(--space-2) + env(safe-area-inset-bottom)); border-top: var(--stroke-line) solid var(--line); background: var(--canvas); }
 }
 ```
 
-顶栏只有去处和操作，标题在正文上方；属性在右边一栏，一行一项，点值就能改：
+顶栏只有去处和操作，标题在正文上方；正文下面依次是清单、附件和动态，动态的最后是评论框；属性在右边一栏，一行一项，点值就能改：
 
 ```html
 <div class="dn-app ex-page is-tall">
   <div class="dn-app-main">
     <header class="dn-toolbar">
-      <button class="dn-button is-plain" type="button"><svg class="dn-icon" aria-hidden="true"><use href="#dn-chevron-left"/></svg>全部任务</button>
+      <button class="dn-button is-plain" type="button"><svg class="dn-icon" aria-hidden="true"><use href="#dn-chevron-left"/></svg>我的任务</button>
       <div class="dn-toolbar-actions">
         <button class="dn-icon-button" type="button" aria-label="分享"><svg class="dn-icon" aria-hidden="true"><use href="#dn-share"/></svg></button>
         <button class="dn-icon-button" type="button" aria-label="更多"><svg class="dn-icon" aria-hidden="true"><use href="#dn-more"/></svg></button>
@@ -58,21 +77,48 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
       <article class="dn-detail-main">
         <div>
           <h2 class="dn-detail-title">设置页先出交互稿</h2>
-          <div class="dn-detail-status"><span class="dn-tag is-warning"><span class="dn-dot"></span>周五到期</span></div>
-          <p>覆盖账户、通知、外观三组。iCloud 同步的开关要写清楚关掉以后会怎样，其余设置不加说明。</p>
-          <p>周五评审前发到设计组，评审只看结构，不看视觉。</p>
-          <div class="dn-activity-log">
-            <p>林一 把截止日期改成了 11月21日<time>昨天</time></p>
-            <p>周舟：账户那组要不要放退出登录？<time>今天 10:12</time></p>
+          <div class="dn-detail-status"><span class="dn-tag is-warning"><span class="dn-dot"></span>今天 18:00 到期</span></div>
+          <div class="dn-detail-summary">
+            <dl class="dn-props"><dt>负责人</dt><dd><span class="dn-avatar is-sm" aria-hidden="true">林</span>林一</dd><dt>截止</dt><dd>今天 18:00</dd></dl>
+            <button class="dn-button is-plain is-sm" type="button" aria-expanded="false">全部属性<svg class="dn-icon" aria-hidden="true"><use href="#dn-chevron-down"/></svg></button>
           </div>
+          <p>覆盖账户、通知、外观三组。iCloud 同步的开关要写清楚关掉以后会怎样，其余设置不加说明。</p>
+          <p>评审前发到设计组，评审只看结构，不看视觉。</p>
+          <section class="dn-detail-section">
+            <h3 class="dn-detail-heading">清单<span>2 / 4</span></h3>
+            <ul class="dn-rows">
+              <li class="dn-rows-item"><span class="dn-choice-box"><input type="checkbox" aria-label="完成：列出现在设置页的全部选项" checked><svg class="dn-icon is-check" aria-hidden="true"><use href="#dn-check"/></svg></span><span class="dn-rows-text"><span class="dn-rows-title">列出现在设置页的全部选项</span></span></li>
+              <li class="dn-rows-item"><span class="dn-choice-box"><input type="checkbox" aria-label="完成：按账户、通知、外观分组" checked><svg class="dn-icon is-check" aria-hidden="true"><use href="#dn-check"/></svg></span><span class="dn-rows-text"><span class="dn-rows-title">按账户、通知、外观分组</span></span></li>
+              <li class="dn-rows-item"><span class="dn-choice-box"><input type="checkbox" aria-label="完成：写清 iCloud 同步关掉以后会怎样"><svg class="dn-icon is-check" aria-hidden="true"><use href="#dn-check"/></svg></span><span class="dn-rows-text"><span class="dn-rows-title">写清 iCloud 同步关掉以后会怎样</span></span></li>
+              <li class="dn-rows-item"><span class="dn-choice-box"><input type="checkbox" aria-label="完成：发给设计组"><svg class="dn-icon is-check" aria-hidden="true"><use href="#dn-check"/></svg></span><span class="dn-rows-text"><span class="dn-rows-title">发给设计组</span></span></li>
+            </ul>
+          </section>
+          <section class="dn-detail-section">
+            <h3 class="dn-detail-heading">附件</h3>
+            <ul class="dn-rows">
+              <li class="dn-rows-item"><svg class="dn-icon" aria-hidden="true"><use href="#dn-file"/></svg><a class="dn-rows-text" href="#"><span class="dn-rows-title">设置页结构.pdf</span></a><span class="dn-rows-meta">2.4 MB</span></li>
+              <li class="dn-rows-item"><svg class="dn-icon" aria-hidden="true"><use href="#dn-file"/></svg><a class="dn-rows-text" href="#"><span class="dn-rows-title">现在的设置页.png</span></a><span class="dn-rows-meta">860 KB</span></li>
+            </ul>
+          </section>
+          <section class="dn-detail-section">
+            <h3 class="dn-detail-heading">动态</h3>
+            <ol class="dn-activity-log">
+              <li class="dn-activity-change"><span>沈遥 创建了这个任务<time>11月25日</time></span></li>
+              <li class="dn-activity-change"><span>林一 把截止日期从 12月4日 改成了今天<time>昨天</time></span></li>
+              <li class="dn-activity-comment"><span class="dn-avatar is-sm" aria-hidden="true">周</span><b>周舟<time>今天 10:12</time></b><p>账户那组要不要放退出登录？</p></li>
+              <li class="dn-activity-comment"><span class="dn-avatar is-sm" aria-hidden="true">林</span><b>林一<time>今天 10:40</time></b><p>放在账户组的最后一行。删除账户单独一组，放在整页最下面。</p></li>
+            </ol>
+            <div class="dn-comment-box"><span class="dn-avatar is-sm" aria-hidden="true">林</span><input class="dn-input" type="text" placeholder="写评论，@ 提到别人" aria-label="写评论"></div>
+          </section>
         </div>
       </article>
       <aside class="dn-detail-aside" aria-label="属性">
         <dl class="dn-props">
-          <dt>负责人</dt><dd>林一</dd>
-          <dt>截止</dt><dd>11月21日</dd>
+          <dt>负责人</dt><dd><span class="dn-avatar is-sm" aria-hidden="true">林</span>林一</dd>
+          <dt>截止</dt><dd>今天 18:00</dd>
           <dt>项目</dt><dd>设置页改版</dd>
           <dt>优先级</dt><dd>高</dd>
+          <dt>评审</dt><dd><span class="dn-avatar is-sm" aria-hidden="true">周</span>周舟</dd>
         </dl>
       </aside>
     </div>
@@ -82,8 +128,8 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 
 ### 窄屏和手机浏览器
 
-- 窄于 `breakpoint-md`：属性栏移到标题下面，收成两三行最重要的属性，其余点「全部属性」展开。
-- 窄于 `breakpoint-sm`：动态里的输入框固定在底部，避开安全区。
+- 窄于 `breakpoint-md`：右边的属性栏不显示，标题下面放两三项最重要的属性（`.dn-detail-summary`，宽屏时隐藏），其余点「全部属性」展开。
+- 窄于 `breakpoint-sm`：动态最后的评论框贴在底部（`position: sticky`），上面一条线，下面留出安全区。
 - 顶栏的返回只剩箭头和列表名，列表名太长时截断。
 
 ## Mac 应用
@@ -117,13 +163,13 @@ TaskDetail(task: task)
     <div class="ex-mac-body dn-detail-main">
       <div>
         <h3 class="dn-detail-title">设置页先出交互稿</h3>
-        <div class="dn-detail-status"><span class="dn-tag is-warning"><span class="dn-dot"></span>周五到期</span></div>
+        <div class="dn-detail-status"><span class="dn-tag is-warning"><span class="dn-dot"></span>今天 18:00 到期</span></div>
         <p>覆盖账户、通知、外观三组。iCloud 同步的开关要写清楚关掉以后会怎样。</p>
       </div>
     </div>
   </div>
   <aside class="ex-mac-inspector" aria-label="属性">
-    <dl class="dn-props"><dt>负责人</dt><dd>林一</dd><dt>截止</dt><dd>11月21日</dd><dt>项目</dt><dd>设置页改版</dd></dl>
+    <dl class="dn-props"><dt>负责人</dt><dd>林一</dd><dt>截止</dt><dd>今天 18:00</dd><dt>项目</dt><dd>设置页改版</dd></dl>
   </aside>
 </div>
 ```
@@ -157,12 +203,12 @@ ScrollView {
   <div class="ex-phone" data-density="touch">
     <div class="ex-phone-status" aria-hidden="true"><span>9:41</span><span>100%</span></div>
     <div class="ex-phone-body">
-      <div class="ex-ios-nav"><button class="dn-button is-plain is-sm" type="button"><svg class="dn-icon" aria-hidden="true"><use href="#dn-chevron-left"/></svg>全部任务</button><button class="dn-icon-button" type="button" aria-label="更多"><svg class="dn-icon" aria-hidden="true"><use href="#dn-more"/></svg></button></div>
+      <div class="ex-ios-nav"><button class="dn-button is-plain is-sm" type="button"><svg class="dn-icon" aria-hidden="true"><use href="#dn-chevron-left"/></svg>我的任务</button><button class="dn-icon-button" type="button" aria-label="更多"><svg class="dn-icon" aria-hidden="true"><use href="#dn-more"/></svg></button></div>
       <h3 class="dn-detail-title">设置页先出交互稿</h3>
-      <div><span class="dn-tag is-warning"><span class="dn-dot"></span>周五到期</span></div>
+      <div><span class="dn-tag is-warning"><span class="dn-dot"></span>今天 18:00 到期</span></div>
       <ul class="dn-list">
         <li class="dn-list-row">负责人<span class="dn-list-value">林一</span></li>
-        <li class="dn-list-row">截止<span class="dn-list-value">11月21日</span></li>
+        <li class="dn-list-row">截止<span class="dn-list-value">今天 18:00</span></li>
         <li class="dn-list-row">全部属性<svg class="dn-icon dn-chevron" aria-hidden="true"><use href="#dn-chevron-right"/></svg></li>
       </ul>
       <p>覆盖账户、通知、外观三组。iCloud 同步的开关要写清楚关掉以后会怎样，其余设置不加说明。</p>

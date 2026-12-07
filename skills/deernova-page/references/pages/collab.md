@@ -45,9 +45,19 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 .dn-comment-row > p { margin: 0; color: var(--ink); }
 .dn-thread-actions { display: flex; align-items: center; gap: var(--gap-stack); }
 .dn-thread-actions > .dn-input { flex: 1; min-width: 0; height: var(--button-height-sm); }
+/* Narrow-only: a comment count beside an anchored paragraph, the viewer count, a surname-only cursor. */
+.dn-comment-count { display: none; float: right; align-items: center; gap: 2px; height: var(--hit-min); margin-left: var(--space-2); padding: 0 var(--space-1); border: 0; border-radius: var(--radius-xs); background: none; color: var(--ink-tertiary); font: var(--type-caption); font-variant-numeric: tabular-nums; cursor: pointer; }
+.dn-comment-count > .dn-icon { width: var(--icon-size-sm); height: var(--icon-size-sm); }
+.dn-collab-viewers { display: none; color: var(--ink-secondary); font: var(--type-footnote); white-space: nowrap; }
 @media (max-width: 960px) {
   .dn-collab { grid-template-columns: minmax(0, 1fr); }
   .dn-rail { display: none; }
+  .dn-comment-count { display: inline-flex; }
+}
+@media (max-width: 760px) {
+  .dn-toolbar .dn-avatar-stack > .dn-avatar:not(:first-child) { display: none; }
+  .dn-collab-viewers { display: inline; }
+  .dn-cursor-rest { display: none; }
 }
 ```
 
@@ -60,6 +70,7 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
       <button class="dn-button is-plain" type="button"><svg class="dn-icon" aria-hidden="true"><use href="#dn-chevron-left"/></svg>发布 2.0</button>
       <div class="dn-toolbar-actions">
         <div class="dn-avatar-stack" aria-label="正在看的人：周舟、沈遥、许明、另外 2 人"><span class="dn-avatar" aria-hidden="true">周</span><span class="dn-avatar" aria-hidden="true">沈</span><span class="dn-avatar" aria-hidden="true">许</span><span class="dn-avatar is-more" aria-hidden="true">+2</span></div>
+        <span class="dn-collab-viewers" aria-hidden="true">5 人在看</span>
         <button class="dn-icon-button" type="button" aria-label="评论"><svg class="dn-icon" aria-hidden="true"><use href="#dn-comment"/></svg></button>
         <button class="dn-button" type="button">分享</button>
       </div>
@@ -68,10 +79,12 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
       <div class="dn-editor-scroll">
         <article class="dn-doc">
           <h1>发布清单</h1>
-          <p>灰度从周三开始，<span class="dn-anchor is-open">先开 5% 的新用户</span>，观察两天的崩溃率和同步失败率，没有异常再放到 30%。</p>
-          <p><span class="dn-their-selection">回滚只需要关掉开关，旧版数据不会被改写。</span>迁移脚本单独上线，提前一周在测试环境跑完全量数据。<span class="dn-cursor"><span>周舟</span></span></p>
+          <p><button class="dn-comment-count" type="button" aria-label="2 条评论"><svg class="dn-icon" aria-hidden="true"><use href="#dn-comment"/></svg>2</button>灰度从周三开始，<span class="dn-anchor is-open">先开 5% 的新用户</span>，观察两天的崩溃率和同步失败率，没有异常再放到 30%。</p>
+          <p><span class="dn-their-selection">回滚只需要关掉开关，旧版数据不会被改写。</span>迁移脚本单独上线，提前一周在测试环境跑完全量数据。<span class="dn-cursor"><span>周<span class="dn-cursor-rest">舟</span></span></span></p>
+          <h2>上线前</h2>
+          <ul><li>测试环境跑完全量迁移，记下用了多久</li><li>崩溃率和同步失败率的看板加上版本筛选</li><li>客服准备好常见问题的回复</li></ul>
           <h2>对外</h2>
-          <p>更新记录和<span class="dn-anchor">帮助中心的迁移说明</span>同一天发。</p>
+          <p><button class="dn-comment-count" type="button" aria-label="1 条评论"><svg class="dn-icon" aria-hidden="true"><use href="#dn-comment"/></svg>1</button>更新记录和<span class="dn-anchor">帮助中心的迁移说明</span>同一天发。</p>
         </article>
       </div>
       <aside class="dn-rail" aria-label="评论">
@@ -122,7 +135,7 @@ EditorView(document: $document, remoteCursors: session.cursors)
 <div class="ex-mac has-inspector">
   <div class="ex-mac-main">
     <div class="ex-mac-bar"><div class="ex-lights" aria-hidden="true"><i></i><i></i><i></i></div><span class="ex-mac-title">发布清单</span><div class="dn-avatar-stack" aria-label="正在看的人：周舟、沈遥"><span class="dn-avatar" aria-hidden="true">周</span><span class="dn-avatar" aria-hidden="true">沈</span></div></div>
-    <div class="ex-mac-pad"><article class="dn-doc"><p>灰度从周三开始，<span class="dn-anchor is-open">先开 5% 的新用户</span>，观察两天的崩溃率和同步失败率。<span class="dn-cursor"><span>周舟</span></span></p></article></div>
+    <div class="ex-mac-pad"><article class="dn-doc"><p>灰度从周三开始，<span class="dn-anchor is-open">先开 5% 的新用户</span>，观察两天的崩溃率和同步失败率。<span class="dn-cursor"><span>周<span class="dn-cursor-rest">舟</span></span></span></p></article></div>
   </div>
   <aside class="ex-mac-inspector dn-rail" aria-label="评论">
     <div class="dn-thread-card is-open">

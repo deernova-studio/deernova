@@ -22,10 +22,11 @@
 HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机浏览器见本节最后。
 
 ```css
-.dn-changelog { width: min(100% - 2 * var(--page-margin), var(--wide-max)); margin: 0 auto; padding: var(--space-12) 0; }
-.dn-changelog-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-4); margin-bottom: var(--space-8); }
+.dn-changelog { width: min(100% - 2 * var(--page-margin), 10em + var(--grid-gutter) + var(--content-max)); margin: 0 auto; padding: var(--space-12) 0; }
+.dn-changelog-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); margin-bottom: var(--space-8); }
 .dn-changelog-head h2 { margin: 0; font: var(--weight-semibold) var(--type-display-size)/var(--type-display-line) var(--font-display); letter-spacing: var(--type-display-tracking); }
 .dn-changelog-head > :last-child { margin-left: auto; }
+.dn-changelog-head > .dn-button.is-plain { margin-right: calc(var(--button-padding-x-sm) * -1); }
 .dn-release { display: grid; grid-template-columns: 10em minmax(0, var(--content-max)); gap: var(--space-2) var(--grid-gutter); padding: var(--space-8) 0; border-top: var(--stroke-line) solid var(--line); }
 .dn-release-meta { position: sticky; top: calc(var(--toolbar-height) + var(--space-4)); align-self: start; display: grid; gap: 2px; }
 .dn-release-meta a { color: var(--ink); font: var(--weight-medium) var(--type-body-size)/var(--type-body-line) var(--font-sans); font-variant-numeric: tabular-nums; text-decoration: none; }
@@ -35,6 +36,7 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 .dn-release h4 { margin: var(--space-5) 0 var(--space-2); color: var(--ink-tertiary); font: var(--type-footnote); }
 .dn-release ul { margin: 0; padding-left: 1.2em; font: var(--type-body); }
 .dn-release li + li { margin-top: var(--space-1); }
+.dn-release > div > :first-child { margin-top: 0; }
 @media (max-width: 960px) {
   .dn-release { grid-template-columns: minmax(0, 1fr); }
   .dn-release-meta { position: static; display: flex; gap: var(--space-3); align-items: baseline; }
@@ -48,6 +50,7 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
   <header class="dn-site-header">
     <a class="dn-site-mark" href="#">deernova<span>.</span></a>
     <nav class="dn-site-nav" aria-label="主导航"><a href="#">文档</a><a href="#" aria-current="page">更新记录</a><a href="#">定价</a></nav>
+    <button class="dn-icon-button dn-site-menu" type="button" aria-label="菜单"><svg class="dn-icon" aria-hidden="true"><use href="#dn-sidebar"/></svg></button>
   </header>
   <main class="dn-changelog">
     <div class="dn-changelog-head">
@@ -59,6 +62,8 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
       <div>
         <h3>按钮按下时会轻轻一缩</h3>
         <p>只缩底色，文字不动；松开时回弹。列表行和菜单不缩。</p>
+        <h4>新增</h4>
+        <ul><li>设置里多了「外观」一节，可以单独调深色主题的对比度。</li></ul>
         <h4>改进</h4>
         <ul><li>深色主题里的字不再发虚：三档字重各减 40。</li><li>官网标题的中文换成思源宋体。</li></ul>
         <h4>修复</h4>
@@ -69,7 +74,16 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
       <div class="dn-release-meta"><a href="#ex-v0-3-16">0.3.16</a><time datetime="2026-11-09">11月9日</time></div>
       <div>
         <h4>修复</h4>
-        <ul><li>表单错误在深色主题里看不清。</li></ul>
+        <ul><li>表单错误在深色主题里看不清。</li><li>侧边栏里的长标题会被截断到一半。</li></ul>
+      </div>
+    </section>
+    <section class="dn-release" id="ex-v0-3-12">
+      <div class="dn-release-meta"><a href="#ex-v0-3-12">0.3.12</a><time datetime="2026-10-30">10月30日</time></div>
+      <div>
+        <h3>笔记可以按标签筛选</h3>
+        <p>在侧边栏点一个标签，列表只留下带这个标签的笔记；再点一次回到全部。</p>
+        <h4>新增</h4>
+        <ul><li>标签可以改名，改完所有笔记里的标签一起变。</li><li>搜索结果里可以看到每条笔记的标签。</li></ul>
       </div>
     </section>
   </main>
