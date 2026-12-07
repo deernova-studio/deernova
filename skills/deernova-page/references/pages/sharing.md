@@ -221,8 +221,9 @@ NavigationStack {
         <li class="dn-list-row">周舟<span class="dn-list-value">可以编辑</span><svg class="dn-icon dn-chevron" aria-hidden="true"><use href="#dn-chevron-right"/></svg></li>
         <li class="dn-list-row">沈遥<span class="dn-list-value">可以编辑</span><svg class="dn-icon dn-chevron" aria-hidden="true"><use href="#dn-chevron-right"/></svg></li>
         <li class="dn-list-row">许明<span class="dn-list-value">可以评论</span><svg class="dn-icon dn-chevron" aria-hidden="true"><use href="#dn-chevron-right"/></svg></li>
-      </ul></section>
-      <section class="dn-list-section"><ul class="dn-list"><li class="dn-list-row">谁能打开<span class="dn-list-value">工作室所有人</span><svg class="dn-icon dn-chevron" aria-hidden="true"><use href="#dn-chevron-right"/></svg></li><li class="dn-list-row"><label for="ex-ios-publish">发布到网页</label><input class="dn-switch" id="ex-ios-publish" type="checkbox" role="switch"></li></ul></section>
+        <li class="dn-list-row">lin@luye.studio<span class="dn-list-value">等对方接受</span><svg class="dn-icon dn-chevron" aria-hidden="true"><use href="#dn-chevron-right"/></svg></li>
+      </ul><p class="dn-list-footer">邀请 7 天内有效。</p></section>
+      <section class="dn-list-section"><p class="dn-list-header">一般访问</p><ul class="dn-list"><li class="dn-list-row">谁能打开<span class="dn-list-value">工作室所有人</span><svg class="dn-icon dn-chevron" aria-hidden="true"><use href="#dn-chevron-right"/></svg></li><li class="dn-list-row"><label for="ex-ios-publish">发布到网页</label><input class="dn-switch" id="ex-ios-publish" type="checkbox" role="switch"></li></ul><p class="dn-list-footer">发布后，没有账户的人也能看到这一页。</p></section>
     </div>
   </div>
 </div>

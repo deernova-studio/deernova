@@ -240,15 +240,27 @@ NavigationSplitView {
     <a class="dn-sidebar-item" href="#" aria-current="page"><svg class="dn-icon" aria-hidden="true"><use href="#dn-document"/></svg><span class="dn-sidebar-label">全部笔记</span><span class="dn-sidebar-count">128</span></a>
     <a class="dn-sidebar-item" href="#"><svg class="dn-icon" aria-hidden="true"><use href="#dn-folder"/></svg><span class="dn-sidebar-label">工作</span><span class="dn-sidebar-count">64</span></a>
     <a class="dn-sidebar-item" href="#"><svg class="dn-icon" aria-hidden="true"><use href="#dn-folder"/></svg><span class="dn-sidebar-label">读书</span><span class="dn-sidebar-count">23</span></a>
+    <a class="dn-sidebar-item" href="#"><svg class="dn-icon" aria-hidden="true"><use href="#dn-folder"/></svg><span class="dn-sidebar-label">设计</span><span class="dn-sidebar-count">31</span></a>
+    <a class="dn-sidebar-item" href="#"><svg class="dn-icon" aria-hidden="true"><use href="#dn-folder"/></svg><span class="dn-sidebar-label">个人</span><span class="dn-sidebar-count">10</span></a>
   </nav>
   <div class="ex-mac-col">
     <a class="dn-split-row" href="#" aria-current="true"><span class="dn-split-row-title">首页改版：第二轮反馈</span><span class="dn-split-row-meta">14:03</span><span class="dn-split-row-detail">导航层级是这轮反馈最集中的地方</span></a>
     <a class="dn-split-row" href="#"><span class="dn-split-row-title">设计周会纪要</span><span class="dn-split-row-meta">09:30</span><span class="dn-split-row-detail">设置页先出交互稿，周五评审</span></a>
-    <a class="dn-split-row" href="#"><span class="dn-split-row-title">支付超时复盘</span><span class="dn-split-row-meta">周一</span><span class="dn-split-row-detail">重试间隔改成指数退避</span></a>
+    <a class="dn-split-row" href="#"><span class="dn-split-row-title">给官网的三条修改意见</span><span class="dn-split-row-meta">周二</span><span class="dn-split-row-detail">首屏标题太长，按钮文字不具体</span></a>
+    <a class="dn-split-row" href="#"><span class="dn-split-row-title">支付超时复盘</span><span class="dn-split-row-meta">周一</span><span class="dn-split-row-detail">重试间隔从 2 秒改成指数退避</span></a>
+    <a class="dn-split-row" href="#"><span class="dn-split-row-title">给受访者的问题清单</span><span class="dn-split-row-meta">11月26日</span><span class="dn-split-row-detail">七个问题，先问最近一次找不到东西的经历</span></a>
+    <a class="dn-split-row" href="#"><span class="dn-split-row-title">2027 年计划草稿</span><span class="dn-split-row-meta">11月24日</span><span class="dn-split-row-detail">第一季度只做三件事</span></a>
+    <a class="dn-split-row" href="#"><span class="dn-split-row-title">定价页的几种写法</span><span class="dn-split-row-meta">11月20日</span><span class="dn-split-row-detail">按人数收费还是按用量收费</span></a>
   </div>
   <div class="ex-mac-main">
     <div class="ex-mac-bar"><div class="dn-glass dn-glass-group"><button class="dn-glass-button" type="button" aria-label="新建"><svg class="dn-icon" aria-hidden="true"><use href="#dn-plus"/></svg></button><button class="dn-glass-button" type="button" aria-label="搜索"><svg class="dn-icon" aria-hidden="true"><use href="#dn-search"/></svg></button></div></div>
-    <div class="ex-mac-body dn-split-detail"><div><h3>首页改版：第二轮反馈</h3><p>导航层级是这轮反馈最集中的地方：七位受访者里有五位没找到「归档」。</p></div></div>
+    <div class="ex-mac-body dn-split-detail"><div>
+      <div class="dn-split-head"><h3>首页改版：第二轮反馈</h3><p>工作 · 今天 14:03 修改</p></div>
+      <p>导航层级是这轮反馈最集中的地方：七位受访者里有五位没找到「归档」。下一版把它移到侧边栏底部，和「回收站」放在一起。</p>
+      <p>其他几点：</p>
+      <ul><li>搜索的反馈都是正面的。两位提到希望能按文件夹筛选，先记下，不放进这一版。</li><li>三位觉得深色模式下的分隔线不够明显，看不出分组。</li><li>新建按钮的位置没有人提出问题。</li></ul>
+      <p>下周三前出第三版，周四再约两位受访者看一遍。</p>
+    </div></div>
   </div>
 </div>
 ```
@@ -286,7 +298,10 @@ NavigationStack {
       <div>
         <a class="dn-split-row" href="#"><span class="dn-split-row-title">首页改版：第二轮反馈</span><span class="dn-split-row-meta">14:03</span><span class="dn-split-row-detail">导航层级是这轮反馈最集中的地方</span></a>
         <a class="dn-split-row" href="#"><span class="dn-split-row-title">设计周会纪要</span><span class="dn-split-row-meta">09:30</span><span class="dn-split-row-detail">设置页先出交互稿，周五评审</span></a>
-        <a class="dn-split-row" href="#"><span class="dn-split-row-title">支付超时复盘</span><span class="dn-split-row-meta">周一</span><span class="dn-split-row-detail">重试间隔改成指数退避</span></a>
+        <a class="dn-split-row" href="#"><span class="dn-split-row-title">给官网的三条修改意见</span><span class="dn-split-row-meta">周二</span><span class="dn-split-row-detail">首屏标题太长，按钮文字不具体</span></a>
+        <a class="dn-split-row" href="#"><span class="dn-split-row-title">支付超时复盘</span><span class="dn-split-row-meta">周一</span><span class="dn-split-row-detail">重试间隔从 2 秒改成指数退避</span></a>
+        <a class="dn-split-row" href="#"><span class="dn-split-row-title">给受访者的问题清单</span><span class="dn-split-row-meta">11月26日</span><span class="dn-split-row-detail">七个问题，先问最近一次找不到东西的经历</span></a>
+        <a class="dn-split-row" href="#"><span class="dn-split-row-title">2027 年计划草稿</span><span class="dn-split-row-meta">11月24日</span><span class="dn-split-row-detail">第一季度只做三件事</span></a>
       </div>
     </div>
     <div class="ex-ios-dock"><span></span><button class="dn-glass dn-glass-button is-prominent" type="button" aria-label="新建笔记"><svg class="dn-icon" aria-hidden="true"><use href="#dn-plus"/></svg></button></div>

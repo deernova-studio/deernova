@@ -32,8 +32,8 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 .dn-reel > :is(img, video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .dn-reel::before { content: ""; position: absolute; inset: 0 0 auto; z-index: 1; height: 22%; background: linear-gradient(color-mix(in srgb, var(--canvas) 70%, transparent), transparent); pointer-events: none; }
 .dn-reel::after { content: ""; position: absolute; inset: 50% 0 0; background: linear-gradient(transparent, color-mix(in srgb, var(--canvas) 88%, transparent) 75%); pointer-events: none; }
-.dn-reel-tabs { position: absolute; top: var(--space-4); left: 0; right: 0; z-index: 2; display: flex; justify-content: center; gap: var(--space-5); font: var(--weight-medium) var(--type-body-size)/1 var(--font-sans); }
-.dn-reel-tabs a { color: var(--ink-secondary); text-decoration: none; }
+.dn-reel-tabs { position: absolute; top: var(--space-2); left: 0; right: 0; z-index: 2; display: flex; justify-content: center; gap: var(--space-5); font: var(--weight-medium) var(--type-body-size)/1 var(--font-sans); }
+.dn-reel-tabs a { display: inline-flex; align-items: center; min-height: var(--hit-min); color: var(--ink-secondary); text-decoration: none; }
 .dn-reel-tabs a[aria-current="page"] { color: var(--ink); }
 .dn-reel-mute { position: absolute; top: var(--space-3); left: var(--space-3); z-index: 1; }
 .dn-reel-info { position: absolute; left: var(--space-4); right: var(--space-4); bottom: var(--space-5); z-index: 1; display: grid; gap: var(--space-1); }
@@ -70,8 +70,7 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
   .dn-reels-stage > .dn-reel-side { position: absolute; right: var(--space-3); bottom: var(--space-8); z-index: 1; padding: 0; }
   .dn-reels-stage .dn-reel-info { right: 72px; }
   .dn-reels-stage .dn-reel-mute { left: auto; right: var(--space-3); }
-  .dn-reels-stage .dn-reel-tabs { top: var(--space-3); }
-  .dn-reels-stage .dn-reel-tabs a { display: inline-flex; align-items: center; min-height: var(--hit-min); }
+  .dn-reels-stage .dn-reel-tabs { top: var(--space-1); }
 }
 ```
 
@@ -185,6 +184,9 @@ NavigationSplitView {
     <ul>
       <li class="dn-comment"><span class="dn-entry-avatar" aria-hidden="true">周</span><span><b>周舟</b>它回头那一下太好了</span><span class="dn-comment-like"><svg class="dn-icon" aria-hidden="true"><use href="#dn-heart"/></svg>86</span></li>
       <li class="dn-comment"><span class="dn-entry-avatar" aria-hidden="true">林</span><span><b>林一</b>是在哪拍的？</span><span class="dn-comment-like"><svg class="dn-icon" aria-hidden="true"><use href="#dn-heart"/></svg>12</span></li>
+      <li class="dn-comment"><span class="dn-entry-avatar" aria-hidden="true">沈</span><span><b>沈遥</b>回复 林一：东北，早上六点，零下二十度。</span><span class="dn-comment-like"><svg class="dn-icon" aria-hidden="true"><use href="#dn-heart"/></svg>9</span></li>
+      <li class="dn-comment"><span class="dn-entry-avatar" aria-hidden="true">许</span><span><b>许明</b>声音也录下来了吗？雪地里的脚步一定很好。</span><span class="dn-comment-like"><svg class="dn-icon" aria-hidden="true"><use href="#dn-heart"/></svg>4</span></li>
+      <li class="dn-comment"><span class="dn-entry-avatar" aria-hidden="true">周</span><span><b>周舟</b>收藏了，冬天想去看看。</span><span class="dn-comment-like"><svg class="dn-icon" aria-hidden="true"><use href="#dn-heart"/></svg>2</span></li>
     </ul>
   </aside>
 </div>

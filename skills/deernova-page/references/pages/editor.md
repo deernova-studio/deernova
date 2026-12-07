@@ -116,7 +116,7 @@ DocumentGroup(newDocument: NoteDocument()) { file in
 ```html
 <div class="ex-mac is-small ex-mac-wide">
   <div class="ex-mac-bar"><div class="ex-lights" aria-hidden="true"><i></i><i></i><i></i></div><span class="ex-mac-title">首页改版：第二轮反馈</span><button class="dn-glass dn-glass-button" type="button" aria-label="分享"><svg class="dn-icon" aria-hidden="true"><use href="#dn-share"/></svg></button></div>
-  <div class="ex-mac-pad"><article class="dn-doc"><h1>首页改版：第二轮反馈</h1><p>导航层级是这轮反馈最集中的地方：七位受访者里有五位没找到「归档」。</p><h2>下一步</h2><ul><li>周三前出交互稿</li><li>约设计组过一遍侧边栏</li></ul></article></div>
+  <div class="ex-mac-pad"><article class="dn-doc"><h1>首页改版：第二轮反馈</h1><p>导航层级是这轮反馈最集中的地方：七位受访者里有五位没找到「归档」。</p><h2>这一轮看到的</h2><ul><li>五位没找到「归档」，都先去了「更多」菜单。</li><li>三位把「最近」当成了「收藏」。</li><li>搜索框太小，两位以为那是标题。</li></ul><h2>下一步</h2><ul><li>周三前出交互稿</li><li>约设计组过一遍侧边栏</li><li>下周一第三轮，还是那七个人</li></ul></article></div>
 </div>
 ```
 

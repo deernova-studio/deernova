@@ -168,7 +168,7 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 <div class="ex-mac">
   <nav class="ex-mac-sidebar" aria-label="模板分类">
     <div class="ex-lights" aria-hidden="true"><i></i><i></i><i></i></div>
-    <a class="dn-sidebar-item" href="#" aria-current="page"><span class="dn-sidebar-label">团队模板</span><span class="dn-sidebar-count">4</span></a>
+    <a class="dn-sidebar-item" href="#" aria-current="page"><span class="dn-sidebar-label">团队模板</span><span class="dn-sidebar-count">5</span></a>
     <a class="dn-sidebar-item" href="#"><span class="dn-sidebar-label">我的模板</span><span class="dn-sidebar-count">2</span></a>
     <a class="dn-sidebar-item" href="#"><span class="dn-sidebar-label">会议</span></a>
     <a class="dn-sidebar-item" href="#"><span class="dn-sidebar-label">项目</span></a>
@@ -180,6 +180,9 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
         <a class="dn-tile" href="#" aria-current="true"><div class="dn-tile-preview"><div class="dn-mini-doc"><strong>需求文档</strong>背景<i></i><i class="is-short"></i><b>范围</b><i></i></div></div><div class="dn-tile-text"><span class="dn-tile-title">需求文档</span></div></a>
         <a class="dn-tile" href="#"><div class="dn-tile-preview"><div class="dn-mini-doc"><strong>周会记录</strong><b>上周说要做的</b><i></i><b>这周的决定</b><i></i></div></div><div class="dn-tile-text"><span class="dn-tile-title">周会记录</span></div></a>
         <a class="dn-tile" href="#"><div class="dn-tile-preview"><div class="dn-mini-doc"><strong>发布复盘</strong><b>发生了什么</b><i></i><b>为什么</b><i class="is-short"></i></div></div><div class="dn-tile-text"><span class="dn-tile-title">发布复盘</span></div></a>
+        <a class="dn-tile" href="#"><div class="dn-tile-preview"><div class="dn-mini-doc"><strong>新人上手清单</strong><b>第一周</b><i></i><i class="is-short"></i><b>找谁</b><i></i></div></div><div class="dn-tile-text"><span class="dn-tile-title">新人上手清单</span></div></a>
+        <a class="dn-tile" href="#"><div class="dn-tile-preview"><div class="dn-mini-doc"><strong>用户调研提纲</strong><b>想知道什么</b><i></i><b>问题</b><i></i><i class="is-short"></i></div></div><div class="dn-tile-text"><span class="dn-tile-title">用户调研提纲</span></div></a>
+        <a class="dn-tile" href="#"><div class="dn-tile-preview is-blank"><svg class="dn-icon" aria-hidden="true"><use href="#dn-plus"/></svg></div><div class="dn-tile-text"><span class="dn-tile-title">空白页</span></div></a>
       </div>
     </div>
   </div>
@@ -225,6 +228,8 @@ NavigationStack {
         <a class="dn-tile" href="#"><div class="dn-tile-preview"><div class="dn-mini-doc"><strong>需求文档</strong>背景<i></i><b>范围</b><i class="is-short"></i></div></div><div class="dn-tile-text"><span class="dn-tile-title">需求文档</span></div></a>
         <a class="dn-tile" href="#"><div class="dn-tile-preview"><div class="dn-mini-doc"><strong>周会记录</strong><b>这周的决定</b><i></i><i class="is-short"></i></div></div><div class="dn-tile-text"><span class="dn-tile-title">周会记录</span></div></a>
         <a class="dn-tile" href="#"><div class="dn-tile-preview"><div class="dn-mini-doc"><strong>发布复盘</strong><b>为什么</b><i></i><i class="is-short"></i></div></div><div class="dn-tile-text"><span class="dn-tile-title">发布复盘</span></div></a>
+        <a class="dn-tile" href="#"><div class="dn-tile-preview"><div class="dn-mini-doc"><strong>新人上手清单</strong><b>第一周</b><i></i><i class="is-short"></i></div></div><div class="dn-tile-text"><span class="dn-tile-title">新人上手清单</span></div></a>
+        <a class="dn-tile" href="#"><div class="dn-tile-preview"><div class="dn-mini-doc"><strong>用户调研提纲</strong><b>想知道什么</b><i></i><i class="is-short"></i></div></div><div class="dn-tile-text"><span class="dn-tile-title">用户调研提纲</span></div></a>
       </div>
     </div>
   </div>

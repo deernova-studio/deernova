@@ -203,6 +203,22 @@ ScrollView {
         <div class="dn-kpi"><dt>月收入</dt><dd class="dn-kpi-value">¥186,200</dd><dd class="dn-kpi-delta">+9%</dd></div>
         <div class="dn-kpi"><dt>退订率</dt><dd class="dn-kpi-value">2.1%</dd><dd class="dn-kpi-delta">−0.4 个百分点</dd></div>
       </dl>
+      <figure class="dn-chart">
+        <figcaption class="dn-chart-title">年付占比在 9 月调价后上升</figcaption>
+        <div class="dn-chart-plot" role="img" aria-label="年付占比从 31% 升到 44%，月付占比从 69% 降到 56%">
+        <svg viewBox="0 0 560 160" preserveAspectRatio="none" aria-hidden="true">
+        <line class="is-grid" x1="0" y1="0" x2="560" y2="0"/><line class="is-grid" x1="0" y1="80" x2="560" y2="80"/><line class="is-grid" x1="0" y1="160" x2="560" y2="160"/>
+        <line class="is-event" x1="250" y1="0" x2="250" y2="160"/>
+        <polyline class="is-ref" points="0,29 60,27 120,29 180,29 250,29 310,40 370,48 430,56 490,61 560,64"/>
+        <polyline class="is-main" points="0,131 60,133 120,131 180,131 250,131 310,120 370,109 430,101 490,98 560,96"/>
+        </svg>
+        <span class="dn-chart-note is-y" style="top: 0">80%</span><span class="dn-chart-note is-y" style="top: 50%">50%</span><span class="dn-chart-note is-y" style="top: 100%">20%</span>
+        <span class="dn-chart-note is-event" style="left: 44.6%">9月1日 调价</span>
+        <span class="dn-chart-note is-end" style="top: 40%">月付 56%</span>
+        <span class="dn-chart-note is-end is-label" style="top: 60%">年付 44%</span>
+        <span class="dn-chart-note is-x" style="left: 0">7月</span><span class="dn-chart-note is-x" style="left: 44.6%">9月</span><span class="dn-chart-note is-x" style="left: 100%">11月</span>
+        </div>
+      </figure>
     </div>
   </div>
 </div>

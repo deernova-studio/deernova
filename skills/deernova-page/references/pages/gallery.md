@@ -165,7 +165,7 @@ ScrollView {
   </nav>
   <div class="ex-mac-main">
     <div class="ex-mac-bar"><span class="ex-mac-title">设计稿</span><button class="dn-glass dn-glass-button" type="button" aria-label="上传"><svg class="dn-icon" aria-hidden="true"><use href="#dn-upload"/></svg></button></div>
-    <div class="ex-mac-body"><p class="dn-photos-group">11月14日</p><div class="dn-photos"><a class="dn-photo" href="#"><img src="assets/screens/mac-window-light.png" alt=""></a><a class="dn-photo" href="#"><img src="assets/screens/iphone-screens-light.png" alt=""></a><a class="dn-photo" href="#"><img src="assets/screens/iphone-button-sizes-light.png" alt=""></a><a class="dn-photo" href="#"><img src="assets/examples/halftone-light.png" alt=""></a><a class="dn-photo" href="#"><img src="assets/screens/mac-window-dark.png" alt=""></a><a class="dn-photo" href="#"><img src="assets/screens/iphone-screens-dark.png" alt=""></a></div></div>
+    <div class="ex-mac-body"><p class="dn-photos-group">11月14日</p><div class="dn-photos"><a class="dn-photo" href="#"><img src="assets/screens/mac-window-light.png" alt=""></a><a class="dn-photo" href="#"><img src="assets/screens/iphone-screens-light.png" alt=""></a><a class="dn-photo" href="#"><img src="assets/screens/iphone-button-sizes-light.png" alt=""></a><a class="dn-photo" href="#"><img src="assets/examples/halftone-light.png" alt=""></a><a class="dn-photo" href="#"><img src="assets/screens/mac-window-dark.png" alt=""></a><a class="dn-photo" href="#"><img src="assets/screens/iphone-screens-dark.png" alt=""></a></div><p class="dn-photos-group">11月12日</p><div class="dn-photos"><a class="dn-photo" href="#"><img src="assets/examples/halftone-dark.png" alt=""></a><a class="dn-photo" href="#"><img src="assets/screens/iphone-button-sizes-dark.png" alt=""></a><a class="dn-photo" href="#"><img src="assets/screens/mac-window-light.png" alt="" style="object-position: 100% 0"></a><a class="dn-photo" href="#"><img src="assets/examples/halftone-light.png" alt="" style="object-position: 80% 50%"></a></div></div>
   </div>
 </div>
 ```
@@ -198,6 +198,7 @@ ScrollView {
       <h3 class="ex-ios-large">设计稿</h3>
       <p class="dn-photos-group">11月14日</p>
       <div class="dn-photos"><a class="dn-photo" href="#"><img src="assets/screens/mac-window-light.png" alt=""></a><a class="dn-photo" href="#"><img src="assets/screens/iphone-screens-light.png" alt=""></a><a class="dn-photo" href="#"><img src="assets/screens/iphone-button-sizes-light.png" alt=""></a><a class="dn-photo" href="#"><img src="assets/examples/halftone-light.png" alt=""></a><a class="dn-photo" href="#"><img src="assets/screens/mac-window-dark.png" alt=""></a><a class="dn-photo" href="#"><img src="assets/screens/iphone-screens-dark.png" alt=""></a></div>
+      <p class="dn-photos-group">11月12日</p><div class="dn-photos"><a class="dn-photo" href="#"><img src="assets/examples/halftone-dark.png" alt=""></a><a class="dn-photo" href="#"><img src="assets/screens/iphone-button-sizes-dark.png" alt=""></a><a class="dn-photo" href="#"><img src="assets/screens/mac-window-light.png" alt="" style="object-position: 100% 0"></a><a class="dn-photo" href="#"><img src="assets/examples/halftone-light.png" alt="" style="object-position: 80% 50%"></a></div>
     </div>
   </div>
 </div>

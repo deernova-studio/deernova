@@ -163,15 +163,15 @@ struct ConnectionsSettings: View {
     <button type="button" aria-pressed="false"><svg class="dn-icon" aria-hidden="true"><use href="#dn-bell"/></svg>通知</button>
   </div>
   <div class="ex-mac-form">
-    <ul class="dn-list">
+    <section class="dn-list-section"><p class="dn-list-header">已连接</p><ul class="dn-list">
       <li class="dn-list-row">帮助中心<span class="dn-list-control"><button class="dn-button is-sm" type="button">重新授权</button></span></li>
       <li class="dn-list-row">邮件<span class="dn-list-value">lin@deernova.me</span><svg class="dn-icon dn-chevron" aria-hidden="true"><use href="#dn-chevron-right"/></svg></li>
       <li class="dn-list-row">日历<span class="dn-list-value">只读</span><svg class="dn-icon dn-chevron" aria-hidden="true"><use href="#dn-chevron-right"/></svg></li>
-    </ul>
-    <ul class="dn-list">
+    </ul><p class="dn-list-footer">帮助中心的授权已过期，客服回复现在读不到它。</p></section>
+    <section class="dn-list-section"><p class="dn-list-header">可以连接</p><ul class="dn-list">
       <li class="dn-list-row">网盘<span class="dn-list-control"><button class="dn-button is-sm" type="button">连接</button></span></li>
       <li class="dn-list-row">表格<span class="dn-list-control"><button class="dn-button is-sm" type="button">连接</button></span></li>
-    </ul>
+    </ul></section>
   </div>
 </div>
 ```
@@ -210,6 +210,7 @@ Form {
       <div class="ex-ios-nav"><button class="dn-button is-plain is-sm" type="button"><svg class="dn-icon" aria-hidden="true"><use href="#dn-chevron-left"/></svg>设置</button></div>
       <h3 class="ex-ios-large">连接</h3>
       <section class="dn-list-section">
+        <p class="dn-list-header">已连接</p>
         <ul class="dn-list">
           <li class="dn-list-row">帮助中心<span class="dn-list-control"><button class="dn-button is-sm" type="button">重新授权</button></span></li>
           <li class="dn-list-row">邮件<span class="dn-list-value">3 个智能体</span><svg class="dn-icon dn-chevron" aria-hidden="true"><use href="#dn-chevron-right"/></svg></li>
@@ -217,10 +218,14 @@ Form {
         </ul>
         <p class="dn-list-footer">帮助中心的授权已过期，客服回复现在读不到它。</p>
       </section>
-      <ul class="dn-list">
-        <li class="dn-list-row">网盘<span class="dn-list-control"><button class="dn-button is-sm" type="button">连接</button></span></li>
-        <li class="dn-list-row">表格<span class="dn-list-control"><button class="dn-button is-sm" type="button">连接</button></span></li>
-      </ul>
+      <section class="dn-list-section">
+        <p class="dn-list-header">可以连接</p>
+        <ul class="dn-list">
+          <li class="dn-list-row">网盘<span class="dn-list-control"><button class="dn-button is-sm" type="button">连接</button></span></li>
+          <li class="dn-list-row">表格<span class="dn-list-control"><button class="dn-button is-sm" type="button">连接</button></span></li>
+        </ul>
+        <p class="dn-list-footer">连接时会先问你给多大的权限，之后可以在这里改。</p>
+      </section>
     </div>
   </div>
 </div>

@@ -135,11 +135,12 @@ EditorView(document: $document, remoteCursors: session.cursors)
 <div class="ex-mac has-inspector">
   <div class="ex-mac-main">
     <div class="ex-mac-bar"><div class="ex-lights" aria-hidden="true"><i></i><i></i><i></i></div><span class="ex-mac-title">发布清单</span><div class="dn-avatar-stack" aria-label="正在看的人：周舟、沈遥"><span class="dn-avatar" aria-hidden="true">周</span><span class="dn-avatar" aria-hidden="true">沈</span></div></div>
-    <div class="ex-mac-pad"><article class="dn-doc"><p>灰度从周三开始，<span class="dn-anchor is-open">先开 5% 的新用户</span>，观察两天的崩溃率和同步失败率。<span class="dn-cursor"><span>周<span class="dn-cursor-rest">舟</span></span></span></p></article></div>
+    <div class="ex-mac-pad"><article class="dn-doc"><h1>发布清单</h1><p>灰度从周三开始，<span class="dn-cursor"><span>周<span class="dn-cursor-rest">舟</span></span></span><span class="dn-anchor is-open">先开 5% 的新用户</span>，观察两天的崩溃率和同步失败率，没有异常再放到 30%。</p><p><span class="dn-their-selection">回滚只需要关掉开关，旧版数据不会被改写。</span>迁移脚本单独上线，提前一周在测试环境跑完全量数据。</p><h2>对外</h2><p>更新记录和<span class="dn-anchor">帮助中心的迁移说明</span>同一天发。</p></article></div>
   </div>
   <aside class="ex-mac-inspector dn-rail" aria-label="评论">
     <div class="dn-thread-card is-open">
-      <div class="dn-comment-row"><span class="dn-avatar is-sm" aria-hidden="true">沈</span><b>沈遥<span>10 分钟前</span></b><p>5% 会不会太少？</p></div>
+      <div class="dn-comment-row"><span class="dn-avatar is-sm" aria-hidden="true">沈</span><b>沈遥<span>10 分钟前</span></b><p>5% 会不会太少，两天看不出问题？<span class="dn-mention">@林一</span> 你定一下。</p></div>
+      <div class="dn-comment-row"><span class="dn-avatar is-sm" aria-hidden="true">林</span><b>林一<span>刚刚</span></b><p>新用户一天大约 4,000 人，5% 够看崩溃率了。</p></div>
       <div class="dn-thread-actions"><input class="dn-input" placeholder="回复" aria-label="回复"></div>
     </div>
   </aside>

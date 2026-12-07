@@ -26,3 +26,15 @@ npm run check:ui -- http://localhost:4173/lab.html#list
 ```bash
 npm run check:ui -- "http://localhost:4173/lab-page.html#settings"
 ```
+
+## Mac 和 iPhone 样板
+
+每一页「Mac 应用」「iPhone 应用」两节里的样板单独看：`/lab-native.html#<页面文件名>/mac` 和 `#<页面文件名>/ios`，一节里有第二个样板就是 `/ios-2`。样板放在和指南里一样的 `.specimen` 里，宽度跟着窗口；`?w=682` 把这一栏收到指南最窄时（1024 宽的窗口）的宽度，又不会触发页面的窄屏规则，`?theme=dark` 强制深色。Mac 样板按最窄和最宽各看一次，iPhone 样板按 420×780 看：
+
+```bash
+npm run check:ui -- "http://localhost:4173/lab-native.html?w=682#chat/mac" --sizes 1020x760
+npm run check:ui -- "http://localhost:4173/lab-native.html#chat/mac" --sizes 1020x760
+npm run check:ui -- "http://localhost:4173/lab-native.html#chat/ios" --sizes 420x780
+```
+
+Mac 样板窗口比这一栏宽时（`.ex-mac` 有最小宽度）横向滚动，和指南里一样，这不算问题；被挤成竖排的字（`squeezed`）和被容器左右切掉的字（`clipped`）会报出来。

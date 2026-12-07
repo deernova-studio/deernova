@@ -222,15 +222,21 @@ NavigationSplitView {
     <a class="dn-sidebar-item" href="#"><svg class="dn-icon" aria-hidden="true"><use href="#dn-new-chat"/></svg><span class="dn-sidebar-label">新对话</span></a>
     <a class="dn-sidebar-item" href="#"><svg class="dn-icon" aria-hidden="true"><use href="#dn-search"/></svg><span class="dn-sidebar-label">搜索</span></a>
     <p class="dn-sidebar-heading">今天</p>
+    <a class="dn-sidebar-item" href="#"><span class="dn-sidebar-label">本周周报的三条要点</span></a>
     <a class="dn-sidebar-item" href="#" aria-current="page"><span class="dn-sidebar-label">第三季度经营分析</span></a>
     <a class="dn-sidebar-item" href="#"><span class="dn-sidebar-label">设置页的分组怎么排</span></a>
+    <p class="dn-sidebar-heading">本周</p>
+    <a class="dn-sidebar-item" href="#"><span class="dn-sidebar-label">起草一封邮件给设计组</span></a>
+    <a class="dn-sidebar-item" href="#"><span class="dn-sidebar-label">分享链接设置有效期</span></a>
+    <a class="dn-sidebar-item" href="#"><span class="dn-sidebar-label">同步冲突时保留两份</span></a>
   </nav>
   <div class="ex-mac-main">
     <div class="ex-mac-bar"><span class="ex-mac-title">第三季度经营分析</span><button class="dn-glass dn-glass-button" type="button" aria-label="分享"><svg class="dn-icon" aria-hidden="true"><use href="#dn-share"/></svg></button></div>
     <div class="ex-mac-body">
       <div class="dn-thread">
         <div class="dn-message-user">把这三个月的订阅数据整理成一份分析，重点看年付</div>
-        <div class="dn-message-assistant"><p>年付占比从 31% 升到 44%，主要来自 9 月的定价调整。分析放在右边的文档里，结论在第一页。</p><div class="dn-artifact" role="button" tabindex="0" aria-current="true"><span class="dn-artifact-icon"><svg class="dn-icon" aria-hidden="true"><use href="#dn-document"/></svg></span><span class="dn-artifact-text"><span class="dn-artifact-title">第三季度经营分析</span><span class="dn-artifact-meta">文档，3 页</span></span></div></div>
+        <details class="dn-activity"><summary><svg class="dn-icon" aria-hidden="true"><use href="#dn-tool"/></svg>已读取 3 个文件<svg class="dn-icon" aria-hidden="true"><use href="#dn-chevron-right"/></svg></summary></details>
+        <div class="dn-message-assistant"><p>年付占比从 31% 升到 44%，主要来自 9 月的定价调整。</p><ul><li>9 月年付新订阅比 8 月多 62%，月付没有下降。</li><li>多出来的年付大多是原本不付费的用户。</li><li>年付的退款率是 1.2%，和上个季度差不多。</li></ul><p>分析放在文档里，结论在第一页。</p><div class="dn-artifact" role="button" tabindex="0" aria-current="true"><span class="dn-artifact-icon"><svg class="dn-icon" aria-hidden="true"><use href="#dn-document"/></svg></span><span class="dn-artifact-text"><span class="dn-artifact-title">第三季度经营分析</span><span class="dn-artifact-meta">文档，3 页</span></span></div></div>
       </div>
     </div>
     <div class="ex-mac-dock"><div class="dn-composer"><button class="dn-icon-button" type="button" aria-label="添加"><svg class="dn-icon" aria-hidden="true"><use href="#dn-plus"/></svg></button><textarea rows="1" aria-label="消息"></textarea><button class="dn-send" type="button" aria-label="发送" disabled><svg class="dn-icon" aria-hidden="true"><use href="#dn-send"/></svg></button></div></div>
@@ -270,7 +276,8 @@ NavigationStack {
       <div class="ex-ios-nav"><button class="dn-icon-button" type="button" aria-label="返回"><svg class="dn-icon" aria-hidden="true"><use href="#dn-chevron-left"/></svg></button><span class="ex-ios-nav-title">第三季度经营分析</span><button class="dn-icon-button" type="button" aria-label="分享"><svg class="dn-icon" aria-hidden="true"><use href="#dn-share"/></svg></button></div>
       <div class="dn-thread">
         <div class="dn-message-user">把这三个月的订阅数据整理成一份分析，重点看年付</div>
-        <div class="dn-message-assistant"><p>年付占比从 31% 升到 44%，主要来自 9 月的定价调整。分析放在下面的文档里。</p>
+        <details class="dn-activity"><summary><svg class="dn-icon" aria-hidden="true"><use href="#dn-tool"/></svg>已读取 3 个文件<svg class="dn-icon" aria-hidden="true"><use href="#dn-chevron-right"/></svg></summary></details>
+        <div class="dn-message-assistant"><p>年付占比从 31% 升到 44%，主要来自 9 月的定价调整。</p><ul><li>9 月年付新订阅比 8 月多 62%，月付没有下降。</li><li>多出来的年付大多是原本不付费的用户。</li><li>年付的退款率是 1.2%，和上个季度差不多。</li></ul><p>分析放在下面的文档里。</p>
           <div class="dn-artifact" role="button" tabindex="0"><span class="dn-artifact-icon"><svg class="dn-icon" aria-hidden="true"><use href="#dn-document"/></svg></span><span class="dn-artifact-text"><span class="dn-artifact-title">第三季度经营分析</span><span class="dn-artifact-meta">文档，3 页</span></span></div>
         </div>
       </div>

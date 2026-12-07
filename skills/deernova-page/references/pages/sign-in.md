@@ -147,6 +147,8 @@ VStack(alignment: .leading, spacing: Deernova.space4) {
       <div class="dn-field"><label class="dn-field-label" for="ex-mac-email">邮箱</label><input class="dn-input" id="ex-mac-email" type="email" autocomplete="username" value="lin@deernova.me"></div>
       <button class="dn-button is-primary is-lg" type="submit">继续</button>
       <button class="dn-button is-lg" type="button">通过 Apple 登录</button>
+      <p class="dn-auth-switch">还没有账号？<button class="dn-button is-plain is-sm" type="button">注册</button></p>
+      <p class="dn-auth-legal">继续即表示你同意<a href="#">服务条款</a>和<a href="#">隐私说明</a>。</p>
     </form></div>
 </div>
 ```
@@ -180,6 +182,8 @@ Form {
       <div class="dn-field"><label class="dn-field-label" for="ex-ios-email">邮箱</label><input class="dn-input" id="ex-ios-email" type="email" autocomplete="username" value="lin@deernova.me"></div>
       <button class="dn-button is-primary is-lg" type="submit">继续</button>
       <button class="dn-button is-lg" type="button">通过 Apple 登录</button>
+      <p class="dn-auth-switch">还没有账号？<button class="dn-button is-plain is-sm" type="button">注册</button></p>
+      <p class="dn-auth-legal">继续即表示你同意<a href="#">服务条款</a>和<a href="#">隐私说明</a>。</p>
     </form>
     </div>
   </div>

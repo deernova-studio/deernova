@@ -161,6 +161,8 @@ BlockList(blocks: $document.blocks) { block in
   <div class="ex-mac-bar"><div class="ex-lights" aria-hidden="true"><i></i><i></i><i></i></div><span class="ex-mac-title">需求文档</span></div>
   <div class="ex-mac-pad">
     <article class="dn-doc">
+      <h1>需求文档</h1>
+      <p>2.0 的目标是让旧版用户无痛迁移：笔记、附件和分享链接都要原样保留。</p>
       <h2>范围</h2>
       <p class="is-selected">这一版只做迁移和分享，不改编辑器本身。</p>
       <div class="dn-menu ex-block-menu" role="menu" aria-label="块">
@@ -204,7 +206,7 @@ EditorView(document: $document)
     <div class="ex-phone-status" aria-hidden="true"><span>9:41</span><span>100%</span></div>
     <div class="ex-phone-body">
       <div class="ex-ios-nav"><button class="dn-button is-plain is-sm" type="button"><svg class="dn-icon" aria-hidden="true"><use href="#dn-chevron-left"/></svg>发布 2.0</button></div>
-      <article class="dn-doc"><h2>范围</h2><p>这一版只做迁移和分享，不改编辑器本身。</p><p class="is-empty" data-placeholder="输入 / 插入"></p></article>
+      <article class="dn-doc"><h1>需求文档</h1><p>2.0 的目标是让旧版用户无痛迁移：笔记、附件和分享链接都要原样保留。</p><h2>范围</h2><p>这一版只做迁移和分享，不改编辑器本身。</p><p class="is-empty" data-placeholder="输入 / 插入"></p></article>
     </div>
     <div class="ex-sheet-panel">
       <label class="dn-input-group"><svg class="dn-icon" aria-hidden="true"><use href="#dn-search"/></svg><input type="search" placeholder="搜索块" aria-label="搜索块"></label>

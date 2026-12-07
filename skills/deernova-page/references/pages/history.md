@@ -132,12 +132,18 @@ sheet 里左边是旧版本，右边是版本列表：
 <div class="ex-mac has-inspector">
   <div class="ex-mac-main">
     <div class="ex-mac-bar"><div class="ex-lights" aria-hidden="true"><i></i><i></i><i></i></div><span class="ex-mac-title">11月18日 14:02</span><button class="dn-button is-primary is-sm" type="button">恢复这个版本</button></div>
-    <div class="ex-mac-pad"><article class="dn-doc"><p>灰度从<del>周二</del><ins>周三</ins>开始，先开 5% 的新用户，观察两天的崩溃率<ins>和同步失败率</ins>。</p><p>回滚只需要关掉开关。<del>迁移脚本和客户端一起上线。</del></p></article></div>
+    <div class="ex-mac-pad"><article class="dn-doc"><h1>发布清单</h1><p>灰度从<del>周二</del><ins>周三</ins>开始，先开 5% 的新用户，观察两天的崩溃率<ins>和同步失败率</ins>。</p><p>回滚只需要关掉开关，旧版数据不会被改写。<del>迁移脚本和客户端一起上线。</del></p><h2>上线前</h2><ul><li>测试环境跑完全量迁移，记下用了多久</li><li>崩溃率<ins>和同步失败率</ins>的看板加上版本筛选</li><li><del>周一发内部通知</del></li></ul><h2>对外</h2><p>更新记录和帮助中心的迁移说明同一天发<ins>，先发帮助中心</ins>。</p></article></div>
   </div>
   <ul class="dn-versions ex-mac-inspector" aria-label="版本">
+    <li class="dn-version-day">今天</li>
+    <li><a class="dn-version" href="#"><span>10:30 到现在</span><small>林一、周舟</small></a></li>
+    <li class="dn-version-day">昨天</li>
+    <li><a class="dn-version" href="#"><span>17:40</span><small>周舟</small></a></li>
     <li class="dn-version-day">11月18日</li>
     <li><a class="dn-version" href="#" aria-current="true"><span>14:02</span><small>沈遥</small></a></li>
     <li><a class="dn-version" href="#"><b>发布前定稿</b><span>11:20</span><small>林一</small></a></li>
+    <li class="dn-version-day">11月16日</li>
+    <li><a class="dn-version" href="#"><span>15:30</span><small>沈遥</small></a></li>
   </ul>
 </div>
 ```
@@ -175,10 +181,12 @@ List {
       <div class="ex-ios-nav"><button class="dn-icon-button" type="button" aria-label="返回"><svg class="dn-icon" aria-hidden="true"><use href="#dn-back"/></svg></button></div>
       <h3 class="ex-ios-large">版本历史</h3>
       <section class="dn-list-section"><p class="dn-list-header">今天</p><ul class="dn-list"><li class="dn-list-row">10:30 到现在<span class="dn-list-value">林一、周舟</span><svg class="dn-icon dn-chevron" aria-hidden="true"><use href="#dn-chevron-right"/></svg></li></ul></section>
+      <section class="dn-list-section"><p class="dn-list-header">昨天</p><ul class="dn-list"><li class="dn-list-row">17:40<span class="dn-list-value">周舟</span><svg class="dn-icon dn-chevron" aria-hidden="true"><use href="#dn-chevron-right"/></svg></li><li class="dn-list-row">09:15<span class="dn-list-value">林一</span><svg class="dn-icon dn-chevron" aria-hidden="true"><use href="#dn-chevron-right"/></svg></li></ul></section>
       <section class="dn-list-section"><p class="dn-list-header">11月18日</p><ul class="dn-list">
         <li class="dn-list-row">14:02<span class="dn-list-value">沈遥</span><svg class="dn-icon dn-chevron" aria-hidden="true"><use href="#dn-chevron-right"/></svg></li>
         <li class="dn-list-row"><b>发布前定稿</b><span class="dn-list-value">11:20</span><svg class="dn-icon dn-chevron" aria-hidden="true"><use href="#dn-chevron-right"/></svg></li>
       </ul></section>
+      <section class="dn-list-section"><p class="dn-list-header">11月16日</p><ul class="dn-list"><li class="dn-list-row">15:30<span class="dn-list-value">沈遥</span><svg class="dn-icon dn-chevron" aria-hidden="true"><use href="#dn-chevron-right"/></svg></li></ul></section>
     </div>
   </div>
 </div>

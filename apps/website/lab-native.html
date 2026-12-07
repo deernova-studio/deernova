@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN" data-density="comfortable">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>原生样板 · Deernova Page</title>
+  <meta name="robots" content="noindex">
+  <script>{ const query = new URLSearchParams(location.search); const theme = query.get('theme'); if (theme) document.documentElement.dataset.theme = theme; const width = Number(query.get('w')); if (width) document.documentElement.style.setProperty('--lab-width', `${width}px`); }</script>
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/guide.css">
+  <style>
+{{referenceCss}}
+{{pageCss}}
+  </style>
+  <style>
+    /* The frame sits on the page the way it sits in the guide's column, which is as wide as the window here. */
+    :focus, :focus-visible { outline: none; }
+    body { margin: 0; padding: var(--space-6); background: var(--canvas); }
+    /* ?w=682 narrows the column to the guide's narrowest (a 1024px window) without firing the page's narrow-screen rules. */
+    .lab-native-case > .specimen { width: var(--lab-width, auto); margin: 0; }
+  </style>
+  <script type="module">
+{{loaderScript}}
+defineLoaderElement();
+  </script>
+</head>
+<body>
+{{iconSprite}}
+{{labNativeCases}}
+<script type="module">
+  // #<page>/mac or #<page>/ios picks one case; a bare #<page> is its Mac example; ?theme=dark forces a theme, ?w=682 narrows the column.
+  const cases = [...document.querySelectorAll('.lab-native-case')];
+  function show() {
+    let id = decodeURIComponent(location.hash.slice(1));
+    if (id && !id.includes('/')) id += '/mac';
+    const target = cases.find(item => item.id === id) ?? cases[0];
+    for (const item of cases) item.hidden = item !== target;
+    document.title = `${target.dataset.title} · 原生样板`;
+  }
+  addEventListener('hashchange', show);
+  show();
+</script>
+</body>
+</html>

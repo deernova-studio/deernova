@@ -179,6 +179,7 @@ List {
   <div class="ex-mac-main">
     <div class="ex-mac-bar"><span class="ex-mac-title">通知</span><div class="dn-segmented" role="group" aria-label="范围"><button type="button" aria-pressed="true">全部</button><button type="button" aria-pressed="false">提及</button></div></div>
     <div class="ex-mac-body dn-notifs">
+      <p class="dn-notifs-group">今天</p>
       <div class="dn-notif is-unread">
         <svg class="dn-icon dn-notif-type" aria-hidden="true"><use href="#dn-chat"/></svg>
         <div><p class="dn-notif-quote">回复了你：设置页的交互稿周五评审</p><p class="dn-notif-text"><b>周舟</b> 评审前能先聊十分钟吗？</p></div>
@@ -194,6 +195,22 @@ List {
         <div><p class="dn-notif-text"><b>陈澈</b> 关注了你</p></div>
         <button class="dn-button is-sm" type="button">回关</button>
       </div>
+      <div class="dn-notif">
+        <svg class="dn-icon dn-notif-type" aria-hidden="true"><use href="#dn-mail"/></svg>
+        <div><p class="dn-notif-quote">在帖子里提到了你</p><p class="dn-notif-text"><b>许明</b> 深色主题的对比度 <a href="#">@林一</a> 做过一轮测试。</p></div>
+        <span class="dn-notif-time">3 小时</span>
+      </div>
+      <p class="dn-notifs-group">本周</p>
+      <a class="dn-notif" href="#">
+        <svg class="dn-icon dn-notif-type" aria-hidden="true"><use href="#dn-repost"/></svg>
+        <div><div class="dn-avatar-stack" aria-hidden="true"><span class="dn-avatar">沈</span><span class="dn-avatar">周</span></div><p class="dn-notif-text"><b>沈遥</b>和<b>周舟</b>转发了你的帖子</p></div>
+        <span class="dn-notif-time">周二</span>
+      </a>
+      <a class="dn-notif" href="#">
+        <svg class="dn-icon dn-notif-type" aria-hidden="true"><use href="#dn-user"/></svg>
+        <div><div class="dn-avatar-stack" aria-hidden="true"><span class="dn-avatar">许</span><span class="dn-avatar">沈</span><span class="dn-avatar">陈</span></div><p class="dn-notif-text"><b>许明</b>和另外 6 人关注了你</p></div>
+        <span class="dn-notif-time">周一</span>
+      </a>
     </div>
   </div>
 </div>
@@ -232,6 +249,7 @@ NavigationStack {
       <h3 class="ex-ios-large">通知</h3>
       <div class="dn-segmented" role="group" aria-label="范围"><button type="button" aria-pressed="true">全部</button><button type="button" aria-pressed="false">提及</button></div>
       <div class="dn-notifs">
+        <p class="dn-notifs-group">今天</p>
         <div class="dn-notif is-unread">
           <svg class="dn-icon dn-notif-type" aria-hidden="true"><use href="#dn-chat"/></svg>
           <div><p class="dn-notif-quote">回复了你的帖子</p><p class="dn-notif-text"><b>周舟</b> 评审前能先聊十分钟吗？</p></div>
@@ -247,6 +265,22 @@ NavigationStack {
           <div><p class="dn-notif-text"><b>陈澈</b> 关注了你</p></div>
           <button class="dn-button is-sm" type="button">回关</button>
         </div>
+        <div class="dn-notif">
+          <svg class="dn-icon dn-notif-type" aria-hidden="true"><use href="#dn-mail"/></svg>
+          <div><p class="dn-notif-quote">在帖子里提到了你</p><p class="dn-notif-text"><b>许明</b> 深色主题的对比度 <a href="#">@林一</a> 做过一轮测试。</p></div>
+          <span class="dn-notif-time">3 小时</span>
+        </div>
+        <p class="dn-notifs-group">本周</p>
+        <a class="dn-notif" href="#">
+          <svg class="dn-icon dn-notif-type" aria-hidden="true"><use href="#dn-repost"/></svg>
+          <div><div class="dn-avatar-stack" aria-hidden="true"><span class="dn-avatar">林</span><span class="dn-avatar">周</span></div><p class="dn-notif-text"><b>林一</b>和<b>周舟</b>转发了你的帖子</p></div>
+          <span class="dn-notif-time">周二</span>
+        </a>
+        <a class="dn-notif" href="#">
+          <svg class="dn-icon dn-notif-type" aria-hidden="true"><use href="#dn-user"/></svg>
+          <div><div class="dn-avatar-stack" aria-hidden="true"><span class="dn-avatar">许</span><span class="dn-avatar">林</span><span class="dn-avatar">陈</span></div><p class="dn-notif-text"><b>许明</b>和另外 6 人关注了你</p></div>
+          <span class="dn-notif-time">周一</span>
+        </a>
       </div>
     </div>
   </div>

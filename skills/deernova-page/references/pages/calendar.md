@@ -206,7 +206,7 @@ NavigationSplitView {
 侧边栏是日历列表，主区只看工作日：
 
 ```html
-<div class="ex-mac">
+<div class="ex-mac is-roomy">
   <nav class="ex-mac-sidebar" aria-label="日历">
     <div class="ex-lights" aria-hidden="true"><i></i><i></i><i></i></div>
     <p class="dn-sidebar-heading">我的日历</p>
@@ -245,8 +245,8 @@ NavigationSplitView {
             <a class="dn-cal-event is-past" href="#" style="grid-column: 4; grid-row: 5 / 7"><b>面试：前端</b><span>11:00</span></a>
             <a class="dn-cal-event is-quiet is-past" href="#" style="grid-column: 4; grid-row: 9 / 11"><b>和周舟吃饭</b><span>13:00</span></a>
             <a class="dn-cal-event is-past is-short" href="#" style="grid-column: 5; grid-row: 2 / 3"><b>站会</b><span>9:30</span></a>
-            <a class="dn-cal-event is-start is-past" href="#" style="grid-column: 5; grid-row: 4 / 6"><b>发布评审</b><span>10:30</span></a>
-            <a class="dn-cal-event is-end is-past" href="#" style="grid-column: 5; grid-row: 5 / 7"><b>客户电话</b><span>11:00</span></a>
+            <a class="dn-cal-event is-start is-past" href="#" style="grid-column: 5; grid-row: 4 / 6"><b>评审</b><span>10:30</span></a>
+            <a class="dn-cal-event is-end is-past" href="#" style="grid-column: 5; grid-row: 5 / 7"><b>电话</b><span>11:00</span></a>
             <a class="dn-cal-event is-tentative" href="#" style="grid-column: 5; grid-row: 13 / 15"><b>一对一：沈遥</b><span>15:00</span></a>
             <a class="dn-cal-event is-short" href="#" style="grid-column: 6; grid-row: 2 / 3"><b>站会</b><span>9:30</span></a>
             <a class="dn-cal-event" href="#" style="grid-column: 6; grid-row: 15 / 17"><b>周报</b><span>16:00</span></a>

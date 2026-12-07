@@ -213,6 +213,10 @@ Table(rows, selection: $selection, sortOrder: $sortOrder, columnCustomization: $
           <tr><td class="is-primary"><a class="dn-table-link" href="#">导入时保留附件</a></td><td><span class="dn-tag">进行中</span></td><td class="is-number">12月11日</td></tr>
           <tr aria-selected="true"><td class="is-primary"><a class="dn-table-link" href="#">分享链接设置有效期</a></td><td><span class="dn-tag">进行中</span></td><td class="is-number">12月9日</td></tr>
           <tr><td class="is-primary"><a class="dn-table-link" href="#">同步冲突时保留两份</a></td><td><span class="dn-tag is-danger"><span class="dn-dot"></span>阻塞</span></td><td class="is-number">12月18日</td></tr>
+          <tr><td class="is-primary"><a class="dn-table-link" href="#">命令面板支持拼音</a></td><td><span class="dn-tag">待评审</span></td><td class="is-number"></td></tr>
+          <tr><td class="is-primary"><a class="dn-table-link" href="#">导出为 Markdown</a></td><td><span class="dn-tag">进行中</span></td><td class="is-number">12月12日</td></tr>
+          <tr><td class="is-primary"><a class="dn-table-link" href="#">离线时也能搜索</a></td><td><span class="dn-tag">待评审</span></td><td class="is-number"></td></tr>
+          <tr><td class="is-primary"><a class="dn-table-link" href="#">附件预览支持 PDF</a></td><td><span class="dn-tag">待评审</span></td><td class="is-number"></td></tr>
         </tbody>
       </table></div>
     </div>
