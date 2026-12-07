@@ -45,7 +45,8 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 .dn-builder-main > h4 { margin: var(--space-8) 0 var(--space-2); font: var(--type-headline); }
 .dn-builder-lede { margin: 0 0 var(--space-5); color: var(--ink-secondary); font: var(--type-callout); }
 .dn-builder-state { color: var(--ink-tertiary); font: var(--type-footnote); white-space: nowrap; }
-.dn-builder-name { width: 9em; min-width: 0; height: var(--button-height-sm); padding: 0 var(--space-2); border: 0; border-radius: var(--radius-sm); background: none; color: var(--ink); font: var(--weight-regular) var(--toolbar-title-size)/1.2 var(--font-sans); }
+/* 名字多长框就多长，顶栏里不留一段空白 */
+.dn-builder-name { width: auto; min-width: 4em; max-width: 16em; field-sizing: content; height: var(--button-height-sm); padding: 0 var(--space-2); border: 0; border-radius: var(--radius-sm); background: none; color: var(--ink); font: var(--weight-regular) var(--toolbar-title-size)/1.2 var(--font-sans); }
 @media (hover: hover) { .dn-builder-name:hover { background: var(--fill-hover); } }
 .dn-builder-name:focus { outline: none; }
 .dn-builder-summary { margin-bottom: var(--space-4); }
@@ -62,12 +63,13 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 .dn-builder-try-head { display: flex; align-items: center; justify-content: space-between; height: var(--toolbar-height); padding: 0 var(--space-4); border-bottom: var(--stroke-line) solid var(--line); color: var(--ink-secondary); font: var(--type-callout); }
 .dn-builder-try > .dn-thread { flex: 1; min-height: 0; overflow-y: auto; padding: var(--space-4); }
 .dn-builder-try-dock { padding: 0 var(--space-4) var(--space-4); }
-@media (max-width: 1280px) {
-  .dn-builder { grid-template-columns: var(--sidebar-width-min) minmax(0, 1fr); }
+@media (max-width: 1279.98px) {
+  .dn-builder, .dn-builder.is-solo { grid-template-columns: var(--sidebar-width-min) minmax(0, 1fr); }
   .dn-builder-try { display: none; }
 }
 @media (max-width: 760px) {
-  .dn-builder { grid-template-columns: minmax(0, 1fr); }
+  .dn-builder, .dn-builder.is-solo { grid-template-columns: minmax(0, 1fr); }
+  .dn-builder-state { display: none; }
   .dn-builder > .dn-settings-nav { display: none; }
 }
 ```
@@ -121,7 +123,7 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 </div>
 ```
 
-「模型」这一类：选接口格式，填地址和 API Key，选模型，测一下；思考深度单独改过，名字旁边有恢复按钮：
+「模型」这一类：选接口格式，填地址和 API Key，选模型，测一下；模型名正在改，列表是服务商返回的模型，后面写快慢；思考深度单独改过，名字旁边有恢复按钮：
 
 ```html
 <div class="dn-app ex-page is-tall">
@@ -156,7 +158,7 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
           <li class="dn-list-row"><span class="dn-item-text"><span class="dn-item-title">接口格式</span><span class="dn-item-detail">大部分服务商兼容 OpenAI 格式</span></span><span class="dn-list-control"><span class="dn-segmented" role="group" aria-label="接口格式"><button type="button" aria-pressed="true">OpenAI</button><button type="button" aria-pressed="false">Anthropic</button></span></span></li>
           <li class="dn-list-row"><span class="dn-item-text"><span class="dn-item-title">地址</span><span class="dn-item-detail">服务商文档里的 Base URL</span></span><input class="dn-input is-inline is-code" value="https://api.deepseek.com/v1" aria-label="地址"></li>
           <li class="dn-list-row"><span class="dn-item-text"><span class="dn-item-title">API Key</span><span class="dn-item-detail">只存在服务端，保存后只显示后四位</span></span><span class="dn-list-value is-code">sk-••••••••3f9a</span><span class="dn-list-control"><button class="dn-button is-sm" type="button">更换</button></span></li>
-          <li class="dn-list-row"><span class="dn-item-text"><span class="dn-item-title">模型</span><span class="dn-item-detail">列表来自服务商，也可以直接输入</span></span><input class="dn-input is-inline is-code" list="ex-ag-models" value="deepseek-chat" aria-label="模型"><datalist id="ex-ag-models"><option value="deepseek-chat">对话，快</option><option value="deepseek-reasoner">推理，慢一些，适合复杂的任务</option></datalist></li>
+          <li class="dn-list-row"><span class="dn-item-text"><span class="dn-item-title">模型</span><span class="dn-item-detail">列表来自服务商，也可以直接输入</span></span><span class="dn-select"><input class="dn-input is-inline is-code" role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="ex-ag-models" value="deepseek-chat" aria-label="模型"><div class="dn-menu is-end" id="ex-ag-models" role="listbox"><div class="dn-menu-item" role="option" aria-selected="true"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">deepseek-chat</span><span class="dn-menu-shortcut">对话，快</span></div><div class="dn-menu-item" role="option" aria-selected="false"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">deepseek-reasoner</span><span class="dn-menu-shortcut">推理，慢一些</span></div></div></span></li>
           <li class="dn-list-row"><span class="dn-item-text"><span class="dn-item-title">连接</span><span class="dn-item-detail is-success">已连接，找到 2 个模型，2 分钟前</span></span><span class="dn-list-control"><button class="dn-button is-sm" type="button">测试连接</button></span></li>
         </ul>
         <ul class="dn-list">

@@ -39,6 +39,10 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 .dn-dm-row .dn-dot { justify-self: end; }
 .dn-dm-requests { display: flex; align-items: center; gap: var(--space-2); margin-bottom: var(--space-2); padding: var(--space-2); border-bottom: var(--stroke-line) solid var(--line); color: var(--ink-secondary); font: var(--type-callout); text-decoration: none; }
 .dn-dm-chat { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.dn-dm-head { display: flex; flex: none; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-6); border-bottom: var(--stroke-line) solid var(--line); }
+.dn-dm-head > div { display: grid; flex: 1; min-width: 0; }
+.dn-dm-head > div > b { font: var(--weight-semibold) var(--type-body-size)/var(--type-body-line) var(--font-sans); }
+.dn-dm-head > div > span { color: var(--ink-tertiary); font: var(--type-footnote); }
 .dn-dm-scroll { display: flex; flex: 1; flex-direction: column; gap: 2px; min-height: 0; overflow-y: auto; padding: var(--space-4) var(--space-6); }
 .dn-dm-when { align-self: center; margin: var(--space-3) 0 var(--space-2); color: var(--ink-tertiary); font: var(--type-caption); }
 .dn-msg { display: flex; align-items: flex-end; gap: var(--space-2); max-width: min(75%, 520px); }
@@ -54,7 +58,9 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 .dn-dm-dock { padding: 0 var(--space-6) var(--space-4); }
 @media (max-width: 760px) {
   .dn-dm { grid-template-columns: minmax(0, 1fr); }
+  .dn-dm-list { border-right: 0; }
   .dn-dm-chat { display: none; }
+  .dn-dm-row[aria-current="true"] { background: none; }
 }
 ```
 
@@ -70,8 +76,13 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
         <a class="dn-dm-row" href="#" aria-current="true"><span class="dn-entry-avatar" aria-hidden="true">周</span><span class="dn-dm-name">周舟</span><span class="dn-dm-time">14:06</span><span class="dn-dm-last">好，那周五见</span></a>
         <a class="dn-dm-row is-unread" href="#"><span class="dn-entry-avatar" aria-hidden="true">沈</span><span class="dn-dm-name">沈遥</span><span class="dn-dm-time">11:20</span><span class="dn-dm-last">照片发你了，原图在网盘里</span><span class="dn-dot" aria-label="未读"></span></a>
         <a class="dn-dm-row" href="#"><span class="dn-entry-avatar" aria-hidden="true">设</span><span class="dn-dm-name">设计组（5 人）</span><span class="dn-dm-time">周一</span><span class="dn-dm-last">陈澈：我先把侧边栏的稿子放上来</span></a>
+        <a class="dn-dm-row is-unread" href="#"><span class="dn-entry-avatar" aria-hidden="true">许</span><span class="dn-dm-name">许明</span><span class="dn-dm-time">周一</span><span class="dn-dm-last">深色主题的测试结果我整理好了</span><span class="dn-dot" aria-label="未读"></span></a>
+        <a class="dn-dm-row" href="#"><span class="dn-entry-avatar" aria-hidden="true">陈</span><span class="dn-dm-name">陈澈</span><span class="dn-dm-time">上周五</span><span class="dn-dm-last">你：好，下周一给你</span></a>
+        <a class="dn-dm-row" href="#"><span class="dn-entry-avatar" aria-hidden="true">D</span><span class="dn-dm-name">Deernova</span><span class="dn-dm-time">11月20日</span><span class="dn-dm-last">欢迎来到 Deernova，有问题可以直接问</span></a>
+        <a class="dn-dm-row" href="#"><span class="dn-entry-avatar" aria-hidden="true">家</span><span class="dn-dm-name">周末去哪儿（12 人）</span><span class="dn-dm-time">11月14日</span><span class="dn-dm-last">沈遥：龙井村那条路线我加到文档里了</span></a>
       </nav>
       <section class="dn-dm-chat" aria-label="和周舟的对话">
+        <header class="dn-dm-head"><span class="dn-entry-avatar" aria-hidden="true">周</span><div><b>周舟</b><span>@zhouzhou · 你们互相关注</span></div><button class="dn-icon-button" type="button" aria-label="对话设置"><svg class="dn-icon" aria-hidden="true"><use href="#dn-more"/></svg></button></header>
         <div class="dn-dm-scroll">
           <span class="dn-dm-when">今天 13:58</span>
           <div class="dn-msg"><span class="is-spacer"></span><div class="dn-bubble">评审前能先聊十分钟吗？</div></div>

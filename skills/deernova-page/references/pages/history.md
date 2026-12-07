@@ -39,9 +39,14 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 .dn-version > b { font: var(--weight-semibold) var(--type-callout-size)/var(--type-callout-line) var(--font-sans); }
 .dn-version > span { font: var(--type-callout); font-variant-numeric: tabular-nums; }
 .dn-version > small { color: var(--ink-tertiary); font: var(--type-footnote); }
-@media (max-width: 960px) {
+/* Narrow: this is the version's own page; the list is the page before it. */
+.dn-history-narrow { display: none; }
+@media (max-width: 760px) {
   .dn-history { grid-template-columns: minmax(0, 1fr); }
-  .dn-versions { border-left: 0; }
+  .dn-history > .dn-editor-scroll { padding-top: var(--space-6); background: var(--canvas); }
+  .dn-history .dn-doc { padding: 0; border: 0; background: none; }
+  .dn-history .dn-versions, .dn-history-wide { display: none; }
+  .dn-history-narrow { display: inline-flex; }
 }
 ```
 
@@ -51,11 +56,13 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 <div class="dn-app ex-page is-tall">
   <div class="dn-app-main">
     <header class="dn-toolbar">
-      <button class="dn-icon-button" type="button" aria-label="关闭版本历史"><svg class="dn-icon" aria-hidden="true"><use href="#dn-close"/></svg></button>
-      <h2 class="dn-toolbar-title"><span>正在看 11月18日 14:02 的版本</span></h2>
+      <button class="dn-icon-button dn-history-wide" type="button" aria-label="关闭版本历史"><svg class="dn-icon" aria-hidden="true"><use href="#dn-close"/></svg></button>
+      <button class="dn-icon-button dn-history-narrow" type="button" aria-label="返回版本列表"><svg class="dn-icon" aria-hidden="true"><use href="#dn-chevron-left"/></svg></button>
+      <h2 class="dn-toolbar-title"><span><span class="dn-history-wide">正在看 </span>11月18日 14:02<span class="dn-history-wide"> 的版本</span></span></h2>
       <div class="dn-toolbar-actions">
-        <label class="dn-history-toggle"><input class="dn-switch" type="checkbox" role="switch" checked>标出改动</label>
-        <button class="dn-button is-primary" type="button">恢复这个版本</button>
+        <label class="dn-history-toggle dn-history-wide"><input class="dn-switch" type="checkbox" role="switch" checked>标出改动</label>
+        <button class="dn-icon-button dn-history-narrow" type="button" aria-label="更多：标出改动"><svg class="dn-icon" aria-hidden="true"><use href="#dn-more"/></svg></button>
+        <button class="dn-button is-primary" type="button"><span class="dn-history-wide">恢复这个版本</span><span class="dn-history-narrow">恢复</span></button>
       </div>
     </header>
     <div class="dn-history">
@@ -64,16 +71,23 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
           <h1>发布清单</h1>
           <p>灰度从<del>周二</del><ins>周三</ins>开始，先开 5% 的新用户，观察两天的崩溃率<ins>和同步失败率</ins>，没有异常再放到 30%。</p>
           <p>回滚只需要关掉开关，旧版数据不会被改写。<del>迁移脚本和客户端一起上线。</del></p>
+          <h2>上线前</h2>
+          <ul><li>测试环境跑完全量迁移，记下用了多久</li><li>崩溃率<ins>和同步失败率</ins>的看板加上版本筛选</li><li>客服准备好常见问题的回复</li><li><del>周一发内部通知</del></li></ul>
           <h2>对外</h2>
-          <p>更新记录和帮助中心的迁移说明同一天发。</p>
+          <p>更新记录和帮助中心的迁移说明同一天发<ins>，先发帮助中心</ins>。</p>
         </article>
       </div>
       <ul class="dn-versions" aria-label="版本">
         <li class="dn-version-day">今天</li>
         <li><a class="dn-version" href="#"><span>10:30 到现在</span><small>林一、周舟　改了 2 段</small></a></li>
+        <li class="dn-version-day">昨天</li>
+        <li><a class="dn-version" href="#"><span>17:40</span><small>周舟　加了 1 段</small></a></li>
+        <li><a class="dn-version" href="#"><span>09:15</span><small>林一　改了 1 句</small></a></li>
         <li class="dn-version-day">11月18日</li>
-        <li><a class="dn-version" href="#" aria-current="true"><span>14:02</span><small>沈遥　改了 2 段，删了 1 句</small></a></li>
+        <li><a class="dn-version" href="#" aria-current="true"><span>14:02</span><small>沈遥　改了 5 处，删了 2 句</small></a></li>
         <li><a class="dn-version" href="#"><b>发布前定稿</b><span>11:20</span><small>林一</small></a></li>
+        <li class="dn-version-day">11月16日</li>
+        <li><a class="dn-version" href="#"><span>15:30</span><small>沈遥　加了「上线前」</small></a></li>
         <li class="dn-version-day">11月15日</li>
         <li><a class="dn-version" href="#"><span>16:45</span><small>林一　新建</small></a></li>
       </ul>

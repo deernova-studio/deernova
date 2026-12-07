@@ -14,7 +14,15 @@
 用例只用 style 的参考 CSS（`dn-` 开头的 class）和设计变量，不另写样式；需要新写法时，先改组件文档。验收标准见 `skills/deernova-style/references/foundations/craft.md`，自动检查：
 
 ```bash
-node scripts/check-ui.mjs http://localhost:4173/lab.html#list
+npm run check:ui -- http://localhost:4173/lab.html#list
 ```
 
 这个目录不进 npm 包，`lab.html` 也不发布到官网。
+
+## 页面
+
+页面按整个窗口来看：`/lab-page.html#<页面文件名>` 把 `skills/deernova-page/references/pages/` 里那一页「网页」一节的第一个示例铺满窗口，`#<页面文件名>/2` 是第二个，`?theme=dark` 强制深色。页面自己的极端情况写在 `lab/pages/<页面文件名>.html`，格式和上面一样，编号接在文档示例后面。页面打磨时按 1280×800 和 390×844 两个尺寸看：
+
+```bash
+npm run check:ui -- "http://localhost:4173/lab-page.html#settings"
+```

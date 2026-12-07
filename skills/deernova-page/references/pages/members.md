@@ -40,7 +40,28 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 .dn-members .is-soon { color: var(--warning); }
 .dn-roles td:not(:first-child), .dn-roles th:not(:first-child) { width: 88px; text-align: center; }
 .dn-roles th[scope="row"] { font-weight: var(--weight-regular); }
-.dn-roles .dn-icon { color: var(--ink); }
+.dn-roles .dn-icon { color: var(--ink); vertical-align: middle; }
+.dn-members td.is-actions > .dn-table-cell { gap: var(--gap-stack); }
+.dn-members-fixed { padding-left: var(--field-padding-x); color: var(--ink-secondary); }
+/* 窄屏：一行一个人，头像在左，名字下面是角色；邀请一行一个邮箱，下面是角色和过期 */
+@media (max-width: 760px) {
+  .dn-members :is(table, tbody) { display: block; }
+  .dn-members :is(thead, .is-meta, .dn-item-detail) { display: none; }
+  .dn-members tbody tr { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--space-1) var(--space-3); padding: var(--space-3) var(--table-cell-padding-x); border-bottom: var(--stroke-line) solid var(--line); }
+  .dn-members tbody td, .dn-members td.is-primary :is(.dn-table-cell, .dn-item-text) { display: contents; }
+  .dn-members .dn-avatar { grid-column: 1; grid-row: 1 / span 2; }
+  .dn-members .dn-item-title { grid-column: 2; grid-row: 1; }
+  .dn-members td.is-role > * { grid-column: 2; grid-row: 2; justify-self: start; }
+  .dn-members-fixed { padding-left: 0; }
+  .dn-members td.is-actions > .dn-table-cell { display: flex; grid-column: 3; grid-row: 1 / span 2; }
+  .dn-invites tbody tr { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .dn-members .dn-invites tbody td:not(.is-meta) { display: block; width: auto; height: auto; padding: 0; border: 0; }
+  .dn-invites td.is-actions { grid-column: 3; grid-row: 1 / span 2; }
+  .dn-invites td.is-primary { grid-column: 1 / 3; grid-row: 1; }
+  .dn-invites td.is-role { grid-column: 1; grid-row: 2; color: var(--ink-secondary); }
+  .dn-invites td.is-expiry { grid-column: 2; grid-row: 2; }
+  .dn-invites :is(td.is-role, td.is-expiry) { font: var(--type-footnote); }
+}
 ```
 
 成员表的上面是席位；自己那一行标「你」、角色不能改；待接受的邀请单独一组，快过期的是黄字：
@@ -54,45 +75,55 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
     </header>
     <div class="dn-app-content">
       <div class="dn-members">
-        <div class="dn-seats"><div class="dn-progress-track" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100" aria-label="席位"><div class="dn-progress-bar" style="width: 80%"></div></div>已用 8 个席位，共 10 个<a href="#">增加席位</a></div>
+        <div class="dn-seats"><div class="dn-progress-track" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100" aria-label="席位"><div class="dn-progress-bar" style="width: 80%"></div></div>已用 8 / 10 个席位，含 2 个待接受的邀请<a class="dn-button is-plain is-sm" href="#">增加席位</a></div>
         <div class="dn-table-bar">
           <label class="dn-input-group"><svg class="dn-icon" aria-hidden="true"><use href="#dn-search"/></svg><input type="search" placeholder="搜索名字或邮箱" aria-label="搜索成员"></label>
           <span class="dn-select"><button type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="ex-members-1-options" aria-label="按角色筛选">所有角色</button><svg class="dn-icon dn-select-chevron" aria-hidden="true"><use href="#dn-chevron-down"/></svg><div class="dn-menu" id="ex-members-1-options" role="listbox" hidden><div class="dn-menu-item" role="option" aria-selected="true"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">所有角色</span></div><div class="dn-menu-item" role="option" aria-selected="false"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">所有者</span></div><div class="dn-menu-item" role="option" aria-selected="false"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">管理员</span></div><div class="dn-menu-item" role="option" aria-selected="false"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">成员</span></div><div class="dn-menu-item" role="option" aria-selected="false"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">访客</span></div></div></span>
         </div>
         <div class="dn-table-wrap">
           <table class="dn-table is-tall">
-            <thead><tr><th scope="col">成员</th><th scope="col">角色</th><th scope="col">最近活跃</th><th class="is-actions" scope="col"><span class="sr-only">操作</span></th></tr></thead>
+            <thead><tr><th scope="col">成员</th><th scope="col">角色</th><th class="is-meta" scope="col">最近活跃</th><th class="is-actions" scope="col"><span class="sr-only">操作</span></th></tr></thead>
             <tbody>
               <tr>
                 <td class="is-primary"><span class="dn-table-cell"><span class="dn-avatar is-lg" aria-hidden="true">林</span><span class="dn-item-text"><span class="dn-item-title">林一 <span class="dn-tag">你</span></span><span class="dn-item-detail">lin@deernova.me</span></span></span></td>
-                <td>所有者</td><td>刚刚</td>
+                <td class="is-role"><span class="dn-members-fixed">所有者</span></td><td class="is-meta">刚刚</td>
                 <td class="is-actions"><span class="dn-table-cell"><button class="dn-icon-button" type="button" aria-label="更多操作"><svg class="dn-icon" aria-hidden="true"><use href="#dn-more"/></svg></button></span></td>
               </tr>
               <tr>
                 <td class="is-primary"><span class="dn-table-cell"><span class="dn-avatar is-lg" aria-hidden="true">周</span><span class="dn-item-text"><span class="dn-item-title">周舟</span><span class="dn-item-detail">zhou@deernova.me</span></span></span></td>
-                <td><span class="dn-select"><button type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="ex-members-2-options" aria-label="周舟的角色">成员</button><svg class="dn-icon dn-select-chevron" aria-hidden="true"><use href="#dn-chevron-down"/></svg><div class="dn-menu" id="ex-members-2-options" role="listbox" hidden><div class="dn-menu-item" role="option" aria-selected="false"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">管理员</span></div><div class="dn-menu-item" role="option" aria-selected="true"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">成员</span></div><div class="dn-menu-item" role="option" aria-selected="false"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">访客</span></div></div></span></td><td>2 小时前</td>
+                <td class="is-role"><span class="dn-select"><button type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="ex-members-2-options" aria-label="周舟的角色">成员</button><svg class="dn-icon dn-select-chevron" aria-hidden="true"><use href="#dn-chevron-down"/></svg><div class="dn-menu" id="ex-members-2-options" role="listbox" hidden><div class="dn-menu-item" role="option" aria-selected="false"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">管理员</span></div><div class="dn-menu-item" role="option" aria-selected="true"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">成员</span></div><div class="dn-menu-item" role="option" aria-selected="false"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">访客</span></div></div></span></td><td class="is-meta">2 小时前</td>
                 <td class="is-actions"><span class="dn-table-cell"><button class="dn-icon-button" type="button" aria-label="更多操作"><svg class="dn-icon" aria-hidden="true"><use href="#dn-more"/></svg></button></span></td>
               </tr>
               <tr>
                 <td class="is-primary"><span class="dn-table-cell"><span class="dn-avatar is-lg" aria-hidden="true">沈</span><span class="dn-item-text"><span class="dn-item-title">沈遥</span><span class="dn-item-detail">shen@deernova.me</span></span></span></td>
-                <td><span class="dn-select"><button type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="ex-members-3-options" aria-label="沈遥的角色">管理员</button><svg class="dn-icon dn-select-chevron" aria-hidden="true"><use href="#dn-chevron-down"/></svg><div class="dn-menu" id="ex-members-3-options" role="listbox" hidden><div class="dn-menu-item" role="option" aria-selected="true"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">管理员</span></div><div class="dn-menu-item" role="option" aria-selected="false"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">成员</span></div><div class="dn-menu-item" role="option" aria-selected="false"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">访客</span></div></div></span></td><td>昨天</td>
+                <td class="is-role"><span class="dn-select"><button type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="ex-members-3-options" aria-label="沈遥的角色">管理员</button><svg class="dn-icon dn-select-chevron" aria-hidden="true"><use href="#dn-chevron-down"/></svg><div class="dn-menu" id="ex-members-3-options" role="listbox" hidden><div class="dn-menu-item" role="option" aria-selected="true"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">管理员</span></div><div class="dn-menu-item" role="option" aria-selected="false"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">成员</span></div><div class="dn-menu-item" role="option" aria-selected="false"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">访客</span></div></div></span></td><td class="is-meta">昨天</td>
+                <td class="is-actions"><span class="dn-table-cell"><button class="dn-icon-button" type="button" aria-label="更多操作"><svg class="dn-icon" aria-hidden="true"><use href="#dn-more"/></svg></button></span></td>
+              </tr>
+              <tr>
+                <td class="is-primary"><span class="dn-table-cell"><span class="dn-avatar is-lg" aria-hidden="true">陈</span><span class="dn-item-text"><span class="dn-item-title">陈思</span><span class="dn-item-detail">chen@deernova.me</span></span></span></td>
+                <td class="is-role"><span class="dn-select"><button type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="ex-members-5-options" aria-label="陈思的角色">成员</button><svg class="dn-icon dn-select-chevron" aria-hidden="true"><use href="#dn-chevron-down"/></svg><div class="dn-menu" id="ex-members-5-options" role="listbox" hidden><div class="dn-menu-item" role="option" aria-selected="false"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">管理员</span></div><div class="dn-menu-item" role="option" aria-selected="true"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">成员</span></div><div class="dn-menu-item" role="option" aria-selected="false"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">访客</span></div></div></span></td><td class="is-meta">3 天前</td>
+                <td class="is-actions"><span class="dn-table-cell"><button class="dn-icon-button" type="button" aria-label="更多操作"><svg class="dn-icon" aria-hidden="true"><use href="#dn-more"/></svg></button></span></td>
+              </tr>
+              <tr>
+                <td class="is-primary"><span class="dn-table-cell"><span class="dn-avatar is-lg" aria-hidden="true">方</span><span class="dn-item-text"><span class="dn-item-title">方立</span><span class="dn-item-detail">fang@deernova.me</span></span></span></td>
+                <td class="is-role"><span class="dn-select"><button type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="ex-members-6-options" aria-label="方立的角色">成员</button><svg class="dn-icon dn-select-chevron" aria-hidden="true"><use href="#dn-chevron-down"/></svg><div class="dn-menu" id="ex-members-6-options" role="listbox" hidden><div class="dn-menu-item" role="option" aria-selected="false"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">管理员</span></div><div class="dn-menu-item" role="option" aria-selected="true"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">成员</span></div><div class="dn-menu-item" role="option" aria-selected="false"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">访客</span></div></div></span></td><td class="is-meta">11月20日</td>
                 <td class="is-actions"><span class="dn-table-cell"><button class="dn-icon-button" type="button" aria-label="更多操作"><svg class="dn-icon" aria-hidden="true"><use href="#dn-more"/></svg></button></span></td>
               </tr>
               <tr>
                 <td class="is-primary"><span class="dn-table-cell"><span class="dn-avatar is-lg" aria-hidden="true">许</span><span class="dn-item-text"><span class="dn-item-title">许明</span><span class="dn-item-detail">xu@agency.cn</span></span></span></td>
-                <td><span class="dn-select"><button type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="ex-members-4-options" aria-label="许明的角色">访客</button><svg class="dn-icon dn-select-chevron" aria-hidden="true"><use href="#dn-chevron-down"/></svg><div class="dn-menu" id="ex-members-4-options" role="listbox" hidden><div class="dn-menu-item" role="option" aria-selected="false"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">管理员</span></div><div class="dn-menu-item" role="option" aria-selected="false"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">成员</span></div><div class="dn-menu-item" role="option" aria-selected="true"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">访客</span></div></div></span></td><td>10月30日</td>
+                <td class="is-role"><span class="dn-select"><button type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="ex-members-4-options" aria-label="许明的角色">访客</button><svg class="dn-icon dn-select-chevron" aria-hidden="true"><use href="#dn-chevron-down"/></svg><div class="dn-menu" id="ex-members-4-options" role="listbox" hidden><div class="dn-menu-item" role="option" aria-selected="false"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">管理员</span></div><div class="dn-menu-item" role="option" aria-selected="false"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">成员</span></div><div class="dn-menu-item" role="option" aria-selected="true"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">访客</span></div></div></span></td><td class="is-meta">10月30日</td>
                 <td class="is-actions"><span class="dn-table-cell"><button class="dn-icon-button" type="button" aria-label="更多操作"><svg class="dn-icon" aria-hidden="true"><use href="#dn-more"/></svg></button></span></td>
               </tr>
             </tbody>
           </table>
         </div>
         <h3>待接受的邀请<span>2</span></h3>
-        <div class="dn-table-wrap">
+        <div class="dn-table-wrap dn-invites">
           <table class="dn-table">
-            <thead><tr><th scope="col">邮箱</th><th scope="col">角色</th><th scope="col">邀请人</th><th scope="col">过期</th><th class="is-actions" scope="col"><span class="sr-only">操作</span></th></tr></thead>
+            <thead><tr><th scope="col">邮箱</th><th scope="col">角色</th><th class="is-meta" scope="col">邀请人</th><th scope="col">过期</th><th class="is-actions" scope="col"><span class="sr-only">操作</span></th></tr></thead>
             <tbody>
-              <tr><td class="is-primary">gu@deernova.me</td><td>成员</td><td>林一</td><td class="is-soon">明天过期</td><td class="is-actions"><span class="dn-table-cell"><button class="dn-button is-plain is-sm" type="button">重新发送</button><button class="dn-button is-plain is-sm" type="button">撤销</button></span></td></tr>
-              <tr><td class="is-primary">he@studio.cn</td><td>访客</td><td>沈遥</td><td>还有 6 天</td><td class="is-actions"><span class="dn-table-cell"><button class="dn-button is-plain is-sm" type="button">重新发送</button><button class="dn-button is-plain is-sm" type="button">撤销</button></span></td></tr>
+              <tr><td class="is-primary">gu@deernova.me</td><td class="is-role">成员</td><td class="is-meta">林一</td><td class="is-expiry is-soon">明天过期</td><td class="is-actions"><span class="dn-table-cell"><button class="dn-button is-plain is-sm" type="button">重新发送</button><button class="dn-button is-plain is-sm" type="button">撤销</button></span></td></tr>
+              <tr><td class="is-primary">he@studio.cn</td><td class="is-role">访客</td><td class="is-meta">沈遥</td><td class="is-expiry">还有 6 天</td><td class="is-actions"><span class="dn-table-cell"><button class="dn-button is-plain is-sm" type="button">重新发送</button><button class="dn-button is-plain is-sm" type="button">撤销</button></span></td></tr>
             </tbody>
           </table>
         </div>
@@ -121,7 +152,8 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 
 ### 窄屏和手机浏览器
 
-- 表格换成一行一个人：头像、名字，下面一行是角色；最近活跃不显示。点一行打开这个人的角色和操作。
+- 表格换成一行一个人：头像、名字，下面一行是角色（能改的仍是下拉选择）；邮箱和最近活跃不显示，「更多」在行尾。
+- 待接受的邀请一行一个邮箱，下面一行是角色和过期时间，「重新发送」「撤销」在行尾。
 - 待接受的邀请是列表最后一组。
 - 对照表横着放不下时，一个角色一块，列出它能做的操作。
 

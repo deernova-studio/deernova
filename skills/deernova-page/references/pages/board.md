@@ -6,14 +6,15 @@
 
 | 区块 | 放什么 | 必须 |
 | --- | --- | --- |
-| 顶栏 | 项目名、视图切换（列表、看板、日历）、筛选、新建 | 是 |
+| 顶栏 | 项目名（带向下箭头，点开切换项目）、视图切换（列表、看板、日历）、筛选、新建 | 是 |
 | 筛选条 | 已经生效的筛选写成一行可移除的条件：「负责人：林一 ×」「标签：设计 ×」，加「清除」 | 有筛选时 |
-| 列 | 一列一个状态，三到六列，固定宽度，横向排开；列不等高 | 是 |
+| 列 | 一列一个状态，三到六列，横向排开，一起分完窗口的宽度（每列 260 到 360），放不下才横向滚动；列不等高 | 是 |
 | 列头 | 状态名（`headline` 半粗，它是这一列的标题，不是侧边栏那种分组标题）和数量；设了上限的列写「3 / 4」；行尾「添加」 | 是 |
-| 卡片 | 紧凑版的[卡片](../../../deernova-style/references/components/card.md)：标题用正文字重，圆角 `radius-md`，列的圆角是它加上列的内边距；下面一行最多三样：截止日期、一个标签、负责人头像。选中用 `fill-selected` 底 | 是 |
+| 卡片 | 紧凑版的[卡片](../../../deernova-style/references/components/card.md)：标题用正文字重，圆角 `radius-md`，列的圆角是它加上列的内边距；下面一行最多三样：截止日期（完成列换成完成时间，如「周五完成」）、一个标签、负责人头像。选中用 `fill-selected` 底 | 是 |
 | 完成列的折叠 | 完成列只显示最近 7 天，更早的折成「还有 38 条更早完成的」 | 完成的多时 |
 | 泳道 | 按负责人或优先级横着分组，每组一行完整的列 | 否 |
 
+- **网页上看板占满窗口，不放常驻侧边栏。** 四列加上 288 的侧边栏，1280 宽就放不下了。项目在顶栏的项目名上切换；应用本来有侧边栏时，进入看板先收起，用户可以再展开，展开后看板横向滚动。
 - **列是状态，不是分类。** 一张卡片从左往右走，最后走到「完成」。「前端」「后端」这种分类用筛选或泳道，不做成列。
 - **卡片只放决定要不要拖它的信息。** 标题、什么时候到期、谁在做。描述、子任务、评论数进详情页；卡片上多一个图标，整板就多几十个图标。
 - **列头不配颜色。** 列靠位置和名字区分。卡片也不按状态涂色：它在哪一列就是什么状态。
@@ -28,8 +29,10 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 
 ```css
 .dn-board { display: flex; align-items: flex-start; gap: var(--space-3); flex: 1; min-height: 0; overflow: auto hidden; padding: var(--space-4) var(--page-margin); }
-.dn-board-col { display: flex; flex-direction: column; gap: var(--space-2); flex: none; width: 240px; max-height: 100%; padding: var(--space-2); border-radius: calc(var(--radius-md) + var(--space-2)); background: var(--surface-sunken); }
-.dn-board-head { display: flex; align-items: center; gap: var(--space-2); min-height: var(--button-height-sm); padding-left: var(--space-2); font: var(--type-headline); }
+/* 列一起分完窗口的宽度，每列 260 到 360；列多了放不下才横向滚动 */
+.dn-board-col { display: flex; flex-direction: column; gap: var(--space-2); flex: 1 0 260px; max-width: 360px; max-height: 100%; padding: var(--space-2); border-radius: calc(var(--radius-md) + var(--space-2)); background: var(--surface-sunken); }
+/* 没有「添加」的列头（完成）也一样高，各列的第一张卡片对齐 */
+.dn-board-head { display: flex; align-items: center; gap: var(--space-2); min-height: var(--button-height-md); padding-left: var(--space-2); font: var(--type-headline); }
 .dn-board-count { color: var(--ink-tertiary); font-weight: var(--weight-regular); font-variant-numeric: tabular-nums; }
 .dn-board-count.is-over { color: var(--warning); }
 .dn-board-head > .dn-icon-button { margin-left: auto; }
@@ -49,25 +52,41 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 .dn-board-inspect { margin: 0 0 var(--space-4); font: var(--type-headline); }
 .dn-board-more { padding: var(--space-1) var(--space-2); border: 0; background: none; color: var(--ink-secondary); font: var(--type-footnote); text-align: left; cursor: pointer; }
 .dn-board-more:hover { color: var(--ink); }
+/* 列名标签和「更多」只在窄屏出现 */
+.dn-board-tabs, .dn-board-overflow { display: none; }
 @media (max-width: 760px) {
-  .dn-board { gap: var(--space-2); padding-inline: var(--space-4); scroll-snap-type: x mandatory; }
-  .dn-board-col { width: calc(100vw - var(--space-12)); scroll-snap-align: center; }
+  .dn-board-views { display: none; }
+  .dn-board-overflow { display: inline-grid; }
+  .dn-panel-tabs.dn-board-tabs { display: flex; padding: var(--space-2) var(--space-4); }
+  /* 列名和数量已经在上面的标签里，列头不再重复；新建用顶栏的按钮 */
+  .dn-board-head { display: none; }
+  .dn-board { gap: var(--space-2); padding: var(--space-2) var(--space-4) var(--space-4); scroll-snap-type: x mandatory; }
+  .dn-board-col { flex: none; width: calc(100vw - var(--space-12)); max-width: none; scroll-snap-align: center; }
 }
 ```
 
-一张卡片正从进行中拖到审核中：原位置变淡，要放下的地方是一条墨线；过期的日期是红字，完成列只留最近一周：
+四列分完窗口的宽度；一张卡片正从进行中拖到审核中：原位置变淡，要放下的地方是一条墨线；过期的日期是红字，完成列只留最近一周。窄屏时顶栏的视图切换收进「更多」，列名排成一行标签：
 
 ```html
 <div class="dn-app ex-page is-tall">
   <div class="dn-app-main">
     <header class="dn-toolbar">
-      <h2 class="dn-toolbar-title"><span>发布 2.0</span></h2>
-      <div class="dn-segmented" role="group" aria-label="视图"><button type="button" aria-pressed="false">列表</button><button type="button" aria-pressed="true">看板</button><button type="button" aria-pressed="false">日历</button></div>
+      <button class="dn-toolbar-title" type="button" aria-label="切换项目，当前是发布 2.0"><span>发布 2.0</span><svg class="dn-icon" aria-hidden="true"><use href="#dn-chevron-down"/></svg></button>
+      <div class="dn-segmented dn-board-views" role="group" aria-label="视图"><button type="button" aria-pressed="false">列表</button><button type="button" aria-pressed="true">看板</button><button type="button" aria-pressed="false">日历</button></div>
       <div class="dn-toolbar-actions">
         <button class="dn-button is-plain" type="button"><svg class="dn-icon" aria-hidden="true"><use href="#dn-filter"/></svg>筛选</button>
         <button class="dn-button is-primary" type="button"><svg class="dn-icon" aria-hidden="true"><use href="#dn-plus"/></svg>新建</button>
+        <button class="dn-icon-button dn-board-overflow" type="button" aria-label="更多：列表、日历视图"><svg class="dn-icon" aria-hidden="true"><use href="#dn-more"/></svg></button>
       </div>
     </header>
+    <div class="dn-panel-tabs is-plain dn-board-tabs">
+      <div class="dn-panel-tablist" role="tablist" aria-label="列">
+        <button type="button" role="tab" aria-selected="true">待办 6</button>
+        <button type="button" role="tab" aria-selected="false">进行中 3 / 4</button>
+        <button type="button" role="tab" aria-selected="false">审核中 2</button>
+        <button type="button" role="tab" aria-selected="false">完成 40</button>
+      </div>
+    </div>
     <div class="dn-board">
       <section class="dn-board-col" aria-label="待办">
         <h3 class="dn-board-head">待办<span class="dn-board-count">6</span><button class="dn-icon-button" type="button" aria-label="在待办里添加"><svg class="dn-icon" aria-hidden="true"><use href="#dn-plus"/></svg></button></h3>
@@ -75,6 +94,9 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
           <li class="dn-board-card"><a href="#">导入旧版笔记时保留附件</a><div class="dn-board-meta"><span class="dn-board-due">11月28日</span><span class="dn-avatar" role="img" aria-label="周舟">周</span></div></li>
           <li class="dn-board-card"><a href="#">设置页加「跟随系统」外观</a><div class="dn-board-meta"><span class="dn-tag">设计</span><span class="dn-avatar" role="img" aria-label="林一">林</span></div></li>
           <li class="dn-board-card"><a href="#">离线时的保存提示</a><div class="dn-board-meta"><span class="dn-board-due">12月2日</span></div></li>
+          <li class="dn-board-card"><a href="#">笔记列表支持多选，一次移走几条</a><div class="dn-board-meta"><span class="dn-board-due">12月5日</span><span class="dn-avatar" role="img" aria-label="沈遥">沈</span></div></li>
+          <li class="dn-board-card"><a href="#">附件超过 50 MB 时先提示再上传</a><div class="dn-board-meta"><span class="dn-tag">设计</span><span class="dn-avatar" role="img" aria-label="周舟">周</span></div></li>
+          <li class="dn-board-card"><a href="#">快捷键一览</a><div class="dn-board-meta"><span class="dn-board-due">12月9日</span></div></li>
         </ul>
       </section>
       <section class="dn-board-col" aria-label="进行中">
@@ -108,7 +130,7 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 
 ### 窄屏和手机浏览器
 
-- 一屏一列，顶上一行列名用[侧面板的标签](../../../deernova-style/references/components/toolbar.md)加 `is-plain`；左右滑动换列，列宽是屏宽减去两边各一点，露出下一列的边，让人知道还能滑。
+- 一屏一列，顶上一行列名用[侧面板的标签](../../../deernova-style/references/components/toolbar.md)加 `is-plain`，标签里带数量（「进行中 3 / 4」），列头就不再显示；左右滑动换列，列宽是屏宽减去两边各一点，露出下一列的边，让人知道还能滑。
 - 拖卡片换成卡片上的「移到…」菜单，列出各列；长按拖动保留，拖到屏幕边缘时自动滑到下一列。
 - 顶栏的视图切换收进「更多」，筛选留在顶栏。
 
@@ -166,6 +188,9 @@ ScrollView(.horizontal) {
         <ul class="dn-board-cards">
           <li class="dn-board-card"><a href="#">导入旧版笔记时保留附件</a><div class="dn-board-meta"><span class="dn-board-due">11月28日</span><span class="dn-avatar" role="img" aria-label="周舟">周</span></div></li>
           <li class="dn-board-card"><a href="#">离线时的保存提示</a><div class="dn-board-meta"><span class="dn-board-due">12月2日</span></div></li>
+          <li class="dn-board-card"><a href="#">笔记列表支持多选，一次移走几条</a><div class="dn-board-meta"><span class="dn-board-due">12月5日</span><span class="dn-avatar" role="img" aria-label="沈遥">沈</span></div></li>
+          <li class="dn-board-card"><a href="#">附件超过 50 MB 时先提示再上传</a><div class="dn-board-meta"><span class="dn-tag">设计</span><span class="dn-avatar" role="img" aria-label="周舟">周</span></div></li>
+          <li class="dn-board-card"><a href="#">快捷键一览</a><div class="dn-board-meta"><span class="dn-board-due">12月9日</span></div></li>
         </ul>
       </section>
       <section class="dn-board-col" aria-label="进行中">

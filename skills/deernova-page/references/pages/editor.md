@@ -30,15 +30,24 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 .dn-doc h1 { margin: 0 0 var(--space-6); font: var(--type-display); letter-spacing: var(--type-display-tracking); }
 .dn-doc h2 { margin: var(--space-8) 0 var(--space-3); font: var(--type-headline); }
 .dn-doc p { margin: 0 0 var(--space-3); }
+.dn-doc > :first-child { margin-top: 0; }
 .dn-doc :is(ul, ol) { margin: 0 0 var(--space-3); padding-left: 1.4em; }
 .dn-doc ::selection { background: var(--fill-selected); }
 .dn-doc mark.is-selected { background: var(--fill-selected); color: inherit; }
 .dn-save-state { color: var(--ink-tertiary); font: var(--type-footnote); white-space: nowrap; }
 .dn-format-bar { position: absolute; display: flex; gap: var(--gap-tight); padding: var(--space-1); border: var(--stroke-line) solid var(--line); border-radius: var(--menu-radius); background: var(--surface-raised); box-shadow: var(--shadow-float); }
-.dn-outline { display: grid; align-content: start; gap: var(--space-2); width: 200px; padding: var(--space-12) var(--space-4); font: var(--type-footnote); }
-.dn-outline a { color: var(--ink-tertiary); text-decoration: none; }
+.dn-outline { display: grid; align-content: start; gap: 0; width: 200px; padding: var(--space-12) var(--space-4); font: var(--type-footnote); }
+.dn-outline a { display: flex; align-items: center; min-height: var(--hit-min); color: var(--ink-tertiary); text-decoration: none; }
+.dn-outline a.is-sub { padding-left: var(--space-3); }
 .dn-outline a[aria-current="true"] { color: var(--ink); }
+/* The selection wraps the bar, so the bar sits centred above the selected text. */
+.dn-selection { position: relative; }
+.dn-selection > .dn-format-bar { bottom: calc(100% + var(--space-2)); left: 50%; translate: -50% 0; z-index: 1; }
 @media (max-width: 960px) { .dn-editor { grid-template-columns: minmax(0, 1fr); } .dn-outline { display: none; } }
+/* On a phone the bar is one row pinned to the bottom (above the keyboard), scrolling sideways. */
+@media (max-width: 760px) {
+  .dn-selection > .dn-format-bar { position: fixed; inset: auto 0 0; translate: none; overflow-x: auto; padding: var(--space-1) var(--page-margin) calc(var(--space-1) + env(safe-area-inset-bottom)); border-width: var(--stroke-line) 0 0; border-radius: 0; box-shadow: none; }
+}
 ```
 
 顶栏只有位置、保存状态和分享；正文居中，选中文字时上方才出现格式条：
@@ -58,26 +67,32 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
       <div class="dn-editor-scroll">
         <article class="dn-doc">
           <h1>首页改版：第二轮反馈</h1>
-          <p>导航层级是这轮反馈最集中的地方：七位受访者里有五位没找到「归档」。下一版把它移到侧边栏底部，<span class="ex-select"><span class="dn-format-bar ex-format-bar" role="toolbar" aria-label="格式"><button class="dn-icon-button" type="button" aria-label="加粗" aria-pressed="true"><b>B</b></button><button class="dn-icon-button" type="button" aria-label="斜体"><i>I</i></button><button class="dn-icon-button" type="button" aria-label="链接"><svg class="dn-icon" aria-hidden="true"><use href="#dn-link"/></svg></button><button class="dn-icon-button" type="button" aria-label="转成列表"><svg class="dn-icon" aria-hidden="true"><use href="#dn-list"/></svg></button></span><mark class="is-selected">和「回收站」放在一起</mark></span>。</p>
+          <p>导航层级是这轮反馈最集中的地方：七位受访者里有五位没找到「归档」。下一版把它移到侧边栏底部，<span class="dn-selection"><span class="dn-format-bar" role="toolbar" aria-label="格式"><button class="dn-icon-button" type="button" aria-label="加粗" aria-pressed="true"><b>B</b></button><button class="dn-icon-button" type="button" aria-label="斜体"><i>I</i></button><button class="dn-icon-button" type="button" aria-label="链接"><svg class="dn-icon" aria-hidden="true"><use href="#dn-link"/></svg></button><button class="dn-icon-button" type="button" aria-label="转成列表"><svg class="dn-icon" aria-hidden="true"><use href="#dn-list"/></svg></button></span><mark class="is-selected">和「回收站」放在一起</mark></span>。</p>
+          <h2>这一轮看到的</h2>
+          <ul><li>五位没找到「归档」，都先去了「更多」菜单。</li><li>三位把「最近」当成了「收藏」。</li><li>搜索框太小，两位以为那是标题。</li></ul>
+          <h2>要改的地方</h2>
+          <p>「归档」移到侧边栏底部；「最近」和「收藏」合成一组，用分段控件切换；搜索框放到顶栏中间，做得更大。</p>
           <h2>下一步</h2>
-          <ul><li>周三前出交互稿</li><li>约设计组过一遍侧边栏</li></ul>
+          <ul><li>周三前出交互稿</li><li>约设计组过一遍侧边栏</li><li>下周一第三轮，还是那七个人</li></ul>
         </article>
       </div>
       <nav class="dn-outline" aria-label="大纲">
         <a href="#" aria-current="true">首页改版：第二轮反馈</a>
-        <a href="#">下一步</a>
+        <a class="is-sub" href="#">这一轮看到的</a>
+        <a class="is-sub" href="#">要改的地方</a>
+        <a class="is-sub" href="#">下一步</a>
       </nav>
     </div>
   </div>
 </div>
 ```
 
-示例里用 `mark.is-selected` 画出选区；真实页面里格式条按选区的位置放在它上方。
+示例里用 `mark.is-selected` 画出选区，`dn-selection` 把格式条放在选区正上方；真实页面里按选区的位置算出坐标。
 
 ### 窄屏和手机浏览器
 
 - 窄于 `breakpoint-md`：大纲收进「更多」；正文左右留 `page-margin`。
-- 触屏：格式条固定在键盘上方的一行，横向滑动；插入菜单从键盘上方升起。
+- 窄屏和触屏：格式条固定在底部（有键盘时在键盘上方）的一行，横向滑动；插入菜单从键盘上方升起。
 - 侧边栏收成抽屉，编辑时不出现。
 
 ## Mac 应用

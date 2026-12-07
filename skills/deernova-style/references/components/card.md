@@ -135,12 +135,15 @@
 
 ```css
 .dn-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(160px, 100%), 1fr)); gap: var(--card-gap); align-items: start; }
+/* A phone always gets two columns, even where the page margins leave less than 2 × 160. */
+@media (max-width: 480px) { .dn-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .dn-tile { position: relative; display: grid; gap: var(--space-2); min-width: 0; color: var(--ink); text-decoration: none; }
 .dn-tile-preview { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border: var(--stroke-line) solid var(--line); border-radius: var(--card-radius); background: var(--surface); transition: border-color var(--duration-instant) var(--ease-standard), transform var(--duration-release) var(--ease-release); }
 .dn-tile-preview.is-photo { aspect-ratio: 1; }
 .dn-tile-preview.is-pending { background: var(--surface-sunken); }
 .dn-tile-preview > img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.dn-tile-excerpt { margin: 0; padding: var(--space-3); color: var(--ink-secondary); font: var(--weight-regular) var(--type-caption-size)/var(--type-caption-line) var(--font-serif); overflow-wrap: anywhere; }
+/* Text that runs past the preview fades out instead of being cut through a line. */
+.dn-tile-excerpt { box-sizing: border-box; height: 100%; margin: 0; padding: var(--space-3); -webkit-mask-image: linear-gradient(#000 calc(100% - var(--space-6)), transparent); mask-image: linear-gradient(#000 calc(100% - var(--space-6)), transparent); color: var(--ink-secondary); font: var(--weight-regular) var(--type-caption-size)/var(--type-caption-line) var(--font-serif); overflow-wrap: anywhere; }
 .dn-tile-excerpt strong { display: block; margin-bottom: var(--space-1); color: var(--ink); font-weight: var(--weight-semibold); }
 .dn-tile-text { display: grid; gap: 2px; padding: 0 2px; }
 .dn-tile-title { overflow: hidden; color: inherit; font: var(--weight-medium) var(--type-callout-size)/var(--type-callout-line) var(--font-sans); text-decoration: none; text-overflow: ellipsis; white-space: nowrap; }

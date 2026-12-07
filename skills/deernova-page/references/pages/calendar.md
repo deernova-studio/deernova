@@ -53,10 +53,10 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 .dn-cal-allday > .dn-cal-label { grid-column: 1; }
 .dn-cal-label, .dn-cal-hour { padding-right: var(--space-2); color: var(--ink-tertiary); font: var(--type-caption); font-variant-numeric: tabular-nums; text-align: right; }
 .dn-cal-scroll { flex: 1; min-height: 0; overflow-y: auto; }
-.dn-cal-grid { grid-template-rows: repeat(20, 22px); padding-bottom: var(--space-4); }
-.dn-cal-col { grid-row: 1 / -1; border-left: var(--stroke-line) solid var(--line); background-image: linear-gradient(var(--line) 1px, transparent 1px); background-size: 100% 44px; }
+.dn-cal-grid { grid-template-rows: repeat(24, 28px); padding-bottom: var(--space-4); }
+.dn-cal-col { grid-row: 1 / -1; border-left: var(--stroke-line) solid var(--line); background-image: linear-gradient(var(--line) 1px, transparent 1px); background-size: 100% 56px; }
 .dn-cal-col.is-weekend { background-color: var(--surface-sunken); }
-.dn-cal-hour { grid-column: 1; translate: 0 -50%; }
+.dn-cal-hour { grid-column: 1; align-self: start; translate: 0 -50%; }
 .dn-cal-event { position: relative; z-index: 1; display: flex; flex-direction: column; min-width: 0; margin: 1px var(--space-1) 1px 2px; padding: 2px var(--space-2); overflow: hidden; border-left: var(--stroke-control) solid var(--ink); border-radius: var(--radius-xs); background: var(--fill-selected); color: var(--ink); font: var(--type-footnote); text-decoration: none; }
 .dn-cal-event > b { font-weight: var(--weight-medium); overflow-wrap: anywhere; }
 .dn-cal-event.is-short > b, .dn-cal-allday > .dn-cal-event > b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -67,12 +67,25 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 .dn-cal-event.is-past { opacity: 0.55; }
 .dn-cal-event.is-start { margin-right: 50%; }
 .dn-cal-event.is-end { margin-left: 50%; }
-.dn-cal-allday > .dn-cal-event { flex-direction: row; gap: var(--space-1); padding-block: 1px; }
+.dn-cal-allday > .dn-cal-event { flex-direction: row; align-items: center; gap: var(--space-1); min-height: 24px; padding-block: 1px; }
 .dn-cal-now { position: relative; z-index: 2; align-self: start; height: var(--stroke-control); background: var(--ink); pointer-events: none; }
 .dn-cal-now::before { content: ""; position: absolute; top: 50%; left: -4px; width: 8px; height: 8px; border-radius: var(--radius-full); background: var(--ink); translate: 0 -50%; }
+/* 窄屏：侧栏收起，周视图只留今天前后三天；手机上是今天一天，日期行变成七天的日期条。
+   日期列、日程和日期都带 data-day（周一是 1），隐藏的那几天轨道宽度为 0。 */
 @media (max-width: 960px) {
   .dn-cal-page { grid-template-columns: minmax(0, 1fr); }
   .dn-cal-aside { display: none; }
+  .dn-cal :is(.dn-cal-head, .dn-cal-allday, .dn-cal-grid) { grid-template-columns: 44px 0 0 repeat(3, minmax(0, 1fr)) 0 0; }
+  .dn-cal-grid > :is([data-day="1"], [data-day="2"], [data-day="6"], [data-day="7"]), .dn-cal-head > :is([data-day="1"], [data-day="2"], [data-day="6"], [data-day="7"]) { display: none; }
+}
+@media (max-width: 760px) {
+  .dn-cal-nav, .dn-cal-new > span, .dn-cal-views { display: none; }
+  .dn-cal-new { width: var(--button-height-md); padding-inline: 0; justify-content: center; }
+  .dn-cal :is(.dn-cal-allday, .dn-cal-grid) { grid-template-columns: 44px 0 0 0 minmax(0, 1fr) 0 0 0; }
+  .dn-cal-grid > [data-day]:not([data-day="4"]) { display: none; }
+  .dn-cal .dn-cal-head { grid-template-columns: repeat(7, minmax(0, 1fr)); padding: var(--space-1) var(--space-2); }
+  .dn-cal-head > :first-child { display: none; }
+  .dn-cal-head > [data-day] { display: flex; flex-direction: column; gap: 2px; padding-inline: 0; }
 }
 ```
 
@@ -84,11 +97,11 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
     <header class="dn-toolbar">
       <h2 class="dn-toolbar-title"><span>2026年11月</span></h2>
       <button class="dn-button" type="button">今天</button>
-      <button class="dn-icon-button" type="button" aria-label="上一周"><svg class="dn-icon" aria-hidden="true"><use href="#dn-chevron-left"/></svg></button>
-      <button class="dn-icon-button" type="button" aria-label="下一周"><svg class="dn-icon" aria-hidden="true"><use href="#dn-chevron-right"/></svg></button>
+      <button class="dn-icon-button dn-cal-nav" type="button" aria-label="上一周"><svg class="dn-icon" aria-hidden="true"><use href="#dn-chevron-left"/></svg></button>
+      <button class="dn-icon-button dn-cal-nav" type="button" aria-label="下一周"><svg class="dn-icon" aria-hidden="true"><use href="#dn-chevron-right"/></svg></button>
       <div class="dn-toolbar-actions">
-        <div class="dn-segmented" role="group" aria-label="视图"><button type="button" aria-pressed="false">日</button><button type="button" aria-pressed="true">周</button><button type="button" aria-pressed="false">月</button></div>
-        <button class="dn-button is-primary" type="button"><svg class="dn-icon" aria-hidden="true"><use href="#dn-plus"/></svg>新建</button>
+        <div class="dn-segmented dn-cal-views" role="group" aria-label="视图"><button type="button" aria-pressed="false">日</button><button type="button" aria-pressed="true">周</button><button type="button" aria-pressed="false">月</button></div>
+        <button class="dn-button is-primary dn-cal-new" type="button" aria-label="新建日程"><svg class="dn-icon" aria-hidden="true"><use href="#dn-plus"/></svg><span>新建</span></button>
       </div>
     </header>
     <div class="dn-cal-page">
@@ -106,41 +119,43 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
         </fieldset>
       </aside>
       <div class="dn-cal">
-        <div class="dn-cal-head"><span></span><span class="dn-cal-day">周一<b>16</b></span><span class="dn-cal-day">周二<b>17</b></span><span class="dn-cal-day">周三<b>18</b></span><span class="dn-cal-day is-today" aria-current="date">周四<b>19</b></span><span class="dn-cal-day">周五<b>20</b></span><span class="dn-cal-day is-weekend">周六<b>21</b></span><span class="dn-cal-day is-weekend">周日<b>22</b></span></div>
+        <div class="dn-cal-head"><span></span><span class="dn-cal-day" data-day="1">周一<b>16</b></span><span class="dn-cal-day" data-day="2">周二<b>17</b></span><span class="dn-cal-day" data-day="3">周三<b>18</b></span><span class="dn-cal-day is-today" data-day="4" aria-current="date">周四<b>19</b></span><span class="dn-cal-day" data-day="5">周五<b>20</b></span><span class="dn-cal-day is-weekend" data-day="6">周六<b>21</b></span><span class="dn-cal-day is-weekend" data-day="7">周日<b>22</b></span></div>
         <div class="dn-cal-allday"><span class="dn-cal-label">全天</span><a class="dn-cal-event" href="#" style="grid-column: 5 / 7"><b>发布冻结</b></a></div>
         <div class="dn-cal-scroll">
           <div class="dn-cal-grid">
-            <span class="dn-cal-col" style="grid-column: 2" aria-hidden="true"></span>
-            <span class="dn-cal-col" style="grid-column: 3" aria-hidden="true"></span>
-            <span class="dn-cal-col" style="grid-column: 4" aria-hidden="true"></span>
-            <span class="dn-cal-col" style="grid-column: 5" aria-hidden="true"></span>
-            <span class="dn-cal-col" style="grid-column: 6" aria-hidden="true"></span>
-            <span class="dn-cal-col is-weekend" style="grid-column: 7" aria-hidden="true"></span>
-            <span class="dn-cal-col is-weekend" style="grid-column: 8" aria-hidden="true"></span>
-            <span class="dn-cal-hour" style="grid-row: 3">10:00</span>
-            <span class="dn-cal-hour" style="grid-row: 5">11:00</span>
-            <span class="dn-cal-hour" style="grid-row: 7">12:00</span>
-            <span class="dn-cal-hour" style="grid-row: 9">13:00</span>
-            <span class="dn-cal-hour" style="grid-row: 11">14:00</span>
-            <span class="dn-cal-hour" style="grid-row: 13">15:00</span>
-            <span class="dn-cal-hour" style="grid-row: 15">16:00</span>
-            <span class="dn-cal-hour" style="grid-row: 17">17:00</span>
-            <span class="dn-cal-hour" style="grid-row: 19">18:00</span>
-            <a class="dn-cal-event is-past" href="#" style="grid-column: 2; grid-row: 3 / 5"><b>周会</b><span>10:00</span></a>
-            <a class="dn-cal-event is-past" href="#" style="grid-column: 2; grid-row: 11 / 14"><b>设计评审</b><span>14:00</span></a>
-            <a class="dn-cal-event is-past is-short" href="#" style="grid-column: 3; grid-row: 2 / 3"><b>站会</b><span>9:30</span></a>
-            <a class="dn-cal-event is-quiet is-past" href="#" style="grid-column: 3; grid-row: 13 / 17"><b>写发布说明</b><span>15:00</span></a>
-            <a class="dn-cal-event is-past is-short" href="#" style="grid-column: 4; grid-row: 2 / 3"><b>站会</b><span>9:30</span></a>
-            <a class="dn-cal-event is-past" href="#" style="grid-column: 4; grid-row: 5 / 7"><b>面试：前端</b><span>11:00</span></a>
-            <a class="dn-cal-event is-quiet is-past" href="#" style="grid-column: 4; grid-row: 9 / 11"><b>和周舟吃饭</b><span>13:00</span></a>
-            <a class="dn-cal-event is-past is-short" href="#" style="grid-column: 5; grid-row: 2 / 3"><b>站会</b><span>9:30</span></a>
-            <a class="dn-cal-event is-start is-past" href="#" style="grid-column: 5; grid-row: 4 / 6"><b>发布评审</b><span>10:30</span></a>
-            <a class="dn-cal-event is-end is-past" href="#" style="grid-column: 5; grid-row: 5 / 7"><b>客户电话</b><span>11:00</span></a>
-            <a class="dn-cal-event is-tentative" href="#" style="grid-column: 5; grid-row: 13 / 15"><b>一对一：沈遥</b><span>15:00</span></a>
-            <a class="dn-cal-event is-short" href="#" style="grid-column: 6; grid-row: 2 / 3"><b>站会</b><span>9:30</span></a>
-            <a class="dn-cal-event" href="#" style="grid-column: 6; grid-row: 15 / 17"><b>周报</b><span>16:00</span></a>
-            <a class="dn-cal-event is-quiet" href="#" style="grid-column: 7; grid-row: 3 / 7"><b>爬山</b><span>10:00</span></a>
-            <span class="dn-cal-now" style="grid-column: 5; grid-row: 11; margin-top: 15px" aria-label="现在 14:20"></span>
+            <span class="dn-cal-col" data-day="1" style="grid-column: 2" aria-hidden="true"></span>
+            <span class="dn-cal-col" data-day="2" style="grid-column: 3" aria-hidden="true"></span>
+            <span class="dn-cal-col" data-day="3" style="grid-column: 4" aria-hidden="true"></span>
+            <span class="dn-cal-col" data-day="4" style="grid-column: 5" aria-hidden="true"></span>
+            <span class="dn-cal-col" data-day="5" style="grid-column: 6" aria-hidden="true"></span>
+            <span class="dn-cal-col is-weekend" data-day="6" style="grid-column: 7" aria-hidden="true"></span>
+            <span class="dn-cal-col is-weekend" data-day="7" style="grid-column: 8" aria-hidden="true"></span>
+            <span class="dn-cal-hour" style="grid-row: 3">9:00</span>
+            <span class="dn-cal-hour" style="grid-row: 5">10:00</span>
+            <span class="dn-cal-hour" style="grid-row: 7">11:00</span>
+            <span class="dn-cal-hour" style="grid-row: 9">12:00</span>
+            <span class="dn-cal-hour" style="grid-row: 11">13:00</span>
+            <span class="dn-cal-hour" style="grid-row: 13">14:00</span>
+            <span class="dn-cal-hour" style="grid-row: 15">15:00</span>
+            <span class="dn-cal-hour" style="grid-row: 17">16:00</span>
+            <span class="dn-cal-hour" style="grid-row: 19">17:00</span>
+            <span class="dn-cal-hour" style="grid-row: 21">18:00</span>
+            <span class="dn-cal-hour" style="grid-row: 23">19:00</span>
+            <a class="dn-cal-event is-past" href="#" data-day="1" style="grid-column: 2; grid-row: 5 / 7"><b>周会</b><span>10:00</span></a>
+            <a class="dn-cal-event is-past" href="#" data-day="1" style="grid-column: 2; grid-row: 13 / 16"><b>设计评审</b><span>14:00</span></a>
+            <a class="dn-cal-event is-past is-short" href="#" data-day="2" style="grid-column: 3; grid-row: 4 / 5"><b>站会</b><span>9:30</span></a>
+            <a class="dn-cal-event is-quiet is-past" href="#" data-day="2" style="grid-column: 3; grid-row: 15 / 19"><b>写发布说明</b><span>15:00</span></a>
+            <a class="dn-cal-event is-past is-short" href="#" data-day="3" style="grid-column: 4; grid-row: 4 / 5"><b>站会</b><span>9:30</span></a>
+            <a class="dn-cal-event is-past" href="#" data-day="3" style="grid-column: 4; grid-row: 7 / 9"><b>面试：前端</b><span>11:00</span></a>
+            <a class="dn-cal-event is-quiet is-past" href="#" data-day="3" style="grid-column: 4; grid-row: 11 / 13"><b>和周舟吃饭</b><span>13:00</span></a>
+            <a class="dn-cal-event is-past is-short" href="#" data-day="4" style="grid-column: 5; grid-row: 4 / 5"><b>站会</b><span>9:30</span></a>
+            <a class="dn-cal-event is-start is-past" href="#" data-day="4" style="grid-column: 5; grid-row: 6 / 8"><b>发布评审</b><span>10:30</span></a>
+            <a class="dn-cal-event is-end is-past" href="#" data-day="4" style="grid-column: 5; grid-row: 7 / 9"><b>客户电话</b><span>11:00</span></a>
+            <a class="dn-cal-event is-tentative" href="#" data-day="4" style="grid-column: 5; grid-row: 15 / 17"><b>一对一：沈遥</b><span>15:00</span></a>
+            <a class="dn-cal-event is-short" href="#" data-day="5" style="grid-column: 6; grid-row: 4 / 5"><b>站会</b><span>9:30</span></a>
+            <a class="dn-cal-event" href="#" data-day="5" style="grid-column: 6; grid-row: 17 / 19"><b>周报</b><span>16:00</span></a>
+            <a class="dn-cal-event is-quiet" href="#" data-day="6" style="grid-column: 7; grid-row: 5 / 9"><b>爬山</b><span>10:00</span></a>
+            <span class="dn-cal-now" data-day="4" style="grid-column: 5; grid-row: 13; margin-top: 19px" aria-label="现在 14:20"></span>
           </div>
         </div>
       </div>
@@ -151,8 +166,8 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 
 ### 窄屏和手机浏览器
 
-- 窄于 `breakpoint-md`：侧栏收起，月历和日历列表进顶栏的「日历」菜单；周视图换成三天，左右滑动一次挪一天。
-- 手机宽度默认日视图，顶上一行七天的日期条，点一天切过去。
+- 窄于 `breakpoint-md`：侧栏收起，月历和日历列表进顶栏的「日历」菜单；周视图换成今天前后三天，左右滑动一次挪一天。日期、日期列和日程都带 `data-day`，CSS 把不显示的那几天的轨道宽度设成 0。
+- 手机宽度默认日视图，顶上一行七天的日期条（星期在上、日期在下），点一天切过去；上一周和下一周的箭头收起，靠左右滑动；日、周、月的切换收进月份标题的菜单；「新建」只留加号。
 - 新建不靠拖：点空白处的某个时刻，从那个时刻开始新建一小时。
 
 ## Mac 应用

@@ -28,7 +28,7 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 ```css
 .dn-doc > :has(> .dn-block-handle, > .dn-slash) { position: relative; }
 .dn-block-handle { position: absolute; top: 0; right: calc(100% + var(--space-1)); display: flex; align-items: center; height: 1lh; opacity: 0; transition: opacity var(--duration-instant) var(--ease-standard); }
-.dn-block-handle > button { display: grid; place-items: center; width: 22px; height: 24px; padding: 0; border: 0; border-radius: var(--radius-xs); background: none; color: var(--ink-tertiary); cursor: pointer; }
+.dn-block-handle > button { display: grid; place-items: center; width: var(--hit-min); height: var(--hit-min); padding: 0; border: 0; border-radius: var(--radius-xs); background: none; color: var(--ink-tertiary); cursor: pointer; }
 .dn-block-handle > button:last-child { cursor: grab; }
 .dn-block-handle > button:hover { background: var(--fill-hover); color: var(--ink-secondary); }
 .dn-block-handle .dn-icon { width: var(--icon-size-md); height: var(--icon-size-md); }
@@ -57,6 +57,8 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 .dn-subpage > .dn-icon { width: var(--icon-size-md); height: var(--icon-size-md); color: var(--ink-secondary); }
 .dn-embed { margin: 0 0 var(--space-3); padding: var(--space-3); border: var(--stroke-line) solid var(--line); border-radius: var(--radius-md); color: var(--ink); text-decoration: none; }
 .dn-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-6); margin: 0 0 var(--space-3); }
+/* Without a pointer there is no hover, so no handle: a long press selects the block instead. */
+@media (hover: none), (max-width: 760px) { .dn-block-handle { display: none; } }
 ```
 
 鼠标停在「范围」这一段上，左边出现「+」和拖动把手；下面的空行输入了「/待」，插入菜单按拼音过滤出待办：
@@ -95,15 +97,28 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 各种块放在一起：提示、折叠、引用、子页面、嵌入和分栏；第二个提示块被选中了：
 
 ```html
-<article class="dn-doc">
-  <div class="dn-callout"><svg class="dn-icon" aria-hidden="true"><use href="#dn-info"/></svg><div><p>旧版的分享链接在 12月31日前继续有效，之后跳到新版的同一页。</p></div></div>
-  <div class="dn-callout is-warning is-selected"><svg class="dn-icon" aria-hidden="true"><use href="#dn-warning"/></svg><div><p>导入超过 2 GB 的附件会被跳过，导入完成后列出跳过了哪些。</p></div></div>
-  <details class="dn-toggle" open><summary><svg class="dn-icon" aria-hidden="true"><use href="#dn-chevron-down"/></svg><strong>为什么不改编辑器</strong></summary><p>两件事一起上线，出了问题分不清是谁的。编辑器的改动放到 2.1。</p></details>
-  <blockquote><p>迁移这件事，用户只会在出错的时候注意到它。</p></blockquote>
-  <a class="dn-subpage" href="#"><svg class="dn-icon" aria-hidden="true"><use href="#dn-document"/></svg>迁移测试记录</a>
-  <a class="dn-embed dn-item" href="#"><svg class="dn-icon" aria-hidden="true"><use href="#dn-web"/></svg><span class="dn-item-text"><span class="dn-item-title">旧版导出格式说明</span><span class="dn-item-detail">help.deernova.me</span></span><svg class="dn-icon dn-item-end" aria-hidden="true"><use href="#dn-external"/></svg></a>
-  <div class="dn-columns"><div><h2>迁移</h2><p>笔记、附件、标签。</p></div><div><h2>分享</h2><p>链接、权限、有效期。</p></div></div>
-</article>
+<div class="dn-app ex-page is-tall">
+  <div class="dn-app-main">
+    <header class="dn-toolbar">
+      <button class="dn-button is-plain" type="button"><svg class="dn-icon" aria-hidden="true"><use href="#dn-chevron-left"/></svg>发布 2.0</button>
+      <div class="dn-toolbar-actions"><span class="dn-save-state">已保存</span><button class="dn-icon-button" type="button" aria-label="分享"><svg class="dn-icon" aria-hidden="true"><use href="#dn-share"/></svg></button></div>
+    </header>
+    <div class="dn-editor">
+      <div class="dn-editor-scroll">
+        <article class="dn-doc">
+          <h2>注意事项</h2>
+          <div class="dn-callout"><svg class="dn-icon" aria-hidden="true"><use href="#dn-info"/></svg><div><p>旧版的分享链接在 12月31日前继续有效，之后跳到新版的同一页。</p></div></div>
+          <div class="dn-callout is-warning is-selected"><svg class="dn-icon" aria-hidden="true"><use href="#dn-warning"/></svg><div><p>导入超过 2 GB 的附件会被跳过，导入完成后列出跳过了哪些。</p></div></div>
+          <details class="dn-toggle" open><summary><svg class="dn-icon" aria-hidden="true"><use href="#dn-chevron-down"/></svg><strong>为什么不改编辑器</strong></summary><p>两件事一起上线，出了问题分不清是谁的。编辑器的改动放到 2.1。</p></details>
+          <blockquote><p>迁移这件事，用户只会在出错的时候注意到它。</p></blockquote>
+          <a class="dn-subpage" href="#"><svg class="dn-icon" aria-hidden="true"><use href="#dn-document"/></svg>迁移测试记录</a>
+          <a class="dn-embed dn-item" href="#"><svg class="dn-icon" aria-hidden="true"><use href="#dn-web"/></svg><span class="dn-item-text"><span class="dn-item-title">旧版导出格式说明</span><span class="dn-item-detail">help.deernova.me</span></span><svg class="dn-icon dn-item-end" aria-hidden="true"><use href="#dn-external"/></svg></a>
+          <div class="dn-columns"><div><h2>迁移</h2><p>笔记、附件、标签。</p></div><div><h2>分享</h2><p>链接、权限、有效期。</p></div></div>
+        </article>
+      </div>
+    </div>
+  </div>
+</div>
 ```
 
 ### 窄屏和手机浏览器

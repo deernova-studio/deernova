@@ -31,7 +31,10 @@ test('links and asset paths in the skill resolve inside the skill', async () => 
 });
 
 test('the skill is guidance plus data, not a component library', async () => {
-  assert.deepEqual((await readdir(SKILL_DIR)).sort(), ['SKILL.md', 'assets', 'references']);
+  assert.deepEqual((await readdir(SKILL_DIR)).sort(), ['SKILL.md', 'assets', 'references', 'scripts']);
+  // The only script is the checker that craft.md asks for; it must run from an installed skill.
+  assert.deepEqual(await readdir(join(SKILL_DIR, 'scripts')), ['check-ui.mjs']);
+  assert.doesNotMatch(await readFile(join(SKILL_DIR, 'scripts/check-ui.mjs'), 'utf8'), /from '\.{1,2}\//, 'check-ui.mjs imports only node: modules');
   assert.deepEqual((await readdir(join(SKILL_DIR, 'assets'))).sort(),
     ['DeernovaTokens.swift', 'screens', 'tailwind.css', 'tokens.css', 'tokens.json']);
   for (const name of await readdir(join(SKILL_DIR, 'assets/screens'))) assert.match(name, /^[a-z-]+-(light|dark)\.png$/);

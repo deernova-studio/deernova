@@ -9,7 +9,7 @@
 | 已连接 | 一行一个服务：标记、名字、用的账户、用在几个智能体；有问题的写清并给出处理按钮 | 是 |
 | 可以连接 | 还没连接的服务，小卡片网格：标记、名字、一句话说明能让智能体做什么、「连接」 | 是 |
 | 自定义工具 | 填服务地址和密钥，接入自己团队的工具；放在最后，写给开发者 | 否 |
-| 连接详情 | 点一个已连接的服务进入：账户、授权时间、它能做什么（每个操作一个权限）、哪些智能体在用、断开连接 | 是 |
+| 连接详情 | 点一个已连接的服务进入：账户、授权时间、它能做什么（每个操作一个权限）、哪些智能体在用（各用了哪几项，比上限更紧的写出来）、断开连接 | 是 |
 
 - **先说能做什么，再去授权。** 点「连接」先弹一个[弹窗](../../../deernova-style/references/components/sheet.md)，列出智能体将能做的事（「读取邮件、起草邮件；发送前会问你」），确认后才打开服务方的授权页。
 - **只要用得到的权限。** 连接时默认只申请读取；需要发送、删除这类权限时，在用到的那一刻再申请。
@@ -25,6 +25,9 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 .dn-connect { display: grid; gap: var(--space-8); max-width: var(--content-max); margin-inline: auto; }
 .dn-connect h3 { margin: 0 0 var(--space-1); font: var(--type-headline); }
 .dn-connect-note { margin: var(--space-2) 0 0; color: var(--ink-tertiary); font: var(--type-footnote); }
+.dn-connect section > .dn-connect-note:has(+ .dn-button) { margin: 0 0 var(--space-3); }
+/* 有问题的那一行：说明用警示色，处理按钮在行尾 */
+.dn-connect .dn-rows-detail.is-warning { color: var(--warning); }
 .dn-connect-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: var(--space-3); margin-top: var(--space-3); }
 .dn-connect-card { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--space-3); padding: var(--space-3); border: var(--stroke-line) solid var(--line); border-radius: var(--card-radius); }
 .dn-connect-head { display: flex; align-items: center; gap: var(--space-3); }
@@ -33,7 +36,7 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 .dn-connect-head p { margin: 0; color: var(--ink-secondary); font: var(--type-callout); }
 ```
 
-已连接的一行一个，有问题的写清并把按钮放在行尾；没连接的排成小卡片，每张写一句能让智能体做什么：
+已连接的一行一个，有问题的用警示色写清，并把按钮放在行尾；没连接的排成小卡片，每张写一句能让智能体做什么；自定义工具先说明，再放按钮：
 
 ```html
 <div class="dn-app ex-page is-auto">
@@ -44,9 +47,9 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
         <section>
           <h3>已连接</h3>
           <ul class="dn-rows">
-            <li class="dn-rows-item"><span class="dn-mark" aria-hidden="true"><svg class="dn-icon"><use href="#dn-web"/></svg></span><a class="dn-rows-text" href="#"><span class="dn-rows-title">帮助中心</span><span class="dn-rows-detail">授权在 11月15日过期，客服回复现在读不到它</span></a><button class="dn-button is-sm" type="button">重新授权</button></li>
+            <li class="dn-rows-item"><span class="dn-mark" aria-hidden="true"><svg class="dn-icon"><use href="#dn-web"/></svg></span><a class="dn-rows-text" href="#"><span class="dn-rows-title">帮助中心</span><span class="dn-rows-detail is-warning">需要重新授权：授权在 11月15日过期，客服回复现在读不到它</span></a><button class="dn-button is-sm" type="button">重新授权</button></li>
             <li class="dn-rows-item"><span class="dn-mark" aria-hidden="true"><svg class="dn-icon"><use href="#dn-mail"/></svg></span><a class="dn-rows-text" href="#"><span class="dn-rows-title">邮件</span><span class="dn-rows-detail">lin@deernova.me，3 个智能体在用</span></a><button class="dn-button is-plain is-sm" type="button">管理</button></li>
-            <li class="dn-rows-item"><span class="dn-mark" aria-hidden="true">历</span><a class="dn-rows-text" href="#"><span class="dn-rows-title">日历</span><span class="dn-rows-detail">工作日历，只读，1 个智能体在用</span></a><button class="dn-button is-plain is-sm" type="button">管理</button></li>
+            <li class="dn-rows-item"><span class="dn-mark" aria-hidden="true"><svg class="dn-icon"><use href="#dn-calendar"/></svg></span><a class="dn-rows-text" href="#"><span class="dn-rows-title">日历</span><span class="dn-rows-detail">工作日历，只读，1 个智能体在用</span></a><button class="dn-button is-plain is-sm" type="button">管理</button></li>
             <li class="dn-rows-item"><span class="dn-mark" aria-hidden="true"><svg class="dn-icon"><use href="#dn-code"/></svg></span><a class="dn-rows-text" href="#"><span class="dn-rows-title">代码仓库</span><span class="dn-rows-detail">deernova-studio，2 个仓库，1 个智能体在用</span></a><button class="dn-button is-plain is-sm" type="button">管理</button></li>
           </ul>
         </section>
@@ -56,12 +59,13 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
             <div class="dn-connect-card"><span class="dn-mark" aria-hidden="true"><svg class="dn-icon"><use href="#dn-cloud"/></svg></span><span class="dn-item-text"><span class="dn-item-title">网盘</span><span class="dn-item-detail">读取共享文件夹里的文件</span></span><button class="dn-button is-sm" type="button">连接</button></div>
             <div class="dn-connect-card"><span class="dn-mark" aria-hidden="true"><svg class="dn-icon"><use href="#dn-table"/></svg></span><span class="dn-item-text"><span class="dn-item-title">表格</span><span class="dn-item-detail">读写你指定的几张表</span></span><button class="dn-button is-sm" type="button">连接</button></div>
             <div class="dn-connect-card"><span class="dn-mark" aria-hidden="true"><svg class="dn-icon"><use href="#dn-chat"/></svg></span><span class="dn-item-text"><span class="dn-item-title">即时消息</span><span class="dn-item-detail">在群里收到提问时回复</span></span><button class="dn-button is-sm" type="button">连接</button></div>
+            <div class="dn-connect-card"><span class="dn-mark" aria-hidden="true"><svg class="dn-icon"><use href="#dn-document"/></svg></span><span class="dn-item-text"><span class="dn-item-title">文档</span><span class="dn-item-detail">读取你分享给它的文档</span></span><button class="dn-button is-sm" type="button">连接</button></div>
           </div>
         </section>
         <section>
           <h3>自定义工具</h3>
-          <button class="dn-button is-sm" type="button"><svg class="dn-icon" aria-hidden="true"><use href="#dn-plus"/></svg>添加自定义工具</button>
           <p class="dn-connect-note">填写服务地址和密钥，把团队自己的工具接给智能体。</p>
+          <button class="dn-button is-sm" type="button"><svg class="dn-icon" aria-hidden="true"><use href="#dn-plus"/></svg>添加自定义工具</button>
         </section>
       </div>
     </div>
@@ -69,7 +73,7 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 </div>
 ```
 
-连接详情：账户和授权时间在最上面，下面是它能做的每件事和对应的权限，再下面是谁在用；断开连接单独放最后：
+连接详情：账户和授权时间在最上面，下面是它能做的每件事和对应的权限，再下面是谁在用（比上限收得更紧的写出来）；断开连接单独放最后，下面写清哪些智能体会受影响：
 
 ```html
 <div class="dn-app ex-page is-auto">
@@ -92,12 +96,13 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
           <h3>谁在用</h3>
           <ul class="dn-rows">
             <li class="dn-rows-item"><span class="dn-mark" aria-hidden="true">票</span><a class="dn-rows-text" href="#"><span class="dn-rows-title">发票整理</span><span class="dn-rows-detail">读取邮件</span></a></li>
-            <li class="dn-rows-item"><span class="dn-mark" aria-hidden="true"><svg class="dn-icon"><use href="#dn-mail"/></svg></span><a class="dn-rows-text" href="#"><span class="dn-rows-title">客服回复</span><span class="dn-rows-detail">读取邮件、起草邮件</span></a></li>
+            <li class="dn-rows-item"><span class="dn-mark" aria-hidden="true"><svg class="dn-icon"><use href="#dn-mail"/></svg></span><a class="dn-rows-text" href="#"><span class="dn-rows-title">客服回复</span><span class="dn-rows-detail">读取邮件、起草邮件；发送邮件收紧为不允许</span></a></li>
+            <li class="dn-rows-item"><span class="dn-mark" aria-hidden="true">周</span><a class="dn-rows-text" href="#"><span class="dn-rows-title">周报助手</span><span class="dn-rows-detail">读取邮件、起草邮件、发送邮件（每次询问）</span></a></li>
           </ul>
         </section>
         <section>
           <button class="dn-button is-danger" type="button">断开连接…</button>
-          <p class="dn-connect-note">断开后，发票整理和客服回复将读不到邮件。</p>
+          <p class="dn-connect-note">断开后，发票整理、客服回复和周报助手将读不到邮件。</p>
         </section>
       </div>
     </div>
@@ -108,7 +113,7 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 ### 窄屏和手机浏览器
 
 - 可以连接的卡片一行一张。
-- 连接详情里的权限下拉换到说明下面一行，占满宽度。
+- 连接详情里的权限下拉留在行尾，和设置页一样；说明长了就折行。
 - 授权页在新标签页打开；回来后这一行自动变成已连接，不用刷新。
 
 ## Mac 应用

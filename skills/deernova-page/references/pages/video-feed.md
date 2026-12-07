@@ -39,7 +39,7 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 .dn-reel-info { position: absolute; left: var(--space-4); right: var(--space-4); bottom: var(--space-5); z-index: 1; display: grid; gap: var(--space-1); }
 .dn-reel-author { display: flex; align-items: center; gap: var(--space-2); font: var(--weight-semibold) var(--type-body-size)/var(--type-body-line) var(--font-sans); }
 .dn-reel-caption { display: -webkit-box; margin: 0; overflow: hidden; font: var(--type-callout); -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
-.dn-reel-caption a { color: var(--link); text-decoration: none; }
+.dn-reel-caption a { color: var(--link); text-decoration: none; white-space: nowrap; }
 .dn-reel-sound { display: flex; align-items: center; gap: var(--space-1); color: var(--ink-secondary); font: var(--type-footnote); }
 .dn-reel-sound > .dn-icon { width: var(--icon-size-sm); height: var(--icon-size-sm); }
 .dn-reel-progress { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; height: 2px; background: var(--fill-selected); }
@@ -59,6 +59,20 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 .dn-comment { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--space-2); padding: var(--space-3) 0; font: var(--type-callout); }
 .dn-comment b { display: block; color: var(--ink-secondary); font: var(--type-footnote); }
 .dn-comment-like { display: grid; justify-items: center; color: var(--ink-tertiary); font: var(--type-caption); }
+/* Narrow: the video fills the screen; the actions sit on it, bottom right; the source tabs sit on its top. */
+.dn-reels-stage > .dn-reel > .dn-reel-tabs { display: none; }
+@media (max-width: 760px) {
+  .dn-reels { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 0; }
+  .dn-reels-nav { display: none; }
+  .dn-reels-stage { position: relative; display: block; }
+  .dn-reels-stage > .dn-reel { width: 100%; aspect-ratio: auto; border-radius: 0; }
+  .dn-reels-stage > .dn-reel > .dn-reel-tabs { display: flex; }
+  .dn-reels-stage > .dn-reel-side { position: absolute; right: var(--space-3); bottom: var(--space-8); z-index: 1; padding: 0; }
+  .dn-reels-stage .dn-reel-info { right: 72px; }
+  .dn-reels-stage .dn-reel-mute { left: auto; right: var(--space-3); }
+  .dn-reels-stage .dn-reel-tabs { top: var(--space-3); }
+  .dn-reels-stage .dn-reel-tabs a { display: inline-flex; align-items: center; min-height: var(--hit-min); }
+}
 ```
 
 视频居中占满高度，作者和文案压在底部，操作列在视频右边，最右边一对上下按钮；网页默认静音，左上角是「打开声音」：
@@ -78,6 +92,7 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
       <div class="dn-reels-stage">
         <div class="dn-reel">
           <img src="assets/examples/halftone-dark.png" alt="一头麋鹿在雪地里走">
+          <nav class="dn-reel-tabs" aria-label="来源"><a href="#" aria-current="page">推荐</a><a href="#">关注</a></nav>
           <button class="dn-button is-sm dn-reel-mute" type="button"><svg class="dn-icon" aria-hidden="true"><use href="#dn-mute"/></svg>打开声音</button>
           <div class="dn-reel-info">
             <div class="dn-reel-author"><span class="dn-entry-avatar" aria-hidden="true">沈</span>沈遥<button class="dn-button is-sm" type="button">关注</button></div>
@@ -98,6 +113,12 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
         <button class="dn-icon-button" type="button" aria-label="下一条"><svg class="dn-icon" aria-hidden="true"><use href="#dn-chevron-down"/></svg></button>
       </div>
     </div>
+    <nav class="dn-feed-tabs" aria-label="导航">
+      <a href="#" aria-current="page" aria-label="推荐"><svg class="dn-icon" aria-hidden="true"><use href="#dn-home"/></svg></a>
+      <a href="#" aria-label="关注"><svg class="dn-icon" aria-hidden="true"><use href="#dn-user"/></svg></a>
+      <a href="#" aria-label="搜索"><svg class="dn-icon" aria-hidden="true"><use href="#dn-search"/></svg></a>
+      <a href="#" aria-label="收藏"><svg class="dn-icon" aria-hidden="true"><use href="#dn-bookmark"/></svg></a>
+    </nav>
   </div>
 </div>
 ```
@@ -105,7 +126,7 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 ### 窄屏和手机浏览器
 
 - 视频占满整屏，没有圆角；操作列压在视频右下方，作者和文案在左下，给操作列让出 72 的宽度。
-- 来源标签压在视频顶部居中；侧边导航换成底部一排图标。
+- 来源标签压在视频顶部居中；侧边导航换成底部一排图标，写法同[图文信息流](feed.md)的 `dn-feed-tabs`。
 - 手机浏览器里默认静音，第一次点屏幕打开声音。
 
 ## Mac 应用

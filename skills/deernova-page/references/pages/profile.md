@@ -35,9 +35,9 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 .dn-profile-meta { display: flex; flex-wrap: wrap; grid-column: 1 / -1; gap: var(--space-1) var(--space-4); color: var(--ink-tertiary); font: var(--type-footnote); }
 .dn-profile-meta > span { display: inline-flex; align-items: center; gap: var(--space-1); }
 .dn-profile-meta .dn-icon { width: var(--icon-size-sm); height: var(--icon-size-sm); }
-.dn-profile-meta a { color: var(--link); text-decoration: none; }
-.dn-profile-stats { display: flex; gap: var(--space-5); grid-column: 1 / -1; }
-.dn-profile-stats a { color: var(--ink-secondary); font: var(--type-callout); text-decoration: none; }
+.dn-profile-meta a { display: inline-flex; align-items: center; min-height: var(--hit-min); color: var(--link); text-decoration: none; }
+.dn-profile-stats { display: flex; gap: var(--space-5); grid-column: 1 / -1; margin-block: calc(var(--space-2) * -1); }
+.dn-profile-stats a { display: inline-flex; align-items: center; min-height: var(--hit-min); color: var(--ink-secondary); font: var(--type-callout); text-decoration: none; }
 .dn-profile-stats b { margin-right: var(--space-1); color: var(--ink); font-weight: var(--weight-semibold); font-variant-numeric: tabular-nums; }
 .dn-profile-mutual { grid-column: 1 / -1; margin: 0; color: var(--ink-tertiary); font: var(--type-footnote); }
 .dn-profile .dn-panel-tabs { height: auto; padding: var(--space-2) 0; }
@@ -48,6 +48,14 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 .dn-video-tile > img { width: 100%; height: 100%; object-fit: cover; }
 .dn-video-tile > span { position: absolute; left: var(--space-2); bottom: var(--space-2); display: inline-flex; align-items: center; gap: 2px; padding: 2px var(--space-1); border-radius: var(--radius-xs); background: var(--scrim); color: var(--knob); font: var(--weight-medium) var(--type-caption-size)/1 var(--font-sans); font-variant-numeric: tabular-nums; }
 .dn-video-tile .dn-icon { width: var(--icon-size-sm); height: var(--icon-size-sm); }
+/* Narrow: the actions drop under the bio, 关注 filling the row with 私信 and 更多 beside it. */
+@media (max-width: 760px) {
+  .dn-profile-head { grid-template-columns: auto minmax(0, 1fr); align-items: center; }
+  .dn-profile-actions { order: 1; grid-column: 1 / -1; }
+  .dn-profile-actions > .dn-button:last-child { order: -1; flex: 1; }
+  .dn-profile-actions > .dn-icon-button { order: 1; }
+  .dn-profile .dn-panel-tabs { position: sticky; top: calc(var(--space-6) * -1); z-index: var(--z-sticky); background: var(--canvas); }
+}
 ```
 
 看别人的主页：头部左对齐，主操作是「关注」和「私信」，名字旁边写着「关注了你」；帖子栏最上面是置顶的一条：
@@ -94,7 +102,36 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
               <button class="dn-entry-action" type="button" aria-label="回复，86"><svg class="dn-icon" aria-hidden="true"><use href="#dn-chat"/></svg>86</button>
               <button class="dn-entry-action" type="button" aria-label="转发，41"><svg class="dn-icon" aria-hidden="true"><use href="#dn-repost"/></svg>41</button>
               <button class="dn-entry-action" type="button" aria-label="喜欢，2,310"><svg class="dn-icon" aria-hidden="true"><use href="#dn-heart"/></svg>2,310</button>
-              <button class="dn-entry-action" type="button" aria-label="收藏"><svg class="dn-icon" aria-hidden="true"><use href="#dn-bookmark"/></svg></button>
+              <button class="dn-entry-action is-end" type="button" aria-label="收藏"><svg class="dn-icon" aria-hidden="true"><use href="#dn-bookmark"/></svg></button>
+              <button class="dn-entry-action" type="button" aria-label="分享"><svg class="dn-icon" aria-hidden="true"><use href="#dn-share"/></svg></button>
+            </div>
+          </div>
+        </article>
+        <article class="dn-entry">
+          <span class="dn-entry-avatar" aria-hidden="true">沈</span>
+          <div>
+            <div class="dn-entry-head"><span class="dn-entry-name">沈遥</span><span class="dn-entry-meta">2 小时</span><button class="dn-icon-button" type="button" aria-label="更多"><svg class="dn-icon" aria-hidden="true"><use href="#dn-more"/></svg></button></div>
+            <p class="dn-entry-text">早上六点的雪原，它走了二十分钟才发现我。完整的视频放在主页的视频栏。</p>
+            <div class="dn-entry-media"><img src="assets/examples/halftone-light.png" alt="雪原上的麋鹿"></div>
+            <div class="dn-entry-actions">
+              <button class="dn-entry-action" type="button" aria-label="回复，128"><svg class="dn-icon" aria-hidden="true"><use href="#dn-chat"/></svg>128</button>
+              <button class="dn-entry-action" type="button" aria-label="转发，64"><svg class="dn-icon" aria-hidden="true"><use href="#dn-repost"/></svg>64</button>
+              <button class="dn-entry-action" type="button" aria-label="喜欢，8,902"><svg class="dn-icon" aria-hidden="true"><use href="#dn-heart"/></svg>8,902</button>
+              <button class="dn-entry-action is-end" type="button" aria-label="收藏"><svg class="dn-icon" aria-hidden="true"><use href="#dn-bookmark"/></svg></button>
+              <button class="dn-entry-action" type="button" aria-label="分享"><svg class="dn-icon" aria-hidden="true"><use href="#dn-share"/></svg></button>
+            </div>
+          </div>
+        </article>
+        <article class="dn-entry">
+          <span class="dn-entry-avatar" aria-hidden="true">沈</span>
+          <div>
+            <div class="dn-entry-head"><span class="dn-entry-name">沈遥</span><span class="dn-entry-meta">昨天</span><button class="dn-icon-button" type="button" aria-label="更多"><svg class="dn-icon" aria-hidden="true"><use href="#dn-more"/></svg></button></div>
+            <p class="dn-entry-text">零下二十度，电池只用了四十分钟。下次带三块，贴着身体放。</p>
+            <div class="dn-entry-actions">
+              <button class="dn-entry-action" type="button" aria-label="回复，35"><svg class="dn-icon" aria-hidden="true"><use href="#dn-chat"/></svg>35</button>
+              <button class="dn-entry-action" type="button" aria-label="转发，12"><svg class="dn-icon" aria-hidden="true"><use href="#dn-repost"/></svg>12</button>
+              <button class="dn-entry-action" type="button" aria-label="喜欢，760"><svg class="dn-icon" aria-hidden="true"><use href="#dn-heart"/></svg>760</button>
+              <button class="dn-entry-action is-end" type="button" aria-label="收藏"><svg class="dn-icon" aria-hidden="true"><use href="#dn-bookmark"/></svg></button>
               <button class="dn-entry-action" type="button" aria-label="分享"><svg class="dn-icon" aria-hidden="true"><use href="#dn-share"/></svg></button>
             </div>
           </div>
@@ -121,6 +158,11 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
             <p class="dn-profile-handle">@linyi</p>
           </div>
           <div class="dn-profile-actions"><button class="dn-button" type="button">编辑资料</button></div>
+          <p class="dn-profile-bio">做 Deernova 的设计。周末去山里走路，路线发在 <a href="#">#周末去哪儿</a>。</p>
+          <div class="dn-profile-meta">
+            <span><svg class="dn-icon" aria-hidden="true"><use href="#dn-home"/></svg>杭州</span>
+            <span>2022 年 9 月加入</span>
+          </div>
           <div class="dn-profile-stats"><a href="#"><b>212</b>关注</a><a href="#"><b>3,480</b>被关注</a></div>
         </div>
         <div class="dn-panel-tabs" role="tablist" aria-label="内容">
@@ -133,6 +175,9 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
           <a class="dn-video-tile" href="#"><img src="assets/examples/halftone-dark.png" alt="雪原上的麋鹿" style="object-position: 30% 20%"><span><svg class="dn-icon" aria-hidden="true"><use href="#dn-play"/></svg>8.6 万</span></a>
           <a class="dn-video-tile" href="#"><img src="assets/examples/halftone-light.png" alt="茶田里的小路" style="object-position: 60% 40%"><span><svg class="dn-icon" aria-hidden="true"><use href="#dn-play"/></svg>1.2 万</span></a>
           <a class="dn-video-tile" href="#"><img src="assets/examples/halftone-dark.png" alt="清晨的树林" style="object-position: 90% 70%"><span><svg class="dn-icon" aria-hidden="true"><use href="#dn-play"/></svg>3,402</span></a>
+          <a class="dn-video-tile" href="#"><img src="assets/examples/halftone-light.png" alt="山顶的日出" style="object-position: 10% 60%"><span><svg class="dn-icon" aria-hidden="true"><use href="#dn-play"/></svg>2.4 万</span></a>
+          <a class="dn-video-tile" href="#"><img src="assets/examples/halftone-dark.png" alt="雪地里的小路" style="object-position: 50% 90%"><span><svg class="dn-icon" aria-hidden="true"><use href="#dn-play"/></svg>916</span></a>
+          <a class="dn-video-tile" href="#"><img src="assets/examples/halftone-light.png" alt="茶田边的小溪" style="object-position: 80% 10%"><span><svg class="dn-icon" aria-hidden="true"><use href="#dn-play"/></svg>5,180</span></a>
         </div>
       </div>
     </div>

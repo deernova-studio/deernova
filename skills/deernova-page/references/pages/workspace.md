@@ -34,18 +34,20 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 .dn-tree-row { display: flex; align-items: center; gap: 2px; min-height: var(--row-height); padding: 0 var(--space-1); border-radius: var(--row-radius); }
 @media (hover: hover) { .dn-tree-row:hover { background: var(--fill-hover); } }
 .dn-tree-row[aria-current="page"] { background: var(--fill-selected); }
-.dn-tree-toggle { display: grid; place-items: center; flex: none; width: calc(var(--row-height) - var(--space-4)); height: calc(var(--row-height) - var(--space-4)); padding: 0; border: 0; border-radius: var(--radius-xs); background: none; color: var(--ink-tertiary); cursor: pointer; }
+.dn-tree-toggle { display: grid; place-items: center; flex: none; width: max(var(--hit-min), calc(var(--row-height) - var(--space-4))); height: max(var(--hit-min), calc(var(--row-height) - var(--space-4))); padding: 0; border: 0; border-radius: var(--radius-xs); background: none; color: var(--ink-tertiary); cursor: pointer; }
 .dn-tree-toggle > .dn-icon { width: var(--icon-size-sm); height: var(--icon-size-sm); transition: rotate var(--duration-base) var(--ease-standard); }
 .dn-tree-toggle[aria-expanded="false"] > .dn-icon { rotate: -90deg; }
-.dn-tree-row > a { display: flex; align-items: center; gap: var(--space-2); flex: 1; min-width: 0; color: var(--ink); font: var(--type-callout); text-decoration: none; }
+.dn-tree-row > a { display: flex; align-items: center; align-self: stretch; gap: var(--space-2); flex: 1; min-width: 0; color: var(--ink); font: var(--type-callout); text-decoration: none; }
 .dn-tree-row > a > .dn-icon { flex: none; width: var(--icon-size-md); height: var(--icon-size-md); color: var(--ink-secondary); }
 .dn-tree-row > a > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .dn-tree-actions { display: none; flex: none; }
-.dn-tree-actions > .dn-icon-button { width: calc(var(--row-height) - var(--space-4)); height: calc(var(--row-height) - var(--space-4)); }
+.dn-tree-actions > .dn-icon-button { width: max(var(--hit-min), calc(var(--row-height) - var(--space-4))); height: max(var(--hit-min), calc(var(--row-height) - var(--space-4))); }
 .dn-tree-row:is(:hover, :focus-within, [aria-current="page"]) > .dn-tree-actions { display: flex; }
-.dn-ws-home { display: grid; align-content: start; gap: var(--space-8); width: 100%; max-width: var(--content-max); margin-inline: auto; padding-top: var(--space-6); }
+.dn-ws-home { display: grid; align-content: start; gap: var(--space-8); width: 100%; max-width: var(--content-max); margin-inline: auto; }
 .dn-ws-home h2 { margin: 0 0 var(--space-2); color: var(--ink-tertiary); font: var(--weight-regular) var(--type-footnote-size)/var(--type-footnote-line) var(--font-sans); }
 .dn-ws-path { color: var(--ink-tertiary); }
+.dn-ws-menu { display: none; }
+@media (max-width: 760px) { .dn-ws-menu { display: grid; } }
 ```
 
 工作区首页：侧边栏里是收藏和两组页面树；主区只有最近编辑和提到你的评论：
@@ -77,6 +79,11 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
     </div>
   </nav>
   <div class="dn-app-main">
+    <header class="dn-toolbar">
+      <button class="dn-icon-button dn-ws-menu" type="button" aria-label="打开侧边栏"><svg class="dn-icon" aria-hidden="true"><use href="#dn-sidebar"/></svg></button>
+      <h2 class="dn-toolbar-title"><span>首页</span></h2>
+      <div class="dn-toolbar-actions"><button class="dn-icon-button" type="button" aria-label="新建页面"><svg class="dn-icon" aria-hidden="true"><use href="#dn-plus"/></svg></button></div>
+    </header>
     <div class="dn-app-content">
       <div class="dn-ws-home">
         <section aria-label="最近编辑">
@@ -85,13 +92,14 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
             <li class="dn-rows-item"><svg class="dn-icon" aria-hidden="true"><use href="#dn-document"/></svg><a class="dn-rows-text" href="#"><span class="dn-rows-title">需求文档</span><span class="dn-rows-detail"><span class="dn-ws-path">产品 / 发布 2.0</span>　你在 10 分钟前编辑</span></a></li>
             <li class="dn-rows-item"><svg class="dn-icon" aria-hidden="true"><use href="#dn-table"/></svg><a class="dn-rows-text" href="#"><span class="dn-rows-title">需求池</span><span class="dn-rows-detail"><span class="dn-ws-path">产品</span>　周舟在 1 小时前加了 3 条</span></a></li>
             <li class="dn-rows-item"><svg class="dn-icon" aria-hidden="true"><use href="#dn-document"/></svg><a class="dn-rows-text" href="#"><span class="dn-rows-title">读书笔记</span><span class="dn-rows-detail"><span class="dn-ws-path">私人</span>　你在昨天编辑</span></a></li>
+            <li class="dn-rows-item"><svg class="dn-icon" aria-hidden="true"><use href="#dn-document"/></svg><a class="dn-rows-text" href="#"><span class="dn-rows-title">设计评审记录</span><span class="dn-rows-detail"><span class="dn-ws-path">产品</span>　沈遥在 12月3日编辑</span></a></li>
           </ul>
         </section>
         <section aria-label="提到你的">
           <h2>提到你的</h2>
           <ul class="dn-rows">
-            <li class="dn-rows-item"><span class="dn-avatar is-lg" aria-hidden="true">沈</span><a class="dn-rows-text" href="#"><span class="dn-rows-title">沈遥在「发布清单」里提到你</span><span class="dn-rows-detail">灰度比例要不要从 5% 开始？@林一 你定一下。</span></a></li>
-            <li class="dn-rows-item"><span class="dn-avatar is-lg" aria-hidden="true">周</span><a class="dn-rows-text" href="#"><span class="dn-rows-title">周舟回复了你的评论</span><span class="dn-rows-detail">附件导入那段我补了截图，再看看。</span></a></li>
+            <li class="dn-rows-item"><span class="dn-avatar is-lg" aria-hidden="true">沈</span><a class="dn-rows-text" href="#"><span class="dn-rows-title">沈遥在「发布清单」里提到你</span><span class="dn-rows-detail">灰度比例要不要从 5% 开始？@林一 你定一下。</span></a><span class="dn-rows-meta">10:24</span></li>
+            <li class="dn-rows-item"><span class="dn-avatar is-lg" aria-hidden="true">周</span><a class="dn-rows-text" href="#"><span class="dn-rows-title">周舟回复了你的评论</span><span class="dn-rows-detail">附件导入那段我补了截图，再看看。</span></a><span class="dn-rows-meta">昨天</span></li>
           </ul>
         </section>
       </div>

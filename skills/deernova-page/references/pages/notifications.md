@@ -36,7 +36,16 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 .dn-notif-quote { margin: 2px 0 0; overflow: hidden; color: var(--ink-tertiary); font: var(--type-callout); text-overflow: ellipsis; white-space: nowrap; }
 .dn-notif-time { color: var(--ink-tertiary); font: var(--type-footnote); font-variant-numeric: tabular-nums; line-height: var(--type-body-line); white-space: nowrap; }
 .dn-notif-person { display: flex; align-items: center; gap: var(--space-3); }
-.dn-notif-person p { margin: 0; color: var(--ink-tertiary); font: var(--type-footnote); }
+.dn-notif-person p:not(.dn-notif-text) { margin: 0; color: var(--ink-tertiary); font: var(--type-footnote); }
+.dn-notif-person .dn-notif-text { margin: 0; }
+.dn-notifs-narrow { display: none; }
+/* Narrow: the time floats over the first line so the text keeps the full width; settings move into 更多. */
+@media (max-width: 760px) {
+  .dn-notif-time { position: absolute; top: var(--space-3); right: 0; }
+  .dn-notif > div:not(.dn-notif-person) > :first-child:not(.dn-avatar-stack) { padding-right: calc(var(--space-12) + var(--space-2)); }
+  .dn-notifs-wide { display: none; }
+  .dn-notifs-narrow { display: inline-flex; }
+}
 ```
 
 需要回应的回复单独一条、带操作；喜欢和转发合并成一条、头像叠起来；新的关注直接给「回关」：
@@ -48,7 +57,8 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
       <h2 class="dn-toolbar-title"><span>通知</span></h2>
       <div class="dn-toolbar-actions">
         <div class="dn-segmented" role="group" aria-label="范围"><button type="button" aria-pressed="true">全部</button><button type="button" aria-pressed="false">提及</button></div>
-        <button class="dn-icon-button" type="button" aria-label="通知设置"><svg class="dn-icon" aria-hidden="true"><use href="#dn-settings"/></svg></button>
+        <button class="dn-icon-button dn-notifs-wide" type="button" aria-label="通知设置"><svg class="dn-icon" aria-hidden="true"><use href="#dn-settings"/></svg></button>
+        <button class="dn-icon-button dn-notifs-narrow" type="button" aria-label="更多：通知设置"><svg class="dn-icon" aria-hidden="true"><use href="#dn-more"/></svg></button>
       </div>
     </header>
     <div class="dn-app-content">
@@ -83,6 +93,14 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
           </div>
           <button class="dn-button is-sm" type="button">回关</button>
         </div>
+        <div class="dn-notif">
+          <svg class="dn-icon dn-notif-type" aria-hidden="true"><use href="#dn-mail"/></svg>
+          <div>
+            <p class="dn-notif-quote">在帖子里提到了你</p>
+            <p class="dn-notif-text"><b>许明</b> 深色主题的对比度 <a href="#">@林一</a> 做过一轮测试，结果在 <a href="#">#深色主题</a> 里。</p>
+          </div>
+          <span class="dn-notif-time">3 小时</span>
+        </div>
         <p class="dn-notifs-group">本周</p>
         <a class="dn-notif" href="#">
           <svg class="dn-icon dn-notif-type" aria-hidden="true"><use href="#dn-repost"/></svg>
@@ -92,6 +110,23 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
             <p class="dn-notif-quote">0.4.0 发布：按钮按下时会轻轻一缩。</p>
           </div>
           <span class="dn-notif-time">周二</span>
+        </a>
+        <a class="dn-notif" href="#">
+          <svg class="dn-icon dn-notif-type" aria-hidden="true"><use href="#dn-user"/></svg>
+          <div>
+            <div class="dn-avatar-stack" aria-hidden="true"><span class="dn-avatar">许</span><span class="dn-avatar">沈</span><span class="dn-avatar">陈</span></div>
+            <p class="dn-notif-text"><b>许明</b>和另外 6 人关注了你</p>
+          </div>
+          <span class="dn-notif-time">周一</span>
+        </a>
+        <a class="dn-notif" href="#">
+          <svg class="dn-icon dn-notif-type" aria-hidden="true"><use href="#dn-heart"/></svg>
+          <div>
+            <div class="dn-avatar-stack" aria-hidden="true"><span class="dn-avatar">周</span></div>
+            <p class="dn-notif-text"><b>周舟</b>喜欢了你的回复</p>
+            <p class="dn-notif-quote">放在账户组的最后一行。删除账户单独一组，放在整页最下面。</p>
+          </div>
+          <span class="dn-notif-time">周一</span>
         </a>
       </div>
     </div>

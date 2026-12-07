@@ -40,6 +40,7 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 ```css
 .dn-photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 3px; }
 .dn-photos-group { margin: var(--space-5) 0 var(--space-2); color: var(--ink-secondary); font: var(--type-footnote); }
+.dn-photos-group:first-child { margin-top: 0; }
 .dn-photo { position: relative; aspect-ratio: 1; overflow: hidden; background: var(--surface-sunken); }
 .dn-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .dn-viewer { position: relative; display: grid; grid-template-rows: var(--toolbar-height) minmax(0, 1fr) auto; height: 100%; background: var(--canvas); }
@@ -54,6 +55,8 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 .dn-viewer-strip img[aria-current="true"] { outline: 2px solid var(--ink); outline-offset: 1px; opacity: 1; }
 @media (max-width: 760px) {
   .dn-photos { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; }
+  /* The date stays at the top while its photos scroll under it. */
+  .dn-photos-group { position: sticky; top: 0; z-index: 1; margin: 0; padding: var(--space-4) 0 var(--space-2); background: var(--canvas); }
   .dn-viewer-stage { grid-template-columns: minmax(0, 1fr); padding-inline: 0; }
   .dn-viewer-stage > .dn-icon-button, .dn-viewer-strip { display: none; }
 }
@@ -72,17 +75,22 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
       </div>
     </header>
     <div class="dn-app-content">
+      <p class="dn-photos-group">12月3日</p>
+      <div class="dn-photos">
+        <a class="dn-photo" href="#"><img src="assets/deernova-studio-icon.png" alt="Deernova Studio 图标"></a>
+        <a class="dn-photo" href="#"><img src="assets/deernova-style-icon.webp" alt="Deernova Style 图标"></a>
+        <a class="dn-photo" href="#"><img src="assets/handy-pick-icon.webp" alt="Handy Pick 图标"></a>
+        <a class="dn-photo" href="#"><img src="assets/milu-walk.webp" alt="麋鹿插画"></a>
+      </div>
       <p class="dn-photos-group">11月14日</p>
       <div class="dn-photos">
         <a class="dn-photo" href="#"><img src="assets/screens/mac-window-light.png" alt="Mac 窗口"></a>
         <a class="dn-photo" href="#"><img src="assets/screens/iphone-screens-light.png" alt="iPhone 列表页和对话页"></a>
         <a class="dn-photo" href="#"><img src="assets/screens/iphone-button-sizes-light.png" alt="iOS 按钮尺寸"></a>
         <a class="dn-photo" href="#"><img src="assets/examples/halftone-light.png" alt="网点插画"></a>
-      </div>
-      <p class="dn-photos-group">11月9日</p>
-      <div class="dn-photos">
         <a class="dn-photo" href="#"><img src="assets/screens/mac-window-dark.png" alt="Mac 窗口，深色"></a>
         <a class="dn-photo" href="#"><img src="assets/screens/iphone-screens-dark.png" alt="iPhone 列表页和对话页，深色"></a>
+        <a class="dn-photo" href="#"><img src="assets/screens/iphone-button-sizes-dark.png" alt="iOS 按钮尺寸，深色"></a>
         <a class="dn-photo" href="#"><img src="assets/examples/halftone-dark.png" alt="网点插画，深色"></a>
       </div>
     </div>
@@ -95,7 +103,7 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 ```html
 <div class="dn-viewer ex-page is-tall" role="dialog" aria-label="图片查看器">
   <div class="dn-viewer-bar">
-    <span class="dn-viewer-name">Mac 窗口</span><span class="dn-viewer-count">1 / 4</span>
+    <span class="dn-viewer-name">Mac 窗口</span><span class="dn-viewer-count">5 / 12</span>
     <div>
       <button class="dn-icon-button" type="button" aria-label="信息"><svg class="dn-icon" aria-hidden="true"><use href="#dn-info"/></svg></button>
       <button class="dn-icon-button" type="button" aria-label="下载"><svg class="dn-icon" aria-hidden="true"><use href="#dn-download"/></svg></button>
@@ -103,15 +111,23 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
     </div>
   </div>
   <div class="dn-viewer-stage">
-    <button class="dn-icon-button" type="button" aria-label="上一张" disabled><svg class="dn-icon" aria-hidden="true"><use href="#dn-chevron-left"/></svg></button>
+    <button class="dn-icon-button" type="button" aria-label="上一张"><svg class="dn-icon" aria-hidden="true"><use href="#dn-chevron-left"/></svg></button>
     <img src="assets/screens/mac-window-light.png" alt="Mac 窗口：玻璃侧边栏、工具栏和输入框">
     <button class="dn-icon-button" type="button" aria-label="下一张"><svg class="dn-icon" aria-hidden="true"><use href="#dn-chevron-right"/></svg></button>
   </div>
   <div class="dn-viewer-strip">
+    <img src="assets/deernova-studio-icon.png" alt="">
+    <img src="assets/deernova-style-icon.webp" alt="">
+    <img src="assets/handy-pick-icon.webp" alt="">
+    <img src="assets/milu-walk.webp" alt="">
     <img src="assets/screens/mac-window-light.png" alt="" aria-current="true">
     <img src="assets/screens/iphone-screens-light.png" alt="">
     <img src="assets/screens/iphone-button-sizes-light.png" alt="">
     <img src="assets/examples/halftone-light.png" alt="">
+    <img src="assets/screens/mac-window-dark.png" alt="">
+    <img src="assets/screens/iphone-screens-dark.png" alt="">
+    <img src="assets/screens/iphone-button-sizes-dark.png" alt="">
+    <img src="assets/examples/halftone-dark.png" alt="">
   </div>
 </div>
 ```

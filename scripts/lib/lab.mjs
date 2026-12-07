@@ -2,7 +2,7 @@ import { join } from 'node:path';
 import { readFile } from 'node:fs/promises';
 import { escape, read } from './files.mjs';
 import { SKILL_DIR } from './design.mjs';
-import { SECTIONS, referenceCss, titleOf } from './guide.mjs';
+import { PAGE_SKILL_DIR, SECTIONS, pageDocs, referenceCss, section, titleOf } from './guide.mjs';
 
 // The specimen lab (/lab.html, dev server only): every example a component doc shows, plus the
 // module's own cases from lab/<doc>.html, each rendered in light and dark side by side. It is the
@@ -85,4 +85,26 @@ export async function renderLab(root) {
     nav.push('</ol>');
   }
   return { labNav: nav.join('\n'), labDocs: modules.join('\n'), labCss: forceableCss(await referenceCss(root)) };
+}
+
+// The page lab (/lab-page.html, dev server only): one page at a time at the real window size, so the
+// breakpoints in a page doc's CSS apply and check-ui can measure it. #<page> is the doc's first web
+// example, #<page>/<n> its n-th; lab/pages/<page>.html adds cases after them, numbered on.
+export async function renderPageLab(root) {
+  const cases = [];
+  const nav = [];
+  for (const name of await pageDocs(root)) {
+    const markdown = await read(join(root, PAGE_SKILL_DIR, `references/pages/${name}.md`));
+    const examples = [...section(markdown, '网页').matchAll(/```html\n([\s\S]*?)```/g)].map(([, html]) => ({ title: '文档示例', html: html.trim() }));
+    const extra = await readFile(join(root, LAB_DIR, 'pages', `${name}.html`), 'utf8').then(parseCases, () => []);
+    const all = [...examples, ...extra];
+    all.forEach((item, index) => cases.push(`<article class="lab-page-case" id="${name}/${index + 1}" data-title="${escape(`${titleOf(markdown)} · ${item.title}`)}" hidden>${item.html}</article>`));
+    nav.push(`<li><a href="lab-page.html#${name}/1">${escape(titleOf(markdown))}${extra.length ? ` <span class="lab-count">${extra.length}</span>` : ''}</a></li>`);
+  }
+  const pageCss = [];
+  for (const name of await pageDocs(root)) {
+    const markdown = await read(join(root, PAGE_SKILL_DIR, `references/pages/${name}.md`));
+    for (const [, css] of markdown.matchAll(/```css\n([\s\S]*?)```/g)) pageCss.push(`/* ${name}.md */\n${css}`);
+  }
+  return { labPageCases: cases.join('\n'), labPageNav: nav.join('\n'), labPageCss: forceableCss(`${await referenceCss(root)}\n${pageCss.join('\n')}`) };
 }

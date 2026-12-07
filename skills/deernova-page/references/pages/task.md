@@ -17,7 +17,7 @@ AI 自己动手做一件要花几分钟的事：改代码、整理一批文件�
 
 | 区块 | 放什么 | 必须 |
 | --- | --- | --- |
-| 新任务 | 任务列表顶上的输入框，交代一件新的事；发出后这件事出现在「进行中」的第一行 | 是 |
+| 新任务 | 任务列表顶上的输入框，交代一件新的事；输入框右下方写在哪个项目里做、用哪个模型；发出后这件事出现在「进行中」的第一行 | 是 |
 | 任务列表 | [单栏列表](list.md)，按「等你处理」「进行中」「已完成」分组；每行是状态图标、任务名，下面一行写卡在哪一步或做成了什么 | 是 |
 | 顶栏 | 任务名、进度（「第 3 步，共 4 步，已用 2 分 14 秒」）；运行时右边一个「停止」，任何时候一次点击就能停 | 是 |
 | 过程 | 详情页左边的窄栏：用户交代的话、[计划](../../../deernova-style/references/components/task-list.md)、按时间排的[步骤](../../../deernova-style/references/components/step-row.md)；每一步一行，点开再看 | 是 |
@@ -39,7 +39,7 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 
 ```css
 .dn-agent-home { max-width: var(--content-max); margin-inline: auto; }
-.dn-agent-home > .dn-composer { margin-bottom: var(--space-4); }
+.dn-agent-home > .dn-composer-stack { margin-bottom: var(--space-4); }
 .dn-agent-state { flex: none; width: var(--icon-size-md); height: var(--icon-size-md); margin-top: calc((var(--type-body-line) - var(--icon-size-md)) / 2); color: var(--ink-tertiary); }
 .dn-agent-state.is-waiting { color: var(--warning); }
 .dn-agent-state.is-done { color: var(--success); }
@@ -53,9 +53,17 @@ dn-loader.dn-agent-state { --loader-size: var(--icon-size-md); color: var(--bran
 .dn-agent-work-body { flex: 1; min-height: 0; overflow: auto; padding: var(--space-3) var(--space-4); }
 .dn-agent-work-body > .dn-changes { margin: 0 0 var(--space-3); }
 .dn-change[aria-current="true"] { background: var(--fill-selected); }
+/* 「改动」按钮只在窄屏出现，工作区收起后从这里打开 */
+.dn-agent-open-work { display: none; }
 @media (max-width: 960px) {
   .dn-agent { grid-template-columns: minmax(0, 1fr); }
   .dn-agent-work { display: none; }
+  .dn-agent-open-work { display: inline-flex; }
+  /* 顶栏放不下时留任务名，进度看过程栏里的计划 */
+  .dn-agent-progress { display: none; }
+  /* 确认按钮竖排，主按钮在最下面 */
+  .dn-agent-log .dn-approval-actions { flex-direction: column; align-items: stretch; }
+  .dn-agent-log .dn-approval-actions > :first-child { margin-right: 0; }
 }
 ```
 
@@ -67,9 +75,15 @@ dn-loader.dn-agent-state { --loader-size: var(--icon-size-md); color: var(--bran
     <header class="dn-toolbar"><h2 class="dn-toolbar-title"><span>任务</span></h2></header>
     <div class="dn-app-content">
       <div class="dn-agent-home">
-        <div class="dn-composer">
-          <textarea rows="2" aria-label="新任务" placeholder="交代一件事，比如：把设置页的颜色换成设计变量"></textarea>
-          <button class="dn-send" type="button" aria-label="开始" disabled><svg class="dn-icon" aria-hidden="true"><use href="#dn-send"/></svg></button>
+        <div class="dn-composer-stack">
+          <div class="dn-composer">
+            <textarea rows="2" aria-label="新任务" placeholder="交代一件事，比如：把设置页的颜色换成设计变量"></textarea>
+            <button class="dn-send" type="button" aria-label="开始" disabled><svg class="dn-icon" aria-hidden="true"><use href="#dn-send"/></svg></button>
+          </div>
+          <div class="dn-composer-meta">
+            <button class="dn-meta-button" type="button" aria-haspopup="menu"><svg class="dn-icon" aria-hidden="true"><use href="#dn-folder"/></svg><b>deernova</b><svg class="dn-icon" aria-hidden="true"><use href="#dn-chevron-down"/></svg></button>
+            <button class="dn-meta-button" type="button" aria-haspopup="menu"><b>DeepSeek V3</b><svg class="dn-icon" aria-hidden="true"><use href="#dn-chevron-down"/></svg></button>
+          </div>
         </div>
         <ul class="dn-rows">
           <li class="dn-rows-group">等你处理</li>
@@ -96,7 +110,10 @@ dn-loader.dn-agent-state { --loader-size: var(--icon-size-md); color: var(--bran
       <button class="dn-button is-plain" type="button"><svg class="dn-icon" aria-hidden="true"><use href="#dn-chevron-left"/></svg>任务</button>
       <h2 class="dn-toolbar-title"><span>给设置页加深色主题</span></h2>
       <span class="dn-agent-progress">第 3 步，共 4 步，已用 2 分 14 秒</span>
-      <div class="dn-toolbar-actions"><button class="dn-button" type="button"><svg class="dn-icon" aria-hidden="true"><use href="#dn-stop-circle"/></svg>停止</button></div>
+      <div class="dn-toolbar-actions">
+        <button class="dn-button is-plain dn-agent-open-work" type="button"><svg class="dn-icon" aria-hidden="true"><use href="#dn-changes"/></svg>改动 2</button>
+        <button class="dn-button" type="button"><svg class="dn-icon" aria-hidden="true"><use href="#dn-stop-circle"/></svg>停止</button>
+      </div>
     </header>
     <div class="dn-agent">
       <div class="dn-agent-log">
@@ -167,7 +184,7 @@ dn-loader.dn-agent-state { --loader-size: var(--icon-size-md); color: var(--bran
 ### 窄屏和手机浏览器
 
 - 任务列表照常一栏，新任务的输入框留在最上面。
-- 任务详情窄于 `breakpoint-md`：工作区收起，顶栏多一个「改动」按钮，点开是全屏的改动页；过程里当前这一步始终显示在最下面。
+- 任务详情窄于 `breakpoint-md`：工作区收起，顶栏多一个「改动」按钮（带改了几个文件），点开是全屏的改动页；顶栏放不下时留任务名，进度不写在顶栏；过程里当前这一步始终显示在最下面。
 - 确认卡片的按钮竖排，主按钮在最下面，贴着拇指。
 
 ## Mac 应用

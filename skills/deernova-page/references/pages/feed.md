@@ -27,7 +27,7 @@
 HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机浏览器见本节最后。
 
 ```css
-.dn-feed-page { display: grid; grid-template-columns: minmax(0, var(--content-max)) 280px; justify-content: center; align-items: start; gap: var(--space-8); }
+.dn-feed-page { display: grid; grid-template-columns: minmax(0, var(--content-max)) 240px; justify-content: center; align-items: start; gap: var(--space-8); }
 .dn-feed { position: relative; min-width: 0; }
 .dn-feed-new { position: sticky; top: var(--space-3); z-index: 1; display: flex; justify-content: center; padding: var(--space-3) 0 0; pointer-events: none; }
 .dn-feed-new > .dn-button { box-shadow: var(--shadow-float); pointer-events: auto; }
@@ -47,8 +47,9 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 .dn-entry-media > img:only-child { grid-column: 1 / -1; aspect-ratio: 16 / 10; }
 .dn-entry-link { display: grid; gap: 2px; margin-top: var(--space-3); padding: var(--space-3); border: var(--stroke-line) solid var(--line); border-radius: var(--card-radius); color: var(--ink); text-decoration: none; }
 .dn-entry-link > span { color: var(--ink-tertiary); font: var(--type-footnote); }
-.dn-entry-actions { display: flex; justify-content: space-between; max-width: 440px; margin: var(--space-2) 0 0 calc(var(--space-2) * -1); }
-.dn-entry-action { display: inline-flex; align-items: center; gap: var(--space-1); height: var(--button-height-md); padding: 0 var(--space-2); border: 0; border-radius: var(--radius-full); background: transparent; color: var(--ink-tertiary); font: var(--weight-regular) var(--type-footnote-size)/1 var(--font-sans); font-variant-numeric: tabular-nums; cursor: pointer; }
+.dn-entry-actions { display: flex; gap: var(--space-10); margin: var(--space-2) calc(var(--space-2) * -1) 0; }
+.dn-entry-action.is-end { margin-left: auto; }
+.dn-entry-action { display: inline-flex; align-items: center; gap: var(--space-1); height: var(--button-height-md); padding: 0 var(--space-2); border: 0; border-radius: var(--radius-full); background: transparent; color: var(--ink-tertiary); font: var(--weight-regular) var(--type-footnote-size)/1 var(--font-sans); font-variant-numeric: tabular-nums; white-space: nowrap; cursor: pointer; }
 @media (hover: hover) { .dn-entry-action:hover { background: var(--fill-hover); color: var(--ink); } }
 .dn-entry-action[aria-pressed="true"] { color: var(--ink); }
 .dn-entry-action[aria-pressed="true"] .dn-icon { fill: currentColor; }
@@ -57,10 +58,26 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 .dn-trends { display: grid; gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
 .dn-trends a { display: grid; color: var(--link); font: var(--weight-medium) var(--type-callout-size)/var(--type-callout-line) var(--font-sans); text-decoration: none; }
 .dn-trends a > span { color: var(--ink-tertiary); font: var(--type-footnote); }
-.dn-feed-foot { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); color: var(--ink-tertiary); font: var(--type-footnote); }
-@media (max-width: 1280px) {
+.dn-feed-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-3); color: var(--ink-tertiary); font: var(--type-footnote); }
+.dn-feed-foot > a { display: inline-flex; align-items: center; min-height: var(--hit-min); color: inherit; text-decoration: none; }
+/* Narrow-only: the bottom row of destinations and the round compose button. */
+.dn-feed-main { position: relative; }
+.dn-feed-tabs, .dn-feed-fab { display: none; }
+.dn-feed-tabs { flex: none; justify-content: space-around; padding: var(--space-1) var(--page-margin) env(safe-area-inset-bottom); border-top: var(--stroke-line) solid var(--line); background: var(--canvas); }
+.dn-feed-tabs > a { position: relative; display: grid; place-items: center; width: var(--hit-min); height: var(--hit-min); color: var(--ink-tertiary); }
+.dn-feed-tabs > a[aria-current="page"] { color: var(--ink); }
+.dn-feed-tabs .dn-badge { position: absolute; top: 2px; left: calc(50% + 2px); }
+.dn-feed-fab { position: absolute; right: var(--page-margin); bottom: calc(var(--hit-min) + var(--space-6) + env(safe-area-inset-bottom)); z-index: var(--z-sticky); place-items: center; width: 52px; height: 52px; border: 0; border-radius: var(--radius-full); background: var(--ink); color: var(--canvas); box-shadow: var(--shadow-float); cursor: pointer; }
+@media (max-width: 1120px) {
   .dn-feed-page { grid-template-columns: minmax(0, var(--content-max)); }
   .dn-feed-aside { display: none; }
+}
+@media (max-width: 760px) {
+  .dn-feed-compose { display: none; }
+  .dn-entry-actions { gap: var(--gap-stack); margin-inline: calc(var(--space-1) * -1); }
+  .dn-entry-action { padding: 0 var(--space-1); }
+  .dn-feed-tabs { display: flex; }
+  .dn-feed-fab { display: grid; }
 }
 ```
 
@@ -78,7 +95,7 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
       <a class="dn-sidebar-item" href="#"><svg class="dn-icon" aria-hidden="true"><use href="#dn-user"/></svg><span class="dn-sidebar-label">我</span></a>
     </div>
   </nav>
-  <div class="dn-app-main">
+  <div class="dn-app-main dn-feed-main">
     <header class="dn-toolbar">
       <h2 class="dn-toolbar-title"><span>首页</span></h2>
       <div class="dn-toolbar-actions"><div class="dn-segmented" role="group" aria-label="来源"><button type="button" aria-pressed="true">为你推荐</button><button type="button" aria-pressed="false">关注</button></div></div>
@@ -97,7 +114,7 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
                 <button class="dn-entry-action" type="button" aria-label="回复，24"><svg class="dn-icon" aria-hidden="true"><use href="#dn-chat"/></svg>24</button>
                 <button class="dn-entry-action" type="button" aria-label="转发，8"><svg class="dn-icon" aria-hidden="true"><use href="#dn-repost"/></svg>8</button>
                 <button class="dn-entry-action" type="button" aria-pressed="true" aria-label="喜欢，132"><svg class="dn-icon" aria-hidden="true"><use href="#dn-heart"/></svg>132</button>
-                <button class="dn-entry-action" type="button" aria-label="收藏"><svg class="dn-icon" aria-hidden="true"><use href="#dn-bookmark"/></svg></button>
+                <button class="dn-entry-action is-end" type="button" aria-label="收藏"><svg class="dn-icon" aria-hidden="true"><use href="#dn-bookmark"/></svg></button>
                 <button class="dn-entry-action" type="button" aria-label="分享"><svg class="dn-icon" aria-hidden="true"><use href="#dn-share"/></svg></button>
               </div>
             </div>
@@ -114,7 +131,7 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
                 <button class="dn-entry-action" type="button" aria-label="回复，6"><svg class="dn-icon" aria-hidden="true"><use href="#dn-chat"/></svg>6</button>
                 <button class="dn-entry-action" type="button" aria-label="转发，2"><svg class="dn-icon" aria-hidden="true"><use href="#dn-repost"/></svg>2</button>
                 <button class="dn-entry-action" type="button" aria-pressed="false" aria-label="喜欢，1.2 万"><svg class="dn-icon" aria-hidden="true"><use href="#dn-heart"/></svg>1.2 万</button>
-                <button class="dn-entry-action" type="button" aria-label="收藏"><svg class="dn-icon" aria-hidden="true"><use href="#dn-bookmark"/></svg></button>
+                <button class="dn-entry-action is-end" type="button" aria-label="收藏"><svg class="dn-icon" aria-hidden="true"><use href="#dn-bookmark"/></svg></button>
                 <button class="dn-entry-action" type="button" aria-label="分享"><svg class="dn-icon" aria-hidden="true"><use href="#dn-share"/></svg></button>
               </div>
             </div>
@@ -125,6 +142,27 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
               <div class="dn-entry-head"><span class="dn-entry-name">Deernova</span><span class="dn-entry-meta">@deernova</span><span class="dn-entry-meta">昨天</span></div>
               <p class="dn-entry-text">0.4.0 发布：按钮按下时会轻轻一缩，深色主题里的字重补偿了。</p>
               <a class="dn-entry-link" href="#">更新记录：0.4.0<span>deernova.me</span></a>
+              <div class="dn-entry-actions">
+                <button class="dn-entry-action" type="button" aria-label="回复，41"><svg class="dn-icon" aria-hidden="true"><use href="#dn-chat"/></svg>41</button>
+                <button class="dn-entry-action" type="button" aria-label="转发，96"><svg class="dn-icon" aria-hidden="true"><use href="#dn-repost"/></svg>96</button>
+                <button class="dn-entry-action" type="button" aria-pressed="false" aria-label="喜欢，860"><svg class="dn-icon" aria-hidden="true"><use href="#dn-heart"/></svg>860</button>
+                <button class="dn-entry-action is-end" type="button" aria-label="收藏"><svg class="dn-icon" aria-hidden="true"><use href="#dn-bookmark"/></svg></button>
+                <button class="dn-entry-action" type="button" aria-label="分享"><svg class="dn-icon" aria-hidden="true"><use href="#dn-share"/></svg></button>
+              </div>
+            </div>
+          </article>
+          <article class="dn-entry">
+            <span class="dn-entry-avatar" aria-hidden="true">许</span>
+            <div>
+              <div class="dn-entry-head"><span class="dn-entry-name">许明</span><span class="dn-entry-meta">@xuming</span><span class="dn-entry-meta">昨天</span><button class="dn-icon-button" type="button" aria-label="更多"><svg class="dn-icon" aria-hidden="true"><use href="#dn-more"/></svg></button></div>
+              <p class="dn-entry-text">回复 <a href="#">@deernova</a>：深色主题里的灰终于对了。代码块的配色也会跟着换吗？</p>
+              <div class="dn-entry-actions">
+                <button class="dn-entry-action" type="button" aria-label="回复，3"><svg class="dn-icon" aria-hidden="true"><use href="#dn-chat"/></svg>3</button>
+                <button class="dn-entry-action" type="button" aria-label="转发"><svg class="dn-icon" aria-hidden="true"><use href="#dn-repost"/></svg></button>
+                <button class="dn-entry-action" type="button" aria-pressed="false" aria-label="喜欢，18"><svg class="dn-icon" aria-hidden="true"><use href="#dn-heart"/></svg>18</button>
+                <button class="dn-entry-action is-end" type="button" aria-label="收藏"><svg class="dn-icon" aria-hidden="true"><use href="#dn-bookmark"/></svg></button>
+                <button class="dn-entry-action" type="button" aria-label="分享"><svg class="dn-icon" aria-hidden="true"><use href="#dn-share"/></svg></button>
+              </div>
             </div>
           </article>
         </div>
@@ -142,6 +180,14 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
         </aside>
       </div>
     </div>
+    <button class="dn-feed-fab" type="button" aria-label="发布"><svg class="dn-icon" aria-hidden="true"><use href="#dn-plus"/></svg></button>
+    <nav class="dn-feed-tabs" aria-label="导航">
+      <a href="#" aria-current="page" aria-label="首页"><svg class="dn-icon" aria-hidden="true"><use href="#dn-home"/></svg></a>
+      <a href="#" aria-label="搜索"><svg class="dn-icon" aria-hidden="true"><use href="#dn-search"/></svg></a>
+      <a href="#" aria-label="通知，3 条新的"><svg class="dn-icon" aria-hidden="true"><use href="#dn-bell"/></svg><span class="dn-badge" aria-hidden="true">3</span></a>
+      <a href="#" aria-label="私信"><svg class="dn-icon" aria-hidden="true"><use href="#dn-mail"/></svg></a>
+      <a href="#" aria-label="我"><svg class="dn-icon" aria-hidden="true"><use href="#dn-user"/></svg></a>
+    </nav>
   </div>
 </div>
 ```

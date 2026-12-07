@@ -4,17 +4,17 @@ import { tmpdir } from 'node:os';
 import { basename, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { setTimeout as sleep } from 'node:timers/promises';
-import { isMain } from './lib/files.mjs';
 
 // Renders a page in headless Chrome and checks what can only be seen once it is laid out:
 // controls crowding their row, boxes inside rows, mixed alignment, heading rhythm, button-row gaps,
 // small targets, overlaps, spilled text, sideways scrolling and sparse layouts. The rules are the
-// automatic items of skills/deernova-style/references/foundations/craft.md.
+// automatic items of references/foundations/craft.md. It ships inside the style skill, so it imports
+// nothing outside Node itself.
 //
 //   node scripts/check-ui.mjs <file or URL> [--sizes 1280x800,390x844] [--out <dir>] [--json]
 //
 // Writes a screenshot per size and theme into --out (default: a folder in the system temp dir) and
-// exits with 1 when an error-level finding remains. Needs Google Chrome (or CHROME=<path>).
+// exits with 1 when an error-level finding remains. Needs Node 22 or later and Google Chrome (or CHROME=<path>).
 const CHROME = process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 
 // Runs inside the page. Keep it self-contained: it is sent as source text.
@@ -87,18 +87,29 @@ function inspectPage() {
   for (const group of groups) {
     const rows = [...group.children].filter(el => el.matches(ROW) && visible(el));
     if (rows.length < 3) continue;
+    // Real table rows share their column widths; a start-aligned last column of varying text is not misalignment.
+    if (rows.every(row => getComputedStyle(row).display === 'table-row')) continue;
     if (rows.some((row, i) => i && rect(row).top < rect(rows[i - 1]).bottom - 1)) continue; // chips in a line, not stacked rows
-    const trailing = rows.map(row => {
+    const pairs = rows.map(row => {
       const leaves = [...row.querySelectorAll('*')].filter(el => visible(el) && (el.matches(CONTROL) || (!el.children.length && el.textContent.trim()) || el.matches('svg')));
       // An icon inside a button (one shown only on hover, say) stands for the button around it.
-      return leaves.map(el => el.parentElement?.closest(CONTROL) ?? el).sort((a, b) => rect(b).right - rect(a).right)[0];
-    }).filter(Boolean);
+      return [row, leaves.map(el => el.parentElement?.closest(CONTROL) ?? el).sort((a, b) => rect(b).right - rect(a).right)[0]];
+    }).filter(([, el]) => el);
+    const trailing = pairs.map(([, el]) => el);
     if (trailing.length < 3) continue;
+    // Rows where nothing sits at the end (a feed of sentences, comments) have no end column to misalign.
+    // A wrapped paragraph fills the line; it is prose, not an item placed at the end.
+    const tall = el => rect(el).height > 1.6 * (parseFloat(getComputedStyle(el).lineHeight) || Infinity);
+    // An inline element inside a run of text (a time after a sentence) ends where the sentence ends.
+    const inSentence = el => getComputedStyle(el).display === 'inline' && [...(el.parentElement?.childNodes ?? [])].some(n => n.nodeType === 3 && n.textContent.trim());
+    const wrapped = el => !el.matches(CONTROL) && (tall(el) || inSentence(el));
+    const atEnd = pairs.filter(([row, el]) => !wrapped(el) && rect(row).right - (parseFloat(getComputedStyle(row).paddingRight) || 0) - rect(el).right <= 24).length;
     const width = rect(group).width;
     // An unpainted field (a value edited in place) lines up by its text, not by its padding box.
     const rights = trailing.map(el => rect(el).right - (!painted(el) && el.matches(FIELD) ? parseFloat(getComputedStyle(el).paddingRight) || 0 : 0));
     const wide = trailing.filter(el => painted(el) && rect(el).width > width * 0.35).length; // a value edited in place is text, not a box
     const narrow = trailing.filter(el => rect(el).width < width * 0.2).length;
+    if (!atEnd && !(wide && narrow)) continue;
     if (Math.max(...rights) - Math.min(...rights) > 4 || (wide && narrow)) add('mixed-align', 'warning', `同一组 ${rows.length} 行的行尾对齐不一致：${wide && narrow ? '宽输入框和靠右的短值混在一组' : `右边缘相差 ${Math.round(Math.max(...rights) - Math.min(...rights))}px`}`, group);
   }
 
@@ -115,6 +126,8 @@ function inspectPage() {
   // Gaps between buttons laid out in one row.
   const gaps = { text: new Map(), icon: new Map() };
   for (const parent of new Set(all('button, a.dn-button, [role="button"]').map(el => el.parentElement))) {
+    // The segments of a segmented control or tab list are one control with its own inner spacing, not a row of buttons.
+    if (parent.matches('.dn-segmented, [role="tablist"]')) continue;
     const buttons = [...parent.children].filter(el => el.matches('button, a.dn-button, [role="button"]') && visible(el)).sort((a, b) => rect(a).left - rect(b).left);
     for (let i = 1; i < buttons.length; i++) {
       const a = rect(buttons[i - 1]);
@@ -136,13 +149,17 @@ function inspectPage() {
     if (map.size > 1) add('button-gaps', 'warning', `${kind === 'text' ? '一排文字按钮' : '图标按钮组'}的间距有 ${map.size} 种：${[...map].sort((a, b) => a[0] - b[0]).map(([gap, n]) => `${gap}px×${n}`).join('、')}`);
   }
 
-  // Small targets, unless a pseudo-element hit area makes them big enough.
+  // Small targets, unless a pseudo-element hit area makes them big enough: a padded ::before, or a link
+  // whose ::after covers the whole card it sits in.
   const targets = all(INTERACTIVE).filter(el => !(el.matches('a[href]') && getComputedStyle(el).display === 'inline'));
   for (const el of targets) {
     const r = rect(el);
     if (r.width >= 24 && r.height >= 24) continue;
-    const hit = getComputedStyle(el, '::before');
-    if (hit.content !== 'none' && parseFloat(hit.width) >= 24 && parseFloat(hit.height) >= 24) continue;
+    const hitArea = ['::before', '::after'].some(pseudo => {
+      const hit = getComputedStyle(el, pseudo);
+      return hit.content !== 'none' && parseFloat(hit.width) >= 24 && parseFloat(hit.height) >= 24;
+    });
+    if (hitArea) continue;
     if (el.labels?.length || el.closest('label')) continue; // clicking the label works too
     add('tiny-target', 'warning', `可点区域只有 ${Math.round(r.width)}×${Math.round(r.height)}，不到 24×24`, el);
   }
@@ -159,6 +176,29 @@ function inspectPage() {
     return { left, top, right, bottom };
   };
 
+  // One of the two sits under an opaque layer the other is drawn on (a drawer or dialog over the
+  // page): the lower one is hidden, not overlapping. Two controls clashing in one row have nothing
+  // painted between them.
+  const layered = (a, b, ra, rb) => {
+    const x = (Math.max(ra.left, rb.left) + Math.min(ra.right, rb.right)) / 2;
+    const y = (Math.max(ra.top, rb.top) + Math.min(ra.bottom, rb.bottom)) / 2;
+    const stack = document.elementsFromPoint(x, y);
+    const top = stack.findIndex(el => a.contains(el) || b.contains(el));
+    if (top < 0) return true;
+    const lower = a.contains(stack[top]) ? b : a;
+    // A floating control (a compose button over a feed) is itself the opaque layer: placed out of
+    // the flow, stacked above, painted solid. What is under it is hidden, not clashing with it.
+    const upper = lower === a ? b : a;
+    const float = getComputedStyle(upper);
+    const solid = bg => bg !== 'transparent' && !/rgba\(.*,\s*0\)$/.test(bg);
+    if (/^(fixed|absolute|sticky)$/.test(float.position) && float.zIndex !== 'auto' && solid(float.backgroundColor)) return true;
+    return stack.slice(top + 1).some(el => {
+      if (el.contains(lower) || lower.contains(el)) return false;
+      const bg = getComputedStyle(el).backgroundColor;
+      return bg !== 'transparent' && !/rgba\(.*,\s*0\)$/.test(bg) && stack.indexOf(el) < stack.findIndex(item => lower.contains(item) || item === lower);
+    });
+  };
+
   // Interactive elements overlapping each other.
   for (let i = 0; i < targets.length; i++) {
     for (let j = i + 1; j < targets.length; j++) {
@@ -167,7 +207,7 @@ function inspectPage() {
       const ra = shown(a), rb = shown(b);
       const w = Math.min(ra.right, rb.right) - Math.max(ra.left, rb.left);
       const h = Math.min(ra.bottom, rb.bottom) - Math.max(ra.top, rb.top);
-      if (w > 2 && h > 2) add('overlap', 'error', `和 ${describe(b)} 重叠 ${Math.round(w)}×${Math.round(h)}px`, a);
+      if (w > 2 && h > 2 && !layered(a, b, ra, rb)) add('overlap', 'error', `和 ${describe(b)} 重叠 ${Math.round(w)}×${Math.round(h)}px`, a);
     }
   }
 
@@ -312,7 +352,7 @@ function report({ url, out, results }) {
   return errors;
 }
 
-if (isMain(import.meta.url)) {
+if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
   const args = process.argv.slice(2);
   const option = name => { const i = args.indexOf(name); return i >= 0 ? args.splice(i, 2)[1] : undefined; };
   const json = args.includes('--json') && args.splice(args.indexOf('--json'), 1);

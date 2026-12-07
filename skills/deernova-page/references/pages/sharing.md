@@ -33,42 +33,82 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 .dn-access-invite > .dn-select { width: 112px; }
 .dn-access-list { display: grid; gap: var(--space-1); margin: 0; padding: 0; list-style: none; }
 .dn-access-list > li { display: grid; grid-template-columns: auto minmax(0, 1fr) 120px; align-items: center; gap: var(--space-3); min-height: var(--row-height); }
-.dn-access-list .dn-select > select { height: var(--button-height-sm); border-color: transparent; background: none; }
+.dn-access-list .dn-select > :is(select, button) { height: var(--button-height-sm); border-color: transparent; background: none; }
 .dn-access-role { padding-left: var(--field-padding-x); color: var(--ink-tertiary); font: var(--type-callout); }
 .dn-access-general { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--space-1) var(--space-3); padding-top: var(--space-4); border-top: var(--stroke-line) solid var(--line); }
 .dn-access-general > .dn-icon { width: var(--icon-size-md); height: var(--icon-size-md); color: var(--ink-secondary); }
 .dn-access-general > p { grid-column: 2 / -1; margin: 0; color: var(--ink-tertiary); font: var(--type-footnote); }
-.dn-access .dn-access-general .dn-select > select { border-color: transparent; background: none; font-weight: var(--weight-medium); }
+.dn-access .dn-access-general .dn-select > :is(select, button) { border-color: transparent; background: none; font-weight: var(--weight-medium); }
 .dn-access-foot { display: flex; align-items: center; gap: var(--gap-stack); }
 .dn-access-foot > :last-child { margin-left: auto; }
+.dn-access-now a { color: var(--link); text-decoration: none; }
+.dn-access-general > .dn-select:first-of-type { justify-self: start; }
+.dn-access-general > p { padding-left: var(--field-padding-x); }
+.dn-access > .dn-list > .dn-list-row { padding-inline: 0; }
+/* The panel opens under the toolbar's 分享 button, over the page it shares. */
+.dn-sharing-host { position: relative; }
+.dn-sharing-host > .dn-access { position: absolute; top: calc(var(--toolbar-height) + var(--space-1)); right: var(--space-3); z-index: var(--z-overlay); }
+.dn-sharing-scrim, .dn-access-system { display: none; }
+/* Narrow: a sheet rising from the bottom, same order; the invite role drops under the field. */
+@media (max-width: 760px) {
+  .dn-sharing-scrim { display: block; position: absolute; inset: 0; z-index: var(--z-overlay); background: var(--scrim); }
+  .dn-sharing-host > .dn-access { inset: auto 0 0; width: auto; max-height: calc(100% - var(--space-8)); overflow-y: auto; padding: var(--space-6) var(--page-margin) calc(var(--space-4) + env(safe-area-inset-bottom)); border-width: var(--stroke-line) 0 0; border-radius: var(--sheet-radius) var(--sheet-radius) 0 0; }
+  .dn-access-invite { flex-wrap: wrap; }
+  .dn-access-invite > .dn-input { flex-basis: 100%; }
+  .dn-access-invite > .dn-select { flex: 1; width: auto; }
+  .dn-access-system { display: inline-flex; }
+}
 ```
 
 从「产品」继承了团队可见；这一页单独给许明加了评论权限，所以现状那句写了「和上级不同」：
 
 ```html
-<div class="dn-access" role="dialog" aria-label="分享「需求文档」">
-  <h3>分享「需求文档」</h3>
-  <p class="dn-access-now">鹿野工作室的所有人可以查看，3 个人可以编辑。和「产品」不同 <a href="#">恢复成一样</a></p>
-  <div class="dn-access-invite">
-    <input class="dn-input" placeholder="名字或邮箱" aria-label="邀请">
-    <span class="dn-select"><button type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="ex-sharing-1-options" aria-label="邀请的权限">可以编辑</button><svg class="dn-icon dn-select-chevron" aria-hidden="true"><use href="#dn-chevron-down"/></svg><div class="dn-menu" id="ex-sharing-1-options" role="listbox" hidden><div class="dn-menu-item" role="option" aria-selected="true"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">可以编辑</span></div><div class="dn-menu-item" role="option" aria-selected="false"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">可以评论</span></div><div class="dn-menu-item" role="option" aria-selected="false"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">可以查看</span></div></div></span>
-    <button class="dn-button is-primary" type="button">邀请</button>
-  </div>
-  <ul class="dn-access-list" aria-label="有权限的人">
-    <li><span class="dn-avatar is-lg" aria-hidden="true">林</span><span class="dn-item-text"><span class="dn-item-title">林一（你）</span><span class="dn-item-detail">lin@deernova.me</span></span><span class="dn-access-role">所有者</span></li>
-    <li><span class="dn-avatar is-lg" aria-hidden="true">周</span><span class="dn-item-text"><span class="dn-item-title">周舟</span><span class="dn-item-detail">来自「产品」</span></span><span class="dn-select"><button type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="ex-sharing-2-options" aria-label="周舟的权限">可以编辑</button><svg class="dn-icon dn-select-chevron" aria-hidden="true"><use href="#dn-chevron-down"/></svg><div class="dn-menu" id="ex-sharing-2-options" role="listbox" hidden><div class="dn-menu-item" role="option" aria-selected="true"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">可以编辑</span></div><div class="dn-menu-item" role="option" aria-selected="false"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">可以评论</span></div><div class="dn-menu-item" role="option" aria-selected="false"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">可以查看</span></div><div class="dn-menu-item" role="option" aria-selected="false"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">移除</span></div></div></span></li>
-    <li><span class="dn-avatar is-lg" aria-hidden="true">沈</span><span class="dn-item-text"><span class="dn-item-title">沈遥</span><span class="dn-item-detail">来自「产品」</span></span><span class="dn-select"><button type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="ex-sharing-3-options" aria-label="沈遥的权限">可以编辑</button><svg class="dn-icon dn-select-chevron" aria-hidden="true"><use href="#dn-chevron-down"/></svg><div class="dn-menu" id="ex-sharing-3-options" role="listbox" hidden><div class="dn-menu-item" role="option" aria-selected="true"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">可以编辑</span></div><div class="dn-menu-item" role="option" aria-selected="false"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">可以评论</span></div><div class="dn-menu-item" role="option" aria-selected="false"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">可以查看</span></div><div class="dn-menu-item" role="option" aria-selected="false"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">移除</span></div></div></span></li>
-    <li><span class="dn-avatar is-lg" aria-hidden="true">许</span><span class="dn-item-text"><span class="dn-item-title">许明</span><span class="dn-item-detail">xu@agency.cn</span></span><span class="dn-select"><button type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="ex-sharing-4-options" aria-label="许明的权限">可以评论</button><svg class="dn-icon dn-select-chevron" aria-hidden="true"><use href="#dn-chevron-down"/></svg><div class="dn-menu" id="ex-sharing-4-options" role="listbox" hidden><div class="dn-menu-item" role="option" aria-selected="false"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">可以编辑</span></div><div class="dn-menu-item" role="option" aria-selected="true"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">可以评论</span></div><div class="dn-menu-item" role="option" aria-selected="false"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">可以查看</span></div><div class="dn-menu-item" role="option" aria-selected="false"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">移除</span></div></div></span></li>
-  </ul>
-  <div class="dn-access-general">
-    <svg class="dn-icon" aria-hidden="true"><use href="#dn-team"/></svg>
-    <span class="dn-select"><button type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="ex-sharing-5-options" aria-label="一般访问">鹿野工作室的所有人</button><svg class="dn-icon dn-select-chevron" aria-hidden="true"><use href="#dn-chevron-down"/></svg><div class="dn-menu" id="ex-sharing-5-options" role="listbox" hidden><div class="dn-menu-item" role="option" aria-selected="false"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">只有被邀请的人</span></div><div class="dn-menu-item" role="option" aria-selected="true"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">鹿野工作室的所有人</span></div><div class="dn-menu-item" role="option" aria-selected="false"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">有链接的任何人</span></div></div></span>
-    <span class="dn-select"><button type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="ex-sharing-6-options" aria-label="一般访问的权限">可以查看</button><svg class="dn-icon dn-select-chevron" aria-hidden="true"><use href="#dn-chevron-down"/></svg><div class="dn-menu" id="ex-sharing-6-options" role="listbox" hidden><div class="dn-menu-item" role="option" aria-selected="true"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">可以查看</span></div><div class="dn-menu-item" role="option" aria-selected="false"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">可以评论</span></div></div></span>
-    <p>工作室里的人在搜索和页面树里都能找到这一页。</p>
-  </div>
-  <div class="dn-access-foot">
-    <button class="dn-button" type="button"><svg class="dn-icon" aria-hidden="true"><use href="#dn-link"/></svg>复制链接</button>
-    <button class="dn-button is-plain" type="button">完成</button>
+<div class="dn-app ex-page is-tall">
+  <div class="dn-app-main dn-sharing-host">
+    <header class="dn-toolbar">
+      <button class="dn-button is-plain" type="button"><svg class="dn-icon" aria-hidden="true"><use href="#dn-chevron-left"/></svg>产品</button>
+      <div class="dn-toolbar-actions">
+        <button class="dn-button" type="button" aria-expanded="true">分享</button>
+        <button class="dn-icon-button" type="button" aria-label="更多"><svg class="dn-icon" aria-hidden="true"><use href="#dn-more"/></svg></button>
+      </div>
+    </header>
+    <div class="dn-editor-scroll">
+      <article class="dn-doc">
+        <h1>需求文档</h1>
+        <p>这一版只做两件事：设置页按账户、通知、外观分组；搜索框放到顶栏中间。</p>
+        <h2>范围</h2>
+        <ul><li>设置页三组，每组不超过八项</li><li>顶栏搜索，支持标题和正文</li><li>不改侧边栏，不改编辑器</li></ul>
+        <h2>时间</h2>
+        <p>周三前出交互稿，下周一评审，评审只看结构。</p>
+      </article>
+    </div>
+    <div class="dn-sharing-scrim" aria-hidden="true"></div>
+    <div class="dn-access" role="dialog" aria-label="分享「需求文档」">
+      <h3>分享「需求文档」</h3>
+      <p class="dn-access-now">鹿野工作室的所有人可以查看，3 个人可以编辑。和「产品」不同 <a href="#">恢复成一样</a></p>
+      <div class="dn-access-invite">
+        <input class="dn-input" placeholder="名字或邮箱" aria-label="邀请">
+        <span class="dn-select"><button type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="ex-sharing-1-options" aria-label="邀请的权限">可以编辑</button><svg class="dn-icon dn-select-chevron" aria-hidden="true"><use href="#dn-chevron-down"/></svg><div class="dn-menu" id="ex-sharing-1-options" role="listbox" hidden><div class="dn-menu-item" role="option" aria-selected="true"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">可以编辑</span></div><div class="dn-menu-item" role="option" aria-selected="false"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">可以评论</span></div><div class="dn-menu-item" role="option" aria-selected="false"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">可以查看</span></div></div></span>
+        <button class="dn-button is-primary" type="button">邀请</button>
+      </div>
+      <ul class="dn-access-list" aria-label="有权限的人">
+        <li><span class="dn-avatar is-lg" aria-hidden="true">林</span><span class="dn-item-text"><span class="dn-item-title">林一（你）</span><span class="dn-item-detail">lin@deernova.me</span></span><span class="dn-access-role">所有者</span></li>
+        <li><span class="dn-avatar is-lg" aria-hidden="true">周</span><span class="dn-item-text"><span class="dn-item-title">周舟</span><span class="dn-item-detail">来自「产品」</span></span><span class="dn-select"><button type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="ex-sharing-2-options" aria-label="周舟的权限">可以编辑</button><svg class="dn-icon dn-select-chevron" aria-hidden="true"><use href="#dn-chevron-down"/></svg><div class="dn-menu" id="ex-sharing-2-options" role="listbox" hidden><div class="dn-menu-item" role="option" aria-selected="true"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">可以编辑</span></div><div class="dn-menu-item" role="option" aria-selected="false"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">可以评论</span></div><div class="dn-menu-item" role="option" aria-selected="false"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">可以查看</span></div><div class="dn-menu-item" role="option" aria-selected="false"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">移除</span></div></div></span></li>
+        <li><span class="dn-avatar is-lg" aria-hidden="true">沈</span><span class="dn-item-text"><span class="dn-item-title">沈遥</span><span class="dn-item-detail">来自「产品」</span></span><span class="dn-select"><button type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="ex-sharing-3-options" aria-label="沈遥的权限">可以编辑</button><svg class="dn-icon dn-select-chevron" aria-hidden="true"><use href="#dn-chevron-down"/></svg><div class="dn-menu" id="ex-sharing-3-options" role="listbox" hidden><div class="dn-menu-item" role="option" aria-selected="true"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">可以编辑</span></div><div class="dn-menu-item" role="option" aria-selected="false"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">可以评论</span></div><div class="dn-menu-item" role="option" aria-selected="false"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">可以查看</span></div><div class="dn-menu-item" role="option" aria-selected="false"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">移除</span></div></div></span></li>
+        <li><span class="dn-avatar is-lg" aria-hidden="true">许</span><span class="dn-item-text"><span class="dn-item-title">许明</span><span class="dn-item-detail">xu@agency.cn</span></span><span class="dn-select"><button type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="ex-sharing-4-options" aria-label="许明的权限">可以评论</button><svg class="dn-icon dn-select-chevron" aria-hidden="true"><use href="#dn-chevron-down"/></svg><div class="dn-menu" id="ex-sharing-4-options" role="listbox" hidden><div class="dn-menu-item" role="option" aria-selected="false"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">可以编辑</span></div><div class="dn-menu-item" role="option" aria-selected="true"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">可以评论</span></div><div class="dn-menu-item" role="option" aria-selected="false"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">可以查看</span></div><div class="dn-menu-item" role="option" aria-selected="false"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">移除</span></div></div></span></li>
+      </ul>
+      <div class="dn-access-general">
+        <svg class="dn-icon" aria-hidden="true"><use href="#dn-team"/></svg>
+        <span class="dn-select"><button type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="ex-sharing-5-options" aria-label="一般访问">鹿野工作室的所有人</button><svg class="dn-icon dn-select-chevron" aria-hidden="true"><use href="#dn-chevron-down"/></svg><div class="dn-menu" id="ex-sharing-5-options" role="listbox" hidden><div class="dn-menu-item" role="option" aria-selected="false"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">只有被邀请的人</span></div><div class="dn-menu-item" role="option" aria-selected="true"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">鹿野工作室的所有人</span></div><div class="dn-menu-item" role="option" aria-selected="false"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">有链接的任何人</span></div></div></span>
+        <span class="dn-select"><button type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="ex-sharing-6-options" aria-label="一般访问的权限">可以查看</button><svg class="dn-icon dn-select-chevron" aria-hidden="true"><use href="#dn-chevron-down"/></svg><div class="dn-menu" id="ex-sharing-6-options" role="listbox" hidden><div class="dn-menu-item" role="option" aria-selected="true"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">可以查看</span></div><div class="dn-menu-item" role="option" aria-selected="false"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">可以评论</span></div></div></span>
+        <p>工作室里的人在搜索和页面树里都能找到这一页。</p>
+      </div>
+      <div class="dn-access-foot">
+        <button class="dn-button" type="button"><svg class="dn-icon" aria-hidden="true"><use href="#dn-link"/></svg>复制链接</button>
+        <button class="dn-icon-button dn-access-system" type="button" aria-label="用系统分享"><svg class="dn-icon" aria-hidden="true"><use href="#dn-share"/></svg></button>
+        <button class="dn-button is-plain" type="button">完成</button>
+      </div>
+    </div>
   </div>
 </div>
 ```
@@ -76,19 +116,44 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 改成「有链接的任何人」时，下面一行写清后果；发布到网页是单独的一组：
 
 ```html
-<div class="dn-access" role="dialog" aria-label="分享「需求文档」">
-  <div class="dn-access-general">
-    <svg class="dn-icon" aria-hidden="true"><use href="#dn-web"/></svg>
-    <span class="dn-select"><button type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="ex-sharing-7-options" aria-label="一般访问">有链接的任何人</button><svg class="dn-icon dn-select-chevron" aria-hidden="true"><use href="#dn-chevron-down"/></svg><div class="dn-menu" id="ex-sharing-7-options" role="listbox" hidden><div class="dn-menu-item" role="option" aria-selected="false"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">只有被邀请的人</span></div><div class="dn-menu-item" role="option" aria-selected="false"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">鹿野工作室的所有人</span></div><div class="dn-menu-item" role="option" aria-selected="true"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">有链接的任何人</span></div></div></span>
-    <span class="dn-select"><button type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="ex-sharing-8-options" aria-label="一般访问的权限">可以查看</button><svg class="dn-icon dn-select-chevron" aria-hidden="true"><use href="#dn-chevron-down"/></svg><div class="dn-menu" id="ex-sharing-8-options" role="listbox" hidden><div class="dn-menu-item" role="option" aria-selected="true"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">可以查看</span></div><div class="dn-menu-item" role="option" aria-selected="false"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">可以评论</span></div></div></span>
-    <p>不用登录就能打开，包括 3 个子页面。</p>
-  </div>
-  <ul class="dn-list">
-    <li class="dn-list-row"><label for="ex-share-publish">发布到网页</label><input class="dn-switch" id="ex-share-publish" type="checkbox" role="switch"></li>
-  </ul>
-  <div class="dn-access-foot">
-    <button class="dn-button" type="button"><svg class="dn-icon" aria-hidden="true"><use href="#dn-link"/></svg>复制链接</button>
-    <button class="dn-button is-plain" type="button">完成</button>
+<div class="dn-app ex-page is-tall">
+  <div class="dn-app-main dn-sharing-host">
+    <header class="dn-toolbar">
+      <button class="dn-button is-plain" type="button"><svg class="dn-icon" aria-hidden="true"><use href="#dn-chevron-left"/></svg>产品</button>
+      <div class="dn-toolbar-actions">
+        <button class="dn-button" type="button" aria-expanded="true">分享</button>
+        <button class="dn-icon-button" type="button" aria-label="更多"><svg class="dn-icon" aria-hidden="true"><use href="#dn-more"/></svg></button>
+      </div>
+    </header>
+    <div class="dn-editor-scroll">
+      <article class="dn-doc">
+        <h1>需求文档</h1>
+        <p>这一版只做两件事：设置页按账户、通知、外观分组；搜索框放到顶栏中间。</p>
+        <h2>范围</h2>
+        <ul><li>设置页三组，每组不超过八项</li><li>顶栏搜索，支持标题和正文</li><li>不改侧边栏，不改编辑器</li></ul>
+        <h2>时间</h2>
+        <p>周三前出交互稿，下周一评审，评审只看结构。</p>
+      </article>
+    </div>
+    <div class="dn-sharing-scrim" aria-hidden="true"></div>
+    <div class="dn-access" role="dialog" aria-label="分享「需求文档」">
+      <h3>分享「需求文档」</h3>
+      <p class="dn-access-now">有链接的任何人可以查看，3 个人可以编辑。</p>
+      <div class="dn-access-general">
+        <svg class="dn-icon" aria-hidden="true"><use href="#dn-web"/></svg>
+        <span class="dn-select"><button type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="ex-sharing-7-options" aria-label="一般访问">有链接的任何人</button><svg class="dn-icon dn-select-chevron" aria-hidden="true"><use href="#dn-chevron-down"/></svg><div class="dn-menu" id="ex-sharing-7-options" role="listbox" hidden><div class="dn-menu-item" role="option" aria-selected="false"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">只有被邀请的人</span></div><div class="dn-menu-item" role="option" aria-selected="false"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">鹿野工作室的所有人</span></div><div class="dn-menu-item" role="option" aria-selected="true"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">有链接的任何人</span></div></div></span>
+        <span class="dn-select"><button type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="ex-sharing-8-options" aria-label="一般访问的权限">可以查看</button><svg class="dn-icon dn-select-chevron" aria-hidden="true"><use href="#dn-chevron-down"/></svg><div class="dn-menu" id="ex-sharing-8-options" role="listbox" hidden><div class="dn-menu-item" role="option" aria-selected="true"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">可以查看</span></div><div class="dn-menu-item" role="option" aria-selected="false"><svg class="dn-icon dn-menu-check" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-menu-label">可以评论</span></div></div></span>
+        <p>不用登录就能打开，包括 3 个子页面。</p>
+      </div>
+      <ul class="dn-list">
+        <li class="dn-list-row"><label for="ex-share-publish">发布到网页</label><input class="dn-switch" id="ex-share-publish" type="checkbox" role="switch"></li>
+      </ul>
+      <div class="dn-access-foot">
+        <button class="dn-button" type="button"><svg class="dn-icon" aria-hidden="true"><use href="#dn-link"/></svg>复制链接</button>
+        <button class="dn-icon-button dn-access-system" type="button" aria-label="用系统分享"><svg class="dn-icon" aria-hidden="true"><use href="#dn-share"/></svg></button>
+        <button class="dn-button is-plain" type="button">完成</button>
+      </div>
+    </div>
   </div>
 </div>
 ```

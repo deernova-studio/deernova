@@ -23,6 +23,20 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 
 ```css
 .dn-error-search { width: min(100%, 360px); }
+.dn-error-home { justify-self: start; margin-left: calc(var(--button-padding-x-md) * -1); }
+.dn-error-menu { display: none; }
+.dn-error-empty .dn-empty-body, .dn-error-hero .dn-hero-lede { text-wrap: balance; }
+@media (max-width: 960px) {
+  .dn-error-hero { min-height: 0; }
+  .dn-error-hero .dn-hero-art { height: 32svh; }
+  .dn-error-hero .dn-hero-copy { align-content: start; }
+}
+@media (max-width: 760px) {
+  .dn-error-search { width: 100%; }
+  .dn-error-menu { display: grid; }
+  .dn-error-empty { width: 100%; }
+  .dn-error-empty .dn-empty-actions { flex-direction: column; align-items: stretch; align-self: stretch; }
+}
 ```
 
 官网 404：页眉照常，左边宋体标题、一句话、搜索框，右边是网点插画（排法同主页首屏）：
@@ -32,13 +46,14 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
   <header class="dn-site-header">
     <a class="dn-site-mark" href="#">deernova<span>.</span></a>
     <nav class="dn-site-nav" aria-label="主导航"><a href="#">文档</a><a href="#">更新记录</a><a href="#">定价</a></nav>
+    <button class="dn-icon-button dn-site-menu" type="button" aria-label="菜单"><svg class="dn-icon" aria-hidden="true"><use href="#dn-sidebar"/></svg></button>
   </header>
-  <section class="dn-hero">
+  <section class="dn-hero dn-error-hero">
     <div class="dn-hero-copy">
       <h2 class="dn-hero-title">这一页不在了。</h2>
       <p class="dn-hero-lede">它可能换了地址。搜一下，或者回到首页。</p>
       <label class="dn-input-group dn-error-search"><svg class="dn-icon" aria-hidden="true"><use href="#dn-search"/></svg><input type="search" placeholder="搜索文档和更新记录" aria-label="搜索"></label>
-      <button class="dn-button is-plain" type="button">回到首页</button>
+      <button class="dn-button is-plain dn-error-home" type="button">回到首页</button>
     </div>
     <figure class="dn-hero-art">
       <img class="is-light" src="assets/examples/halftone-light.png" alt="">
@@ -55,14 +70,23 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
   <nav class="dn-sidebar" aria-label="侧边栏">
     <div class="dn-sidebar-section">
       <a class="dn-sidebar-item" href="#"><svg class="dn-icon" aria-hidden="true"><use href="#dn-document"/></svg><span class="dn-sidebar-label">全部笔记</span><span class="dn-sidebar-count">128</span></a>
+      <a class="dn-sidebar-item" href="#"><svg class="dn-icon" aria-hidden="true"><use href="#dn-star"/></svg><span class="dn-sidebar-label">收藏</span><span class="dn-sidebar-count">24</span></a>
+    </div>
+    <div class="dn-sidebar-section">
+      <p class="dn-sidebar-heading">文件夹</p>
+      <a class="dn-sidebar-item" href="#"><svg class="dn-icon" aria-hidden="true"><use href="#dn-folder"/></svg><span class="dn-sidebar-label">工作</span><span class="dn-sidebar-count">42</span></a>
+      <a class="dn-sidebar-item" href="#"><svg class="dn-icon" aria-hidden="true"><use href="#dn-folder"/></svg><span class="dn-sidebar-label">个人</span><span class="dn-sidebar-count">31</span></a>
       <a class="dn-sidebar-item" href="#" aria-current="page"><svg class="dn-icon" aria-hidden="true"><use href="#dn-folder"/></svg><span class="dn-sidebar-label">设计组</span></a>
     </div>
   </nav>
   <div class="dn-app-main">
-    <header class="dn-toolbar"><h2 class="dn-toolbar-title"><span>设计组</span></h2></header>
+    <header class="dn-toolbar">
+      <button class="dn-icon-button dn-error-menu" type="button" aria-label="打开侧边栏"><svg class="dn-icon" aria-hidden="true"><use href="#dn-sidebar"/></svg></button>
+      <h2 class="dn-toolbar-title"><span>设计组</span></h2>
+    </header>
     <div class="dn-app-content">
       <div class="dn-centered">
-        <div class="dn-empty">
+        <div class="dn-empty dn-error-empty">
           <svg class="dn-icon" aria-hidden="true"><use href="#dn-permission"/></svg>
           <p class="dn-empty-title">这个文件夹属于设计组</p>
           <p class="dn-empty-body">向管理员林一申请后就能查看和编辑。</p>

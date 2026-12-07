@@ -26,6 +26,11 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 .dn-share-avatar { display: grid; place-items: center; width: var(--icon-size-lg); height: var(--icon-size-lg); border-radius: var(--radius-full); background: var(--fill-selected); color: var(--ink); font: var(--weight-medium) var(--type-caption-size)/1 var(--font-sans); }
 .dn-share-foot { width: min(100% - 2 * var(--page-margin), var(--content-max)); margin: 0 auto; padding: var(--space-8) 0; color: var(--ink-tertiary); font: var(--type-footnote); }
 .dn-share-foot a { color: inherit; }
+.dn-share-short { display: none; }
+@media (max-width: 480px) {
+  .dn-share-long { display: none; }
+  .dn-share-short { display: inline; }
+}
 ```
 
 只读的内容占满第一屏；顶栏只有分享者和一个操作，品牌只在页脚一行：
@@ -34,13 +39,19 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 <div class="dn-site ex-page is-tall" data-density="comfortable">
   <header class="dn-share-bar">
     <span class="dn-share-avatar" aria-hidden="true">林</span>林一 分享
-    <button class="dn-button is-sm" type="button">复制到我的笔记</button>
+    <button class="dn-button is-sm" type="button"><span class="dn-share-long">复制到我的笔记</span><span class="dn-share-short">打开</span></button>
   </header>
   <article class="dn-article">
     <h1>杭州周末去哪儿</h1>
     <p class="dn-article-meta"><time datetime="2026-11-14">11月14日更新</time></p>
-    <p>周六上午去龙井村，九点前到，人少。中午在满觉陇吃饭，下午沿着九溪走回来，全程大约两个半小时。</p>
-    <p>周日留给良渚博物院，周一闭馆，记得提前约。</p>
+    <p>两天，一天在山里，一天在博物院。不排太满，每天只做一件主要的事。</p>
+    <h2>周六：龙井村到九溪</h2>
+    <p>九点前到龙井村，人少，在茶山上走一圈大约四十分钟。中午在满觉陇吃饭，过了周末高点，不用排队。</p>
+    <p>下午沿着九溪走回来，路好走，有几段要过溪，记得带一件外套。全程大约两个半小时，四点前能到站。</p>
+    <h2>周日：良渚博物院</h2>
+    <p>周一闭馆，周日人多，提前三天在小程序上约。上午看完两个主要的展馆就够了，下午在附近走一走。</p>
+    <h2>交通和预算</h2>
+    <p>先到杭州东站，再走一段到龙井村。两天下来每人 400 左右，大头是两晚的旅馆和周六的午饭。</p>
   </article>
   <footer class="dn-share-foot"><a href="#">用 Deernova 写成</a></footer>
 </div>
