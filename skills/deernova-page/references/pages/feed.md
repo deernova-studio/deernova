@@ -10,7 +10,7 @@
 | 顶栏 | 「首页」，和信息流的来源：为你推荐、关注 | 是 |
 | 发布框 | 信息流最上面一行：头像和「写点什么」，点进去展开；发布后自己的帖子出现在第一条 | 是 |
 | 新内容提示 | 有新帖时，顶部浮出「12 条新内容」，点一下才把新帖放进来，回到顶部 | 是 |
-| 帖子 | 头像、名字、账号、时间；正文；图片或链接卡片；操作行：回复、转发、喜欢、收藏、分享，带计数 | 是 |
+| 帖子 | [头像](../../../deernova-style/references/components/avatar.md)（大档，和名字、账号两行对齐）、名字、账号、时间；正文；图片或链接卡片；操作行：回复、转发、喜欢、收藏、分享，带计数 | 是 |
 | 侧栏 | 宽屏时信息流右边：搜索、正在讨论的话题、可能认识的人 | 否 |
 
 - **一栏居中，宽不超过 `content-max`。** 正文一行 40 来个字，和对话、文档的内容栏一样宽；帖子之间一条细线，不放进卡片。
@@ -49,7 +49,7 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 .dn-entry-link > span { color: var(--ink-tertiary); font: var(--type-footnote); }
 .dn-entry-actions { display: flex; gap: var(--space-10); margin: var(--space-2) calc(var(--space-2) * -1) 0; }
 .dn-entry-action.is-end { margin-left: auto; }
-.dn-entry-action { display: inline-flex; align-items: center; gap: var(--space-1); height: var(--button-height-md); padding: 0 var(--space-2); border: 0; border-radius: var(--radius-full); background: transparent; color: var(--ink-tertiary); font: var(--weight-regular) var(--type-footnote-size)/1 var(--font-sans); font-variant-numeric: tabular-nums; white-space: nowrap; cursor: pointer; }
+.dn-entry-action { display: inline-flex; align-items: center; gap: var(--gap-inline); height: var(--button-height-md); padding: 0 var(--space-2); border: 0; border-radius: var(--radius-full); background: transparent; color: var(--ink-tertiary); font: var(--weight-regular) var(--type-footnote-size)/1 var(--font-sans); font-variant-numeric: tabular-nums; white-space: nowrap; cursor: pointer; }
 @media (hover: hover) { .dn-entry-action:hover { background: var(--fill-hover); color: var(--ink); } }
 .dn-entry-action[aria-pressed="true"] { color: var(--ink); }
 .dn-entry-action[aria-pressed="true"] .dn-icon { fill: currentColor; }

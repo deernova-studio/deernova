@@ -68,7 +68,7 @@ AI 主动给出的下一步：新对话首页的**起始建议**，以及回答�
 @media (hover: hover) { .dn-suggestion:hover { background: var(--fill-hover); color: var(--ink); } }
 .dn-suggestion:active { background: var(--fill-selected); color: var(--ink); }
 .dn-followups { display: grid; justify-items: start; gap: 2px; margin: var(--space-3) 0 0 calc(var(--space-2) * -1); padding: 0; list-style: none; }
-.dn-followup { display: inline-flex; align-items: flex-start; gap: var(--space-2); min-height: var(--button-height-md); padding: calc((var(--button-height-md) - var(--type-callout-line)) / 2) var(--space-2); text-align: start; overflow-wrap: anywhere; border: 0; border-radius: var(--button-radius); background: transparent; color: var(--ink-secondary); font: var(--type-callout); cursor: pointer; }
+.dn-followup { display: inline-flex; align-items: flex-start; gap: var(--gap-inline); min-height: var(--button-height-md); padding: calc((var(--button-height-md) - var(--type-callout-line)) / 2) var(--space-2); text-align: start; overflow-wrap: anywhere; border: 0; border-radius: var(--button-radius); background: transparent; color: var(--ink-secondary); font: var(--type-callout); cursor: pointer; }
 .dn-followup .dn-icon { flex: none; width: var(--icon-size-sm); height: var(--icon-size-sm); margin-top: calc((var(--type-callout-line) - var(--icon-size-sm)) / 2); color: var(--ink-tertiary); }
 @media (hover: hover) { .dn-followup:hover { background: var(--fill-hover); color: var(--ink); } }
 .dn-followup:active { background: var(--fill-selected); color: var(--ink); }

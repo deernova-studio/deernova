@@ -13,17 +13,17 @@ AI 自己动手做一件要花几分钟的事：改代码、整理一批文件�
 
 ## 区块
 
-任务页分两层：**任务列表**是入口，**任务详情**是其中一个任务。
+任务页分两层：**任务列表**是入口，**任务详情**是其中一个任务。下面的表写的是**一次性任务**：交代一件事，做完就结束。长期运行、定时执行的智能体（每天巡检、持续跟进一个目标）结构不同，见本节最后的[长期运行的智能体](#长期运行的智能体)。
 
 | 区块 | 放什么 | 必须 |
 | --- | --- | --- |
-| 新任务 | 任务列表顶上的输入框，交代一件新的事；输入框右下方写在哪个项目里做、用哪个模型；发出后这件事出现在「进行中」的第一行 | 是 |
+| 新任务 | 一句话就能开始的，用任务列表顶上的输入框，输入框右下方写在哪个项目里做、用哪个模型，发出后这件事出现在「进行中」的第一行；开始前要配置好几项（频率、权限、工作区）的，用顶栏的「新建」按钮打开[弹窗](../../../deernova-style/references/components/sheet.md) | 是 |
 | 任务列表 | [单栏列表](list.md)，按「等你处理」「进行中」「已完成」分组；每行是状态图标、任务名，下面一行写卡在哪一步或做成了什么 | 是 |
 | 顶栏 | 任务名、进度（「第 3 步，共 4 步，已用 2 分 14 秒」）；运行时右边一个「停止」，任何时候一次点击就能停 | 是 |
-| 过程 | 详情页左边的窄栏：用户交代的话、[计划](../../../deernova-style/references/components/task-list.md)、按时间排的[步骤](../../../deernova-style/references/components/step-row.md)；每一步一行，点开再看 | 是 |
+| 过程 | 详情页左边的一栏，宽度随窗口变（约 `clamp(300px, 30%, 440px)`），分隔线可以拖：用户交代的话、[计划](../../../deernova-style/references/components/task-list.md)、按时间排的[步骤](../../../deernova-style/references/components/step-row.md)；每一步一行，点开再看 | 是 |
 | 确认 | AI 要做有风险的事时，[权限确认](../../../deernova-style/references/components/approval.md)卡片停在过程的末尾，写清楚具体要运行什么 | 需要时 |
 | 补充说明 | 过程栏底部的输入框，运行时也能补充，补充的话在下一步生效 | 是 |
-| 工作区 | 详情页右边，占大部分宽度：「改动」列出改过的文件，下面是当前文件的差异；「预览」是做出来的页面或文档；「终端」是命令输出。右上角「全部撤销」 | 是 |
+| 工作区 | 详情页右边，占剩下的宽度：「改动」列出改过的文件，下面是当前文件的差异；「预览」是做出来的页面或文档；「终端」是命令输出。右上角「全部撤销」。只有文字记录时，内容从过程栏边上开始排，不在很宽的区域里居中 | 是 |
 
 - **工作区是主角。** 用户来详情页是为了看 AI 做出了什么，所以工作区占大部分宽度并且一直开着；过程是旁边的一栏日志，不是居中的对话。
 - **先给计划，再动手。** 开始前把计划列在过程栏的最上面；用户可以改计划或直接让它开始。
@@ -32,6 +32,27 @@ AI 自己动手做一件要花几分钟的事：改代码、整理一批文件�
 - **只在有风险的地方停下来。** 运行会改动外部的命令、删除、发送、付费、推送才需要确认；读文件、运行测试不打扰。确认卡片写出将要运行的原样命令，给「允许一次」和「总是允许」两档。
 - **可以离开。** 任务在后台继续；等待确认的任务排到列表最上面，并发一条[通知](../../../deernova-style/references/components/notification.md)。
 - **结果可以撤销。** 改动能逐个看差异，也能一次全部撤销。
+- **过程栏的宽度跟着窗口走，用户能拖。** 默认约 `clamp(300px, 30%, 440px)`：窄窗口里不小于 300，宽屏上不细成一条。过程栏和工作区之间的分隔线可以拖动，宽度记在本机；双击分隔线恢复默认；分隔线能用 Tab 选中，左右方向键每次调 16px。
+- **区块表是参考，不是清单。** 只放产品里真实存在的功能；已有的功能（创建弹窗、筛选、批量操作）不能因为套这个模板被改掉或去掉。
+
+### 长期运行的智能体
+
+有的智能体不是做完一件事就结束，而是一直开着、按时间表反复执行：每天早上巡检线上告警、每周一整理周报、盯着一个目标直到达成。它仍然是任务页的两层（列表和详情），但下面几处和一次性任务不同：
+
+| | 一次性任务 | 长期运行的智能体 |
+| --- | --- | --- |
+| 新建 | 一句话就能开始，列表顶上一个输入框 | 要配置标题、说明、频率、模型、权限、工作区，用顶栏的「新建目标」按钮打开[弹窗](../../../deernova-style/references/components/sheet.md)；不要把它压成一个输入框，原来的创建弹窗要保留 |
+| 列表分组 | 「等你处理」「进行中」「已完成」 | 按产品真实的状态分：「等你处理」「运行中」「等下次运行」（有的产品叫「休息中」）「已暂停」「已归档」。没有「已完成」；等下次运行的不能算进「运行中」 |
+| 分组顺序和收起 | 固定三组 | 「等你处理」永远排第一；每组的标题都能点开收起，「已归档」默认收起；空的组不显示 |
+| 每行的第二行 | 卡在哪一步、做成了什么 | 上次运行的结果和下次运行的时间：「上次 09:00 发现 2 个问题 · 下次 明天 09:00」 |
+| 过程栏 | 最上面是用户交代的话，下面是计划和步骤 | 不放说明（它很长、很少变）；按运行一次一段往下排，每段一行标题（时间和结果），点开看这次的步骤 |
+| 说明放在哪 | 过程栏最上面 | 工作区的「目标信息」标签：说明、频率、模型、权限、工作区，右上角「编辑」打开和新建同一个弹窗 |
+| 顶栏 | 进度和「停止」 | 状态和下次运行时间（「等下次运行 · 明天 09:00」），右边「立即运行」「暂停」和「更多」（归档、删除） |
+| 工作区 | 改动、预览、终端，内容铺满 | 通常只有文字：每次运行的记录和报告。正文栏宽不超过 `content-max`，从过程栏边上开始排，空白留在右边；不要在很宽的区域里居中 |
+
+- **状态从产品来。** 分组和状态图标用产品里真有的状态，名字也照产品的叫法；模板里的分组名只是例子。
+- **等下次运行不是进行中。** 运行中用朱砂的加载动画；等下次运行、已暂停用灰色的图标，第二行写下次什么时候跑、为什么停。
+- **下次运行时间要看得见。** 列表的每一行和详情的顶栏都写下次运行的时间；已暂停的写「已暂停，不会自动运行」。
 
 ## 网页
 
@@ -45,18 +66,40 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 .dn-agent-state.is-done { color: var(--success); }
 dn-loader.dn-agent-state { --loader-size: var(--icon-size-md); color: var(--brand); }
 .dn-agent-progress { display: flex; align-items: baseline; gap: var(--space-2); margin-left: var(--space-2); color: var(--ink-tertiary); font: var(--type-footnote); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.dn-agent { display: grid; grid-template-columns: minmax(300px, 380px) minmax(0, 1fr); flex: 1; min-height: 0; }
-.dn-agent-log { display: flex; flex-direction: column; min-width: 0; min-height: 0; border-right: var(--stroke-line) solid var(--line); }
+/* 过程栏宽度跟着窗口走：不小于 300，宽屏上不超过 440；用户拖过分隔线后，脚本改写 grid-template-columns */
+.dn-agent { display: grid; grid-template-columns: clamp(300px, 30%, 440px) minmax(0, 1fr); flex: 1; min-height: 0; }
+.dn-agent-log { position: relative; display: flex; flex-direction: column; min-width: 0; min-height: 0; border-right: var(--stroke-line) solid var(--line); }
+/* 分隔线：比 1px 的线宽出一截好拿；悬停和拖动时线变深 */
+.dn-agent-resizer { position: absolute; inset-block: 0; right: calc(var(--space-1) * -1); z-index: 1; width: var(--space-2); cursor: col-resize; touch-action: none; }
+.dn-agent-resizer::after { content: ""; position: absolute; inset-block: 0; left: calc(50% - var(--stroke-line) / 2); width: var(--stroke-line); transition: background-color var(--duration-instant) var(--ease-standard); }
+@media (hover: hover) { .dn-agent-resizer:hover::after { background: var(--line-control); } }
+.dn-agent-resizer:active::after { background: var(--line-control); }
 .dn-agent-scroll { display: flex; flex: 1; flex-direction: column; gap: var(--space-3); min-height: 0; overflow-y: auto; padding: var(--space-4); }
 .dn-agent-dock { padding: 0 var(--space-4) var(--space-4); }
 .dn-agent-work { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
 .dn-agent-work-body { flex: 1; min-height: 0; overflow: auto; padding: var(--space-3) var(--space-4); }
 .dn-agent-work-body > .dn-changes { margin: 0 0 var(--space-3); }
+/* 工作区只有文字时：正文栏宽不超过 content-max，从过程栏边上开始排，空白留在右边 */
+.dn-agent-work-body.is-text { padding: var(--space-5) var(--space-6); }
+.dn-agent-work-body.is-text > * { max-width: var(--content-max); margin-inline: 0 auto; }
+/* 长期运行的智能体：分组能收起，组标题和平铺列表的组名一样 */
+.dn-agent-group + .dn-agent-group { margin-top: var(--space-5); }
+.dn-agent-group > summary { display: flex; align-items: center; gap: var(--space-1); margin: 0; list-style: none; cursor: pointer; }
+.dn-agent-group > summary::-webkit-details-marker { display: none; }
+.dn-agent-group > summary > .dn-icon { width: var(--icon-size-sm); height: var(--icon-size-sm); transition: transform var(--duration-base) var(--ease-standard); }
+.dn-agent-group:not([open]) > summary > .dn-icon { transform: rotate(-90deg); }
+.dn-agent-group > summary > .dn-agent-count { margin-left: auto; font-variant-numeric: tabular-nums; }
+.dn-agent-state.is-idle { color: var(--ink-tertiary); }
+/* 过程栏里一次运行一段：标题是时间和结果，点开看这次的步骤 */
+.dn-agent-run > summary { display: flex; align-items: baseline; gap: var(--space-2); padding: var(--space-1) 0; color: var(--ink); font: var(--weight-medium) var(--type-callout-size)/var(--type-callout-line) var(--font-sans); list-style: none; cursor: pointer; }
+.dn-agent-run > summary::-webkit-details-marker { display: none; }
+.dn-agent-run > summary > span { color: var(--ink-tertiary); font-weight: var(--weight-regular); font-variant-numeric: tabular-nums; }
 .dn-change[aria-current="true"] { background: var(--fill-selected); }
 /* 「改动」按钮只在窄屏出现，工作区收起后从这里打开 */
 .dn-agent-open-work { display: none; }
 @media (max-width: 960px) {
   .dn-agent { grid-template-columns: minmax(0, 1fr); }
+  .dn-agent-resizer { display: none; }
   .dn-agent-work { display: none; }
   .dn-agent-open-work { display: inline-flex; }
   /* 顶栏放不下时留任务名，进度看过程栏里的计划 */
@@ -146,6 +189,7 @@ dn-loader.dn-agent-state { --loader-size: var(--icon-size-md); color: var(--bran
             <button class="dn-send" type="button" aria-label="发送" disabled><svg class="dn-icon" aria-hidden="true"><use href="#dn-send"/></svg></button>
           </div>
         </div>
+        <div class="dn-agent-resizer" role="separator" aria-orientation="vertical" aria-label="拖动调整过程栏" aria-valuemin="300" aria-valuemax="640" tabindex="0"></div>
       </div>
       <section class="dn-agent-work" aria-label="工作区">
         <div class="dn-panel-tabs">
@@ -181,9 +225,149 @@ dn-loader.dn-agent-state { --loader-size: var(--icon-size-md); color: var(--bran
 </div>
 ```
 
+过程栏的分隔线：拖动、双击恢复默认、方向键微调，宽度记在本机。拖过的宽度不超过整个详情的一半：
+
+```js
+const agent = document.querySelector('.dn-agent');
+const handle = agent.querySelector('.dn-agent-resizer');
+const KEY = 'agent-log-width';
+const save = width => { try { localStorage.setItem(KEY, String(width)); } catch {} };
+const setWidth = width => {
+  const value = Math.round(Math.min(Math.max(width, 300), Math.max(300, agent.clientWidth / 2)));
+  agent.style.gridTemplateColumns = `${value}px minmax(0, 1fr)`;
+  handle.setAttribute('aria-valuenow', value);
+  return value;
+};
+const reset = () => { agent.style.removeProperty('grid-template-columns'); handle.removeAttribute('aria-valuenow'); try { localStorage.removeItem(KEY); } catch {} };
+try { const saved = Number(localStorage.getItem(KEY)); if (saved) setWidth(saved); } catch {}
+handle.addEventListener('pointerdown', down => {
+  handle.setPointerCapture(down.pointerId);
+  const left = agent.getBoundingClientRect().left;
+  const move = event => save(setWidth(event.clientX - left));
+  handle.addEventListener('pointermove', move);
+  handle.addEventListener('pointerup', () => handle.removeEventListener('pointermove', move), { once: true });
+});
+handle.addEventListener('dblclick', reset);
+handle.addEventListener('keydown', event => {
+  const now = handle.parentElement.offsetWidth;
+  if (event.key === 'ArrowLeft') save(setWidth(now - 16));
+  else if (event.key === 'ArrowRight') save(setWidth(now + 16));
+  else if (event.key === 'Home') reset();
+  else return;
+  event.preventDefault();
+});
+```
+
+长期运行的智能体，列表：新建目标用顶栏按钮打开弹窗；按产品的真实状态分组，「等你处理」在最上面，每组能收起，「已归档」默认收起；每行第二行写上次的结果和下次运行的时间：
+
+```html
+<div class="dn-app ex-page is-tall">
+  <div class="dn-app-main">
+    <header class="dn-toolbar">
+      <h2 class="dn-toolbar-title"><span>目标</span></h2>
+      <div class="dn-toolbar-actions"><button class="dn-button is-primary" type="button" aria-haspopup="dialog"><svg class="dn-icon" aria-hidden="true"><use href="#dn-plus"/></svg>新建目标</button></div>
+    </header>
+    <div class="dn-app-content">
+      <div class="dn-agent-home">
+        <details class="dn-agent-group" open>
+          <summary class="dn-rows-group">等你处理<svg class="dn-icon" aria-hidden="true"><use href="#dn-chevron-down"/></svg><span class="dn-agent-count">1</span></summary>
+          <ul class="dn-rows">
+            <li class="dn-rows-item"><svg class="dn-icon dn-agent-state is-waiting" aria-label="等你确认"><use href="#dn-waiting"/></svg><a class="dn-rows-text" href="#"><span class="dn-rows-title">每天检查线上报错</span><span class="dn-rows-detail">等你确认：重启 payment-worker 的 2 个实例</span></a><span class="dn-rows-meta">09:04</span></li>
+          </ul>
+        </details>
+        <details class="dn-agent-group" open>
+          <summary class="dn-rows-group">运行中<svg class="dn-icon" aria-hidden="true"><use href="#dn-chevron-down"/></svg><span class="dn-agent-count">1</span></summary>
+          <ul class="dn-rows">
+            <li class="dn-rows-item"><dn-loader class="dn-agent-state" name="spinner" aria-label="运行中"></dn-loader><a class="dn-rows-text" href="#"><span class="dn-rows-title">跟进第一季度招聘目标</span><span class="dn-rows-detail">正在读取本周的面试反馈</span></a><span class="dn-rows-meta">已用 3 分钟</span></li>
+          </ul>
+        </details>
+        <details class="dn-agent-group" open>
+          <summary class="dn-rows-group">等下次运行<svg class="dn-icon" aria-hidden="true"><use href="#dn-chevron-down"/></svg><span class="dn-agent-count">2</span></summary>
+          <ul class="dn-rows">
+            <li class="dn-rows-item"><svg class="dn-icon dn-agent-state is-idle" aria-label="等下次运行"><use href="#dn-history"/></svg><a class="dn-rows-text" href="#"><span class="dn-rows-title">每周一整理周报</span><span class="dn-rows-detail">上次 周一 10:00 写好 3 页 · 下次 下周一 10:00</span></a><span class="dn-rows-meta">周一</span></li>
+            <li class="dn-rows-item"><svg class="dn-icon dn-agent-state is-idle" aria-label="等下次运行"><use href="#dn-history"/></svg><a class="dn-rows-text" href="#"><span class="dn-rows-title">看竞品的定价页有没有变</span><span class="dn-rows-detail">上次 08:00 没有变化 · 下次 明天 08:00</span></a><span class="dn-rows-meta">08:00</span></li>
+          </ul>
+        </details>
+        <details class="dn-agent-group" open>
+          <summary class="dn-rows-group">已暂停<svg class="dn-icon" aria-hidden="true"><use href="#dn-chevron-down"/></svg><span class="dn-agent-count">1</span></summary>
+          <ul class="dn-rows">
+            <li class="dn-rows-item"><svg class="dn-icon dn-agent-state is-idle" aria-label="已暂停"><use href="#dn-pause"/></svg><a class="dn-rows-text" href="#"><span class="dn-rows-title">同步客户工单到表格</span><span class="dn-rows-detail">已暂停，不会自动运行：工单系统的授权过期了</span></a><span class="dn-rows-meta">11 月 30 日</span></li>
+          </ul>
+        </details>
+        <details class="dn-agent-group">
+          <summary class="dn-rows-group">已归档<svg class="dn-icon" aria-hidden="true"><use href="#dn-chevron-down"/></svg><span class="dn-agent-count">6</span></summary>
+          <ul class="dn-rows">
+            <li class="dn-rows-item"><svg class="dn-icon dn-agent-state is-idle" aria-label="已归档"><use href="#dn-folder"/></svg><a class="dn-rows-text" href="#"><span class="dn-rows-title">年底活动值班</span><span class="dn-rows-detail">11 月 12 日归档</span></a></li>
+          </ul>
+        </details>
+      </div>
+    </div>
+  </div>
+</div>
+```
+
+长期运行的智能体，详情：顶栏写状态和下次运行时间；过程栏按运行一次一段，不放说明；工作区只有文字，正文从过程栏边上开始排，说明在「目标信息」标签里：
+
+```html
+<div class="dn-app ex-page is-tall">
+  <div class="dn-app-main">
+    <header class="dn-toolbar">
+      <button class="dn-button is-plain" type="button"><svg class="dn-icon" aria-hidden="true"><use href="#dn-chevron-left"/></svg>目标</button>
+      <h2 class="dn-toolbar-title"><span>每天检查线上报错</span></h2>
+      <span class="dn-agent-progress">等下次运行 · 明天 09:00</span>
+      <div class="dn-toolbar-actions">
+        <button class="dn-button" type="button"><svg class="dn-icon" aria-hidden="true"><use href="#dn-play"/></svg>立即运行</button>
+        <button class="dn-button" type="button"><svg class="dn-icon" aria-hidden="true"><use href="#dn-pause"/></svg>暂停</button>
+        <button class="dn-icon-button" type="button" aria-label="更多" aria-haspopup="menu"><svg class="dn-icon" aria-hidden="true"><use href="#dn-more"/></svg></button>
+      </div>
+    </header>
+    <div class="dn-agent">
+      <div class="dn-agent-log">
+        <div class="dn-agent-scroll">
+          <details class="dn-agent-run" open>
+            <summary>今天 09:00<span>发现 2 个问题</span></summary>
+            <div class="dn-steps">
+              <div class="dn-step is-success"><svg class="dn-icon dn-step-glyph" aria-hidden="true"><use href="#dn-success"/></svg><span class="dn-step-name">读取</span><span class="dn-step-summary">过去 24 小时的报错</span><span class="dn-step-meta">2.1 秒</span></div>
+              <div class="dn-step is-success"><svg class="dn-icon dn-step-glyph" aria-hidden="true"><use href="#dn-success"/></svg><span class="dn-step-name">写入</span><span class="dn-step-summary">检查报告</span><span class="dn-step-meta">0.8 秒</span></div>
+            </div>
+          </details>
+          <details class="dn-agent-run">
+            <summary>昨天 09:00<span>没有新问题</span></summary>
+          </details>
+          <details class="dn-agent-run">
+            <summary>12 月 13 日 09:00<span>发现 1 个问题</span></summary>
+          </details>
+        </div>
+        <div class="dn-agent-dock">
+          <div class="dn-composer">
+            <textarea rows="1" aria-label="补充说明" placeholder="补充说明，下次运行生效"></textarea>
+            <button class="dn-send" type="button" aria-label="发送" disabled><svg class="dn-icon" aria-hidden="true"><use href="#dn-send"/></svg></button>
+          </div>
+        </div>
+        <div class="dn-agent-resizer" role="separator" aria-orientation="vertical" aria-label="拖动调整过程栏" aria-valuemin="300" aria-valuemax="640" tabindex="0"></div>
+      </div>
+      <section class="dn-agent-work" aria-label="工作区">
+        <div class="dn-panel-tabs">
+          <div class="dn-panel-tablist" role="tablist" aria-label="工作区">
+            <button type="button" role="tab" aria-selected="true" id="ex-goal-report-tab" aria-controls="ex-goal-report-panel">今天的报告</button>
+            <button type="button" role="tab" aria-selected="false">目标信息</button>
+          </div>
+        </div>
+        <div role="tabpanel" id="ex-goal-report-panel" aria-labelledby="ex-goal-report-tab" class="dn-agent-work-body is-text">
+          <div class="dn-message-assistant">
+            <p><strong>payment-worker 内存持续变大。</strong>两个实例从 3 点开始各到了 1.8 GB，接近 2 GB 的上限，和昨晚的发布时间对得上。建议先重启这两个实例，再回滚昨晚的改动。</p>
+            <p><strong>搜索接口的错误率在 7 点有一次升高。</strong>持续 4 分钟，已自行恢复，是上游超时引起的；不需要处理，明天继续看。</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+```
+
 ### 窄屏和手机浏览器
 
-- 任务列表照常一栏，新任务的输入框留在最上面。
+- 任务列表照常一栏，新任务的输入框留在最上面；长期运行的智能体的「新建目标」留在顶栏，弹窗在手机上变成底部弹窗。
 - 任务详情窄于 `breakpoint-md`：工作区收起，顶栏多一个「改动」按钮（带改了几个文件），点开是全屏的改动页；顶栏放不下时留任务名，进度不写在顶栏；过程里当前这一步始终显示在最下面。
 - 确认卡片的按钮竖排，主按钮在最下面，贴着拇指。
 
@@ -194,6 +378,8 @@ dn-loader.dn-agent-state { --loader-size: var(--icon-size-md); color: var(--bran
 - 三栏的 `NavigationSplitView`：侧边栏是任务列表，中间是过程，右边是工作区。任务列表在侧边栏里，切换任务不用回到上一层。
 - 工作区的「改动 / 预览 / 终端」用工具栏里的分段控件切换；「停止」也在工具栏，⌘. 也能停。
 - 任务在后台继续；等待确认时发系统通知，点通知回到这个任务；Dock 图标上显示等待确认的数量。
+- 中间的过程栏用 `.navigationSplitViewColumnWidth(min: 300, ideal: 360, max: 440)`，用户拖过的宽度由系统记住。
+- 长期运行的智能体：侧边栏按状态分 `Section`，用 `Section(isExpanded:)` 让每组能收起，「已归档」默认收起；「新建目标」打开 `.sheet`，里面是标题、说明、频率、模型、权限和工作区的 `Form`。
 
 ```swift
 NavigationSplitView {
@@ -275,6 +461,7 @@ NavigationSplitView {
 - 任务详情顶上用分段控件在「过程」和「改动」之间切换；等待确认时打开就停在过程的确认卡片上。
 - 确认卡片的按钮竖排，主按钮在最下面，贴着拇指。
 - 离开应用后任务继续，用通知或锁屏上的实时活动显示进度和等待确认。
+- 长期运行的智能体：列表按状态分组、能收起；新建目标在导航栏右上角，打开底部弹窗；详情里用分段控件在「记录」和「目标信息」之间切换，没有「改动」。
 
 ```swift
 NavigationStack {
@@ -349,6 +536,9 @@ NavigationStack {
 | 一步失败 | 这一步写原因（「找不到 eslint 配置」），AI 决定跳过还是换方法，并在过程里说一句；不整体中断 |
 | 用户停止 | 停在当前这一步，已做的改动保留，结果里列出来，给「继续」和「撤销已做的改动」 |
 | 全部完成 | 过程末尾一两句话说做成了什么、没做成什么；计划全部打勾；工作区停在改动上；列表里移到「已完成」 |
+| 长期目标等下次运行 | 列表移到「等下次运行」，灰色图标，第二行写上次的结果和下次运行的时间；顶栏写「等下次运行 · 明天 09:00」 |
+| 长期目标已暂停 | 列表移到「已暂停」，第二行写为什么停（用户暂停、授权过期）和「不会自动运行」；顶栏的「暂停」换成「继续」 |
+| 长期目标已归档 | 列表移到默认收起的「已归档」；详情只读，顶栏只有「恢复」和「删除」 |
 
 ## 不要
 
@@ -359,3 +549,7 @@ NavigationStack {
 - 停止按钮藏在菜单里，或者只在某些步骤出现。
 - 任务做完只说「完成了！」，不列改了哪些文件，也不能撤销。
 - 用户离开这一页，任务就暂停或丢失。
+- 照搬模板改掉产品原有的功能：把需要配置的创建弹窗换成一个输入框，或者删掉模板里没有的筛选和批量操作。
+- 长期运行的智能体用「已完成」分组，或者把「等下次运行」「已暂停」的算进「进行中」。
+- 把很长、很少变的目标说明放在过程栏最上面；或者工作区只有文字时，把 680px 的正文在很宽的区域里居中，和过程栏之间空出一大片。
+- 过程栏写死一个窄宽度，宽屏上细成一条，也不能拖。

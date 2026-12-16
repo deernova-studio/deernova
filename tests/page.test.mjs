@@ -137,7 +137,8 @@ test('page columns capped at content-max or wide-max are centered, not left with
     const text = await readFile(join(PAGES_DIR, name), 'utf8');
     for (const [, css] of text.matchAll(/```css\n([\s\S]*?)```/g)) {
       for (const [rule] of css.matchAll(/[^{}\n]+\{[^{}]*max-width: var\(--(?:content|wide)-max\)[^{}]*\}/g)) {
-        if (!/margin-inline: auto/.test(rule)) offenders.push(`${name}: ${rule.trim()}`);
+        // margin-inline: 0 auto starts the column at the edge of a neighbouring pane on purpose (layout.md 的例外)
+        if (!/margin-inline: (?:0 )?auto/.test(rule)) offenders.push(`${name}: ${rule.trim()}`);
       }
     }
   }

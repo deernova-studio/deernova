@@ -13,14 +13,14 @@ import {
 const COMPONENT_GROUPS = [
   { id: 'structure', title: '页面结构', docs: ['toolbar', 'sidebar', 'glass-controls'] },
   { id: 'controls', title: '基础控件', docs: ['button', 'text-field', 'choice', 'segmented', 'menu', 'form'] },
-  { id: 'content', title: '内容展示', docs: ['card', 'list', 'table', 'tag', 'code-block', 'empty-state'] },
+  { id: 'content', title: '内容展示', docs: ['card', 'list', 'table', 'tag', 'avatar', 'code-block', 'empty-state'] },
   { id: 'overlays', title: '浮层与反馈', docs: ['sheet', 'command', 'tooltip', 'banner', 'notification', 'skeleton'] },
   { id: 'ai', title: 'AI 组合', docs: ['suggestion', 'composer', 'mention', 'message', 'step-row', 'approval', 'question', 'task-list', 'artifact'] }
 ];
 
 export const SECTIONS = [
   { id: 'foundations', title: '基础', dir: 'references/foundations',
-    docs: ['craft', 'composition', 'color', 'states', 'typography', 'spacing', 'layout', 'radius', 'stroke', 'elevation', 'glass', 'motion', 'feedback', 'ai', 'iconography', 'writing', 'accessibility'] },
+    docs: ['craft', 'composition', 'color', 'states', 'typography', 'spacing', 'layout', 'radius', 'stroke', 'elevation', 'glass', 'motion', 'feedback', 'ai', 'iconography', 'writing', 'brand', 'accessibility'] },
   { id: 'components', title: '组件', dir: 'references/components',
     groups: COMPONENT_GROUPS, docs: COMPONENT_GROUPS.flatMap(group => group.docs) },
   { id: 'scenes', title: '场景', dir: 'references/scenes',
@@ -231,6 +231,9 @@ export function renderMarkdown(path, markdown, tokens, { hoistSpecimen = false }
         // The page guide links into the style guide, which is a separate page on the site.
         const style = resolved.match(/^\.\.\/deernova-style\/(.+)$/)?.[1];
         if (style) return `<a href="guide.html#${docId(style) ?? 'overview'}">${inner}</a>`;
+        // And the style guide links back into the page guide.
+        const page = resolved.match(/^\.\.\/deernova-page\/(.+)$/)?.[1];
+        if (page) return `<a href="page.html#${docId(page) ?? 'overview'}">${inner}</a>`;
         // Icons, loaders and logos live in the material skill, shown on the Material page.
         const material = resolved.match(/^\.\.\/deernova-material\/(.+)$/)?.[1];
         if (material) return `<a href="material.html#${MATERIAL_ANCHORS[material] ?? 'overview'}">${inner}</a>`;
@@ -295,19 +298,21 @@ export async function renderGuide(root) {
   // Rendered through the same renderer as the docs, so links between skill files become page anchors.
   const principles = renderMarkdown('SKILL.md', section(skill, '总则'), tokens);
   const rules = renderMarkdown('SKILL.md', section(skill, '核心规则'), tokens);
-  const avoid = renderMarkdown('SKILL.md', section(skill, '不要做'), tokens);
+  const scope = renderMarkdown('SKILL.md', section(skill, '管什么，不管什么'), tokens);
+  const hard = renderMarkdown('SKILL.md', section(skill, '硬规则'), tokens);
   // 整页示例 is part 7 of 总则: rendered inside the overview, its sections one level below the overview headings.
   const examplesPath = 'references/examples.md';
   const examplesMarkdown = await read(join(root, SKILL_DIR, examplesPath));
   const examples = renderMarkdown(examplesPath, withoutTitle(examplesMarkdown).replace(/^## /gm, '### '), tokens);
-  nav.push('<ol><li><a href="#overview-0">总则</a></li><li><a href="#examples">整页示例</a></li><li><a href="#overview-1">核心规则</a></li><li><a href="#overview-2">不要做</a></li></ol>');
+  nav.push('<ol><li><a href="#overview-scope">管什么，不管什么</a></li><li><a href="#overview-hard">硬规则</a></li><li><a href="#overview-0">总则</a></li><li><a href="#examples">整页示例</a></li><li><a href="#overview-1">核心规则</a></li></ol>');
   docs.push(`<section class="doc doc-overview" id="overview" aria-labelledby="overview-title">
 <header class="overview-head"><h1 id="overview-title">Deernova Style</h1><p class="lede">${inline(lede)}</p></header>
 <div class="doc-body">
+<h3 id="overview-scope">管什么，不管什么</h3>${scope}
+<h3 id="overview-hard">硬规则</h3>${hard}
 <h3 id="overview-0">总则</h3>${principles}
 <h3 id="examples">整页示例</h3>${examples}
 <h3 id="overview-1">核心规则</h3>${rules}
-<h3 id="overview-2">不要做</h3>${avoid}
 </div>
 </section>`);
 
@@ -400,7 +405,9 @@ export async function renderPageGuide(root) {
   const docs = [`<section class="doc doc-overview" id="overview" aria-labelledby="overview-title">
 <header class="overview-head"><h1 id="overview-title">Deernova Page</h1><p class="lede">${inline(lede)}</p></header>
 <div class="doc-body">
+<h3 id="overview-first">先读这三条</h3>${renderMarkdown('SKILL.md', section(skill, '先读这三条'), tokens)}
 <h3 id="overview-1">和 Style 的分工</h3>${renderMarkdown('SKILL.md', section(skill, '和 deernova-style 的分工'), tokens)}
+<h3 id="overview-choose">容易混的页面怎么选</h3>${renderMarkdown('SKILL.md', section(skill, '容易混的页面怎么选'), tokens)}
 <h3 id="overview-2">工作流程</h3>${renderMarkdown('SKILL.md', section(skill, '工作流程'), tokens)}
 </div>
 </section>`];

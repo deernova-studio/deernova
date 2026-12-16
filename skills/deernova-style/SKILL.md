@@ -1,6 +1,6 @@
 ---
 name: deernova-style
-description: Deernova 的界面设计语言：黑白灰为底，朱砂只表示 AI 正在做事、靛青只给链接和引用，内容放在不透明纸面上，原生端的操作层用系统 Liquid Glass，Web 应用用不透明平面加 1px 线；界面和 AI 回答用无衬线，衬线只给大标题和长文；按场景（Web 应用、macOS、iOS、iPadOS、官网与文档）切换密度。在 Deernova 的应用或网站里新建、修改或审查界面时使用，包括颜色、字体、间距、圆角、线条、阴影、按钮、输入框、复选框单选滑块、表单、表格、菜单与下拉选择、命令面板、侧边栏、顶栏、列表、卡片、弹窗、tooltip、加载与骨架、空状态与错误页、横幅与轻提示（撤销、报错）、通知（角标、通知中心、系统通知）、AI 对话、AI 输入框（附件、@ 提及、/ 命令、模型、发送）、思考与工具调用、权限确认与变更审批、AI 向用户提问（选项卡片）、建议提示、产物预览和任务清单，以及对应的 CSS、Tailwind 或 SwiftUI 实现。
+description: Deernova 的界面设计语言：黑白灰为底，朱砂只表示 AI 正在做事、靛青只给链接和引用，内容放在不透明纸面上，原生端的操作层用系统 Liquid Glass，Web 应用用不透明平面加 1px 线；界面和 AI 回答用无衬线，衬线只给大标题和长文；按场景（Web 应用、macOS、iOS、iPadOS、官网与文档）切换密度。在 Deernova 的应用或网站里新建、修改或审查界面时使用，包括颜色、字体、间距、圆角、线条、阴影、按钮、输入框、复选框单选滑块、表单、表格、头像、菜单与下拉选择、命令面板、侧边栏、顶栏、列表、卡片、弹窗、tooltip、加载与骨架、空状态与错误页、横幅与轻提示（撤销、报错）、通知（角标、通知中心、系统通知）、AI 对话、AI 输入框（附件、@ 提及、/ 命令、模型、发送）、思考与工具调用、权限确认与变更审批、AI 向用户提问（选项卡片）、建议提示、产物预览和任务清单，以及对应的 CSS、Tailwind 或 SwiftUI 实现。也包括给别的产品接入它自己的 logo、品牌色和吉祥物。只管外观，不改导航、路由、接口和业务规则。优化或改版现有页面时，先用 deernova-page 对照页面结构。
 ---
 
 # Deernova 设计语言
@@ -10,6 +10,38 @@ description: Deernova 的界面设计语言：黑白灰为底，朱砂只表示 
 Web 应用和 macOS 内容区（桌面档）的骨架和密度参照 Claude 桌面端（Code）：288 宽的侧边栏、44 高的顶栏、居中的对话栏、底部的输入区、可以并排打开的侧面板，正文 15/24。颜色、玻璃和衬线是 Deernova 自己的。
 
 这份 skill 是规范和数据，不是组件库：不需要安装任何包。用项目现有的技术栈和组件实现这些规则，缺的部分按这里的规格和参考写法补上。
+
+## 管什么，不管什么
+
+这份 skill 只管界面长什么样，[deernova-page](../deernova-page/SKILL.md) 只管一页里的区块怎么排。下面这些是产品行为，不归它们管：
+
+- 默认打开哪一页、首页放什么；导航和菜单里有哪些项、什么顺序；路由和链接地址。
+- 接口和数据：要新字段、新接口才能画出来的列、统计、状态。
+- 业务规则：谁能做什么、状态怎么流转、什么时候通知谁。
+- 操作入口：新增或去掉一个按钮、菜单项、快捷键，或者把一种操作换成另一种（创建弹窗换成输入框）。
+
+碰到这些，先按现状做，在汇报里单独列出「需要确认」：想改什么、为什么、不改会怎样，等人确认后再动。规范和产品现有的行为对不上时，以产品为准。
+
+## 硬规则
+
+违反了一眼就看得出不对的几条。只读了这一页也要遵守，细节在后面链接的文件里。
+
+1. **一屏一个主按钮**（墨色底）；其余是次按钮、文字按钮或图标按钮。按钮文字写具体的动作，不用「确定」「OK」。
+2. **颜色只有黑白灰加三种用途色**：朱砂只表示 AI 正在做事，靛青只给链接和引用，状态色只表示结果并带图标或文字。没有渐变、彩色图标底块、emoji 图标。
+3. **加载只用现成的**：转圈、思考、搜索这些动效用 deernova-material 的 `dn-loader`，内容加载用[骨架](references/components/skeleton.md)。不自己画转圈，不写旋转的 `@keyframes`。
+4. **图标只用 deernova-material 的线性图标**，不手画 SVG，不混用别的图标库。
+5. **表格只有一个表头**，不在每组、每页前面再重复一行列名；行高 `table-row-height`（桌面 40）。只有名字下面真有一行说明时才用两行的 56，见[表格](references/components/table.md)。
+6. **控件高度来自令牌**：桌面按钮 32、输入框 32、列表行 36，上下内边距为 0，不靠内边距撑高；点击区域不够时补透明命中区，不把可见的控件做大。
+7. **头像和标记只用[几档尺寸](references/components/avatar.md)**，按旁边有几行字来选；不另写 40、48 这种边长。
+8. **按钮间距**：有底色的按钮和旁边的按钮至少隔 `gap-stack`（桌面 8）；按钮里图标和文字隔 `gap-inline`（6）。
+9. **聚焦没有样式**：不画焦点环，不换底色，并去掉浏览器默认的外圈。
+10. **卡片不加阴影，卡片里不套卡片**；一块内容只用一种分隔（细线、留白、底色三选一）。
+11. **Web 应用里没有玻璃和模糊**：操作层是不透明平面加 1px 线；玻璃只给 SwiftUI 的系统控件和官网页眉。
+12. **界面文字和 AI 回答用无衬线**，衬线只给页面大标题、空状态标题和长文；粗体只给真正的标题。
+13. **标题不配眉标和副标题**，不写「在这里输入…」这类说明，不用「·」把几项信息串成一行；应用首页不做成宣传页。
+14. **结果看得见就不再提示**：不弹「成功」；能撤销的不先确认，做完给「撤销」。浮层打开和关闭都有过程。
+15. **官网的尺寸不进应用**，桌面档的尺寸不直接搬到触屏。
+16. **别人的品牌只放进固定的几个位置**：logo、品牌色、吉祥物各放在哪见[接入自家品牌](references/foundations/brand.md)；不改朱砂 `brand` 的意思，不把整套界面换成对方的风格，不照搬 Deernova 自己的麋鹿和网点插画。
 
 ## 总则
 
@@ -46,11 +78,11 @@ AI 做出来的界面有一种一眼能认出的味道：每块都有小字分�
 
 1. **纸面承载内容，玻璃交给系统。** 文字、列表、卡片、代码、消息、输入区是内容，放在不透明的纸面上：`canvas` → `surface` → `surface-raised`，代码块和展开的详情用 `surface-sunken`。操作层按平台处理：**SwiftUI 端**（macOS、iOS、iPadOS）的侧边栏、工具栏、标签栏、浮动按钮直接用系统 Liquid Glass，这是原生端的优势，不要盖掉；**Web 应用**不模拟玻璃，操作层是不透明平面加 1px 分隔线；只有官网与文档的页眉可以用轻玻璃。玻璃上不放段落，内容不做成玻璃，玻璃不叠玻璃。
 2. **黑白灰为底，两种专色点题。** `accent` 就是墨色 `ink`：主按钮在浅色主题是黑底白字，在深色主题是白底黑字，文字用 `on-accent`，不要写死白色。朱砂 `brand` 只表示 AI 正在做事（运行中的加载动画、「生成中」这一行字），AI 停下来就消失；靛青 `link` 只给正文里的链接和引用小块（产物、文件、@ 提及）。状态色 `success`、`warning`、`danger`、`info` 表示结果，可以用在标签、横幅和状态图标上，必须同时带图标或文字。三者都不做按钮填充和大块底色，见 [颜色](references/foundations/color.md)。
-3. **细线分区，阴影表达层级。** 区块之间用 `line` 色的 1px 线分隔（`stroke-line`），卡片不加阴影。菜单、弹窗、浮动面板和 Composer 用 `shadow-float`。激活和聚焦不加阴影。
+3. **细线分区，阴影表达层级。** 区块之间用 `line` 色的 1px 线分隔（`stroke-line`）。阴影只给菜单、弹窗、浮动面板和 Composer（`shadow-float`）。
 4. **无衬线做界面，衬线点题。** 界面文字、AI 回答、用户消息、标题栏都用系统无衬线（SF Pro）；代码和需要对齐的数字用等宽（SF Mono）。衬线（New York）只用在页面大标题和空状态标题（`display`、`title`）、官网与文档，以及文章类的长文阅读（`prose`）。中文统一落到苹方；只有官网和文档的标题用思源宋体（`--font-display`）。
-5. **激活不加装饰，聚焦没有样式。** 悬停 `fill-hover`，按下和选中 `fill-selected`，选中项悬停不再加深。输入框和下拉框是浅灰底加一条 1px `line` 浅线，下拉的选项列表自己画，在框的正下方展开，不用原生 `select`。所有控件聚焦时外观都不变：不画焦点环，不换底色，键盘和鼠标一样；浏览器默认的焦点外圈也要去掉。菜单里方向键移到的那一项和鼠标悬停一样铺 `fill-hover`。悬停不位移，只写在 `@media (hover: hover)` 里，见 [交互状态](references/foundations/states.md)。
+5. **激活不加装饰，聚焦没有样式。** 悬停 `fill-hover`，按下和选中 `fill-selected`，选中项悬停不再加深。输入框和下拉框是浅灰底加一条 1px `line` 浅线，下拉的选项列表自己画，在框的正下方展开，不用原生 `select`。聚焦没有样式（硬规则第 9 条）。菜单里方向键移到的那一项和鼠标悬停一样铺 `fill-hover`。悬停不位移，只写在 `@media (hover: hover)` 里，见 [交互状态](references/foundations/states.md)。
 6. **层次靠字号和灰度，少用粗体。** 600 只给真正的标题（`display`、`title`、`headline`）。分组标题、会话名、说明、时间戳用常规字重，靠 `ink-secondary`、`ink-tertiary` 和小一号的字区分层级。
-7. **控件高度由 token 决定，点击区域单独补。** 按钮、输入框、列表行的可见高度直接用 `button-height-*`、`field-height`、`row-height`，上下内边距为 0，不让页面行高把它撑高。可见尺寸小于 `hit-min` 时，用透明的命中区补足，不加大可见的控件。
+7. **控件高度由 token 决定，点击区域单独补。** 可见高度直接用 `button-height-*`、`field-height`、`row-height`，不让页面行高把它撑高；可见尺寸小于 `hit-min` 时，用透明的命中区补足。
 8. **间距成组。** 间距走 4pt 网格。组内用 `gap-stack`，组与组之间用 `gap-group`（至少 2 倍）；内容区里段落、工具调用、卡片之间 `space-4`。用细线和少量留白分组，不靠大块空白和外框。
 9. **原生端用系统控件，Web 端用同一套自绘组件。** SwiftUI 端的导航结构、侧边栏、工具栏、菜单、表单、弹窗直接用系统控件和系统尺寸，只通过颜色和字体让它们融入；自己画的内容区（对话、卡片、输入区、任务清单）用 token。Web 应用没有系统控件可借，按组件说明里的规格画，骨架见 [Web 应用](references/scenes/web.md)。
 10. **对齐按内容选。** 单行的控件和行在固定高度里垂直居中；图标和文字按中线，不同字号的文字按基线；两行条目里，不带底的小图标对齐第一行，头像和带框的标记用 `button-height-md` 在整行里居中；三行以上的内容，图标和头像对齐第一行；空状态放在略高于正中的位置。不用内边距或 `top` 微调去凑居中。内容栏限宽并在主内容区里居中，左边有分类栏时在剩下的区域里居中，见 [布局与对齐](references/foundations/layout.md)。
@@ -78,12 +110,14 @@ macOS、iOS、iPadOS 共用的 SwiftUI 写法（系统版本、接入变量、�
 
 | 你在做 | 先读 |
 | --- | --- |
-| 任何界面 | 上面的总则（和[整页示例](references/examples.md)）、核心规则，加上对应的场景说明 `references/scenes/` |
-| 做完一个模块或一页，验收 | [精致度标准](references/foundations/craft.md)：逐条过，跑 `scripts/check-ui.mjs` |
+| 任何界面 | 上面的硬规则、总则（和[整页示例](references/examples.md)）、核心规则，加上对应的场景说明 `references/scenes/` |
+| 优化、重做、改版一整页，或者觉得页面不好看 | 先读 [deernova-page](../deernova-page/SKILL.md) 里这种页面的文件，对照区块和栏宽，再回来改令牌和组件 |
+| 做完一个模块或一页，验收 | [精致度标准](references/foundations/craft.md)：逐条过，跑 `scripts/check-ui.mjs`（通过不等于做完，见下面工作流程的第 5 步） |
 | 几个组件放在一起：一排按钮、控件放进行里、区块节奏 | [组合与间距](references/foundations/composition.md) |
 | 改某个组件 | 下面的[按代码里的名字找](#按代码里的名字找) |
 | 改颜色、间距、动效这类样式 | 下面的[按样式问题找](#按样式问题找) |
-| 图标、加载动效、logo | 多大、什么颜色、放在哪里：[图标](references/foundations/iconography.md)和[加载状态](references/components/skeleton.md)；有哪些、叫什么、怎么引用：[deernova-material](../deernova-material/SKILL.md)。不手画图标、不自己写转圈 |
+| 图标、加载动效、logo | 多大、什么颜色、放在哪里：[图标](references/foundations/iconography.md)和[加载状态](references/components/skeleton.md)；有哪些、叫什么、怎么引用：[deernova-material](../deernova-material/SKILL.md)。不手画图标、不自己写转圈（硬规则第 3、4 条） |
+| 给别的产品用这套规范，要带上它的 logo、品牌色或吉祥物 | [接入自家品牌](references/foundations/brand.md) |
 | 提示、报错、撤销、通知 | [反馈与通知](references/foundations/feedback.md)：先用里面的表选对方式，再读对应的组件 |
 | AI 功能：对话、输入框、工具调用、确认、提问 | [AI 交互](references/foundations/ai.md)：一轮回答的顺序、状态和原则，再读里面列出的组件 |
 | 需要具体数值 | [设计变量](references/tokens.md)；数据在 `assets/tokens.json` |
@@ -110,6 +144,7 @@ macOS、iOS、iPadOS 共用的 SwiftUI 写法（系统版本、接入变量、�
 | List、ListItem、ListRow、Cell、Settings 页的分组、列表页的行 | [列表](references/components/list.md) |
 | Table、DataTable、DataGrid | [表格](references/components/table.md) |
 | Tag、Chip、Pill、StatusLabel、Badge（文字状态） | [标签](references/components/tag.md) |
+| Avatar、AvatarGroup、UserAvatar、ProfilePicture、Mark、WorkspaceIcon、AgentIcon | [头像与标记](references/components/avatar.md) |
 | CodeBlock、Pre、SyntaxHighlighter | [代码块](references/components/code-block.md) |
 | EmptyState、ErrorPage、NotFound、ErrorBoundary、Offline | [空状态与错误页](references/components/empty-state.md) |
 | Modal、Dialog、AlertDialog、Confirm、Sheet、Drawer、Popover | [弹窗、抽屉与 popover](references/components/sheet.md) |
@@ -148,15 +183,17 @@ macOS、iOS、iPadOS 共用的 SwiftUI 写法（系统版本、接入变量、�
 | AI 对话的整体流程 | [AI 交互](references/foundations/ai.md) |
 | icon、SF Symbol、logo | [图标](references/foundations/iconography.md)；名字和对应的 SF Symbol 见 [deernova-material](../deernova-material/SKILL.md) |
 | 按钮文字、标题、说明、报错怎么写 | [文案](references/foundations/writing.md) |
+| 别的产品的 logo、品牌色、吉祥物、品牌字体 | [接入自家品牌](references/foundations/brand.md) |
 | aria、键盘、读屏、对比度、减弱动态效果 | [无障碍](references/foundations/accessibility.md) |
 
 ## 工作流程
 
 1. **先看项目。** 确认场景（上面的场景表）、最低系统版本、现有组件，以及颜色和样式怎么管理（CSS 变量、Tailwind 主题、Asset Catalog）。
-2. **接入变量。** 把对应的生成文件接进项目现有的体系，用语义名引用（`ink`、`surface`、`button-height-md`），不要在代码里散落十六进制颜色和尺寸数字。
-3. **按组件实现。** 用上面的[按代码里的名字找](#按代码里的名字找)找到对应的组件说明，用项目的组件实现，并补齐需要的状态：默认、悬停或按下、选中、禁用、加载、空、错误。
-4. **检查。** 按总则每条的检查方法过一遍；浅色和深色两套主题；量一下默认按钮、输入框、列表行的实际高度，对照下面的[场景速查](#场景速查)；键盘焦点、点击区域、长文本和最大字号、减弱动态效果和降低透明度。审查时按 [审查清单](references/review.md) 逐项看。
-5. **汇报。** 说明做了什么、哪些没有验证。不要因为这份 skill 就提高项目的最低系统版本、引入新的 UI 库或改动无关的页面。
+2. **先对照页面结构。** 改现有页面（包括用户只说「优化样式」「页面不好看」），或者新建整页时，先用 [deernova-page](../deernova-page/SKILL.md) 找到这种页面，对照它的区块表：有哪些区块、怎么排、各栏多宽、哪些不要放。结构不对时，换对令牌和组件页面照样廉价；先把结构改对，再动令牌和组件。区块表是参考，产品里原有的功能（创建弹窗、筛选、批量操作）不能因为套模板被改掉或去掉。
+3. **接入变量。** 把对应的生成文件接进项目现有的体系，用语义名引用（`ink`、`surface`、`button-height-md`），不要在代码里散落十六进制颜色和尺寸数字。
+4. **按组件实现。** 用上面的[按代码里的名字找](#按代码里的名字找)找到对应的组件说明，用项目的组件实现，并补齐需要的状态：默认、悬停或按下、选中、禁用、加载、空、错误。
+5. **检查。** 按总则每条的检查方法过一遍；浅色和深色两套主题；量一下默认按钮、输入框、列表行的实际高度，对照下面的[场景速查](#场景速查)；键盘焦点、点击区域、长文本和最大字号、减弱动态效果和降低透明度。审查时按 [审查清单](references/review.md) 逐项看。`scripts/check-ui.mjs` 通过不等于做完了：它只查渲染出来的问题（挤、溢出、间距不统一、头像档位、按钮里图标的间距），查不出页面结构对不对、栏宽比例合不合适、某个功能该不该在；这些要对照 deernova-page 的区块表，并在窄（约 390）、中（约 1280）、宽（约 2000）三个宽度下截图看。
+6. **汇报。** 说明做了什么、哪些没有验证、哪里没有照规范或模板做。碰到上面「管什么，不管什么」列出的产品行为，单独列「需要确认」，不要自己改。不要因为这份 skill 就提高项目的最低系统版本、引入新的 UI 库或改动无关的页面。
 
 ## 场景速查
 
@@ -178,21 +215,6 @@ macOS、iOS、iPadOS 共用的 SwiftUI 写法（系统版本、接入变量、�
 <!-- /tokens -->
 
 所有数值都来自 `assets/tokens.json`，按密度生成在 `assets/tokens.css` 里；代码里的写法是 `var(--button-height-md)`、`Deernova.buttonHeightMd`。
-
-## 不要做
-
-- 给标题配眉标和副标题，给每个区块写说明，用装饰性的徽标、彩色图标底块和统计数字填空。
-- 用「·」把几项信息串成一行（「11月12日 · 林一 · 4 分钟」）；在链接文字后面加箭头。分开放、用间距隔开；链接靠下划线或位置就能认出来。
-- 把应用首页做成宣传页；放还没接上功能的控件；看得见结果的操作再弹「成功」。
-- 在朱砂、靛青和状态色之外再加颜色；渐变；彩色图标底块；用 emoji 当图标。朱砂用在按钮上，或者 AI 停了还留着。
-- 在 SwiftUI 端给系统工具栏、侧边栏加实色背景盖掉玻璃；在 Web 应用里用模糊效果模仿玻璃。
-- 给卡片加阴影；卡片里套卡片；在玻璃上放正文或列表。
-- 给界面文字、AI 回答或按钮用衬线；到处用粗体。
-- 浮层只有出现动画、关闭时一下子消失；用 `@keyframes` 做开合。
-- 用上下内边距撑出按钮高度；为了凑 44 点击区域把可见的按钮做大；用 `padding-top`、`top: 1px` 或等高的 `line-height` 凑垂直居中。
-- 把官网的大按钮、大字号搬进应用界面；把桌面档的尺寸直接搬到触屏上。
-- 一屏出现两个主按钮；用「确定」「OK」当按钮文字。
-- 只靠颜色表达状态。
 
 ## 版本与更新
 

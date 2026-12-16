@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>check-ui 反例</title>
+<link rel="stylesheet" href="../../skills/deernova-style/assets/tokens.css">
+<style>
+  /* Only what the cases need, copied from components/avatar.md and components/button.md. */
+  *, ::before, ::after { box-sizing: border-box; }
+  body { margin: 0; padding: var(--space-6); background: var(--canvas); color: var(--ink); font: var(--type-body); }
+  section { display: grid; gap: var(--space-3); margin-bottom: var(--space-6); }
+  .row { display: flex; align-items: center; gap: var(--space-3); }
+  .actions { display: flex; align-items: center; gap: var(--gap-tight); }
+  .dn-icon { width: var(--icon-size-md); height: var(--icon-size-md); fill: none; stroke: currentColor; stroke-width: 1.5; }
+  .dn-avatar { display: grid; place-items: center; flex: none; width: var(--button-height-sm); height: var(--button-height-sm); border-radius: var(--radius-full); background: var(--fill-selected); font: var(--weight-medium) var(--type-caption-size)/1 var(--font-sans); }
+  .dn-avatar.is-lg { width: var(--button-height-md); height: var(--button-height-md); }
+  .dn-mark { display: grid; place-items: center; flex: none; width: var(--button-height-md); height: var(--button-height-md); border: var(--stroke-line) solid var(--line); border-radius: var(--radius-sm); }
+  .dn-button { display: inline-flex; align-items: center; gap: var(--gap-inline); height: var(--button-height-md); padding: 0 var(--space-3); border: 0; border-radius: var(--button-radius); background: var(--fill-selected); color: var(--ink); font: var(--weight-medium) var(--type-callout-size)/1 var(--font-sans); }
+  .dn-icon-button { display: inline-grid; place-items: center; width: var(--button-height-md); height: var(--button-height-md); padding: 0; border: 0; border-radius: var(--button-radius); background: transparent; color: var(--ink-secondary); }
+  .ok-gap { gap: var(--gap-stack); }
+  .bad-icon-gap { gap: 8px; }
+  .bad-icon-gap > .dn-icon { margin-inline-end: 6px; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol></svg>
+
+<!-- Each case that should fail sits next to the same thing written correctly, which must pass. -->
+<section aria-label="头像档位">
+  <div class="row"><span class="dn-avatar" style="width:40px;height:40px" aria-hidden="true">A</span><span>40px：不在档位里，avatar-size 错误</span></div>
+  <div class="row"><span class="dn-mark" style="width:24px;height:24px" aria-hidden="true">B</span><span>24px 的标记：不在档位里，avatar-size 错误</span></div>
+  <div class="row"><span class="dn-avatar is-lg" aria-hidden="true">C</span><span>大档旁边只有一行字：avatar-size 提醒</span></div>
+  <div class="row"><span class="dn-avatar" aria-hidden="true">D</span><span>默认档配一行字：通过</span></div>
+</section>
+
+<section aria-label="按钮里图标和文字">
+  <div class="row"><button class="dn-button bad-icon-gap" type="button"><svg class="dn-icon" aria-hidden="true"><use href="#plus"/></svg>gap 加 margin</button><span>14px：icon-gap 错误</span></div>
+  <div class="row"><button class="dn-button" type="button"><svg class="dn-icon" aria-hidden="true"><use href="#plus"/></svg>gap-inline</button><span>6px：通过</span></div>
+</section>
+
+<section aria-label="有底色的按钮和旁边的按钮">
+  <div class="actions"><button class="dn-icon-button" type="button" aria-label="添加"><svg class="dn-icon" aria-hidden="true"><use href="#plus"/></svg></button><button class="dn-button" type="button">分享</button></div>
+  <p>上面隔 gap-tight：button-gaps 错误</p>
+  <div class="actions ok-gap"><button class="dn-icon-button" type="button" aria-label="添加"><svg class="dn-icon" aria-hidden="true"><use href="#plus"/></svg></button><button class="dn-button" type="button">分享</button></div>
+  <p>上面隔 gap-stack：通过</p>
+</section>
+</body>
+</html>

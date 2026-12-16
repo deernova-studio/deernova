@@ -16,7 +16,7 @@ AI 做出来的「东西」：文档、代码文件、网页、图表、图片�
 ## 产物卡片
 
 - 在回答正文里占一行：高 `artifact-card-height`，`surface-raised` 底、`line` 描边、`card-radius`，宽度跟正文一致，不超过 `content-max`。
-- 从左到右：类型图标块（边长 `artifact-icon-size`，`link-soft` 底、`link` 色的图标、`radius-sm`；靛青表示点一下就能打开它，里面是 `icon-size-md` 的图标）、标题（`callout`、`weight-medium`、`ink`）和下方一行说明（「第 3 版，刚刚更新」，`caption`、`ink-tertiary`）、右侧的「打开」次按钮和下载图标按钮。
+- 从左到右：类型图标块（边长 `artifact-icon-size`，`link-soft` 底、`link` 色的图标、`radius-sm`；靛青表示点一下就能打开它，里面是 `icon-size-md` 的图标）、标题（`callout`、`weight-medium`、`ink`）和下方一行说明（「第 3 版，刚刚更新」，`caption`、`ink-tertiary`）、右侧的「打开」次按钮和下载图标按钮，两者隔 `gap-stack`（次按钮有底色，见[顶栏](toolbar.md)）。
 - 整张卡片都是点击区域，点击在预览面板里打开；当前正在面板里显示的那张，卡片底色换成 `fill-selected`。
 - **生成中**：说明换成微光文字「正在写第 42 行」（见[加载状态](skeleton.md)），「打开」照常可用，面板里能看到内容在长。
 - **被修改**：AI 后来又改了这个产物时，新回答里出现同一张卡片，说明写「已更新到第 4 版」；旧回答里的卡片仍然指向它当时的版本。
@@ -70,6 +70,7 @@ AI 做出来的「东西」：文档、代码文件、网页、图表、图片�
 .dn-artifact-title { overflow: hidden; font: var(--weight-medium) var(--type-callout-size)/var(--type-callout-line) var(--font-sans); text-overflow: ellipsis; white-space: nowrap; }
 .dn-artifact-meta { overflow: hidden; color: var(--ink-tertiary); font: var(--weight-regular) var(--type-caption-size)/var(--type-caption-line) var(--font-sans); text-overflow: ellipsis; white-space: nowrap; }
 .dn-artifact-actions { display: flex; flex: none; align-items: center; gap: var(--gap-tight); }
+.dn-artifact-actions > .dn-button + * { margin-inline-start: calc(var(--gap-stack) - var(--gap-tight)); } /* 有底色的「打开」和下载图标按钮隔 gap-stack */
 .dn-preview { display: flex; flex-direction: column; min-width: 0; min-height: 0; border-left: var(--stroke-line) solid var(--line); background: var(--canvas); }
 .dn-preview-head { display: flex; align-items: center; gap: var(--space-2); height: var(--toolbar-height); padding: 0 var(--space-2) 0 var(--space-4); border-bottom: var(--stroke-line) solid var(--line); }
 .dn-preview-title { min-width: 0; overflow: hidden; font: var(--weight-medium) var(--type-callout-size)/1 var(--font-sans); text-overflow: ellipsis; white-space: nowrap; }
