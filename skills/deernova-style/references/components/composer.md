@@ -59,7 +59,7 @@
 
 - **添加**（加号）：[图标按钮](button.md)。只有一种来源时直接打开文件选择；有多种来源时打开[菜单](menu.md)：上传文件、添加图片、截图、连接的应用。
 - **工具**（滑块图标）：打开菜单，里面是可以开关的能力（联网搜索、深度思考、代码执行），用 `menuitemcheckbox` 和对勾。
-- **已开启的工具**：双行布局在工具行里、「工具」按钮后面显示成工具标签；单行布局显示在信息行的最左边：`button-height-md` 高、`fill-selected` 底、`ink` 字，`icon-size-sm` 图标加名称；点一下就关闭（`aria-pressed="true"`）。最多显示 3 个，其余收成「+2」。
+- **已开启的工具**：双行布局在工具行里、「工具」按钮后面显示成工具标签；单行布局显示在信息行的最左边：`button-height-md` 高、`fill-selected` 底、`ink` 字，`icon-size-sm` 图标加名称；点一下就关闭（`aria-pressed="true"`）。标签有底色，和前面的图标按钮、和下一个标签之间都隔 `gap-stack`（见[顶栏](toolbar.md)里有底色按钮的间距）。最多显示 3 个，其余收成「+2」。
 - **模型**：文字按钮，模型名加一个向下的小箭头，`ink-secondary`，悬停变 `ink` 并出现 `fill-hover`。点开是菜单，每个模型一行（名称加右侧一句说明），当前模型打对勾；思考强度放在同一个菜单的分组里。放在信息行，也就是输入框右下方，两种布局都一样。
 
 ## 发送、停止和语音
@@ -281,6 +281,8 @@
 }
 .dn-tool-chip { background: var(--fill-selected); color: var(--ink); }
 .dn-tool-chip .dn-icon { width: var(--icon-size-sm); height: var(--icon-size-sm); }
+/* 芯片有底色：和前面的按钮、和下一个芯片都隔 gap-stack，不跟图标按钮挤在 space-1 里 */
+.dn-composer-toolbar > .dn-tool-chip { margin-inline-start: calc(var(--gap-stack) - var(--space-1)); }
 @media (hover: hover) { .dn-tool-chip:hover { background-image: linear-gradient(var(--fill-hover), var(--fill-hover)); } }
 .dn-tool-chip:active { background-image: linear-gradient(var(--fill-selected), var(--fill-selected)); }
 .dn-recording { display: flex; flex: 1; align-items: center; gap: var(--space-2); min-width: 0; min-height: var(--button-height-md); padding: 0 var(--space-1); color: var(--ink-secondary); font: var(--type-body); font-variant-numeric: tabular-nums; }

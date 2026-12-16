@@ -7,11 +7,11 @@ import { setTimeout as sleep } from 'node:timers/promises';
 
 // Renders a page in headless Chrome and checks what can only be seen once it is laid out:
 // controls crowding their row, boxes inside rows, mixed alignment, heading rhythm, button-row gaps,
-// small targets, overlaps, spilled text, sideways scrolling and sparse layouts. The rules are the
+// avatar sizes, icon-to-text gaps inside buttons, small targets, overlaps, spilled text, sideways scrolling and sparse layouts. The rules are the
 // automatic items of references/foundations/craft.md. It ships inside the style skill, so it imports
 // nothing outside Node itself.
 //
-//   node scripts/check-ui.mjs <file or URL> [--sizes 1280x800,390x844] [--out <dir>] [--json]
+//   node scripts/check-ui.mjs <file or URL> [--sizes 390x844,1280x800,2000x1200] [--out <dir>] [--json]
 //
 // Writes a screenshot per size and theme into --out (default: a folder in the system temp dir) and
 // exits with 1 when an error-level finding remains. Needs Node 22 or later and Google Chrome (or CHROME=<path>).
@@ -127,7 +127,9 @@ function inspectPage() {
   const gaps = { text: new Map(), icon: new Map() };
   for (const parent of new Set(all('button, a.dn-button, [role="button"]').map(el => el.parentElement))) {
     // The segments of a segmented control or tab list are one control with its own inner spacing, not a row of buttons.
-    if (parent.matches('.dn-segmented, [role="tablist"]')) continue;
+    // So is a group of pressed / not-pressed toggles (「预览 / JSON」).
+    if (parent.matches('.dn-segmented, [role="tablist"], [role="radiogroup"]')) continue;
+    if (parent.matches('[role="group"]') && [...parent.children].every(el => el.hasAttribute('aria-pressed'))) continue;
     const buttons = [...parent.children].filter(el => el.matches('button, a.dn-button, [role="button"]') && visible(el)).sort((a, b) => rect(a).left - rect(b).left);
     for (let i = 1; i < buttons.length; i++) {
       const a = rect(buttons[i - 1]);
@@ -137,6 +139,14 @@ function inspectPage() {
       let between = false;
       for (let node = buttons[i - 1].nextSibling; node && node !== buttons[i]; node = node.nextSibling) if (node.textContent.trim()) between = true;
       if (between) continue;
+      // A button with its own fill (primary, secondary, a filled chip) keeps gap-stack from its neighbour,
+      // even inside an icon group that is gap-tight (components/toolbar.md).
+      const filledText = [buttons[i - 1], buttons[i]].find(el => el.textContent.trim() && !el.matches('.dn-icon-button') && painted(el)); // a pressed icon button stays in its icon group
+      const stack = parseFloat(getComputedStyle(parent).getPropertyValue('--gap-stack'));
+      if (filledText && !Number.isNaN(stack) && Math.round(b.left - a.right) < stack - 1 && !buttons[i - 1].matches('.is-apart')) {
+        add('button-gaps', 'error', `有底色的按钮和旁边的按钮只隔 ${Math.round(b.left - a.right)}px，至少 gap-stack（${Math.round(stack)}px）`, filledText);
+        continue;
+      }
       const texts = [buttons[i - 1], buttons[i]].filter(el => el.textContent.trim()).length;
       if (texts === 1) continue; // a text button beside an icon group sits apart on purpose
       const kind = texts === 2 ? 'text' : 'icon';
@@ -147,6 +157,69 @@ function inspectPage() {
   }
   for (const [kind, map] of Object.entries(gaps)) {
     if (map.size > 1) add('button-gaps', 'warning', `${kind === 'text' ? '一排文字按钮' : '图标按钮组'}的间距有 ${map.size} 种：${[...map].sort((a, b) => a[0] - b[0]).map(([gap, n]) => `${gap}px×${n}`).join('、')}`);
+  }
+
+  // Design tokens read where an element sits, so a forced density applies. NaN on a page without them.
+  const token = (el, name) => parseFloat(getComputedStyle(el).getPropertyValue(`--${name}`));
+  const near = (a, b) => Math.abs(a - b) <= 1;
+
+  // Avatars and marks come in a few sizes only (components/avatar.md), and a large one beside a
+  // single line of text looks empty: the size follows how many lines of text sit next to it.
+  for (const el of all('.dn-avatar, .dn-mark, [class*="avatar" i]:not([class*="avatar-stack" i], [class*="avatar-group" i], [class*="avatars" i])')) {
+    if (el.parentElement?.closest('.dn-avatar, .dn-mark')) continue;
+    const sm = token(el, 'button-height-sm'), md = token(el, 'button-height-md'), lg = token(el, 'icon-size-lg');
+    if ([sm, md, lg].some(Number.isNaN)) continue;
+    const r = rect(el);
+    // In a menu item the avatar or mark takes the icon slot (components/menu.md).
+    const inMenu = Boolean(el.closest('[role="menu"], [role="listbox"], [role^="menuitem"], [role="option"], .dn-menu'));
+    const sizes = el.matches('.dn-mark') ? (inMenu ? [lg, sm, md, md * 1.5] : [sm, md, md * 1.5]) : [lg, sm, md, md * 2];
+    if (!sizes.some(size => near(r.width, size) && near(r.height, size))) {
+      add('avatar-size', 'error', `头像或标记 ${Math.round(r.width)}×${Math.round(r.height)} 不在允许的几档里（${sizes.map(Math.round).join(' / ')}），见 components/avatar.md`, el);
+      continue;
+    }
+    if (r.height <= sm + 1) continue;
+    // The text beside it: every sibling with text (a name and a last message can be two grid cells), measured together.
+    const beside = [...(el.parentElement?.children ?? [])].filter(node => node !== el && visible(node) && node.textContent.trim() && !node.matches('.dn-avatar, .dn-mark, [class*="avatar" i], svg, button'));
+    if (!beside.length) continue;
+    const line = parseFloat(getComputedStyle(beside[0]).lineHeight) || parseFloat(getComputedStyle(beside[0]).fontSize) * 1.3;
+    const textHeight = Math.max(...beside.map(node => rect(node).bottom)) - Math.min(...beside.map(node => rect(node).top));
+    if (textHeight < line * 1.6) add('avatar-size', 'warning', `头像 ${Math.round(r.height)}px，旁边只有一行字：单行用默认档（${Math.round(sm)}），两行字才用大档`, el);
+  }
+
+  // Inside a button an icon sits gap-inline from its text. A trailing chevron may sit closer, never farther.
+  // Measured between the drawn icon and the drawn text, so a gap and a margin that add up are caught.
+  const textBox = node => {
+    if (node.nodeType === Node.TEXT_NODE) {
+      if (!node.textContent.trim()) return null;
+      const range = document.createRange(); range.selectNodeContents(node);
+      const r = range.getBoundingClientRect(); return r.width ? r : null;
+    }
+    if (node.nodeType !== Node.ELEMENT_NODE || !visible(node) || !node.textContent.trim() || node.matches('svg, .dn-icon, dn-loader, img, .sr-only')) return null;
+    if (getComputedStyle(node).position === 'absolute') return null; // a badge pinned to a corner
+    if (node.matches('kbd, [class*="shortcut" i]')) return null;
+    return rect(node);
+  };
+  for (const button of all('button, a.dn-button, [role="button"], [role="tab"]')) {
+    if (button.getAttribute('aria-busy') === 'true') continue; // the spinner sits over the label
+    // A menu item or option is a row with its own leading slot (components/menu.md), and an icon button has no label.
+    if (button.matches('.dn-icon-button, [class*="menu-item" i], [role^="menuitem"], [role="option"]')) continue;
+    const expected = token(button, 'gap-inline');
+    if (Number.isNaN(expected)) continue;
+    const nodes = [...button.childNodes];
+    nodes.forEach((node, i) => {
+      if (node.nodeType !== Node.ELEMENT_NODE || !node.matches('svg, .dn-icon, dn-loader, img') || !visible(node)) return;
+      if (getComputedStyle(node).position === 'absolute') return;
+      const icon = rect(node);
+      const after = nodes.slice(i + 1).map(textBox).find(Boolean);
+      const before = nodes.slice(0, i).reverse().map(textBox).find(Boolean);
+      if (after && !before) {
+        const gap = Math.round(after.left - icon.right);
+        if (!near(gap, expected)) add('icon-gap', 'error', `按钮里图标和文字隔 ${gap}px，应该是 gap-inline（${Math.round(expected)}px）`, button);
+      } else if (before && !after) {
+        const gap = Math.round(icon.left - before.right);
+        if (gap > expected + 1) add('icon-gap', 'warning', `按钮里文字和后面的图标隔 ${gap}px，最多 gap-inline（${Math.round(expected)}px）`, button);
+      }
+    });
   }
 
   // Small targets, unless a pseudo-element hit area makes them big enough: a padded ::before, or a link
@@ -303,7 +376,7 @@ async function launch(profile) {
   throw Error(`Chrome did not start: ${CHROME}`);
 }
 
-export async function checkUi(target, { sizes = [[1280, 800], [390, 844]], out, evaluate } = {}) {
+export async function checkUi(target, { sizes = [[390, 844], [1280, 800], [2000, 1200]], out, evaluate } = {}) {
   const url = /^https?:|^file:/.test(target) ? target : pathToFileURL(resolve(target)).href;
   const profile = await mkdtemp(join(tmpdir(), 'deernova-check-'));
   out ??= join(tmpdir(), `deernova-check-${basename(target).replace(/[^\w.-]+/g, '-') || 'page'}`);
@@ -389,7 +462,7 @@ if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.m
   const out = option('--out');
   const evaluate = option('--eval'); // debugging: print the value of an expression in the rendered page
   if (!args[0]) {
-    console.error('用法：node scripts/check-ui.mjs <文件或网址> [--sizes 1280x800,390x844] [--out 目录] [--json]');
+    console.error('用法：node scripts/check-ui.mjs <文件或网址> [--sizes 390x844,1280x800,2000x1200] [--out 目录] [--json]');
     process.exit(2);
   }
   const result = await checkUi(args[0], { sizes, out: out && resolve(out), evaluate });

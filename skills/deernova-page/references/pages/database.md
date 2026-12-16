@@ -43,7 +43,7 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 .dn-db tr:hover td.is-empty, .dn-db td.is-empty:focus-within { color: var(--ink-tertiary); }
 .dn-db td.is-active { box-shadow: inset 0 0 0 var(--stroke-line) var(--ink); }
 .dn-db-add > td { color: var(--ink-tertiary); }
-.dn-db-add button { display: inline-flex; align-items: center; gap: var(--space-1); min-height: var(--hit-min); padding: 0; border: 0; background: none; color: inherit; font: var(--type-callout); cursor: pointer; }
+.dn-db-add button { display: inline-flex; align-items: center; gap: var(--gap-inline); min-height: var(--hit-min); padding: 0; border: 0; background: none; color: inherit; font: var(--type-callout); cursor: pointer; }
 .dn-db-sum > td { color: var(--ink-tertiary); font: var(--type-footnote); font-variant-numeric: tabular-nums; }
 .dn-db-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 36%); flex: 1; min-height: 0; }
 .dn-db-split > .dn-app-content { min-width: 0; }

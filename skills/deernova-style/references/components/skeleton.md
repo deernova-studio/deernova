@@ -119,6 +119,7 @@ dn-loader > .dn-loader { width: var(--loader-size, var(--icon-size-md)); height:
 
 ## 不要
 
+- 自己画转圈或加载动画：用 CSS 边框转圈、旋转的 `@keyframes`、GIF 或别的图标库的 spinner。转圈、思考、搜索这些都用 `<dn-loader>`。
 - 整页白屏加一个大转圈；骨架画得比真实内容复杂。
 - 很快的操作也闪一下加载状态；加载完成时内容跳动。
 - 在骨架上再叠加载动效；同一屏出现好几个转圈，或者两个曲线动效。

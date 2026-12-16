@@ -13,7 +13,7 @@ Web 应用的页面骨架：左边是[侧边栏](sidebar.md)，中间是内容�
 | `panel-tab-height` | 28 | 36 | 32 | 侧面板标签头里每个标签的高度。 |
 <!-- /tokens -->
 
-- **顶栏**：高 `toolbar-height`，`canvas` 底，不透明，底部一条 1px `line`，吸顶（`z-sticky`）。左边是标题（`toolbar-title-size`、常规字重、`ink`，后面一个小箭头，点开是菜单，菜单开着时标题是 `fill-selected` 底）；右边是一排[图标按钮](button.md)，间隔 2，打开状态的按钮用 `fill-selected` 底。图标按钮旁边放文字按钮（「分享」）或头像时，它们和图标按钮之间放宽到 `gap-stack`。
+- **顶栏**：高 `toolbar-height`，`canvas` 底，不透明，底部一条 1px `line`，吸顶（`z-sticky`）。左边是标题（`toolbar-title-size`、常规字重、`ink`，后面一个小箭头，点开是菜单，菜单开着时标题是 `fill-selected` 底）；右边是一排[图标按钮](button.md)，间隔 2，打开状态的按钮用 `fill-selected` 底。图标按钮旁边放文字按钮（「分享」）或头像时，它们和图标按钮之间放宽到 `gap-stack`。**有底色的按钮**（主按钮、次按钮、`fill-selected` 底的芯片）和旁边任何按钮之间都至少 `gap-stack`，哪怕放在同一组里：底色的边挨着图标按钮的悬停底色，两块会粘成一块。check-ui 把小于 `gap-stack` 的报成错误。
 - 窄于 `breakpoint-sm`、侧边栏收起时，标题左边放一个打开侧边栏的图标按钮。
 - **内容区**：对话栏宽度不超过 `content-max`，左右至少留 `page-margin` + `space-3`；Composer 左右留 `page-margin`。
 - **侧面板**：左边一条 1px `line`，`canvas` 底，默认占内容区的 40%，可以拖动。顶部是标签头，和顶栏同高、底部同样一条线；标签高 `panel-tab-height`，当前标签 `fill-selected` 底、`ink` 字，其他 `ink-secondary`；最右边是关闭、放大按钮。标签放不下时横向滑动，右边的按钮不跟着滑走；打开或切到一个标签时，把它滚进可见范围（`scrollIntoView({ inline: "nearest", block: "nearest" })`），当前标签不能被切掉一半。
@@ -61,7 +61,7 @@ Web 应用的页面骨架：左边是[侧边栏](sidebar.md)，中间是内容�
 @media (hover: hover) { button.dn-toolbar-title:hover { background: var(--fill-hover); } }
 button.dn-toolbar-title:is(:active, [aria-expanded="true"]) { background: var(--fill-selected); }
 .dn-toolbar-actions { display: flex; align-items: center; gap: var(--gap-tight); margin-left: auto; }
-/* 图标按钮之间 gap-tight；文字按钮、头像这些和图标按钮之间放宽到 gap-stack */
+/* 图标按钮之间 gap-tight；文字按钮（尤其是有底色的主按钮、次按钮）、头像这些和旁边的按钮之间放宽到 gap-stack */
 .dn-toolbar-actions > :not(.dn-icon-button) + *, .dn-toolbar-actions > * + :not(.dn-icon-button) { margin-inline-start: calc(var(--gap-stack) - var(--gap-tight)); }
 .dn-toolbar .dn-icon-button[aria-pressed="true"], .dn-panel-tabs .dn-icon-button[aria-pressed="true"] { color: var(--ink); }
 .dn-toolbar .dn-icon-button[aria-pressed="true"]::after, .dn-panel-tabs .dn-icon-button[aria-pressed="true"]::after { background-color: var(--fill-selected); }
@@ -81,7 +81,7 @@ button.dn-toolbar-title:is(:active, [aria-expanded="true"]) { background: var(--
   display: inline-flex;
   flex: none;
   align-items: center;
-  gap: var(--space-1);
+  gap: var(--gap-inline);
   height: var(--panel-tab-height);
   padding: 0 var(--space-3);
   border: 0;
@@ -97,6 +97,8 @@ button.dn-toolbar-title:is(:active, [aria-expanded="true"]) { background: var(--
 .dn-panel-tabs [role="tab"] > .dn-icon { width: var(--icon-size-sm); height: var(--icon-size-sm); }
 .dn-panel-tabs.is-plain { height: auto; padding: 0 0 var(--space-2); overflow-x: auto; scrollbar-width: none; }
 .dn-panel-tabs .dn-panel-actions { display: flex; flex: none; align-items: center; gap: 2px; margin-left: auto; padding-left: var(--space-1); }
+/* 和顶栏一样：文字按钮（尤其是有底色的主按钮）和旁边的图标按钮隔 gap-stack */
+.dn-panel-tabs .dn-panel-actions > :not(.dn-icon-button) + *, .dn-panel-tabs .dn-panel-actions > * + :not(.dn-icon-button) { margin-inline-start: calc(var(--gap-stack) - 2px); }
 .dn-panel-body { flex: 1; min-height: 0; overflow: auto; padding: var(--space-3) var(--space-4); font: var(--type-code); color: var(--ink-secondary); }
 ```
 

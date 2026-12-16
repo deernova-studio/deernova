@@ -21,7 +21,7 @@ npm run check:ui -- http://localhost:4173/lab.html#list
 
 ## 页面
 
-页面按整个窗口来看：`/lab-page.html#<页面文件名>` 把 `skills/deernova-page/references/pages/` 里那一页「网页」一节的第一个示例铺满窗口，`#<页面文件名>/2` 是第二个，`?theme=dark` 强制深色。页面自己的极端情况写在 `lab/pages/<页面文件名>.html`，格式和上面一样，编号接在文档示例后面。页面打磨时按 1280×800 和 390×844 两个尺寸看：
+页面按整个窗口来看：`/lab-page.html#<页面文件名>` 把 `skills/deernova-page/references/pages/` 里那一页「网页」一节的第一个示例铺满窗口，`#<页面文件名>/2` 是第二个，`?theme=dark` 强制深色。页面自己的极端情况写在 `lab/pages/<页面文件名>.html`，格式和上面一样，编号接在文档示例后面。页面打磨时按 390×844、1280×800 和 2000×1200 三个尺寸看（check-ui 的默认尺寸），宽屏那张看多出来的宽度去了哪里：
 
 ```bash
 npm run check:ui -- "http://localhost:4173/lab-page.html#settings"

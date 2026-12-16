@@ -31,7 +31,6 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 .dn-connect-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: var(--space-3); margin-top: var(--space-3); }
 .dn-connect-card { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--space-3); padding: var(--space-3); border: var(--stroke-line) solid var(--line); border-radius: var(--card-radius); }
 .dn-connect-head { display: flex; align-items: center; gap: var(--space-3); }
-.dn-connect-head .dn-mark { width: calc(var(--button-height-md) * 1.5); height: calc(var(--button-height-md) * 1.5); }
 .dn-connect-head h3 { margin: 0; }
 .dn-connect-head p { margin: 0; color: var(--ink-secondary); font: var(--type-callout); }
 ```
@@ -81,7 +80,7 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
     <header class="dn-toolbar"><button class="dn-button is-plain" type="button"><svg class="dn-icon" aria-hidden="true"><use href="#dn-chevron-left"/></svg>工具与连接</button></header>
     <div class="dn-app-content">
       <div class="dn-connect">
-        <div class="dn-connect-head"><span class="dn-mark" aria-hidden="true"><svg class="dn-icon"><use href="#dn-mail"/></svg></span><div><h3>邮件</h3><p>lin@deernova.me，11月2日授权</p></div></div>
+        <div class="dn-connect-head"><span class="dn-mark is-lg" aria-hidden="true"><svg class="dn-icon"><use href="#dn-mail"/></svg></span><div><h3>邮件</h3><p>lin@deernova.me，11月2日授权</p></div></div>
         <section>
           <h3>它能做什么</h3>
           <ul class="dn-list">
