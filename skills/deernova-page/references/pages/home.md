@@ -34,7 +34,6 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 .dn-site-header.is-floating { top: var(--space-4); height: var(--toolbar-height); margin: var(--space-4) var(--page-margin) calc(-1 * (var(--toolbar-height) + var(--space-4))); padding: 0 var(--space-3) 0 var(--space-6); border: var(--stroke-line) solid var(--glass-stroke); border-radius: var(--radius-full); background: var(--glass-fill); box-shadow: var(--shadow-glass); -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate)); backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate)); }
 @media (prefers-reduced-transparency: reduce) { .dn-site-header.is-floating { background: var(--surface-raised); -webkit-backdrop-filter: none; backdrop-filter: none; } }
 .dn-site-mark { display: inline-flex; align-items: center; min-height: var(--hit-min); color: var(--ink); font: var(--weight-semibold) var(--type-headline-size)/1 var(--font-serif); text-decoration: none; }
-.dn-site-mark > span { color: var(--brand); }
 .dn-site-nav { display: flex; align-items: center; gap: var(--space-5); margin-left: auto; }
 .dn-site-nav a { display: inline-flex; align-items: center; min-height: var(--hit-min); color: var(--ink-secondary); font: var(--type-callout); text-decoration: none; }
 .dn-site-nav a[aria-current="page"] { color: var(--ink); }
@@ -81,7 +80,7 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 ```html
 <div class="dn-site ex-page is-tall" data-density="comfortable">
   <header class="dn-site-header is-floating">
-    <a class="dn-site-mark" href="#">deernova<span>.</span></a>
+    <a class="dn-site-mark" href="#">acme</a>
     <nav class="dn-site-nav" aria-label="主导航">
       <a href="#">文档</a><a href="#">更新记录</a><a href="#">定价</a>
     </nav>
@@ -137,11 +136,11 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
     <h3 class="dn-section-title">从今天的第一条笔记开始。</h3>
     <button class="dn-button is-primary is-lg" type="button">下载 Mac 版</button>
   </section>
-  <footer class="dn-site-footer"><span>© 2026 Deernova</span><a href="#">隐私</a><a href="#">京ICP备2026076994号-1</a></footer>
+  <footer class="dn-site-footer"><span>© 2026 Acme</span><a href="#">隐私</a><a href="#">京ICP备00000000号</a></footer>
 </div>
 ```
 
-示例里的麋鹿、网点插画和 `deernova.` 字标都是 Deernova 自己的品牌，换成你产品自己的插画和字标，放法见 style 的[接入自家品牌](../../../deernova-style/references/foundations/brand.md)；文档页和博客页用不带玻璃的 `dn-site-header`。
+示例里的麋鹿和网点插画是 Deernova 自己的品牌，字标「acme」、页脚的公司名和备案号是占位，都换成你产品自己的插画、字标和信息，放法见 style 的[接入自家品牌](../../../deernova-style/references/foundations/brand.md)；文档页和博客页用不带玻璃的 `dn-site-header`。
 
 ### 窄屏和手机浏览器
 
@@ -157,7 +156,7 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
     <div class="ex-phone-status" aria-hidden="true"><span>9:41</span><span>100%</span></div>
     <div class="ex-phone-body is-web">
       <div class="dn-site" data-density="comfortable">
-        <header class="dn-site-header"><a class="dn-site-mark" href="#">deernova<span>.</span></a><nav class="dn-site-nav" aria-label="主导航"><a href="#">文档</a></nav><button class="dn-icon-button" type="button" aria-label="菜单"><svg class="dn-icon" aria-hidden="true"><use href="#dn-sidebar"/></svg></button></header>
+        <header class="dn-site-header"><a class="dn-site-mark" href="#">acme</a><nav class="dn-site-nav" aria-label="主导航"><a href="#">文档</a></nav><button class="dn-icon-button" type="button" aria-label="菜单"><svg class="dn-icon" aria-hidden="true"><use href="#dn-sidebar"/></svg></button></header>
         <section class="dn-hero">
           <div class="dn-hero-copy">
             <h2 class="dn-hero-title">把想法写下来，<br>它会自己长成文档。</h2>

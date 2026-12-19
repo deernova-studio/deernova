@@ -67,13 +67,13 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
       <div class="dn-settings-main">
         <h2>账户</h2>
         <ul class="dn-list">
-          <li class="dn-list-row has-lead"><span class="dn-avatar is-lg" aria-hidden="true">林</span><span class="dn-item-text"><span class="dn-item-title">林一</span><span class="dn-item-detail">lin@deernova.me · 个人版</span></span><span class="dn-list-control"><button class="dn-button is-sm" type="button">更换头像</button></span></li>
+          <li class="dn-list-row has-lead"><span class="dn-avatar is-lg" aria-hidden="true">林</span><span class="dn-item-text"><span class="dn-item-title">林一</span><span class="dn-item-detail">lin@example.com · 个人版</span></span><span class="dn-list-control"><button class="dn-button is-sm" type="button">更换头像</button></span></li>
         </ul>
         <section class="dn-list-section">
           <h3 class="dn-list-header">个人资料</h3>
           <ul class="dn-list">
             <li class="dn-list-row"><label for="ex-settings-name">名字</label><input class="dn-input is-inline" id="ex-settings-name" value="林一"></li>
-            <li><a class="dn-list-row" href="#">邮箱<span class="dn-list-value">lin@deernova.me</span><svg class="dn-icon dn-chevron" aria-hidden="true"><use href="#dn-chevron-right"/></svg></a></li>
+            <li><a class="dn-list-row" href="#">邮箱<span class="dn-list-value">lin@example.com</span><svg class="dn-icon dn-chevron" aria-hidden="true"><use href="#dn-chevron-right"/></svg></a></li>
             <li><a class="dn-list-row" href="#">语言和地区<span class="dn-list-value">简体中文</span><svg class="dn-icon dn-chevron" aria-hidden="true"><use href="#dn-chevron-right"/></svg></a></li>
           </ul>
         </section>
@@ -150,7 +150,7 @@ struct AccountSettings: View {
     <button type="button" aria-pressed="false"><svg class="dn-icon" aria-hidden="true"><use href="#dn-options"/></svg>外观</button>
   </div>
   <div class="ex-mac-form">
-    <ul class="dn-list"><li class="dn-list-row">名字<span class="dn-list-value">林一</span></li><li class="dn-list-row">邮箱<span class="dn-list-value">lin@deernova.me</span></li></ul>
+    <ul class="dn-list"><li class="dn-list-row">名字<span class="dn-list-value">林一</span></li><li class="dn-list-row">邮箱<span class="dn-list-value">lin@example.com</span></li></ul>
     <section class="dn-list-section"><ul class="dn-list"><li class="dn-list-row"><label for="ex-mac-sync">iCloud 同步</label><input class="dn-switch" id="ex-mac-sync" type="checkbox" role="switch" checked></li></ul><p class="dn-list-footer">关闭后，新笔记只保存在这台设备上。</p></section>
   </div>
 </div>

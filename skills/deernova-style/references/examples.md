@@ -70,7 +70,7 @@
         <li class="dn-list-row">首页改版：第二轮反馈<span class="dn-list-value">14:03</span></li>
         <li class="dn-list-row">设计周会纪要<span class="dn-list-value">周三</span></li>
         <li class="dn-list-row">读书笔记：《设计中的设计》<span class="dn-list-value">11月8日</span></li>
-        <li class="dn-list-row">给 Deernova 官网的三条修改意见<span class="dn-list-value">11月6日</span></li>
+        <li class="dn-list-row">给 Acme 官网的三条修改意见<span class="dn-list-value">11月6日</span></li>
         <li class="dn-list-row">灵感<span class="dn-list-value">11月2日</span></li>
         <li class="dn-list-row">杭州周末去哪儿<span class="dn-list-value">10月30日</span></li>
       </ul>

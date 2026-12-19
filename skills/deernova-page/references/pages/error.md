@@ -44,7 +44,7 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 ```html
 <div class="dn-site ex-page" data-density="comfortable">
   <header class="dn-site-header">
-    <a class="dn-site-mark" href="#">deernova<span>.</span></a>
+    <a class="dn-site-mark" href="#">acme</a>
     <nav class="dn-site-nav" aria-label="主导航"><a href="#">文档</a><a href="#">更新记录</a><a href="#">定价</a></nav>
     <button class="dn-icon-button dn-site-menu" type="button" aria-label="菜单"><svg class="dn-icon" aria-hidden="true"><use href="#dn-sidebar"/></svg></button>
   </header>
@@ -172,7 +172,7 @@ ContentUnavailableView("这个文件夹属于设计组", systemImage: "lock", de
 | 没有权限（403） | 这个文件夹属于设计组 | 申请访问；已经申请过时写「已申请，等待林一批准」 |
 | 服务出错（500） | 页面没有加载出来 | 重试；次要操作「复制错误详情」 |
 | 离线 | 现在没有网络 | 显示已缓存的内容；联网后自动刷新，不需要按钮 |
-| 维护中 | Deernova 正在维护 | 写清预计恢复的时间（「大约 15:30」），给状态页链接 |
+| 维护中 | Acme 正在维护 | 写清预计恢复的时间（「大约 15:30」），给状态页链接 |
 | 版本太旧 | 需要更新到新版本 | 「更新」，说明这一版的数据不会丢 |
 
 ## 不要

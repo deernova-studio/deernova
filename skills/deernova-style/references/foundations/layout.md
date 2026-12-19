@@ -145,7 +145,7 @@ a.dn-item-title:hover { text-decoration: underline; text-underline-offset: 3px; 
   <span class="dn-avatar is-lg" aria-hidden="true">林</span>
   <div class="dn-item-text">
     <p class="dn-item-title">林一</p>
-    <p class="dn-item-detail">lin@deernova.me，所有者</p>
+    <p class="dn-item-detail">lin@example.com，所有者</p>
   </div>
   <button class="dn-button is-sm dn-item-end" type="button">移除</button>
 </div>

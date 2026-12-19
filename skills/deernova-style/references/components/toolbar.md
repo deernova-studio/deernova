@@ -106,7 +106,7 @@ button.dn-toolbar-title:is(:active, [aria-expanded="true"]) { background: var(--
 <div class="dn-app dn-app-demo">
   <div class="dn-app-main">
     <header class="dn-toolbar">
-      <button class="dn-toolbar-title" type="button"><span>Deernova UI 风格指南优化</span><svg class="dn-icon" aria-hidden="true"><use href="#dn-chevron-down"/></svg></button>
+      <button class="dn-toolbar-title" type="button"><span>Acme UI 风格指南优化</span><svg class="dn-icon" aria-hidden="true"><use href="#dn-chevron-down"/></svg></button>
       <div class="dn-toolbar-actions">
         <button class="dn-icon-button" type="button" aria-label="任务" aria-pressed="false"><svg class="dn-icon" aria-hidden="true"><use href="#dn-document"/></svg></button>
         <button class="dn-icon-button" type="button" aria-label="终端" aria-pressed="true"><svg class="dn-icon" aria-hidden="true"><use href="#dn-terminal"/></svg></button>

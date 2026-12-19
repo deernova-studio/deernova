@@ -71,13 +71,13 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 ```html
 <div class="dn-site ex-page is-tall" data-density="comfortable">
   <header class="dn-site-header">
-    <a class="dn-site-mark" href="#">deernova<span>.</span></a>
+    <a class="dn-site-mark" href="#">acme</a>
     <nav class="dn-site-nav" aria-label="主导航"><a href="#">文档</a><a href="#" aria-current="page">博客</a><a href="#">更新记录</a></nav>
     <button class="dn-icon-button dn-site-menu" type="button" aria-label="菜单"><svg class="dn-icon" aria-hidden="true"><use href="#dn-sidebar"/></svg></button>
   </header>
   <main class="dn-blog">
     <h2 class="dn-blog-title">博客</h2>
-    <p class="dn-blog-lede">每一次改动背后的想法，和我们做 Deernova 时想清楚的事。</p>
+    <p class="dn-blog-lede">每一次改动背后的想法，和我们做 Acme 时想清楚的事。</p>
     <nav class="dn-blog-filter" aria-label="分类"><a href="#" aria-current="page">全部</a><a href="#">产品</a><a href="#">工程</a></nav>
     <ol class="dn-posts">
       <li class="dn-post"><time datetime="2026-11-12">11月12日</time><h3 class="dn-post-title"><a href="#">为什么我们去掉了统计卡片</a></h3><p class="dn-post-summary">首页少了四个数字，笔记多露出了三条。</p></li>
@@ -96,7 +96,7 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 ```html
 <div class="dn-site ex-page is-tall" data-density="comfortable">
   <header class="dn-site-header">
-    <a class="dn-site-mark" href="#">deernova<span>.</span></a>
+    <a class="dn-site-mark" href="#">acme</a>
     <nav class="dn-site-nav" aria-label="主导航"><a href="#">文档</a><a href="#" aria-current="page">博客</a><a href="#">更新记录</a></nav>
     <button class="dn-icon-button dn-site-menu" type="button" aria-label="菜单"><svg class="dn-icon" aria-hidden="true"><use href="#dn-sidebar"/></svg></button>
   </header>
@@ -132,7 +132,7 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
     <div class="ex-phone-status" aria-hidden="true"><span>9:41</span><span>100%</span></div>
     <div class="ex-phone-body is-web">
       <div class="dn-site" data-density="comfortable">
-        <header class="dn-site-header"><a class="dn-site-mark" href="#">deernova<span>.</span></a><nav class="dn-site-nav" aria-label="主导航"><a href="#">文档</a></nav><button class="dn-icon-button dn-site-menu" type="button" aria-label="菜单"><svg class="dn-icon" aria-hidden="true"><use href="#dn-sidebar"/></svg></button></header>
+        <header class="dn-site-header"><a class="dn-site-mark" href="#">acme</a><nav class="dn-site-nav" aria-label="主导航"><a href="#">文档</a></nav><button class="dn-icon-button dn-site-menu" type="button" aria-label="菜单"><svg class="dn-icon" aria-hidden="true"><use href="#dn-sidebar"/></svg></button></header>
         <main class="dn-blog">
           <h2 class="dn-blog-title">博客</h2>
           <ol class="dn-posts">
