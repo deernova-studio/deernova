@@ -78,7 +78,7 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
         <a class="dn-dm-row" href="#"><span class="dn-entry-avatar" aria-hidden="true">设</span><span class="dn-dm-name">设计组（5 人）</span><span class="dn-dm-time">周一</span><span class="dn-dm-last">陈澈：我先把侧边栏的稿子放上来</span></a>
         <a class="dn-dm-row is-unread" href="#"><span class="dn-entry-avatar" aria-hidden="true">许</span><span class="dn-dm-name">许明</span><span class="dn-dm-time">周一</span><span class="dn-dm-last">深色主题的测试结果我整理好了</span><span class="dn-dot" aria-label="未读"></span></a>
         <a class="dn-dm-row" href="#"><span class="dn-entry-avatar" aria-hidden="true">陈</span><span class="dn-dm-name">陈澈</span><span class="dn-dm-time">上周五</span><span class="dn-dm-last">你：好，下周一给你</span></a>
-        <a class="dn-dm-row" href="#"><span class="dn-entry-avatar" aria-hidden="true">D</span><span class="dn-dm-name">Deernova</span><span class="dn-dm-time">11月20日</span><span class="dn-dm-last">欢迎来到 Deernova，有问题可以直接问</span></a>
+        <a class="dn-dm-row" href="#"><span class="dn-entry-avatar" aria-hidden="true">A</span><span class="dn-dm-name">Acme</span><span class="dn-dm-time">11月20日</span><span class="dn-dm-last">欢迎来到 Deernova，有问题可以直接问</span></a>
         <a class="dn-dm-row" href="#"><span class="dn-entry-avatar" aria-hidden="true">家</span><span class="dn-dm-name">周末去哪儿（12 人）</span><span class="dn-dm-time">11月14日</span><span class="dn-dm-last">沈遥：龙井村那条路线我加到文档里了</span></a>
       </nav>
       <section class="dn-dm-chat" aria-label="和周舟的对话">
@@ -150,7 +150,7 @@ NavigationSplitView {
     <a class="dn-dm-row" href="#"><span class="dn-entry-avatar" aria-hidden="true">设</span><span class="dn-dm-name">设计组（5 人）</span><span class="dn-dm-time">周一</span><span class="dn-dm-last">陈澈：我先把侧边栏的稿子放上来</span></a>
     <a class="dn-dm-row is-unread" href="#"><span class="dn-entry-avatar" aria-hidden="true">许</span><span class="dn-dm-name">许明</span><span class="dn-dm-time">周一</span><span class="dn-dm-last">深色主题的测试结果我整理好了</span><span class="dn-dot" aria-label="未读"></span></a>
     <a class="dn-dm-row" href="#"><span class="dn-entry-avatar" aria-hidden="true">陈</span><span class="dn-dm-name">陈澈</span><span class="dn-dm-time">上周五</span><span class="dn-dm-last">你：好，下周一给你</span></a>
-    <a class="dn-dm-row" href="#"><span class="dn-entry-avatar" aria-hidden="true">D</span><span class="dn-dm-name">Deernova</span><span class="dn-dm-time">11月20日</span><span class="dn-dm-last">欢迎来到 Deernova，有问题可以直接问</span></a>
+    <a class="dn-dm-row" href="#"><span class="dn-entry-avatar" aria-hidden="true">A</span><span class="dn-dm-name">Acme</span><span class="dn-dm-time">11月20日</span><span class="dn-dm-last">欢迎来到 Deernova，有问题可以直接问</span></a>
   </div>
   <div class="ex-mac-main">
     <div class="ex-mac-bar"><span class="ex-mac-title">周舟</span></div>

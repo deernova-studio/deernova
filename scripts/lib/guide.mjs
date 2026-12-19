@@ -45,6 +45,15 @@ const LANGUAGE = { html: 'HTML', css: 'CSS', swift: 'SwiftUI', js: 'JavaScript' 
 const MATERIAL_ANCHORS = { 'references/icons.md': 'package-icons', 'references/loaders.md': 'package-loaders', 'references/logos.md': 'package-logos' };
 
 const docPath = (section, name) => `${section.dir}/${name}.md`;
+// Sections of the two SKILL.md files that the overviews render, keyed by the heading's Markdown anchor.
+const OVERVIEW_ANCHORS = {
+  '管什么不管什么': 'overview-scope', '硬规则': 'overview-hard', '总则': 'overview-0', '核心规则': 'overview-1',
+  '先读这三条': 'overview-first', '容易混的页面怎么选': 'overview-choose', '工作流程': 'overview-2'
+};
+const anchorOf = (path, hash) => {
+  const id = docId(path);
+  return id === 'overview' && hash ? OVERVIEW_ANCHORS[decodeURIComponent(hash)] ?? id : id;
+};
 export function docId(path) {
   if (path === 'SKILL.md') return 'overview';
   const match = path.match(/^references\/(?:(\w+)\/)?([\w-]+)\.md$/);
@@ -230,14 +239,14 @@ export function renderMarkdown(path, markdown, tokens, { hoistSpecimen = false }
         const resolved = file ? posix.normalize(posix.join(posix.dirname(path), file)) : '';
         // The page guide links into the style guide, which is a separate page on the site.
         const style = resolved.match(/^\.\.\/deernova-style\/(.+)$/)?.[1];
-        if (style) return `<a href="guide.html#${docId(style) ?? 'overview'}">${inner}</a>`;
+        if (style) return `<a href="guide.html#${anchorOf(style, hash) ?? 'overview'}">${inner}</a>`;
         // And the style guide links back into the page guide.
         const page = resolved.match(/^\.\.\/deernova-page\/(.+)$/)?.[1];
-        if (page) return `<a href="page.html#${docId(page) ?? 'overview'}">${inner}</a>`;
+        if (page) return `<a href="page.html#${anchorOf(page, hash) ?? 'overview'}">${inner}</a>`;
         // Icons, loaders and logos live in the material skill, shown on the Material page.
         const material = resolved.match(/^\.\.\/deernova-material\/(.+)$/)?.[1];
         if (material) return `<a href="material.html#${MATERIAL_ANCHORS[material] ?? 'overview'}">${inner}</a>`;
-        const target = file ? docId(resolved) : null;
+        const target = file ? anchorOf(resolved, hash) : null;
         if (target) return `<a href="#${target}">${inner}</a>`;
         return hash ? inner : `<a href="${escape(href)}">${inner}</a>`;
       }

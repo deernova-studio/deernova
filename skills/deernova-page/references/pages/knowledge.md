@@ -98,7 +98,7 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
       <aside class="dn-library-aside" aria-label="帮助中心">
         <div>
           <h3>帮助中心</h3>
-          <dl class="dn-props"><dt>来源</dt><dd>help.deernova.me</dd><dt>同步</dt><dd>每小时，10 分钟前</dd><dt>上次</dt><dd>新增 6 篇，更新 14 篇</dd><dt>谁能看</dt><dd>团队里的人都能让智能体读它</dd><dt>用在</dt><dd>客服回复</dd></dl>
+          <dl class="dn-props"><dt>来源</dt><dd>help.example.com</dd><dt>同步</dt><dd>每小时，10 分钟前</dd><dt>上次</dt><dd>新增 6 篇，更新 14 篇</dd><dt>谁能看</dt><dd>团队里的人都能让智能体读它</dd><dt>用在</dt><dd>客服回复</dd></dl>
         </div>
         <div class="dn-library-actions"><button class="dn-button is-sm" type="button"><svg class="dn-icon" aria-hidden="true"><use href="#dn-regenerate"/></svg>立即同步</button><button class="dn-button is-plain is-sm" type="button">移除</button></div>
         <section>

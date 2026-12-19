@@ -69,7 +69,7 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 <div class="dn-site ex-page is-tall" data-density="comfortable">
   <header class="dn-site-header">
     <button class="dn-icon-button dn-docs-menu" type="button" aria-label="文档目录"><svg class="dn-icon" aria-hidden="true"><use href="#dn-sidebar"/></svg></button>
-    <a class="dn-site-mark" href="#">deernova<span>.</span></a>
+    <a class="dn-site-mark" href="#">acme</a>
     <label class="dn-input-group dn-docs-search"><svg class="dn-icon" aria-hidden="true"><use href="#dn-search"/></svg><input type="search" placeholder="搜索文档" aria-label="搜索文档"><kbd class="dn-input-kbd">⌘K</kbd></label>
     <button class="dn-icon-button dn-docs-search-button" type="button" aria-label="搜索文档"><svg class="dn-icon" aria-hidden="true"><use href="#dn-search"/></svg></button>
     <nav class="dn-site-nav" aria-label="主导航"><a href="#">更新记录</a><a href="#">GitHub</a></nav>
@@ -99,7 +99,7 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
         <pre><code>deernova sync status</code></pre>
       </div>
       <h2 id="ex-conflict">冲突怎么处理</h2>
-      <p>两台设备同时改了同一段，Deernova 会把两个版本都留下，在这一段边上标出来，由你决定留哪一个。</p>
+      <p>两台设备同时改了同一段，Acme 会把两个版本都留下，在这一段边上标出来，由你决定留哪一个。</p>
       <ul>
         <li>改的是不同的段：自动合并，不用处理。</li>
         <li>改了同一段：两个版本并排显示，选一个或者手动合并。</li>
@@ -144,7 +144,7 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
     <div class="ex-phone-status" aria-hidden="true"><span>9:41</span><span>100%</span></div>
     <div class="ex-phone-body is-web">
       <div class="dn-site" data-density="comfortable">
-        <header class="dn-site-header"><button class="dn-icon-button dn-docs-menu" type="button" aria-label="文档目录"><svg class="dn-icon" aria-hidden="true"><use href="#dn-sidebar"/></svg></button><a class="dn-site-mark" href="#">deernova<span>.</span></a><button class="dn-icon-button dn-docs-search-button" type="button" aria-label="搜索文档"><svg class="dn-icon" aria-hidden="true"><use href="#dn-search"/></svg></button></header>
+        <header class="dn-site-header"><button class="dn-icon-button dn-docs-menu" type="button" aria-label="文档目录"><svg class="dn-icon" aria-hidden="true"><use href="#dn-sidebar"/></svg></button><a class="dn-site-mark" href="#">acme</a><button class="dn-icon-button dn-docs-search-button" type="button" aria-label="搜索文档"><svg class="dn-icon" aria-hidden="true"><use href="#dn-search"/></svg></button></header>
         <div class="dn-docs">
           <article class="dn-docs-main">
             <h1>同步与备份</h1>

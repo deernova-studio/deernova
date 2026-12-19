@@ -132,7 +132,7 @@ summary.dn-sidebar-heading { cursor: pointer; }
   <div class="dn-sidebar-scroll">
   <details class="dn-sidebar-group" open>
     <summary class="dn-sidebar-heading"><span>deernova-style</span><svg class="dn-icon" aria-hidden="true"><use href="#dn-chevron-down"/></svg></summary>
-    <div class="dn-sidebar-row"><a class="dn-sidebar-item" href="#" aria-current="page"><span class="dn-sidebar-label">Deernova UI 风格指南优化</span><dn-loader class="dn-sidebar-status" name="spinner" aria-label="进行中"></dn-loader></a><button class="dn-icon-button is-sm dn-sidebar-action" type="button" aria-label="更多" aria-haspopup="menu"><svg class="dn-icon" aria-hidden="true"><use href="#dn-more"/></svg></button></div>
+    <div class="dn-sidebar-row"><a class="dn-sidebar-item" href="#" aria-current="page"><span class="dn-sidebar-label">Acme UI 风格指南优化</span><dn-loader class="dn-sidebar-status" name="spinner" aria-label="进行中"></dn-loader></a><button class="dn-icon-button is-sm dn-sidebar-action" type="button" aria-label="更多" aria-haspopup="menu"><svg class="dn-icon" aria-hidden="true"><use href="#dn-more"/></svg></button></div>
     <div class="dn-sidebar-row"><a class="dn-sidebar-item" href="#"><span class="dn-sidebar-label">首页麋鹿的散步动画</span><span class="dn-sidebar-status is-unread" role="img" aria-label="有新回复"></span></a><button class="dn-icon-button is-sm dn-sidebar-action" type="button" aria-label="更多" aria-haspopup="menu"><svg class="dn-icon" aria-hidden="true"><use href="#dn-more"/></svg></button></div>
   </details>
   <details class="dn-sidebar-group" open>

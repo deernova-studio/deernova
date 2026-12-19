@@ -158,7 +158,7 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
             <p class="dn-profile-handle">@linyi</p>
           </div>
           <div class="dn-profile-actions"><button class="dn-button" type="button">编辑资料</button></div>
-          <p class="dn-profile-bio">做 Deernova 的设计。周末去山里走路，路线发在 <a href="#">#周末去哪儿</a>。</p>
+          <p class="dn-profile-bio">做 Acme 的设计。周末去山里走路，路线发在 <a href="#">#周末去哪儿</a>。</p>
           <div class="dn-profile-meta">
             <span><svg class="dn-icon" aria-hidden="true"><use href="#dn-home"/></svg>杭州</span>
             <span>2022 年 9 月加入</span>

@@ -55,7 +55,7 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 ```html
 <div class="dn-app ex-page is-tall">
   <nav class="dn-sidebar" aria-label="侧边栏">
-    <button class="dn-workspace" type="button" aria-haspopup="menu"><span class="dn-mark is-sm" aria-hidden="true">鹿</span>鹿野工作室<svg class="dn-icon" aria-hidden="true"><use href="#dn-chevron-down"/></svg></button>
+    <button class="dn-workspace" type="button" aria-haspopup="menu"><span class="dn-mark is-sm" aria-hidden="true">山</span>山间工作室<svg class="dn-icon" aria-hidden="true"><use href="#dn-chevron-down"/></svg></button>
     <div class="dn-sidebar-section">
       <a class="dn-sidebar-item" href="#"><svg class="dn-icon" aria-hidden="true"><use href="#dn-search"/></svg><span class="dn-sidebar-label">搜索</span><span class="dn-sidebar-count">⌘K</span></a>
       <a class="dn-sidebar-item" href="#" aria-current="page"><svg class="dn-icon" aria-hidden="true"><use href="#dn-home"/></svg><span class="dn-sidebar-label">首页</span></a>
@@ -171,7 +171,7 @@ NavigationStack(path: $path) {
         Section("团队空间") { ForEach(teamPages) { PageLink(page: $0) } }
         Section("私人") { ForEach(privatePages) { PageLink(page: $0) } }
     }
-    .navigationTitle("鹿野工作室")
+    .navigationTitle("山间工作室")
     .navigationDestination(for: Page.self) { PageView(page: $0) }
     .toolbar { Button("新建", systemImage: "square.and.pencil", action: newPage) }
 }
@@ -185,7 +185,7 @@ NavigationStack(path: $path) {
     <div class="ex-phone-status" aria-hidden="true"><span>9:41</span><span>100%</span></div>
     <div class="ex-phone-body">
       <div class="ex-ios-nav"><span></span><button class="dn-icon-button" type="button" aria-label="新建"><svg class="dn-icon" aria-hidden="true"><use href="#dn-edit"/></svg></button></div>
-      <h3 class="ex-ios-large">鹿野工作室</h3>
+      <h3 class="ex-ios-large">山间工作室</h3>
       <section class="dn-list-section"><p class="dn-list-header">最近编辑</p><ul class="dn-list">
         <li class="dn-list-row">需求文档<span class="dn-list-value">10 分钟前</span></li>
         <li class="dn-list-row">需求池<span class="dn-list-value">1 小时前</span></li>

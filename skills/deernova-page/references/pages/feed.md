@@ -137,11 +137,11 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
             </div>
           </article>
           <article class="dn-entry">
-            <span class="dn-entry-avatar" aria-hidden="true">D</span>
+            <span class="dn-entry-avatar" aria-hidden="true">A</span>
             <div>
-              <div class="dn-entry-head"><span class="dn-entry-name">Deernova</span><span class="dn-entry-meta">@deernova</span><span class="dn-entry-meta">昨天</span></div>
+              <div class="dn-entry-head"><span class="dn-entry-name">Acme</span><span class="dn-entry-meta">@acme</span><span class="dn-entry-meta">昨天</span></div>
               <p class="dn-entry-text">0.4.0 发布：按钮按下时会轻轻一缩，深色主题里的字重补偿了。</p>
-              <a class="dn-entry-link" href="#">更新记录：0.4.0<span>deernova.me</span></a>
+              <a class="dn-entry-link" href="#">更新记录：0.4.0<span>example.com</span></a>
               <div class="dn-entry-actions">
                 <button class="dn-entry-action" type="button" aria-label="回复，41"><svg class="dn-icon" aria-hidden="true"><use href="#dn-chat"/></svg>41</button>
                 <button class="dn-entry-action" type="button" aria-label="转发，96"><svg class="dn-icon" aria-hidden="true"><use href="#dn-repost"/></svg>96</button>
@@ -176,7 +176,7 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
               <li><a href="#">#深色主题<span>311 条</span></a></li>
             </ul>
           </section>
-          <nav class="dn-feed-foot" aria-label="页脚"><a href="#">关于</a><a href="#">帮助</a><a href="#">隐私</a><span>© 2026 Deernova</span></nav>
+          <nav class="dn-feed-foot" aria-label="页脚"><a href="#">关于</a><a href="#">帮助</a><a href="#">隐私</a><span>© 2026 Acme</span></nav>
         </aside>
       </div>
     </div>

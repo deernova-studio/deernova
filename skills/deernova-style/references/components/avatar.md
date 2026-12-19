@@ -59,7 +59,7 @@
 ```html
 <div class="dn-stack">
   <div class="dn-row"><span class="dn-avatar" aria-hidden="true">周</span><span>周舟</span></div>
-  <div class="dn-row"><span class="dn-avatar is-lg" aria-hidden="true">沈</span><span class="dn-item-text"><span class="dn-item-title">沈遥</span><span class="dn-item-detail">shen@deernova.me</span></span></div>
+  <div class="dn-row"><span class="dn-avatar is-lg" aria-hidden="true">沈</span><span class="dn-item-text"><span class="dn-item-title">沈遥</span><span class="dn-item-detail">shen@example.com</span></span></div>
 </div>
 ```
 

@@ -9,7 +9,7 @@
 | 区块 | 放什么 | 必须 |
 | --- | --- | --- |
 | 页眉 | 只有左上角的字标，点了回官网（写法同[主页](home.md)） | 是 |
-| 标题 | 宋体（`--font-display`）「登录 Deernova」，不加欢迎语 | 是 |
+| 标题 | 宋体（`--font-display`）「登录」加产品名（示例里是「登录 Acme」），不加欢迎语 | 是 |
 | 邮箱 | 一个邮箱输入框，下面一个占满宽度的「继续」主按钮 | 是 |
 | 其他方式 | 「用 Apple 账号继续」这类第三方登录，放在主按钮下面，用普通按钮；最多两个 | 否 |
 | 切换 | 最下面一行「还没有账号？注册」，用文字按钮 | 是 |
@@ -17,10 +17,24 @@
 - **先问邮箱，在同一页往下展开。** 输入邮箱后，同一页出现验证码输入框或密码框（按账号的设置），不跳到第二页，浏览器和密码管理器的自动填充才不会断。
 - **不用密码优先。** 默认发 6 位验证码到邮箱；有密码的账号显示密码框，旁边「忘记密码」。
 - **输入框写对属性。** 邮箱 `type="email"` `autocomplete="username"`，验证码 `autocomplete="one-time-code"` `inputmode="numeric"`，密码 `autocomplete="current-password"`，并能切换显示。
-- 一栏窄表单，宽约 360，在页面里水平居中、垂直方向略高于正中（上下 2 : 3），表单里的文字左对齐。不加卡片外框、不加背景图。
+- 一栏窄表单，宽约 360，在页面里水平居中、垂直方向略高于正中（上下 2 : 3），表单里的文字左对齐。默认不加卡片外框、不加背景图；产品有自己的主视觉、用户要放上去时，按下面的[带品牌主视觉](#带品牌主视觉)做。
 - 注册和登录是同一个流程：没注册过的邮箱，在下一步直接创建账号，不让用户先选「登录」还是「注册」。
 
-### 首次打开
+### 带品牌主视觉
+
+产品有自己的主视觉（品牌插画、照片、吉祥物），用户要在登录页带上它时用这个变体。只有登录页这样做；首次打开和进了应用以后，底色回到纯色的纸面。品牌素材放在哪些位置见 style 的[接入自家品牌](../../../deernova-style/references/foundations/brand.md)。
+
+| 区块 | 放什么 | 必须 |
+| --- | --- | --- |
+| 背景 | 产品自己的主视觉，铺满整页（`object-fit: cover`）；图上不放文字 | 是 |
+| 表单卡片 | 和默认登录一样的表单，放进一块不透明的 `surface` 卡片：1px `line` 线，`radius-lg`，不加阴影 | 是 |
+| 字标 | 从页眉挪到卡片的最上面 | 是 |
+
+- **表单不变。** 标题、邮箱、主按钮、其他方式、切换的顺序、尺寸和文案都和默认登录一样；主按钮仍是墨色，只有选了「替换 `accent`」的品牌色接法时才跟着变。
+- **卡片不透明。** 不做磨砂和半透明：玻璃上不放表单和段落，背景图换一张，半透明卡片上的字就可能看不清。卡片的位置和默认表单一样，水平居中、略高于正中。
+- **图是产品自己的。** 用户没给主视觉时用默认登录，不拿渐变、光晕、网格或噪点底纹凑一张背景，也不用 Deernova 的麋鹿和网点插画。
+- 窄于 760 时不显示背景，回到默认登录：手机上一屏放不下图和表单，键盘弹出后图也看不见。
+
 
 | 区块 | 放什么 | 必须 |
 | --- | --- | --- |
@@ -50,9 +64,16 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 .dn-auth-legal { margin: 0; color: var(--ink-tertiary); font: var(--type-footnote); text-align: center; }
 .dn-auth-legal a { color: inherit; }
 .dn-first-menu, .dn-first-more { display: none; }
+/* 带品牌主视觉：图铺满整页，表单放进不透明的卡片，字标挪进卡片 */
+.dn-auth.is-brand { position: relative; isolation: isolate; grid-template-rows: minmax(0, 1fr); }
+.dn-auth-art { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; }
+.dn-auth.is-brand .dn-auth-form { width: min(100%, 424px); box-sizing: border-box; padding: var(--space-8); border: var(--stroke-line) solid var(--line); border-radius: var(--radius-lg); background: var(--surface); }
+.dn-auth.is-brand .dn-auth-form > .dn-site-mark { justify-self: start; margin-bottom: var(--space-4); }
 @media (max-width: 760px) {
   .dn-first-menu, .dn-first-more { display: grid; }
   .dn-first-import { display: none; }
+  .dn-auth-art { display: none; }
+  .dn-auth.is-brand .dn-auth-form { width: min(100%, 360px); padding: 0; border: 0; background: none; }
 }
 ```
 
@@ -60,13 +81,13 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 
 ```html
 <div class="dn-auth ex-page is-tall" data-density="comfortable">
-  <header class="dn-auth-header"><a class="dn-site-mark" href="#">deernova<span>.</span></a></header>
+  <header class="dn-auth-header"><a class="dn-site-mark" href="#">acme</a></header>
   <main class="dn-auth-main">
     <form class="dn-auth-form">
-      <h2 class="dn-auth-title">登录 Deernova</h2>
+      <h2 class="dn-auth-title">登录 Acme</h2>
       <div class="dn-field">
         <label class="dn-field-label" for="ex-auth-email">邮箱</label>
-        <input class="dn-input" id="ex-auth-email" type="email" autocomplete="username" value="lin@deernova.me">
+        <input class="dn-input" id="ex-auth-email" type="email" autocomplete="username" value="lin@example.com">
       </div>
       <button class="dn-button is-primary is-lg" type="submit">继续</button>
       <p class="dn-auth-or">或者</p>
@@ -113,9 +134,32 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 </div>
 ```
 
+带品牌主视觉：图铺满整页，表单和默认登录一样，放进一块不透明的卡片，字标在卡片最上面（示例借用 Deernova 自己的网点插画占位，换成产品自己的主视觉）：
+
+```html
+<div class="dn-auth is-brand ex-page is-tall" data-density="comfortable">
+  <img class="dn-auth-art" src="assets/examples/halftone-light.png" alt="">
+  <main class="dn-auth-main">
+    <form class="dn-auth-form">
+      <a class="dn-site-mark" href="#">acme</a>
+      <h2 class="dn-auth-title">登录 Acme</h2>
+      <div class="dn-field">
+        <label class="dn-field-label" for="ex-brand-email">邮箱</label>
+        <input class="dn-input" id="ex-brand-email" type="email" autocomplete="username" value="lin@example.com">
+      </div>
+      <button class="dn-button is-primary is-lg" type="submit">继续</button>
+      <p class="dn-auth-or">或者</p>
+      <button class="dn-button is-lg" type="button">用 Apple 账号继续</button>
+      <p class="dn-auth-switch">还没有账号？<button class="dn-button is-plain is-sm" type="button">注册</button></p>
+      <p class="dn-auth-legal">继续即表示你同意<a href="#">服务条款</a>和<a href="#">隐私说明</a>。</p>
+    </form>
+  </main>
+</div>
+```
+
 ### 窄屏和手机浏览器
 
-- 登录：表单占满宽度，左右留 `page-margin`；主按钮和输入框都是触控高度。键盘弹出时，「继续」按钮仍然可见。
+- 登录：表单占满宽度，左右留 `page-margin`；主按钮和输入框都是触控高度。键盘弹出时，「继续」按钮仍然可见。带品牌主视觉的变体在这里不显示背景，和默认登录一样。
 - 首次打开：侧边栏收起，空状态在内容区里居中；导入收进「更多」。
 
 ## Mac 应用
@@ -128,7 +172,7 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 
 ```swift
 VStack(alignment: .leading, spacing: Deernova.space4) {
-    Text("登录 Deernova").font(.deernovaDisplay)
+    Text("登录 Acme").font(.deernovaDisplay)
     TextField("邮箱", text: $email).textContentType(.username)
     Button("继续", action: continueWithEmail).buttonStyle(.borderedProminent).keyboardShortcut(.defaultAction)
     SignInWithAppleButton(.signIn, onRequest: configure, onCompletion: handle)
@@ -143,8 +187,8 @@ VStack(alignment: .leading, spacing: Deernova.space4) {
 <div class="ex-mac is-small">
   <div class="ex-mac-bar"><div class="ex-lights" aria-hidden="true"><i></i><i></i><i></i></div></div>
   <div class="ex-mac-pad"><form class="dn-auth-form">
-      <h2 class="dn-auth-title">登录 Deernova</h2>
-      <div class="dn-field"><label class="dn-field-label" for="ex-mac-email">邮箱</label><input class="dn-input" id="ex-mac-email" type="email" autocomplete="username" value="lin@deernova.me"></div>
+      <h2 class="dn-auth-title">登录 Acme</h2>
+      <div class="dn-field"><label class="dn-field-label" for="ex-mac-email">邮箱</label><input class="dn-input" id="ex-mac-email" type="email" autocomplete="username" value="lin@example.com"></div>
       <button class="dn-button is-primary is-lg" type="submit">继续</button>
       <button class="dn-button is-lg" type="button">通过 Apple 登录</button>
       <p class="dn-auth-switch">还没有账号？<button class="dn-button is-plain is-sm" type="button">注册</button></p>
@@ -178,8 +222,8 @@ Form {
     <div class="ex-phone-body">
       <div class="ex-ios-nav"></div>
       <form class="dn-auth-form">
-      <h2 class="dn-auth-title">登录 Deernova</h2>
-      <div class="dn-field"><label class="dn-field-label" for="ex-ios-email">邮箱</label><input class="dn-input" id="ex-ios-email" type="email" autocomplete="username" value="lin@deernova.me"></div>
+      <h2 class="dn-auth-title">登录 Acme</h2>
+      <div class="dn-field"><label class="dn-field-label" for="ex-ios-email">邮箱</label><input class="dn-input" id="ex-ios-email" type="email" autocomplete="username" value="lin@example.com"></div>
       <button class="dn-button is-primary is-lg" type="submit">继续</button>
       <button class="dn-button is-lg" type="button">通过 Apple 登录</button>
       <p class="dn-auth-switch">还没有账号？<button class="dn-button is-plain is-sm" type="button">注册</button></p>
@@ -202,7 +246,8 @@ Form {
 
 ## 不要
 
-- 左边一半屏幕的插画或渐变配右边的表单；表单外面再套一张有阴影的卡片。
+- 没有产品自己的主视觉，拿渐变、光晕、网格或噪点底纹凑一张背景；用 Deernova 的麋鹿和网点插画当别的产品的背景。
+- 背景图上放口号、功能介绍；表单卡片加阴影、做成磨砂或半透明；为了配图改掉表单的结构和主按钮。
 - 「欢迎回来！👋」「很高兴见到你」这类欢迎语；按钮下面一行服务条款小字以外的说明。
 - 先让用户选「登录」还是「注册」；把邮箱和密码拆成两页，打断自动填充。
 - 错误只写「登录失败」；验证码输错后清空整个输入框。
