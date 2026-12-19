@@ -33,9 +33,9 @@ one run website:doctor
 one run website:deploy
 ```
 
-登录时选择维护团队所在的 Infisical 组织，并由管理员授予上述项目、环境和目录的读取权限。`one env --global` 用于确认当前绑定，`env list` 只显示变量名。首次登录后仍需将维护者的实际出口 IP 加入 ECS 的 SSH 安全组白名单；当前服务器为 `47.114.38.135:22`，规则使用 IPv4 `/32`。HTTP 代理的出口 IP 不一定是 SSH 的出口 IP。
+登录时选择维护团队所在的 Infisical 组织，并由管理员授予上述项目、环境和目录的读取权限。`one env --global` 用于确认当前绑定，`env list` 只显示变量名。首次登录后仍需将维护者的实际出口 IP 加入 ECS 的 SSH 安全组白名单（目标主机与端口见 Infisical 中的 `DEERNOVA_SSH_HOST` / `DEERNOVA_SSH_PORT`），规则使用 IPv4 `/32`。HTTP 代理的出口 IP 不一定是 SSH 的出口 IP。
 
-获得授权后，无需在每台电脑复制部署私钥或编辑 SSH 配置。没有 Infisical 权限的开源用户不能部署到本服务器，读取该目录私钥的维护者则拥有对应服务器账号的权限。当前账号为 root；共享目录应只对管理员开放。服务器公钥授权使用 `restrict` 禁止转发和 PTY，但不限制 root 命令执行。
+获得授权后，无需在每台电脑复制部署私钥或编辑 SSH 配置。没有 Infisical 权限的开源用户不能部署到本服务器，读取该目录私钥的维护者则拥有对应服务器账号（`DEERNOVA_SSH_USER`）的权限，共享目录应只对管理员开放。服务器公钥授权使用 `restrict` 禁止转发和 PTY。
 
 当前脚本针对 `deernova.me`、`www.deernova.me` 和 `/var/www/` 的现有网站环境。部署到自己的服务器时，需要自己的 Infisical 凭据和服务器、域名、证书配置，不能只换 IP 就自动初始化新服务器。npm 包 `@deernova/style` 只提供 skill 安装器和规范，不授予官网部署权限。
 
@@ -58,11 +58,11 @@ one run website:deploy
 先确认 `one whoami`、`one env --global` 指向正确账号和组织，并在 Infisical 的 `prod` 环境创建 `/deernova-website` 文件夹，再写入。以下为管理员操作示例，替换账号、主机和本机文件路径；不要把私钥粘贴到命令参数或提交到 Git。
 
 ```sh
-one env set --global --env prod --path /deernova-website DEERNOVA_SSH_HOST 47.114.38.135
-one env set --global --env prod --path /deernova-website DEERNOVA_SSH_USER root
+one env set --global --env prod --path /deernova-website DEERNOVA_SSH_HOST <ECS_HOST>
+one env set --global --env prod --path /deernova-website DEERNOVA_SSH_USER <SSH_USER>
 one env set --global --env prod --path /deernova-website DEERNOVA_SSH_PORT 22
 one env set --global --env prod --path /deernova-website --stdin DEERNOVA_SSH_KNOWN_HOSTS < /path/to/verified-known-hosts
-one env set --global --env prod --path /deernova-website --stdin DEERNOVA_SSH_PRIVATE_KEY < ~/.ssh/deernova_deploy_ed25519
+one env set --global --env prod --path /deernova-website --stdin DEERNOVA_SSH_PRIVATE_KEY < /path/to/deploy_ed25519
 ```
 
 One 0.1.25 的共享凭据写入在文件夹不存在时可能返回 `INFISICAL_FOLDER_NOT_FOUND`；先创建文件夹再重试。服务器需要已授权对应公钥、SSH 服务正常，账号能更新 `/var/www/` 并执行 Nginx 检查和重载；普通账号需已有 `sudo -n python3` 权限。脚本不会创建服务器账号或自动放开安全组。

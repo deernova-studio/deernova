@@ -94,7 +94,7 @@
 ## 本机开发
 
 ```sh
-cd /Users/srx/projects/deernova
+cd /path/to/deernova
 npm ci
 npm run dev
 ```
@@ -111,7 +111,7 @@ npm run pack:site
 
 ## 控制台手动发布（备用）
 
-- 区域：杭州；实例 `i-bp16xd8dppgclvu7y6q7`；公网 IP `47.114.38.135`。
+- 服务器实例与公网 IP 见云控制台及 Infisical（`DEERNOVA_SSH_HOST`）。
 - 控制台：实例 → 全部操作 → 上传/下载文件，将发布包和 `scripts/deploy-site.py` 上传到 `/root/`，权限 `0644` 即可。
 - 实例 → 全部操作 → 发送命令，选择 Shell、root，运行下面的命令。替换文件名和 SHA256 为打包命令的实际输出。
 

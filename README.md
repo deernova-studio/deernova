@@ -1,128 +1,136 @@
 # Deernova
 
-Deernova 的设计仓库。现在有三个包：`@deernova/style`（设计语言）、`@deernova/page`（页面布局）和 `@deernova/material`（素材：图标、加载动效、AI logo、App logo 和文件类型 logo，以及告诉 agent 怎么用它们的 skill）。
+**English** · [简体中文](README.zh-CN.md)
 
-`@deernova/style` 是 Deernova 的设计语言，写成一个给 AI agent 读的 skill。agent 在你的项目里写界面时参考它，用项目现有的技术栈实现 Deernova 的风格。它不是组件库：不会往项目里加任何依赖、样式文件或业务代码。
+A monochrome-first design system packaged as skills for AI coding agents — not another component library.
 
-一句话：黑、白、灰为底，朱砂只表示 AI 正在做事，靛青只给链接和引用；内容放在不透明的纸面上，原生端的操作层用系统 Liquid Glass，Web 应用用不透明平面加 1px 线；界面和 AI 回答用系统无衬线，衬线只给大标题和长文；桌面端的骨架和密度参照 Claude 桌面端，iOS、iPadOS 和触屏给手指留足位置，官网和文档更舒展。
+[Website](https://deernova.me) · [Style Spec](https://deernova.me/guide.html) · [Page Layouts](https://deernova.me/page.html) · [Material](https://deernova.me/material.html)
 
-## 仓库里有什么
+<p align="center">
+  <img src="docs/preview-compare.png" alt="Kanban board built from the same prompt: default AI output vs. Deernova UI skills" width="100%" />
+</p>
 
-| 路径 | 内容 |
+## Why Deernova
+
+AI-generated interfaces usually share the same tell: colorful gradient icon boxes, cards inside cards, fake KPI strips, and noisy "Saved successfully!" toasts.
+
+Deernova goes the other way. It is a specification written for AI agents (`@deernova/style` and `@deernova/page` add **zero runtime dependencies** to your project): agents read the skills and implement the design using your existing tech stack.
+
+- **Paper, ink, and 1px hairlines** — neutral monochrome base (`canvas` → `surface` → `surface-raised`) without decorative gradients or shadows on cards.
+- **Two spot colors with one job each** — **vermilion** appears only while AI is actively working; **indigo** is reserved for links and inline citations.
+- **Surface-aware adaptation** — native **Liquid Glass** and system controls on macOS, iOS, and iPadOS; crisp opaque surfaces with `1px` dividers on Web.
+- **Purposeful typography & density** — system sans-serif for UI and AI responses, serif only for display titles and long-form prose; desktop density benchmarked against Claude Desktop (Code), touch density for iOS/iPadOS, and comfortable density for websites and docs.
+
+> Note: Skill reference prose is currently authored in Chinese with English tokens, CSS/Tailwind/SwiftUI code specs, and identifiers. Modern coding agents (Claude Code, Codex, etc.) follow them across both English and Chinese codebases; English skill documentation is planned.
+
+## Packages
+
+| Package | What it provides |
 | --- | --- |
-| `skills/deernova-style/` | **skill 本体，也是规范的唯一来源。** `SKILL.md` 是入口：先确定场景，再按路由表读文件；`references/` 分成 `foundations/`（颜色、字体、间距、圆角、线条、阴影等原则）、`components/`（每个组件的尺寸表和 Web / SwiftUI 写法）、`scenes/`（Web 应用、官网、macOS、iOS、iPadOS）以及变量表和审查清单；`assets/` 是 `tokens.json` 和由它生成的 `tokens.css`、`tailwind.css`、`DeernovaTokens.swift`，以及效果截图 |
-| `skills/deernova-page/` | 页面布局 skill：一种页面有哪些区块、按什么顺序、哪些不放、窄屏怎么变。数值和组件都引用 style，不另外定义 |
-| `skills/deernova-material/` | 素材 skill：图标名单和对应的 SF Symbol、加载动效、logo 的用法和全部 id。名单由 `npm run tokens` 从 `packages/material/icons/icons.json` 和 `packages/material/logos/logos.json` 生成；尺寸和颜色引用 style |
-| `apps/website/` | 官网。首页传达风格；`guide.html` 是规范页：色卡、字阶、活的组件样例和尺寸表都从 skill 生成，可以切换场景查看 |
-| `art/milu/` | 首页麋鹿的原始插画和离线烘焙脚本，生成首页用的散步帧，不参与构建 |
-| `packages/style/` | npm 包 `@deernova/style`：把 skill 装进其他仓库的命令行工具 |
-| `packages/page/` | npm 包 `@deernova/page`：用同一个安装命令装 page skill，要和 `@deernova/style` 0.5.0 以上一起用 |
-| `scripts/` | 生成 token 文件、构建网站和 npm 包、发布 |
-| `tests/` | skill 结构、token 同步、对比度、构建边界、开发热更新、安装器和动画 |
-| `reviews/` | 当前验收结果、截图，以及单独保留的历史记录 |
-| `evals/` | 效果验证：同一段需求用和不用 Deernova 各做一遍，截图和规则检查放在 `runs/` 下；`node evals/render.mjs <run>` 截图，`node scripts/lint-ui.mjs <html>` 查规则 |
-| `archive/Paperlight/` | 最初的设计稿资料，只做留档，不参与构建；现行规范和它的异同见 [ARCHITECTURE.md](ARCHITECTURE.md) |
+| [`@deernova/style`](packages/style/README.md) | Core design language skill, semantic tokens (`tokens.json` → `tokens.css`, `tailwind.css`, `DeernovaTokens.swift`), component specs, scene rules, and `check-ui` audit script. |
+| [`@deernova/page`](packages/page/README.md) | Page architecture skill: which sections belong on a page, in what order, what to leave out, and how layouts adapt on narrow screens (requires `@deernova/style >= 0.5.0`). |
+| [`@deernova/material`](packages/material/README.md) | 90 stroke icons (24×24, mapped to SF Symbols), 7 mathematical-curve AI state loaders, light/dark/mono AI/app/file logos, plus the skill guiding agents on how to use them. |
 
-## 在项目里使用
+## Quick Start
 
-**装进项目**：在项目根目录运行。skill 跟着仓库走，团队共用，每个项目可以停在自己的版本上。
+Requires Node.js 22+.
+
+### Install into a project
+
+Run inside your repository root so skills are versioned with the project:
 
 ```sh
-npx @deernova/style@latest install                  # 写入 .agents/skills/deernova-style/
-npx @deernova/style@latest install --agent claude   # Claude Code：写入 .claude/skills/deernova-style/
-npx @deernova/style@latest update                   # 更新到最新版本（安装时加了 --agent 的，这里也加上）
-npx @deernova/style@latest doctor                   # 检查是否安装、是否被改过、是否最新
+# Install into .agents/skills/ (default)
+npx @deernova/style@latest install
+npx @deernova/page@latest install
+npx @deernova/material@latest install
+
+# Claude Code (.claude/skills/)
+npx @deernova/style@latest install --agent claude
+npx @deernova/page@latest install --agent claude
+npx @deernova/material@latest install --agent claude
 ```
 
-**装到全局**：装到用户目录，所有项目都能用。
+### Install globally
+
+Install into your user directory so every project can use the skills:
 
 ```sh
-npx @deernova/style@latest install --global --agent claude   # Claude Code：写入 ~/.claude/skills/deernova-style/
-npx @deernova/style@latest install --global                  # Codex：写入 $CODEX_HOME/skills/deernova-style/（默认 ~/.codex）
-npx @deernova/style@latest update --global --agent claude    # 更新全局安装，参数和安装时一致
-npx @deernova/style@latest doctor --global --agent claude    # 检查全局安装
+# Claude Code (~/.claude/skills/)
+npx @deernova/style@latest install --global --agent claude
+npx @deernova/page@latest install --global --agent claude
+npx @deernova/material@latest install --global --agent claude
+
+# Codex ($CODEX_HOME/skills/, defaults to ~/.codex)
+npx @deernova/style@latest install --global
+npx @deernova/page@latest install --global
+npx @deernova/material@latest install --global
 ```
 
-page skill 的命令一样，把包名换成 `@deernova/page`，两个都装上：
+### Update & verify
 
 ```sh
-npx @deernova/page@latest install --agent claude    # 写入 .claude/skills/deernova-page/
+npx @deernova/style@latest update   # pass the same --agent / --global flags used on install
+npx @deernova/style@latest doctor   # verify installation integrity and check for updates
 ```
 
-然后直接告诉 agent：「参考 deernova-style 和 deernova-page，给这个应用做一个设置页。」
+Then ask your agent:
 
-- `--agent agents|codex|claude` 选择写入 `.agents/skills`、`.codex/skills` 或 `.claude/skills`；`--repo <path>` 指定其他仓库；`--dir <skills-parent>` 写到自定义目录；`--global` 装到用户目录（默认 `$CODEX_HOME/skills`）。`--repo`、`--dir`、`--global` 只能选一个。
-- 更新是手动执行的。安装后的文件被改过时，CLI 拒绝覆盖；加 `--force` 会先备份再替换。
-- 不想用 npm 时，也可以直接把 `skills/deernova-style/` 整个文件夹复制到项目的 skill 目录里。
+> "Using `deernova-style`, `deernova-page`, and `deernova-material`, build a settings page for this app."
 
-## 修改规范
+- Use `--agent agents|codex|claude` to choose the skill directory, `--repo <path>` to target another repo, `--dir <skills-parent>` for a custom folder, or `--global` for user-level installation (`--repo`, `--dir`, and `--global` are mutually exclusive).
+- Updates are explicit. Locally modified files are protected unless `--force` is passed (which creates a backup before replacing).
+- To use `@deernova/material` assets directly in Web apps, install the package: `npm install @deernova/material`.
+- Prefer not to use `npx`? Copy `skills/deernova-style/` (and sibling skill folders) directly into your project's skills directory.
 
-- **改规则**：直接编辑 `skills/deernova-style/` 里的 Markdown。`SKILL.md` 只放每次都要用到的核心规则，细节放进 `references/`。
-- **改颜色、字号、间距、圆角、线条、组件尺寸**：编辑 `skills/deernova-style/assets/tokens.json`，再运行 `npm run tokens`，重新生成 `tokens.css`、`tailwind.css`、`DeernovaTokens.swift`、`references/tokens.md`，以及 Markdown 里 `<!-- tokens:… -->` 标出的表格。生成内容不要手改，测试会检查它们和 `tokens.json` 是否一致。
-- **按场景取值**：尺寸 token 用 `values` 给出三种密度（`desktop` Web 应用和 macOS 内容区、`touch` iOS / iPadOS / 触屏、`comfortable` 官网）的值，名字里不写平台。测试会拒绝带 `mac`、`ios`、`web` 这类平台名的 token。
-- **截图**：`assets/screens/` 里的图不会自动更新。源页面在 `art/screens/`（Mac 窗口、iPhone 页面、iOS 按钮尺寸，共用的手机机身在 `phone.css`），改了组件或规则后运行 `npm run screens` 重新渲染浅色和深色两张（文件名保持 `名字-light.png` / `名字-dark.png`）。
-- **网站**：页面在 `apps/website/`。网站的改动不会改变 skill 的内容哈希，不需要发新版本。
-- **样板页和验收**：`npm run dev` 后打开 `/lab.html`，每个组件一页，文档示例和 `lab/` 里的用例并排显示浅色、深色。`npm run check:ui -- <文件或网址>` 在无头 Chrome 里渲染页面，检查控件顶边、框中框、对齐、标题节奏、按钮间距、点击区、重叠和横向滚动，并输出桌面和手机两种宽度的截图。标准见 `skills/deernova-style/references/foundations/craft.md`。`lab.html` 只在开发服务里有，不发布。
+## Repository Structure
 
-## 开发
+| Path | Description |
+| --- | --- |
+| `skills/deernova-style/` | Source of truth for the design language (`SKILL.md`, `references/`, `assets/tokens.json`, generated CSS/Tailwind/SwiftUI tokens, and reference screenshots). |
+| `skills/deernova-page/` | Page layout skill (`SKILL.md` and per-page specs under `references/pages/`). Defers all tokens and components to `deernova-style`. |
+| `skills/deernova-material/` | Asset usage skill referencing icons, loaders, and logos from `@deernova/material`. |
+| `packages/style/` | `@deernova/style` npm package and shared skill installer CLI. |
+| `packages/page/` | `@deernova/page` npm package. |
+| `packages/material/` | `@deernova/material` npm package (24×24 SVG icons, mathematical-curve loaders, light/dark/mono brand & file logos, and skill). |
+| `apps/website/` | [deernova.me](https://deernova.me) website and live interactive specification pages (`guide.html`, `page.html`, `material.html`). |
+| `evals/` | Before/after evaluation runs comparing default AI output against Deernova skills on identical prompts. |
+| `art/` | Source artwork and offline baking scripts (e.g. homepage elk walk frames and reference screen sources). |
+| `scripts/` & `tests/` | Token generators, site/skill build scripts, visual verification checks, and automated test suite. |
+| `reviews/` | Current verification reports and historical visual reviews. |
+| `archive/Paperlight/` | Early design drafts archived for history (see [ARCHITECTURE.md](ARCHITECTURE.md)). |
 
-需要 Node.js 22.12.0 以上。
+## Local Development
+
+Requires Node.js 22.12.0+.
 
 ```sh
 npm install
-npm run dev          # Vite 开发服务，默认 http://localhost:4173
-npm run preview      # 构建网站并预览静态产物，不监听修改
-npm run tokens       # 从 tokens.json 重新生成 CSS、Tailwind、Swift、变量表和文档里的尺寸表
-npm run screens      # 用本机 Chrome 把 art/screens/ 的源页面渲染成 skill 里的截图（改了组件或源页面后手动运行）
-npm run build        # 构建网站（dist/）和 npm 包里的 skill（packages/style/skill/）
-npm test             # 构建并运行全部测试
-npm run pack         # 在 releases/ 生成 npm 包，不发布
+npm run dev          # Vite dev server at http://localhost:4173 (includes /lab.html component & page specimen views)
+npm run preview      # Build and preview the static website
+npm run tokens       # Regenerate tokens.css, tailwind.css, DeernovaTokens.swift, and spec tables from tokens.json
+npm run screens      # Re-render light/dark reference screenshots via headless Chrome
+npm run check:ui -- <file-or-url>  # Run headless UI craft checks across desktop & mobile viewports
+npm run build        # Build website (dist/) and npm package skill payloads
+npm test             # Build and run the full test suite
 ```
 
-开发服务直接读取源码：CSS 保存后热更新，不重置首页动画；HTML、脚本和图片修改会自动刷新。规范 Markdown 修改后会刷新规范页；`tokens.json` 修改会即时更新样式和规范页，提交或构建前仍需运行 `npm run tokens` 同步生成文件。
+- Edit design prose in `skills/deernova-style/` Markdown files; edit numeric/color tokens only in `skills/deernova-style/assets/tokens.json` and run `npm run tokens` to sync generated outputs (tests verify they stay in sync).
+- Size tokens use density-based values (`desktop`, `touch`, `comfortable`) rather than platform-named keys.
+- See [ARCHITECTURE.md](ARCHITECTURE.md) for architecture boundaries and [reviews/verification.md](reviews/verification.md) for verification notes.
 
-开发端口被占用时会直接提示，避免误看旧服务；也可以用 `npm run dev -- --port 4174` 指定其他端口。从旧静态服务切换后，手动刷新一次页面以加载热更新连接。
+## Acknowledgments
 
-`dist/` 和 `packages/style/skill/` 是构建产物，已加入 `.gitignore`。Vite 开发服务不写入这些目录，也不改写规范源文件。架构和改动边界见 [ARCHITECTURE.md](ARCHITECTURE.md)。
+Deernova builds on the craft and generosity of the open-source design and developer community:
 
-当前验证结果与未覆盖范围见 [验收记录](reviews/verification.md)。首页动画可通过 `?t=24.5` 固定时刻检查，通过 `?halftone=0` 查看原始灰度画面。
+- **[math-curve-loaders](https://github.com/Paidax01/math-curve-loaders)** — Inspired the idea of single-stroke animations tracing mathematical curves in `@deernova/material/loaders` (Deernova's curve parameters, tapered-stroke rendering, and implementation were written independently).
+- **[Lucide](https://github.com/lucide-icons/lucide)** (ISC, [`LICENSE-LUCIDE`](packages/material/LICENSE-LUCIDE)) — Geometric reference for several directional icons (`chevron-*`, `expand`, `collapse`).
+- **[LobeHub Icons](https://github.com/lobehub/lobe-icons)** (MIT, [`LICENSE-LOBEHUB`](packages/material/LICENSE-LOBEHUB)) — Default source for AI model/product logos and selected app logos in `@deernova/material`.
+- **[Simple Icons](https://github.com/simple-icons/simple-icons)** (CC0) — Monochrome app logos and brand colors.
+- **[SVG Logos](https://github.com/gilbarbara/logos)** (`@iconify-json/logos`, CC0) — Multicolor app logos.
+- **[Noto Serif SC](https://fonts.google.com/noto/specimen/Noto+Serif+SC)** (SIL OFL) — Display serif font subset used on the website.
+- **Design references** — Desktop layout skeleton and spacing density are benchmarked against **Claude Desktop (Code)**; native Apple interaction layers and icon naming align with **Apple Human Interface Guidelines** (Liquid Glass & SF Symbols).
 
-## 发布
+## License
 
-官网支持 **One CLI + Infisical + SSH/SCP 直接发布到现有阿里云 ECS**。One 从共享凭据库读取部署密钥和主机配置，无需每台电脑手工复制私钥，也不需要 OSS 或阿里云 AccessKey。完整初始化、SSH 配置和排障见 [SSH 部署说明](docs/ssh-deployment.md)；历史发布记录见 [网站部署说明](docs/deployment.md)。
-
-维护者登录 Infisical 并获得部署目录读取权限、通过服务器 IP 白名单后，可运行 `one run website:deploy`。以下初始化步骤用于其他电脑；拉取开源代码本身不会获得部署权限。
-
-```sh
-npm run setup:one                       # 固定版本 One，安装到本仓库 .cache/one/bin
-export PATH="$PWD/.cache/one/bin:$PATH"  # 当前终端使用本仓库的 One
-one mise trust
-one run website:install                # npm ci
-one login                              # 登录维护团队的 Infisical 组织
-one run website:doctor                 # 检查 SSH 与服务器条件，不发布
-one run website:deploy -- --dry-run     # 只预览流程，不构建或连接服务器
-one run website:deploy                 # 构建、上传、切换版本、验收
-one run website:status                 # 当前与上一版本
-one run website:rollback               # 恢复上一版并验收
-```
-
-One 任务复用 npm scripts；`npm run deploy`、`npm run rollback` 也会通过 One 获取 Infisical 凭据。`npm run pack:site` 仅生成公开静态文件发布包。服务器要求 Python 3.12+；运行本仓库完整测试还需要本机 Python 3.11.8+。
-
-规范、skill 内容或安装器有变化时，发布新版本，使用者通过最新 CLI 安装或运行 `update` 才能拿到：
-
-```sh
-npm run release:version -- 0.3.0
-npm install --package-lock-only
-npm test
-npm run release:publish
-```
-
-发布由 npm 账号所有者执行，普通提交不会自动发包。只改网站不需要发布。
-
-npm token 和部署凭据放在同一个 Infisical 项目里（`shared-credentials`，`prod` 环境，`/deernova-npm` 目录，变量名 `NPM_TOKEN`），任何登录了 One 的维护者电脑都能发包，不需要 `npm login`，也不读 `~/.npmrc`。`npm run release:publish`（或 `one run packages:publish`）先跑测试，再通过 `one exec` 取出 token 发布；环境里已有 `NPM_TOKEN`（比如 CI）时直接用它。token 只放在环境变量里，由 npm 自己展开，不写进任何文件。
-
-第一次配置或 token 过期时：在 npmjs.com 生成一个能发布 `@deernova` 包的 Granular Access Token；在 Infisical 网页里 `shared-credentials` → `prod` 下新建 `deernova-npm` 文件夹（One 不能建文件夹），再从标准输入写入，不要把 token 写在命令参数里：
-
-```sh
-pbpaste | one env set --global --env prod --path /deernova-npm --stdin NPM_TOKEN
-```
+Deernova's original specifications, skills, loaders, file-type icons, and website code are released under the [MIT License](packages/material/LICENSE). Third-party icons, logos, and fonts retain their respective licenses and trademarks (see [`packages/material/README.md`](packages/material/README.md#sources--licenses)).
