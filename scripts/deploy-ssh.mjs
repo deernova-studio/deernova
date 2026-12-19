@@ -60,7 +60,7 @@ export async function verifyPublic(checks, fetcher = fetch) {
 export async function run(options, { exec = execute, pack = packageSite, verify = verifyPublic, log = console.log } = {}) {
   const { action, host, dryRun, release, sshConfig } = options;
   if (action === 'help') {
-    log('Usage: node scripts/deploy-ssh.mjs check|status|deploy|rollback [--dry-run] [--release /var/www/releases/deernova-TIMESTAMP]\nSSH alias: DEERNOVA_SSH_HOST (default: deernova). See docs/deployment.md.');
+    log('Usage: node scripts/deploy-ssh.mjs check|status|deploy|rollback [--dry-run] [--release /var/www/releases/deernova-TIMESTAMP]\nSSH alias: DEERNOVA_SSH_HOST (default: deernova).');
     return;
   }
   if (dryRun) {
