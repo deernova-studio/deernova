@@ -143,11 +143,14 @@ async function inspectInstallation(dest) {
   return { exists: Boolean(state), manifest, clean };
 }
 
+// Installs from before the English edition (0.7.x and older) were Chinese and have no lang field.
+const installedLang = manifest => (manifest ? manifest.lang || 'zh' : null);
+
 function reportInstallation(dest, installed, bundledManifest) {
   const sourceMatches = installed.manifest?.sourceHash === bundledManifest.sourceHash;
   console.log(JSON.stringify({
     path: dest,
-    lang: installed.manifest?.lang || 'en',
+    lang: installedLang(installed.manifest) || bundledManifest.lang || 'en',
     installedVersion: installed.manifest?.version || null,
     bundledVersion: bundledManifest.version,
     sourceMatches,
@@ -213,7 +216,7 @@ async function main() {
 
   const destination = await resolveDestination(options);
   const installed = await inspectInstallation(destination.dest);
-  const lang = options.lang || ((command === 'update' || command === 'doctor') ? (installed.manifest?.lang || 'en') : 'en');
+  const lang = options.lang || ((command === 'update' || command === 'doctor') ? (installedLang(installed.manifest) || 'en') : 'en');
   const bundledSkillDir = BUNDLED_DIRS[lang];
   if (!(await statIfExists(bundledSkillDir))?.isDirectory()) {
     throw Error(`Language bundle "${lang}" is not available in this package`);

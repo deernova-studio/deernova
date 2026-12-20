@@ -92,7 +92,7 @@ Semantic colors resolved per theme. Use only these names in code.
 | `on-accent` | `gray-100` `#ffffff` | `gray-9` `#171717` | Text and icons on `accent` fill: white in light theme, black in dark theme. |
 | `brand` | `vermilion-41` `#ab3e26` | `vermilion-67` `#ec8a6c` | Vermilion, like a seal on paper: reserved solely for "AI is working." Streaming, running tasks, thinking, loaders, and the Deernova mark. Use only for icons, motion, and single-line status text; never for buttons or large fills. |
 | `brand-soft` | `vermilion-91` `#fae6df` | `vermilion-17` `#3a221b` | Soft vermilion tint, used sparingly: highlight backing for the paragraph AI is actively writing. Pair with `brand` or `ink` text. |
-| `link` | `indigo-40` `#2d5aa0` | `indigo-74` `#8db0ea` | Indigo, like an editor's blue pen: interactive targets. Link text, citations (artifacts, files, @mentions), and keyboard focus rings. Never for button fills or selected rows. |
+| `link` | `indigo-40` `#2d5aa0` | `indigo-74` `#8db0ea` | Indigo, like an editor's blue pen: interactive targets. Link text and citations (artifacts, files, @mentions). Never for button fills, selected rows, or focus rings (focus has no visual style). |
 | `link-soft` | `indigo-93` `#e2e9f5` | `indigo-17` `#1d2739` | Soft tint for inline chips: artifacts, files, and @mentions in body copy. Pair with `link` text. |
 | `success` | `teal-27` `#1f6b66` | `teal-59` `#6cc3b4` | Success, completed, synced. Used as text on paper surfaces and `success-soft`. Unused on web switches (see switch); used as track tint when native switches keep the system knob. |
 | `success-soft` | `teal-90` `#ddeeec` | `teal-15` `#183230` | Soft success background (tags, banners). |

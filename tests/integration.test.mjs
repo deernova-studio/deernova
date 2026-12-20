@@ -161,3 +161,16 @@ test('install supports --lang zh and preserves language on update and doctor', a
   assert.equal(enReport.lang, 'en');
   assert.equal(enReport.sourceMatches, true);
 });
+
+test('update keeps Chinese for installs made before manifests recorded a language', async t => {
+  const { skill, args } = await fixture(t);
+  succeeds('install', ...args, '--lang', 'zh');
+  const manifestPath = join(skill, 'manifest.json');
+  const { lang, ...legacy } = JSON.parse(await readFile(manifestPath, 'utf8'));
+  assert.equal(lang, 'zh');
+  await writeFile(manifestPath, JSON.stringify(legacy, null, 2) + '\n');
+  assert.equal(JSON.parse(run('doctor', ...args).stdout).lang, 'zh');
+  succeeds('update', ...args);
+  assert.equal(JSON.parse(await readFile(manifestPath, 'utf8')).lang, 'zh');
+  assert.match(await readFile(join(skill, 'SKILL.md'), 'utf8'), /[\u4e00-\u9fff]/);
+});

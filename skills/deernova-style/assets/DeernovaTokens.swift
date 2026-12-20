@@ -62,7 +62,7 @@ public enum DeernovaColor {
     public static let brand = Color(deernovaLight: 0xAB3E26, 1, dark: 0xEC8A6C, 1)
     /// Soft vermilion tint, used sparingly: highlight backing for the paragraph AI is actively writing. Pair with `brand` or `ink` text.
     public static let brandSoft = Color(deernovaLight: 0xFAE6DF, 1, dark: 0x3A221B, 1)
-    /// Indigo, like an editor's blue pen: interactive targets. Link text, citations (artifacts, files, @mentions), and keyboard focus rings. Never for button fills or selected rows.
+    /// Indigo, like an editor's blue pen: interactive targets. Link text and citations (artifacts, files, @mentions). Never for button fills, selected rows, or focus rings (focus has no visual style).
     public static let link = Color(deernovaLight: 0x2D5AA0, 1, dark: 0x8DB0EA, 1)
     /// Soft tint for inline chips: artifacts, files, and @mentions in body copy. Pair with `link` text.
     public static let linkSoft = Color(deernovaLight: 0xE2E9F5, 1, dark: 0x1D2739, 1)
