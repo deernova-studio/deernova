@@ -14,7 +14,7 @@
 | 内容 | 帖子与回复同[图文信息流](feed.md)；视频为三列竖图网格，左下写播放次数 | 是 |
 
 - **不做名片海报。** 无大封面、渐变底或徽章墙，用字号分层次。
-- **600 宽单栏。** 与信息流等宽左对齐，点进后视线不跳。
+- **`content-max` 单栏。** 与信息流等宽，点进后视线不跳。
 - **数字可点。** 半粗数字配 `ink-secondary` 标签，点开看名单。
 - **可点文本用靛青。** 简介链接、@、# 用 `link`；元信息用间距隔开，不用「·」。
 - **自看与他看一致。** 自己看只多「编辑资料」「喜欢」与「以访客身份查看」，不另做「个人中心」。
@@ -147,7 +147,7 @@
 
 原生 macOS 外壳（SwiftUI），区块与变量同网页，尺寸见 [macOS](../../../deernova-style/references/scenes/macos.md)。
 
-- 内容区推入带返回，内容居中 600 宽；工具栏中间放分栏分段控件，关注/私信留头部；右键出复制、屏蔽、举报。
+- 内容区推入带返回，内容居中、宽 `content-max`；工具栏中间放分栏分段控件，关注/私信留头部；右键出复制、屏蔽、举报。
 
 ```swift
 ScrollView {
@@ -159,7 +159,7 @@ ScrollView {
         default: EmptyView()
         }
     }
-    .frame(maxWidth: 600).frame(maxWidth: .infinity)
+    .frame(maxWidth: Deernova.contentMax).frame(maxWidth: .infinity)
 }
 .toolbar { ToolbarItem(placement: .principal) { Picker("内容", selection: $tab) { ProfileTabs(isMe: user.isMe) }.pickerStyle(.segmented) } }
 ```

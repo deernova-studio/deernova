@@ -26,7 +26,13 @@ Row height/padding inherit `row-height` and `row-padding-x` from [Sidebar](sideb
 - **Setting rows**: title + detail on left ([`dn-item-text`](../foundations/layout.md)), control in `dn-list-control` on right (max 300px, `space-2` vertical breathing room). Inline selects show a borderless right-aligned value + chevron until hovered/opened.
 - **Inline text values**: name, email, or URL uses an `is-inline` [text field](text-field.md) rather than a boxed input; switch to [Form](form.md) when boxed inputs are required.
 - **Full-row actions** (Sign out, Delete account): `button.dn-list-row.is-action` (add `is-danger` for destructive), grouped last with consequences in the footer.
-- **Option / radio / reset / sub-rows / disabled / empty**: checkable `role="option"` rows put a checkmark at the trailing edge; `role="radiogroup"` rows align the radio circle with the first text line; overridden inherited defaults show `dn-list-reset`; sub-rows indent to the parent text edge; disabled rows dim to `opacity-disabled` with reason in detail; empty sections render one `dn-list-empty` line without illustrations or buttons.
+- **Special rows**:
+  - Pick one (`role="option"`): checkmark at the trailing edge.
+  - Radio (`role="radiogroup"`): circle aligned with the first text line.
+  - Reset: an overridden inherited default shows `dn-list-reset` after the name.
+  - Sub-rows: indent to the parent row's text edge.
+  - Disabled: whole row at `opacity-disabled`, with the reason in the detail line.
+  - Empty section: one `dn-list-empty` line, no illustration or buttons; while loading, use a [skeleton](skeleton.md).
 
 ## Flat List
 

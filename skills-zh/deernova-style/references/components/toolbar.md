@@ -13,7 +13,8 @@ Web 应用骨架：左[侧边栏](sidebar.md)、中内容区（顶栏 + 对话�
 | `panel-tab-height` | 28 | 36 | 32 | 侧面板标签头里每个标签的高度。 |
 <!-- /tokens -->
 
-- **顶栏**：高 `toolbar-height`、`canvas` 不透明底、底部 1px `line`、吸顶（`z-sticky`）。左标题（`toolbar-title-size`、常规、`ink`，后接小箭头菜单，展开呈 `fill-selected`）；右排[图标按钮](button.md)间隔 `gap-tight`，打开项用 `fill-selected`。有底色按钮（主/次按钮、`fill-selected` 芯片）、文字按钮或头像与邻近按钮至少隔 `gap-stack`（低于此值 `check-ui` 报错）。
+- **顶栏**：高 `toolbar-height`、`canvas` 不透明底、底部 1px `line`、吸顶（`z-sticky`）。左标题（`toolbar-title-size`、常规、`ink`，后接小箭头菜单，展开呈 `fill-selected`）；右排[图标按钮](button.md)间隔 `gap-tight`，打开项用 `fill-selected`。
+- **图标按钮旁的间距**：有底色的按钮（主/次按钮、`fill-selected` 芯片）、文字按钮或头像，与相邻按钮至少隔 `gap-stack`（小于此值 `check-ui` 报错）。
 - 窄于 `breakpoint-sm` 且侧边栏收起时，标题左侧放打开侧边栏按钮。
 - **内容区**：对话栏不超过 `content-max`，左右留 `page-margin` + `space-3`；Composer 左右留 `page-margin`。
 - **侧面板**：左 1px `line`、`canvas` 底、默认占 40%（可拖动）。标签头与顶栏同高共线，标签高 `panel-tab-height`（当前 `fill-selected`、`ink`，其余 `ink-secondary`）；关闭、放大按钮放在 `dn-panel-tablist`（`role="tablist"`）外，切到标签时 `scrollIntoView({ inline: "nearest", block: "nearest" })`，并用 `role="tabpanel"`、`aria-labelledby`、`aria-controls` 关联。

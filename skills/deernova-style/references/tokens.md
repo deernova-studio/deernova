@@ -152,13 +152,13 @@ Each role emits `--type-<role>` (`font` shorthand, e.g. `font: var(--type-body)`
 
 | Token | Value | Usage |
 | --- | --- | --- |
-| `space-1` | `4px` | Between icon and label, or title and summary. |
-| `space-2` | `8px` | List item padding, vertical banner padding, card grid gap. |
-| `space-3` | `12px` | Card padding, horizontal banner padding. |
-| `space-4` | `16px` | Between paragraphs, tool-call rows, and cards in content views. |
-| `space-5` | `20px` | Between groups and sections. |
-| `space-6` | `24px` | Empty state padding, between major sections. |
-| `space-8` | `32px` | Page-level margin and breathing room. |
+| `space-1` | `4px` | Control to its helper or error text; heading to a one-line description. |
+| `space-2` | `8px` | Label to control, heading to its content, vertical banner padding. |
+| `space-3` | `12px` | Horizontal banner padding; section title to its first field. |
+| `space-4` | `16px` | Between blocks in a thread (replies, tool rows, cards) and above an action row. |
+| `space-5` | `20px` | Above group headings in lists, between side-pane sections, and the toast inset. |
+| `space-6` | `24px` | Before each new chat turn, and below the new-thread greeting. |
+| `space-8` | `32px` | Page top padding below the top bar. |
 | `space-10` | `40px` | Onboarding and hero whitespace. |
 | `space-12` | `48px` | Section spacing on Website & Docs. |
 | `space-16` | `64px` | Vertical hero padding on Website & Docs. |

@@ -37,7 +37,11 @@ Header includes raw tool name on the left, a small "Preview / JSON" toggle and c
 ### Preview (Default)
 
 - **Two-column fields**: inputs above a 1px `line` divider, results below. Left key column (`tool-key-width`, `caption` `ink-tertiary`, truncated); right value (`callout` `ink`).
-- **Formatting**: clamp prose >2 lines with "Show all (312 chars)"; render IDs/paths/commands in mono `caption` `ink-secondary` (truncate long IDs like `afa13cc4…442a`); summarize nested objects/arrays ("3 items"); humanize booleans; omit nulls. Unwrap MCP wrappers (`content: [{ type: "text", text: … }]`) and parse nested JSON strings.
+- **Formatting**:
+  - Clamp prose over two lines with "Show all (312 chars)".
+  - IDs, paths, and commands in mono `caption` `ink-secondary`; truncate long IDs like `afa13cc4…442a`.
+  - Summarize nested objects and arrays ("3 items"); humanize booleans; omit nulls.
+  - Unwrap MCP wrappers (`content: [{ type: "text", text: … }]`) and parse nested JSON strings.
 - **Specialized previews**: Delegate (recipient, task → reply, status), Run (command → last 20 lines, non-zero exit first), Read (path/range → first 8 lines per [Code Block](code-block.md)), Edit (path → `.dn-diff` up to 20 lines per [Approval](approval.md)), Search (query → up to 5 titled results + "+12 more").
 - **Errors & overflow**: put `danger` "Error" first with the top error sentence (stack trace in JSON); cap height at `tool-detail-max-height` with internal scroll.
 

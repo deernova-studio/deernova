@@ -126,19 +126,19 @@ public extension ShapeStyle where Self == Color {
 
 /// Sizes, spacing, radii, and motion durations.
 public enum Deernova {
-    /// Between icon and label, or title and summary.
+    /// Control to its helper or error text; heading to a one-line description.
     public static let space1: CGFloat = 4
-    /// List item padding, vertical banner padding, card grid gap.
+    /// Label to control, heading to its content, vertical banner padding.
     public static let space2: CGFloat = 8
-    /// Card padding, horizontal banner padding.
+    /// Horizontal banner padding; section title to its first field.
     public static let space3: CGFloat = 12
-    /// Between paragraphs, tool-call rows, and cards in content views.
+    /// Between blocks in a thread (replies, tool rows, cards) and above an action row.
     public static let space4: CGFloat = 16
-    /// Between groups and sections.
+    /// Above group headings in lists, between side-pane sections, and the toast inset.
     public static let space5: CGFloat = 20
-    /// Empty state padding, between major sections.
+    /// Before each new chat turn, and below the new-thread greeting.
     public static let space6: CGFloat = 24
-    /// Page-level margin and breathing room.
+    /// Page top padding below the top bar.
     public static let space8: CGFloat = 32
     /// Onboarding and hero whitespace.
     public static let space10: CGFloat = 40

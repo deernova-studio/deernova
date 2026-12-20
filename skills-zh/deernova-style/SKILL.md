@@ -202,4 +202,4 @@ Web 应用与 macOS 内容区（桌面档）参照 Claude 桌面端（Code）骨
 
 ## 版本与更新
 
-通过 `npx @deernova/style` 安装时，`manifest.json` 记录版本与哈希；更新运行 `npx @deernova/style@latest update`。勿直接修改安装文件，源文件在 `skills/deernova-style/`。
+通过 `npx @deernova/style` 安装时，`manifest.json` 记录版本与哈希；更新运行 `npx @deernova/style@latest update`。勿直接修改安装文件，源文件在 `skills-zh/deernova-style/`。

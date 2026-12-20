@@ -13,7 +13,8 @@ Web app shell: [Sidebar](sidebar.md) on the left, content column in the middle (
 | `panel-tab-height` | 28 | 36 | 32 | Tab height inside side-panel tab headers. |
 <!-- /tokens -->
 
-- **Toolbar**: `toolbar-height`, opaque `canvas` fill, 1px `line` bottom border, sticky (`z-sticky`). Title on the left (`toolbar-title-size`, regular weight, `ink`, trailing chevron opening a menu with `fill-selected` when open). Trailing [icon buttons](button.md) separated by `gap-tight` (2px), using `fill-selected` when pressed. Any filled button (primary, secondary, `fill-selected` chip), text button, or avatar must stay at least `gap-stack` away from neighboring buttons (enforced by `check-ui`).
+- **Toolbar**: `toolbar-height`, opaque `canvas` fill, 1px `line` bottom border, sticky (`z-sticky`). Title on the left (`toolbar-title-size`, regular weight, `ink`, trailing chevron opening a menu with `fill-selected` when open). Trailing [icon buttons](button.md) separated by `gap-tight` (2px), using `fill-selected` when pressed.
+- **Spacing next to icon buttons**: a filled button (primary, secondary, `fill-selected` chip), text button, or avatar stays at least `gap-stack` from neighboring buttons (`check-ui` reports less as an error).
 - Below `breakpoint-sm` with a collapsed sidebar, show a sidebar toggle icon button left of the title.
 - **Content column**: thread max width `content-max`, horizontal padding `page-margin` + `space-3`; Composer keeps `page-margin` horizontal margin.
 - **Side panel**: 1px `line` left border, `canvas` fill, 40% default width (resizable). Tab header matches `toolbar-height` and bottom border; tabs are `panel-tab-height` tall (`fill-selected` + `ink` active, `ink-secondary` inactive). Keep close/expand actions outside `dn-panel-tablist` (`role="tablist"`), scroll tabs horizontally into view (`scrollIntoView({ inline: "nearest", block: "nearest" })`) on open/switch, and wire `role="tabpanel"` via `aria-labelledby` / `aria-controls`.

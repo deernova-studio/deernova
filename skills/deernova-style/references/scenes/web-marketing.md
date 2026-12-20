@@ -29,7 +29,7 @@ Apply [Writing](../foundations/writing.md) plus marketing-specific limits:
 ## Controls
 
 - Pill buttons (`button-radius`), 44px large height. Hero pairs one solid primary button with one `is-plain` button—never two adjacent solid pills.
-- Marketing header is a light glass bar floating over the hero; docs headers are edge-anchored with a hairline. Both hold only the wordmark, a few links, and theme toggle; icon hit targets are `glass-button-size` (36 desktop, 44 touch) with a smaller hover pill.
+- Marketing header is a light glass bar floating over the hero; docs headers are edge-anchored with a hairline. Both hold only the wordmark, a few links, and theme toggle; icon hit targets are `glass-button-size` (36) with a smaller hover pill.
 - Docs pages may add a left TOC (`sidebar-width`), marking active items with `fill-selected`, collapsing below `breakpoint-md`.
 
 ## Motion

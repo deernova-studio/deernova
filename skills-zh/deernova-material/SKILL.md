@@ -44,4 +44,4 @@ description: Deernova 素材包 @deernova/material：线性图标（@deernova/ma
 
 ## 版本与更新
 
-`manifest.json` 记版本与哈希；运行 `npx @deernova/material@latest update` 更新。只改仓库 `skills/deernova-material/`。
+`manifest.json` 记版本与哈希；运行 `npx @deernova/material@latest update` 更新。勿直接修改安装文件，源文件在 `skills-zh/deernova-material/`。

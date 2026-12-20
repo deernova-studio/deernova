@@ -44,4 +44,4 @@ Prebuilt UI assets: icons, loaders, and logos. This skill covers catalogs, packa
 
 ## Version & Updates
 
-`manifest.json` tracks version/hashes; update via `npx @deernova/material@latest update`. Edit source in `skills/deernova-material/`, never installed files.
+`manifest.json` tracks version/hashes; update via `npx @deernova/material@latest update`. Do not edit installed files directly; source lives at `skills/deernova-material/`.

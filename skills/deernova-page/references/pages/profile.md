@@ -14,7 +14,7 @@ A member's community page: identity, posts, and follow status. One layout serves
 | Content | Posts/replies follow [Feed](feed.md); Videos use a 3-column 9:16 grid with play counts bottom-left | Yes |
 
 - **No poster-style header.** No cover banners, gradients, or badge walls—type scale handles hierarchy.
-- **Single `600`-wide column.** Matches the feed width so navigating from a stream keeps the eye anchored.
+- **Single `content-max` column.** Matches the feed width so navigating from a stream keeps the eye anchored.
 - **Clickable counts.** Semibold numbers with `ink-secondary` labels open follower/following lists.
 - **Indigo links only.** Bio links, `@mentions`, and `#topics` use `link`; separate metadata with space, never middots.
 - **Same layout for self and visitors.** Owner view only adds "Edit Profile", the private "Likes" tab, and "View as visitor".
@@ -147,7 +147,7 @@ Owner view with Edit Profile, private Likes tab, and 3-column video grid:
 
 Native macOS shell (SwiftUI); layout, tokens, and copy match Web ([macOS](../../../deernova-style/references/scenes/macos.md)).
 
-- Pushes into detail pane with toolbar Back; `600`-wide centered content; principal segmented picker switches tabs while Follow/Message stay in header.
+- Pushes into detail pane with toolbar Back; centered `content-max` content; principal segmented picker switches tabs while Follow/Message stay in header.
 - Context menu on avatar or name: Copy link, Block, Report.
 
 ```swift
@@ -160,7 +160,7 @@ ScrollView {
         default: EmptyView()
         }
     }
-    .frame(maxWidth: 600).frame(maxWidth: .infinity)
+    .frame(maxWidth: Deernova.contentMax).frame(maxWidth: .infinity)
 }
 .toolbar { ToolbarItem(placement: .principal) { Picker("Content", selection: $tab) { ProfileTabs(isMe: user.isMe) }.pickerStyle(.segmented) } }
 ```

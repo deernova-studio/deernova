@@ -26,7 +26,13 @@
 - **设置行**：左名字与说明（[`dn-item-text`](../foundations/layout.md)），右 `dn-list-control`（最宽 300，上下留 `space-2`）。行内下拉平时无框靠右，悬停出 `fill-hover`、展开 `fill-selected`。
 - **文本值**：名字、邮箱、地址用 `is-inline` [文本框](text-field.md)原位改；需常驻框改用[表单](form.md)。
 - **整行动作**（「退出登录」「删除账户」）：`button.dn-list-row.is-action`（危险加 `is-danger`），单独一组放最后，后果写页脚。
-- **选一个 / 单选 / 恢复 / 子项 / 禁用 / 空组**：对勾行（`role="option"`）行尾打勾；单选组（`role="radiogroup"`）圆圈对齐首行；改过默认值名字后配恢复按钮 `dn-list-reset`；子项缩进至主行文字起点；禁用行整行 `opacity-disabled` 并写明原因；空组只留一行 `dn-list-empty`，加载用[骨架](skeleton.md)。
+- **特殊行**：
+  - 选一个（`role="option"`）：行尾打勾。
+  - 单选（`role="radiogroup"`）：圆圈对齐首行文字。
+  - 恢复：改过继承来的默认值，名字后配恢复按钮 `dn-list-reset`。
+  - 子项：缩进到主行文字起点。
+  - 禁用：整行 `opacity-disabled`，说明行写明原因。
+  - 空组：只留一行 `dn-list-empty`，不放插图和按钮；加载中用[骨架](skeleton.md)。
 
 ## 平铺列表
 

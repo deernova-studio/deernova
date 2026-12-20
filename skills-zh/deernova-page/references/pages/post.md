@@ -117,7 +117,7 @@ ScrollViewReader { proxy in
             ReplyField(replyingTo: post.author)
             ForEach(replies) { ReplyThread(reply: $0, maxDepth: 1) }
         }
-        .frame(maxWidth: 600).frame(maxWidth: .infinity)
+        .frame(maxWidth: Deernova.contentMax).frame(maxWidth: .infinity)
     }
     .onAppear { proxy.scrollTo(post.id, anchor: .top) }
 }
