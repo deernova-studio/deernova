@@ -1,0 +1,28 @@
+name: Bug report
+description: Report a bug in a Deernova skill, CLI installer, token file, icon, loader, or website page.
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected package or area
+      options:
+        - "@deernova/style"
+        - "@deernova/page"
+        - "@deernova/material"
+        - CLI installer (install / update / doctor)
+        - Website (deernova.me)
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Clear description of the bug and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce / Environment
+      description: Include Node version, coding agent (Claude Code, Codex, Cursor, etc.), OS, or screenshot if relevant.

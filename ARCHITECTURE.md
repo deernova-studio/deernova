@@ -1,6 +1,8 @@
-# 仓库架构
+# Architecture / 仓库架构
 
-仓库的产品是 `skills/` 下的 skill，每个 skill 发成一个 npm 包。`deernova-style` 是底座，管颜色、字体、尺寸和组件；`deernova-page` 管页面由哪些区块组成、怎么排，只引用 style，不定义数值。依赖只能从 page 指向 style。网站和 npm 包都从 skill 派生，不另外维护一份规范。
+> **Overview (English)**: `skills/` (English, canonical) and `skills-zh/` (Simplified Chinese Markdown mirrors) are the single source of truth. Every npm package (`@deernova/style`, `@deernova/page`, `@deernova/material`) and the bilingual website (`deernova.me` at `/` and `/zh/`) are derived from them at build time — never maintained separately. Dependency direction is strictly `@deernova/page` / `@deernova/material` → `@deernova/style`. Numeric and color tokens live solely in `skills/deernova-style/assets/tokens.json` and generate CSS, Tailwind v4, SwiftUI, and spec tables via `npm run tokens`.
+
+仓库的产品是 `skills/`（英文默认）与 `skills-zh/`（中文镜像）下的 skill，每个 skill 发成一个 npm 包。`deernova-style` 是底座，管颜色、字体、尺寸和组件；`deernova-page` 管页面由哪些区块组成、怎么排，只引用 style，不定义数值。依赖只能从 page / material 指向 style。网站和 npm 包都从 skill 派生，不另外维护一份规范。
 
 ## 源文件
 
@@ -20,7 +22,7 @@ skills/deernova-style/          skill 本体，规范的唯一来源
     tailwind.css                Tailwind v4 主题映射（生成）
     DeernovaTokens.swift        SwiftUI 颜色、尺寸和字体（生成）
     screens/                    Mac 窗口、iPhone 页面、iOS 按钮尺寸的效果截图，各有浅色和深色
-skills/deernova-page/           页面布局 skill（搭建中，未发布）
+skills/deernova-page/           页面布局 skill
   SKILL.md                      入口：和 style 的分工、页面表、工作流程
   references/pages/             每种页面一份（应用里的 AI 对话、AI 任务、列表、详情、文档编辑、卡片、图片库与查看器、数据概览、搜索结果、设置、登录与首次打开、分享只读、整页错误；官网的主页、文档、博客、更新记录、定价）：开头一段说用途，然后固定为 区块、网页、Mac 应用、iPhone 应用、状态、不要（只在浏览器里打开的页面只有网页一节；窄屏和手机浏览器写在网页一节最后）；SKILL.md 的页面表按 AI 系统、中台、信息展示、官网与文档、通用分组；示例里的 CSS 只写页面骨架，变量全部来自 style，规范页把它和组件 CSS 一起内联
 apps/website/                   官网

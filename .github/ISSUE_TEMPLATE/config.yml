@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Live Specification (deernova.me)
+    url: https://deernova.me/guide.html
+    about: Browse interactive components, tokens, icons, and AI loaders.
+  - name: Show & Tell / Discussions
+    url: https://github.com/deernova-studio/deernova/discussions
+    about: Share interfaces built with Deernova or ask usage questions.

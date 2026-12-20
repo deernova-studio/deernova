@@ -2,9 +2,9 @@
 
 [English](README.md) · **简体中文**
 
-Deernova 的设计仓库——一套写给 AI agent 读的界面设计体系，不是组件库。
+Deernova Studio 的开源界面设计底座——一套写给 AI 编程 agent 读的设计语言，不是组件库。
 
-[中文官网](https://deernova.me/zh/) · [English Site](https://deernova.me) · [Style 规范](https://deernova.me/zh/guide.html) · [Page 布局](https://deernova.me/zh/page.html) · [Material 素材](https://deernova.me/zh/material.html)
+[中文官网](https://deernova.me/zh/) · [English Site](https://deernova.me) · [Style 规范](https://deernova.me/zh/guide.html) · [Page 布局](https://deernova.me/zh/page.html) · [Material 素材](https://deernova.me/zh/material.html) · [MIT 许可](LICENSE)
 
 <p align="center">
   <img src="docs/preview-compare.png" alt="同一段需求用和不用 Deernova 生成的 AI 工作区对比" width="100%" />
@@ -12,11 +12,15 @@ Deernova 的设计仓库——一套写给 AI agent 读的界面设计体系，�
 
 ## 这是什么
 
-目前包含三个 npm 包：`@deernova/style`（设计语言）、`@deernova/page`（页面布局）和 `@deernova/material`（素材：图标、加载动效、AI logo、App logo 和文件类型 logo，以及告诉 agent 怎么用它们的 skill）。
+包含三个协同工作的 npm 包：`@deernova/style`（设计语言）、`@deernova/page`（页面布局）和 `@deernova/material`（素材：图标、加载动效、AI / App / 文件类型 logo，以及告诉 agent 怎么用它们的 skill）。
 
 `@deernova/style` 和 `@deernova/page` 是写给 AI agent 读的 skill。agent 在你的项目里写界面时参考它们，用项目现有的技术栈实现 Deernova 的风格，**不会往项目里加任何运行时依赖、样式文件或业务代码**。
 
-一句话：黑、白、灰为底，朱砂只表示 AI 正在做事，靛青只给链接和引用；内容放在不透明的纸面上，原生端的操作层用系统 Liquid Glass，Web 应用用不透明平面加 1px 线；界面和 AI 回答用系统无衬线，衬线只给大标题和长文；桌面端的骨架和密度参照 Claude 桌面端，iOS、iPadOS 和触屏给手指留足位置，官网和文档更舒展。
+- **纸面、墨色与 1px 细线**：黑、白、灰为底，卡片不做装饰渐变与多余阴影。
+- **一色一用**：**朱砂**只表示 AI 正在做事，**靛青**只给链接和引用。
+- **支持接入自家品牌色**：内置 [接入自家品牌指南](skills-zh/deernova-style/references/foundations/brand.md)，团队可在保留纸墨克制骨架的前提下替换品牌强调色。
+- **按平台原生落地**：macOS / iOS / iPadOS 使用系统 **Liquid Glass** 与原生控件（附 `DeernovaTokens.swift` 与 SF Symbols 映射），Web 应用使用不透明纸面加 `1px` 线。
+- **双语规范与双语官网**：三套 skill、token 表与 [deernova.me](https://deernova.me/zh/) 全部支持英文（默认）和简体中文（`--lang zh`）。
 
 ## 三个包
 
@@ -28,25 +32,19 @@ Deernova 的设计仓库——一套写给 AI agent 读的界面设计体系，�
 
 ## 在项目里使用
 
-需要 Node.js 22+。
+需要 Node.js 22+。兼容 **Claude Code**、**Codex**、**Cursor**、**Windsurf**、**OpenCode**、**Antigravity** 及任何读取 `.agents/skills/` 或自定义目录（`--dir`）的编程 agent。
 
-**装进项目**：在项目根目录运行。skill 跟着仓库走，团队共用，每个项目可以停在自己的版本上。
+**装进项目（推荐）**：在项目根目录运行，skill 跟着仓库走，团队共用。
 
 ```sh
-# 写入 .agents/skills/（默认）
-npx @deernova/style@latest install
-npx @deernova/page@latest install
-npx @deernova/material@latest install
+# 安装英文版（默认，写入 .agents/skills/）
+npx @deernova/style@latest install && npx @deernova/page@latest install && npx @deernova/material@latest install
 
-# Claude Code：写入 .claude/skills/
-npx @deernova/style@latest install --agent claude
-npx @deernova/page@latest install --agent claude
-npx @deernova/material@latest install --agent claude
+# 安装简体中文版（写入 .agents/skills/）
+npx @deernova/style@latest install --lang zh && npx @deernova/page@latest install --lang zh && npx @deernova/material@latest install --lang zh
 
-# 安装简体中文版 skill（默认安装英文版）
-npx @deernova/style@latest install --lang zh
-npx @deernova/page@latest install --lang zh
-npx @deernova/material@latest install --lang zh
+# Claude Code（写入 .claude/skills/，如需中文加 --lang zh）
+npx @deernova/style@latest install --agent claude && npx @deernova/page@latest install --agent claude && npx @deernova/material@latest install --agent claude
 ```
 
 **装到全局**：装到用户目录，所有项目都能用。
@@ -67,7 +65,7 @@ npx @deernova/material@latest install --global
 
 ```sh
 npx @deernova/style@latest update   # 更新到最新版本（安装时加了 --agent / --global 的，这里也加上）
-npx @deernova/style@latest doctor   # 检查是否安装、是否被改过、是否最新
+npx @deernova/style@latest doctor   # 检查是否安装、语言、是否被改过、是否最新
 ```
 
 然后直接告诉 agent：「参考 `deernova-style`、`deernova-page` 和 `deernova-material`，给这个应用做一个设置页。」
@@ -76,24 +74,24 @@ npx @deernova/style@latest doctor   # 检查是否安装、是否被改过、是
 - `--agent agents|codex|claude` 选择写入 `.agents/skills`、`.codex/skills` 或 `.claude/skills`；`--repo <path>` 指定其他仓库；`--dir <skills-parent>` 写到自定义目录；`--global` 装到用户目录（默认 `$CODEX_HOME/skills`）。`--repo`、`--dir`、`--global` 只能选一个。
 - 更新是手动执行的。安装后的文件被改过时，CLI 拒绝覆盖；加 `--force` 会先备份再替换。
 - Web 项目如需直接引用图标、动效和 Logo 资源，可额外安装：`npm install @deernova/material`。
-- 不想用 npm 时，也可以直接把 `skills/` 下对应的文件夹复制到项目的 skill 目录里。
+- 不想用 npm 时，也可以直接把 `skills/`（英文）或 `skills-zh/`（中文）下对应的文件夹复制到项目的 skill 目录里。
 
 ## 仓库里有什么
 
 | 路径 | 内容 |
 | --- | --- |
-| `skills/deernova-style/` | **skill 本体，也是规范的唯一来源。** `SKILL.md` 是入口；`references/` 分成 `foundations/`、`components/`、`scenes/` 以及变量表和审查清单；`assets/` 是 `tokens.json` 和由它生成的 `tokens.css`、`tailwind.css`、`DeernovaTokens.swift` 及效果截图 |
-| `skills/deernova-page/` | 页面布局 skill：每种页面的区块顺序、取舍与窄屏适配，数值和组件都引用 style |
+| `skills/deernova-style/` | **英文版 skill 本体与数据唯一来源。** `SKILL.md` 是入口；`references/` 分成 `foundations/`、`components/`、`scenes/`、变量表与审查清单；`assets/` 含 `tokens.json`、生成的 CSS/Tailwind/SwiftUI 文件及效果截图 |
+| `skills/deernova-page/` | 页面布局 skill（英文版）：每种页面的区块顺序、取舍与窄屏适配，数值和组件都引用 style |
 | `skills/deernova-material/` | 素材 skill（英文版）：图标名单与对应 SF Symbol、加载动效与 Logo 的用法和全部 id |
 | `skills-zh/` | 三个 skill 的简体中文 Markdown 镜像（与 `skills/` 共用 tokens、资源和脚本） |
 | `packages/style/` | npm 包 `@deernova/style` 及共用 skill 安装 CLI |
 | `packages/page/` | npm 包 `@deernova/page` |
 | `packages/material/` | npm 包 `@deernova/material`（SVG 图标、数学曲线加载动效、三套 Logo 与 skill） |
-| `apps/website/` | 官网与规范页（`index.html`、`guide.html`、`page.html`、`material.html`），色卡、字阶、活组件样例和尺寸表都从 skill 生成 |
+| `apps/website/` | 双语官网与规范页（`index.html`、`guide.html`、`page.html`、`material.html`），色卡、字阶、活组件样例和尺寸表都从 skill 生成 |
 | `art/` | 首页麋鹿原始插画与离线烘焙脚本，以及截图源页面 |
 | `scripts/` 与 `tests/` | token 生成、网站与 npm 包构建、视觉验收脚本和自动化测试 |
-| `reviews/` | 当前验收结果、截图，以及单独保留的历史记录 |
-| `archive/Paperlight/` | 最初的设计稿资料，只做留档，不参与构建；现行规范和它的异同见 [ARCHITECTURE.md](ARCHITECTURE.md) |
+| `CONTRIBUTING.md` | 新增图标 / Logo、修改变量与提交 PR 指南 |
+| `LICENSE` | MIT 开源许可证 |
 
 ## 修改规范与本地开发
 
@@ -114,7 +112,7 @@ npm run pack         # 在 releases/ 生成 npm 包，不发布
 - **改规则**：编辑 `skills/`（英文）和 `skills-zh/`（中文）里的 Markdown。`SKILL.md` 只放每次都要用到的核心规则，细节放进 `references/`。
 - **改变量**：编辑 `skills/deernova-style/assets/tokens.json`，再运行 `npm run tokens` 同步双语生成文件（测试会校验一致性）。尺寸 token 按三种密度（`desktop`、`touch`、`comfortable`）取值，名字里不写平台。
 - **开发服务**：CSS 保存后热更新；规范 Markdown 和 `tokens.json` 修改会实时刷新规范页。默认端口 4173 被占用时可加 `-- --port 4174`。首页动画支持 `?t=24.5` 固定时刻、`?halftone=0` 查看灰度原图。
-- 架构和改动边界见 [ARCHITECTURE.md](ARCHITECTURE.md)，当前验证结果见 [验收记录](reviews/verification.md)。
+- 参与贡献见 [CONTRIBUTING.md](CONTRIBUTING.md)，架构和改动边界见 [ARCHITECTURE.md](ARCHITECTURE.md)。
 
 ## 致谢与参考
 
@@ -130,4 +128,4 @@ npm run pack         # 在 releases/ 生成 npm 包，不发布
 
 ## 许可
 
-Deernova 原创的规范、skill、加载动效、文件类型图标及网站代码采用 [MIT License](packages/material/LICENSE)。第三方图标、Logo 与字体分别保留其原有开源许可与商标归属（详见 [`packages/material/README.zh-CN.md`](packages/material/README.zh-CN.md#来源和许可)）。
+Deernova 原创的规范、skill、加载动效、文件类型图标及网站代码采用 [MIT License](LICENSE)。第三方图标、Logo 与字体分别保留其原有开源许可与商标归属（详见 [`packages/material/README.zh-CN.md`](packages/material/README.zh-CN.md#来源和许可)）。

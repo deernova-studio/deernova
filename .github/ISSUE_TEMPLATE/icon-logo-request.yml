@@ -1,0 +1,29 @@
+name: Request an icon or logo
+description: Suggest a missing stroke icon or brand/file logo for @deernova/material.
+labels: ["material"]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Asset type
+      options:
+        - Stroke icon (24x24)
+        - AI model / tool logo
+        - App / company logo
+        - File-type logo
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: Proposed name / ID (kebab-case)
+      placeholder: e.g. terminal-square or cursor
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Use case & reference
+      description: Where would this icon/logo be used? For icons, mention the closest SF Symbol if applicable. For logos, link the official site or brand page.
+    validations:
+      required: true

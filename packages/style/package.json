@@ -1,6 +1,29 @@
 {
   "name": "@deernova/style",
   "version": "1.0.0",
+  "description": "Install the Deernova design language skill and semantic tokens into an existing repository",
+  "license": "MIT",
+  "homepage": "https://deernova.me/guide.html",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/deernova-studio/deernova.git",
+    "directory": "packages/style"
+  },
+  "bugs": {
+    "url": "https://github.com/deernova-studio/deernova/issues"
+  },
+  "keywords": [
+    "deernova",
+    "design-system",
+    "design-tokens",
+    "agent-skills",
+    "ai-agents",
+    "claude-code",
+    "codex",
+    "tailwindcss",
+    "swiftui",
+    "ui-design"
+  ],
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -15,6 +38,5 @@
     "bin",
     "skill",
     "skill-zh"
-  ],
-  "description": "Install the Deernova design reference skill into an existing repository"
+  ]
 }

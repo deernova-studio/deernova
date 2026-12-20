@@ -4,7 +4,7 @@
 
 A monochrome-first design system packaged as skills for AI coding agents — not another component library.
 
-[Website](https://deernova.me) · [中文官网](https://deernova.me/zh/) · [Style Spec](https://deernova.me/guide.html) · [Page Layouts](https://deernova.me/page.html) · [Material](https://deernova.me/material.html)
+[Website](https://deernova.me) · [中文官网](https://deernova.me/zh/) · [Style Spec](https://deernova.me/guide.html) · [Page Layouts](https://deernova.me/page.html) · [Material](https://deernova.me/material.html) · [MIT License](LICENSE)
 
 <p align="center">
   <img src="docs/preview-compare.png" alt="AI agent workspace built from the same prompt: default AI output vs. Deernova UI skills" width="100%" />
@@ -12,15 +12,15 @@ A monochrome-first design system packaged as skills for AI coding agents — not
 
 ## Why Deernova
 
-AI-generated interfaces usually share the same tell: colorful gradient icon boxes, cards inside cards, fake KPI strips, and noisy "Saved successfully!" toasts.
+AI-generated interfaces usually share the same tell: purple gradient icon boxes, cards inside cards, fake KPI strips, and noisy "Saved successfully!" toasts.
 
-Deernova goes the other way. It is a specification written for AI agents (`@deernova/style` and `@deernova/page` add **zero runtime dependencies** to your project): agents read the skills and implement the design using your existing tech stack.
+Deernova goes the other way. It is the open-source design foundation built for [Deernova Studio](https://deernova.me) apps and packaged as agent skills (`@deernova/style` and `@deernova/page` add **zero runtime dependencies** to your project): coding agents read the spec and implement it in your existing stack.
 
 - **Paper, ink, and 1px hairlines** — neutral monochrome base (`canvas` → `surface` → `surface-raised`) without decorative gradients or shadows on cards.
 - **Two spot colors with one job each** — **vermilion** appears only while AI is actively working; **indigo** is reserved for links and inline citations.
-- **Surface-aware adaptation** — native **Liquid Glass** and system controls on macOS, iOS, and iPadOS; crisp opaque surfaces with `1px` dividers on Web.
+- **Bring your own brand color** — includes a [Brand Integration guide](skills/deernova-style/references/foundations/brand.md) so teams can swap in their own accent while keeping the quiet monochrome craft.
+- **Surface-aware adaptation** — native **Liquid Glass** and system controls on macOS, iOS, and iPadOS (`DeernovaTokens.swift` + SF Symbols mapping); crisp opaque surfaces with `1px` dividers on Web.
 - **Purposeful typography & density** — system sans-serif for UI and AI responses, serif only for display titles and long-form prose; desktop density benchmarked against Claude Desktop (Code), touch density for iOS/iPadOS, and comfortable density for websites and docs.
-
 - **Bilingual skills & website (EN / 中文)** — Every skill, token table, and interactive page at [deernova.me](https://deernova.me) ships in both English (default) and Simplified Chinese (`--lang zh` / [deernova.me/zh/](https://deernova.me/zh/)).
 
 ## Packages
@@ -33,25 +33,21 @@ Deernova goes the other way. It is a specification written for AI agents (`@deer
 
 ## Quick Start
 
-Requires Node.js 22+.
+Requires Node.js 22+. Works with **Claude Code**, **Codex**, **Cursor**, **Windsurf**, **OpenCode**, **Antigravity**, and any agent that reads `.agents/skills/` or a custom skill folder (`--dir`).
 
-### Install into a project
+### Install into a project (recommended)
 
 Run inside your repository root so skills are versioned with the project:
 
 ```sh
-# Install into .agents/skills/ (default)
-npx @deernova/style@latest install
-npx @deernova/page@latest install
-npx @deernova/material@latest install
+# Install all 3 skills into .agents/skills/ (default — works with Codex, Cursor, Antigravity, OpenCode, etc.)
+npx @deernova/style@latest install && npx @deernova/page@latest install && npx @deernova/material@latest install
 
 # Claude Code (.claude/skills/)
-npx @deernova/style@latest install --agent claude
-npx @deernova/page@latest install --agent claude
-npx @deernova/material@latest install --agent claude
+npx @deernova/style@latest install --agent claude && npx @deernova/page@latest install --agent claude && npx @deernova/material@latest install --agent claude
 
 # Install Simplified Chinese skills instead of English (default)
-npx @deernova/style@latest install --lang zh
+npx @deernova/style@latest install --lang zh && npx @deernova/page@latest install --lang zh && npx @deernova/material@latest install --lang zh
 ```
 
 ### Install globally
@@ -74,35 +70,75 @@ npx @deernova/material@latest install --global
 
 ```sh
 npx @deernova/style@latest update   # pass the same --agent / --global flags used on install
-npx @deernova/style@latest doctor   # verify installation integrity and check for updates
+npx @deernova/style@latest doctor   # verify installation integrity, language, and available updates
 ```
 
 Then ask your agent:
 
-> "Using `deernova-style`, `deernova-page`, and `deernova-material`, build a settings page for this app."
+> "Using `deernova-style`, `deernova-page`, and `deernova-material`, build an AI workspace and settings page for this app."
 
 - Use `--lang en|zh` to choose the skill language (defaults to `en`; preserved automatically on `update` and reported by `doctor`).
 - Use `--agent agents|codex|claude` to choose the skill directory, `--repo <path>` to target another repo, `--dir <skills-parent>` for a custom folder, or `--global` for user-level installation (`--repo`, `--dir`, and `--global` are mutually exclusive).
 - Updates are explicit. Locally modified files are protected unless `--force` is passed (which creates a backup before replacing).
-- To use `@deernova/material` assets directly in Web apps, install the package: `npm install @deernova/material`.
+- To import `@deernova/material` icons, loaders, or logos directly in Web apps, install the package: `npm install @deernova/material`.
 - Prefer not to use `npx`? Copy `skills/deernova-style/` (and sibling skill folders) directly into your project's skills directory.
+
+<details>
+<summary><strong>Preview: Generated Web (Tailwind v4) &amp; Apple (SwiftUI) tokens</strong></summary>
+
+Every numeric and color token is generated from a single source (`skills/deernova-style/assets/tokens.json`):
+
+```css
+/* Tailwind v4 — import tokens.css before tailwind.css */
+@import "tailwindcss";
+@import "./tokens.css";
+@import "./tailwind.css";
+
+/* Usage: bg-surface text-ink border-line, text-body, h-control-md rounded-button */
+```
+
+```swift
+// SwiftUI — drop DeernovaTokens.swift into your macOS / iOS / iPadOS target
+VStack(alignment: .leading, spacing: DeernovaSpacing.space3) {
+    Text("Patching billing/webhook.ts")
+        .foregroundStyle(DeernovaColor.brand) // Vermilion: active AI work only
+    Text("billing/webhook.ts")
+        .foregroundStyle(DeernovaColor.link)  // Indigo: links & inline citations
+}
+.background(DeernovaColor.surface)
+```
+
+</details>
+
+<details>
+<summary><strong>Preview: Automated visual QA (<code>check-ui</code>)</strong></summary>
+
+`@deernova/style` ships a headless Chrome audit script (`skills/deernova-style/scripts/check-ui.mjs`) so agents can verify their own output across desktop and mobile viewports:
+
+```sh
+npm run check:ui -- http://localhost:3000
+```
+
+It automatically flags common AI-UI defects: raw non-token colors, low text/control contrast, wrong avatar sizes, tight icon-to-label gaps, filled primary buttons crowded next to siblings, misaligned controls, and unexpected horizontal overflow.
+
+</details>
 
 ## Repository Structure
 
 | Path | Description |
 | --- | --- |
-| `skills/deernova-style/` | Source of truth for the design language (`SKILL.md`, `references/`, `assets/tokens.json`, generated CSS/Tailwind/SwiftUI tokens, and reference screenshots). |
+| `skills/deernova-style/` | Source of truth for the design language (`SKILL.md`, `references/`, `assets/tokens.json`, generated CSS/Tailwind/SwiftUI tokens, `check-ui.mjs`, and reference screenshots). |
 | `skills/deernova-page/` | Page layout skill (`SKILL.md` and per-page specs under `references/pages/`). Defers all tokens and components to `deernova-style`. |
 | `skills/deernova-material/` | Asset usage skill referencing icons, loaders, and logos from `@deernova/material`. |
 | `skills-zh/` | Simplified Chinese Markdown mirrors of all three skills (shares tokens, assets, and scripts with `skills/`). |
 | `packages/style/` | `@deernova/style` npm package and shared skill installer CLI. |
 | `packages/page/` | `@deernova/page` npm package. |
 | `packages/material/` | `@deernova/material` npm package (24×24 SVG icons, mathematical-curve loaders, light/dark/mono brand & file logos, and skill). |
-| `apps/website/` | [deernova.me](https://deernova.me) website and live interactive specification pages (`guide.html`, `page.html`, `material.html`). |
-| `art/` | Source artwork and offline baking scripts (e.g. homepage elk walk frames and reference screen sources). |
+| `apps/website/` | [deernova.me](https://deernova.me) bilingual website and live interactive specification pages (`guide.html`, `page.html`, `material.html`). |
+| `art/` | Source artwork and offline baking scripts (homepage elk walk frames and reference screen sources). |
 | `scripts/` & `tests/` | Token generators, site/skill build scripts, visual verification checks, and automated test suite. |
-| `reviews/` | Current verification reports and historical visual reviews. |
-| `archive/Paperlight/` | Early design drafts archived for history (see [ARCHITECTURE.md](ARCHITECTURE.md)). |
+| `CONTRIBUTING.md` | Guide for adding icons/logos, updating tokens, and running local checks. |
+| `LICENSE` | MIT License for Deernova's original specs, skills, loaders, and site code. |
 
 ## Local Development
 
@@ -121,7 +157,7 @@ npm test             # Build and run the full test suite
 
 - Edit design prose in `skills/` (English) and `skills-zh/` (Simplified Chinese); edit numeric/color tokens only in `skills/deernova-style/assets/tokens.json` and run `npm run tokens` to sync generated outputs across both languages (tests verify they stay in sync).
 - Size tokens use density-based values (`desktop`, `touch`, `comfortable`) rather than platform-named keys.
-- See [ARCHITECTURE.md](ARCHITECTURE.md) for architecture boundaries and [reviews/verification.md](reviews/verification.md) for verification notes.
+- See [CONTRIBUTING.md](CONTRIBUTING.md) for adding icons/logos or opening PRs, and [ARCHITECTURE.md](ARCHITECTURE.md) for deeper internal architecture notes.
 
 ## Acknowledgments
 
@@ -137,4 +173,4 @@ Deernova builds on the craft and generosity of the open-source design and develo
 
 ## License
 
-Deernova's original specifications, skills, loaders, file-type icons, and website code are released under the [MIT License](packages/material/LICENSE). Third-party icons, logos, and fonts retain their respective licenses and trademarks (see [`packages/material/README.md`](packages/material/README.md#sources--licenses)).
+Deernova's original specifications, skills, loaders, file-type icons, and website code are released under the [MIT License](LICENSE). Third-party icons, logos, and fonts retain their respective licenses and trademarks (see [`packages/material/README.md`](packages/material/README.md#sources--licenses)).

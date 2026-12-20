@@ -1,6 +1,27 @@
 {
   "name": "@deernova/page",
   "version": "1.0.0",
+  "description": "Install the Deernova page architecture and layout skill into an existing repository",
+  "license": "MIT",
+  "homepage": "https://deernova.me/page.html",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/deernova-studio/deernova.git",
+    "directory": "packages/page"
+  },
+  "bugs": {
+    "url": "https://github.com/deernova-studio/deernova/issues"
+  },
+  "keywords": [
+    "deernova",
+    "design-system",
+    "page-layout",
+    "agent-skills",
+    "ai-agents",
+    "claude-code",
+    "codex",
+    "ui-design"
+  ],
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -15,6 +36,5 @@
     "bin",
     "skill",
     "skill-zh"
-  ],
-  "description": "Install the Deernova page layout skill into an existing repository"
+  ]
 }

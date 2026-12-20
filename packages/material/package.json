@@ -4,6 +4,26 @@
   "type": "module",
   "description": "Deernova material: 24×24 stroke icons, single-stroke loaders for AI states, and brand logos in light, dark and one-color SVGs, plus the skill that tells agents how to use them",
   "license": "MIT",
+  "homepage": "https://deernova.me/material.html",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/deernova-studio/deernova.git",
+    "directory": "packages/material"
+  },
+  "bugs": {
+    "url": "https://github.com/deernova-studio/deernova/issues"
+  },
+  "keywords": [
+    "deernova",
+    "icons",
+    "svg-icons",
+    "sf-symbols",
+    "loaders",
+    "ai-loaders",
+    "logos",
+    "design-system",
+    "agent-skills"
+  ],
   "engines": {
     "node": ">=22"
   },
