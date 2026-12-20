@@ -1,6 +1,6 @@
 {
   "name": "@deernova/material",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
   "description": "Deernova material: 24×24 stroke icons, single-stroke loaders for AI states, and brand logos in light, dark and one-color SVGs, plus the skill that tells agents how to use them",
   "license": "MIT",
