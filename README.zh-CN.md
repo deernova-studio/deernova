@@ -90,7 +90,6 @@ npx @deernova/style@latest doctor   # 检查是否安装、是否被改过、是
 | `packages/page/` | npm 包 `@deernova/page` |
 | `packages/material/` | npm 包 `@deernova/material`（SVG 图标、数学曲线加载动效、三套 Logo 与 skill） |
 | `apps/website/` | 官网与规范页（`index.html`、`guide.html`、`page.html`、`material.html`），色卡、字阶、活组件样例和尺寸表都从 skill 生成 |
-| `evals/` | 效果验证：同一段需求用和不用 Deernova 各做一遍，截图和规则检查放在 `runs/` 下 |
 | `art/` | 首页麋鹿原始插画与离线烘焙脚本，以及截图源页面 |
 | `scripts/` 与 `tests/` | token 生成、网站与 npm 包构建、视觉验收脚本和自动化测试 |
 | `reviews/` | 当前验收结果、截图，以及单独保留的历史记录 |

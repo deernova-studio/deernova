@@ -99,7 +99,6 @@ Then ask your agent:
 | `packages/page/` | `@deernova/page` npm package. |
 | `packages/material/` | `@deernova/material` npm package (24×24 SVG icons, mathematical-curve loaders, light/dark/mono brand & file logos, and skill). |
 | `apps/website/` | [deernova.me](https://deernova.me) website and live interactive specification pages (`guide.html`, `page.html`, `material.html`). |
-| `evals/` | Before/after evaluation runs comparing default AI output against Deernova skills on identical prompts. |
 | `art/` | Source artwork and offline baking scripts (e.g. homepage elk walk frames and reference screen sources). |
 | `scripts/` & `tests/` | Token generators, site/skill build scripts, visual verification checks, and automated test suite. |
 | `reviews/` | Current verification reports and historical visual reviews. |
