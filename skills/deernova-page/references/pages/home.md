@@ -1,31 +1,25 @@
-# 主页
+# Home
 
-产品官网的第一页。访客只看几秒，要在首屏知道这是什么、对我有什么用、下一步点哪里。它也是最容易做成模板的一页：居中的大标题、一句话、两个胶囊按钮、下面一张截图，谁家都长这样。Deernova 的主页用自己才有的东西开场。用舒展密度（`comfortable`），整页滚动。
+The product site's landing page. Visitors decide in seconds what the product is, why it matters, and where to click next—skip centered-hero templates and open with what is uniquely yours. Uses `comfortable` density and full-page scroll.
 
-## 区块
+## Sections
 
-从上到下：
-
-| 区块 | 放什么 | 必须 |
+| Section | Contents | Required |
 | --- | --- | --- |
-| 页眉 | 左边字标（点了回主页），右边 3–4 个链接；外观切换可以放，默认跟随系统时可以省略。悬浮在首屏上的玻璃条，不是贴边的一条线 | 是 |
-| 首屏 | 左边：宋体大标题（最多两行）、一句话（最多两行）、一个主按钮和一个无底色按钮。右边：这个产品最有特点的画面，出血到页面右边和顶部 | 是 |
-| 产品画面 | 首屏下面一张真实的界面截图，比正文宽，底部被下一节截断 | 是 |
-| 功能 | 最多三节，每节一个标题、一段话（最多三行）、一张图 | 否 |
-| 真实内容 | 用户做出来的东西、最近的更新，有真的才放 | 否 |
-| 收尾 | 一句话加首屏那个主按钮，左对齐 | 否 |
-| 页脚 | 版权、备案号、少量链接，一行或两行；左边和上面各节的内容对齐，不贴着页面边缘 | 是 |
+| Header | Wordmark (home link), 3–4 top links (Docs, Changelog, Pricing), optional theme toggle; floating glass pill over hero | Yes |
+| Hero | Left: display serif title (max 2 lines), 1-line lede (max 2 lines), 1 primary + 1 plain button. Right: signature visual bleeding top/right | Yes |
+| Product Shot | Unframed UI screenshot below hero, wider than prose, cropped at bottom by next section | Yes |
+| Features | Up to 3 sections: heading, short paragraph (max 3 lines), 1 visual | No |
+| Proof | Genuine user work or updates—omit if none | No |
+| Closing | One line + same primary button as hero, left-aligned | No |
+| Footer | Copyright, legal, few links in 1–2 rows aligned to content | Yes |
 
-- **用最有特点的东西开场。** 先回答：这个产品有什么是别人没有的？Deernova 的答案是网点插画，和官网首页的麋鹿同一种做法；这是 Deernova 自己的品牌，做别的产品时换成它自己的东西，不再画鹿。没有插画时，用真实的界面截图，不加设备外壳、不倾斜。不用抽象渐变、光斑、3D 图标这种放到哪个产品都成立的画面。
-- **左对齐，不对称。** 文字占左边一半弱，画面占右边一半强并出血到页面边缘。不要把标题、一句话和按钮居中堆成一列。
-- **标题用宋体。** 首屏和每节的标题用 `--font-display`：中文是思源宋体，英文是 New York。字重 `weight-semibold`。中文标题在语义停顿处手动换行（逗号后面加 `<br>`），不让浏览器从词中间断开；英文标题加 `text-wrap: balance`。正文和按钮仍然是无衬线。
-- **一个主按钮。** 写具体去处（「下载 Mac 版」），在首屏和收尾各出现一次，文字相同。第二个操作用无底色的按钮，不做两个并排的胶囊。
-- **疏密要有对比。** 首屏留白大，功能节紧凑。节与节不要都是同一个结构，尤其不要「左图右文、右图左文」一直交替下去。
-- 页眉的链接是访客最常找的几处（文档、更新记录、定价），不是网站地图。
+- **Lead with your own visual.** Deernova uses halftone dot art; other products should use their own artwork or a flat, un-tilted UI screenshot—never generic gradients, glows, or 3D icons.
+- **Asymmetric, left-aligned.** Copy occupies the narrower left column; artwork bleeds to the top and right edges.
+- **Display serif titles.** Use `--font-display` (`weight-semibold`, `text-wrap: balance`; break Chinese titles manually with `<br>`); keep body and buttons sans-serif.
+- **One primary action, varied rhythm.** Use a specific label ("Download for Mac") in both hero and closing. Contrast a spacious hero with tighter feature sections; never alternate left/right identically.
 
-## 网页
-
-HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机浏览器见本节最后。
+## Web
 
 ```css
 .dn-site { position: relative; display: flex; flex-direction: column; min-height: 100%; background: var(--canvas); color: var(--ink); }
@@ -48,10 +42,7 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 .dn-hero-art .is-dark { display: none; }
 [data-theme="dark"] .dn-hero-art .is-light { display: none; }
 [data-theme="dark"] .dn-hero-art .is-dark { display: block; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .dn-hero-art .is-light { display: none; }
-  :root:not([data-theme="light"]) .dn-hero-art .is-dark { display: block; }
-}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .dn-hero-art .is-light { display: none; } :root:not([data-theme="light"]) .dn-hero-art .is-dark { display: block; } }
 .dn-section { width: min(100% - 2 * var(--page-margin), var(--wide-max)); margin: var(--space-16) auto 0; }
 .dn-section-title { max-width: 16em; margin: 0 0 var(--space-3); font: var(--weight-semibold) var(--type-title-size)/var(--type-title-line) var(--font-display); text-wrap: balance; }
 .dn-section-text { max-width: 30em; margin: 0 0 var(--space-8); color: var(--ink-secondary); font: var(--type-prose); }
@@ -59,135 +50,79 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 .dn-shot > .dn-app { height: 100%; }
 .dn-site-menu { display: none; }
 .dn-closing { display: grid; justify-items: start; gap: var(--space-5); width: min(100% - 2 * var(--page-margin), var(--wide-max)); margin: var(--space-16) auto; }
-.dn-site-footer { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); margin-top: auto; padding: var(--space-6) max(var(--page-margin), (100% - var(--wide-max)) / 2); border-top: var(--stroke-line) solid var(--line); color: var(--ink-tertiary); font: var(--type-footnote); }
-.dn-site-footer { align-items: center; }
+.dn-site-footer { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-5); margin-top: auto; padding: var(--space-6) max(var(--page-margin), (100% - var(--wide-max)) / 2); border-top: var(--stroke-line) solid var(--line); color: var(--ink-tertiary); font: var(--type-footnote); }
 .dn-site-footer a { display: inline-flex; align-items: center; min-height: var(--hit-min); color: inherit; }
-@media (max-width: 960px) {
-  .dn-site-nav a { display: none; }
-  .dn-site-menu { display: inline-flex; margin-right: calc(var(--space-2) * -1); }
-  .dn-hero { grid-template-columns: minmax(0, 1fr); }
-  .dn-hero-art { order: -1; height: 50svh; }
-  .dn-hero-copy { padding-top: var(--space-8); }
-}
-@media (max-width: 760px) {
-  .dn-hero-actions { flex-direction: column; align-items: stretch; justify-self: stretch; }
-  .dn-hero-title { font-size: clamp(var(--type-title-size), 8.4cqi, var(--type-display-size)); }
-}
+@media (max-width: 960px) { .dn-site-nav a { display: none; } .dn-site-menu { display: inline-flex; margin-right: calc(var(--space-2) * -1); } .dn-hero { grid-template-columns: minmax(0, 1fr); } .dn-hero-art { order: -1; height: 50svh; } .dn-hero-copy { padding-top: var(--space-8); } }
+@media (max-width: 760px) { .dn-hero-actions { flex-direction: column; align-items: stretch; justify-self: stretch; } .dn-hero-title { font-size: clamp(var(--type-title-size), 8.4cqi, var(--type-display-size)); } }
 ```
 
-首屏：玻璃页眉浮在网点插画上，宋体标题左对齐，一个主按钮。插画出血到右边和顶部：
+Hero with floating glass header, left-aligned display serif copy, and full-bleed art:
 
 ```html
 <div class="dn-site ex-page is-tall" data-density="comfortable">
   <header class="dn-site-header is-floating">
     <a class="dn-site-mark" href="#">acme</a>
-    <nav class="dn-site-nav" aria-label="主导航">
-      <a href="#">文档</a><a href="#">更新记录</a><a href="#">定价</a>
-    </nav>
-    <button class="dn-icon-button dn-site-menu" type="button" aria-label="菜单"><svg class="dn-icon" aria-hidden="true"><use href="#dn-sidebar"/></svg></button>
+    <nav class="dn-site-nav" aria-label="Primary"><a href="#">Docs</a><a href="#">Changelog</a><a href="#">Pricing</a></nav>
+    <button class="dn-icon-button dn-site-menu" type="button" aria-label="Menu"><svg class="dn-icon" aria-hidden="true"><use href="#dn-sidebar"/></svg></button>
   </header>
   <section class="dn-hero">
     <div class="dn-hero-copy">
-      <h2 class="dn-hero-title">把想法写下来，<br>它会自己长成文档。</h2>
-      <p class="dn-hero-lede">你写的时候，它整理结构；你要找的时候，它已经放在那里。</p>
-      <div class="dn-hero-actions">
-        <button class="dn-button is-primary is-lg" type="button">下载 Mac 版</button>
-        <button class="dn-button is-plain is-lg" type="button">在浏览器中使用</button>
-      </div>
+      <h2 class="dn-hero-title">Write the thought down.<br>It shapes itself.</h2>
+      <p class="dn-hero-lede">Structure forms as you type, so everything is ready when you look for it.</p>
+      <div class="dn-hero-actions"><button class="dn-button is-primary is-lg" type="button">Download for Mac</button><button class="dn-button is-plain is-lg" type="button">Open in browser</button></div>
     </div>
-    <figure class="dn-hero-art">
-      <img class="is-light" src="assets/examples/halftone-light.png" alt="">
-      <img class="is-dark" src="assets/examples/halftone-dark.png" alt="">
-    </figure>
+    <figure class="dn-hero-art"><img class="is-light" src="assets/examples/halftone-light.png" alt=""><img class="is-dark" src="assets/examples/halftone-dark.png" alt=""></figure>
   </section>
 </div>
 ```
 
-往下是产品本身：标题左对齐、比正文宽的截图，底部被截断；收尾只有一句话和同一个主按钮：
+Product shot, closing CTA, and footer (swap placeholders per [Brand Integration](../../../deernova-style/references/foundations/brand.md); Docs/Blog use solid `dn-site-header`):
 
 ```html
 <div class="dn-site ex-page is-auto" data-density="comfortable">
   <section class="dn-section">
-    <h3 class="dn-section-title">写到哪，整理到哪。</h3>
-    <p class="dn-section-text">标题、待办和引用在你打字时自动成形。不用先建文件夹，也不用回头整理。</p>
-    <div class="dn-shot" data-density="desktop">
-      <div class="dn-app ex-shot">
-        <nav class="dn-sidebar" aria-label="侧边栏">
-          <div class="dn-sidebar-section">
-            <a class="dn-sidebar-item" href="#" aria-current="page"><svg class="dn-icon" aria-hidden="true"><use href="#dn-document"/></svg><span class="dn-sidebar-label">全部笔记</span><span class="dn-sidebar-count">128</span></a>
-            <a class="dn-sidebar-item" href="#"><svg class="dn-icon" aria-hidden="true"><use href="#dn-star"/></svg><span class="dn-sidebar-label">收藏</span><span class="dn-sidebar-count">24</span></a>
-            <a class="dn-sidebar-item" href="#"><svg class="dn-icon" aria-hidden="true"><use href="#dn-folder"/></svg><span class="dn-sidebar-label">首页改版</span><span class="dn-sidebar-count">9</span></a>
-            <a class="dn-sidebar-item" href="#"><svg class="dn-icon" aria-hidden="true"><use href="#dn-folder"/></svg><span class="dn-sidebar-label">设置页</span><span class="dn-sidebar-count">6</span></a>
-          </div>
-        </nav>
-        <div class="dn-app-main">
-          <header class="dn-toolbar"><h4 class="dn-toolbar-title"><span>首页改版：第二轮反馈</span></h4></header>
-          <div class="dn-app-content"><article class="dn-doc">
-            <h1>首页改版：第二轮反馈</h1>
-            <p>导航层级是这轮反馈最集中的地方：七位受访者里有五位没找到「归档」。下一版把它移到侧边栏底部，和「回收站」放在一起。</p>
-            <h2>这一轮看到的</h2>
-            <ul><li>五位没找到「归档」，都先去了「更多」菜单。</li><li>三位把「最近」当成了「收藏」。</li><li>搜索框太小，两位以为那是标题。</li></ul>
-          </article></div>
-        </div>
+    <h3 class="dn-section-title">Organized as you write.</h3>
+    <p class="dn-section-text">Headings, tasks, and quotes take shape while you type—no folders required.</p>
+    <div class="dn-shot" data-density="desktop"><div class="dn-app ex-shot">
+      <nav class="dn-sidebar" aria-label="Sidebar"><div class="dn-sidebar-section">
+        <a class="dn-sidebar-item" href="#" aria-current="page"><svg class="dn-icon" aria-hidden="true"><use href="#dn-document"/></svg><span class="dn-sidebar-label">All Notes</span><span class="dn-sidebar-count">128</span></a>
+        <a class="dn-sidebar-item" href="#"><svg class="dn-icon" aria-hidden="true"><use href="#dn-star"/></svg><span class="dn-sidebar-label">Starred</span><span class="dn-sidebar-count">24</span></a>
+      </div></nav>
+      <div class="dn-app-main">
+        <header class="dn-toolbar"><h4 class="dn-toolbar-title"><span>Home Redesign: Round 2</span></h4></header>
+        <div class="dn-app-content"><article class="dn-doc"><h1>Home Redesign: Round 2</h1><p>Five of seven testers missed Archive. Move it beside Trash at the bottom of the sidebar.</p><ul><li>Five checked the More menu first.</li><li>Three mistook Recent for Starred.</li></ul></article></div>
       </div>
-    </div>
+    </div></div>
   </section>
-  <section class="dn-closing">
-    <h3 class="dn-section-title">从今天的第一条笔记开始。</h3>
-    <button class="dn-button is-primary is-lg" type="button">下载 Mac 版</button>
-  </section>
-  <footer class="dn-site-footer"><span>© 2026 Acme</span><a href="#">隐私</a><a href="#">京ICP备00000000号</a></footer>
+  <section class="dn-closing"><h3 class="dn-section-title">Start with today's first note.</h3><button class="dn-button is-primary is-lg" type="button">Download for Mac</button></section>
+  <footer class="dn-site-footer"><span>© 2026 Acme</span><a href="#">Privacy</a><a href="#">Terms</a></footer>
 </div>
 ```
 
-示例里的麋鹿和网点插画是 Deernova 自己的品牌，字标「acme」、页脚的公司名和备案号是占位，都换成你产品自己的插画、字标和信息，放法见 style 的[接入自家品牌](../../../deernova-style/references/foundations/brand.md)；文档页和博客页用不带玻璃的 `dn-site-header`。
+### Narrow Viewports & Mobile Web
 
-### 窄屏和手机浏览器
-
-- 窄于 `breakpoint-md`：画面移到标题上面，占满宽度、高度约半屏，仍然出血到左右两边；文字在下面左对齐。页眉的链接收进一个菜单按钮。
-- 窄于 `breakpoint-sm`：标题字号跟着宽度缩小，仍然最多两行；主按钮占满一行，无底色按钮在它下面。
-- 产品截图换成手机端的截图，不把桌面截图缩成看不清的小图。
-
-手机上插画在标题上面，按钮各占一行：
+Below `breakpoint-md`, art moves above copy at 50% height and nav collapses into a menu button; below `breakpoint-sm`, title scales fluidly, buttons stack full-width, and shots switch to mobile screenshots.
 
 ```html
-<div class="ex-device">
-  <div class="ex-phone" data-density="touch">
-    <div class="ex-phone-status" aria-hidden="true"><span>9:41</span><span>100%</span></div>
-    <div class="ex-phone-body is-web">
-      <div class="dn-site" data-density="comfortable">
-        <header class="dn-site-header"><a class="dn-site-mark" href="#">acme</a><nav class="dn-site-nav" aria-label="主导航"><a href="#">文档</a></nav><button class="dn-icon-button" type="button" aria-label="菜单"><svg class="dn-icon" aria-hidden="true"><use href="#dn-sidebar"/></svg></button></header>
-        <section class="dn-hero">
-          <div class="dn-hero-copy">
-            <h2 class="dn-hero-title">把想法写下来，<br>它会自己长成文档。</h2>
-            <p class="dn-hero-lede">你写的时候，它整理结构；你要找的时候，它已经放在那里。</p>
-            <div class="dn-hero-actions"><button class="dn-button is-primary is-lg" type="button">下载 Mac 版</button><button class="dn-button is-plain is-lg" type="button">在浏览器中使用</button></div>
-          </div>
-          <figure class="dn-hero-art"><img class="is-light" src="assets/examples/halftone-light.png" alt=""><img class="is-dark" src="assets/examples/halftone-dark.png" alt=""></figure>
-        </section>
-      </div>
-    </div>
-  </div>
-</div>
+<div class="ex-device"><div class="ex-phone" data-density="touch"><div class="ex-phone-status" aria-hidden="true"><span>9:41</span><span>100%</span></div><div class="ex-phone-body is-web"><div class="dn-site" data-density="comfortable">
+  <header class="dn-site-header"><a class="dn-site-mark" href="#">acme</a><nav class="dn-site-nav" aria-label="Primary"><a href="#">Docs</a></nav><button class="dn-icon-button" type="button" aria-label="Menu"><svg class="dn-icon" aria-hidden="true"><use href="#dn-sidebar"/></svg></button></header>
+  <section class="dn-hero">
+    <div class="dn-hero-copy"><h2 class="dn-hero-title">Write the thought down.<br>It shapes itself.</h2><p class="dn-hero-lede">Structure forms as you type, so everything is ready when you look for it.</p><div class="dn-hero-actions"><button class="dn-button is-primary is-lg" type="button">Download for Mac</button><button class="dn-button is-plain is-lg" type="button">Open in browser</button></div></div>
+    <figure class="dn-hero-art"><img class="is-light" src="assets/examples/halftone-light.png" alt=""><img class="is-dark" src="assets/examples/halftone-dark.png" alt=""></figure>
+  </section>
+</div></div></div></div>
 ```
 
-## 状态
+## States
 
-| 情况 | 样子 |
+| Case | Behavior |
 | --- | --- |
-| 宋体还没加载 | 先用苹方显示，加载完替换（`font-display: swap`）；字体只打包标题用到的字，控制在 200 KB 以内 |
-| 插画还没加载 | 按插画的宽高比留出 `canvas` 底色的位置，加载完不跳 |
-| 深色主题 | 插画换成深色版本：网点和底色对调，不在深色页面里放一块浅色图 |
-| 减弱动态效果 | 动态插画停在一帧 |
-| 没有真实用户内容 | 「真实内容」整节不放，不用占位或编造的评价顶上 |
+| Font loading | `font-display: swap` fallback to system sans; subset display fonts to title glyphs (< 200 KB) |
+| Art loading | Reserve aspect-ratio box in `canvas`; dark theme swaps to inverted dark art |
+| Reduced motion / No proof | Freeze animated art on one frame; omit Proof section if no real content exists |
 
-## 不要
+## Don'ts
 
-- 居中堆叠的首屏：大标题、一句话、两个胶囊按钮排成一列，下面一张截图。
-- 首屏放抽象渐变、光斑、3D 图标、倾斜的设备外壳这类放到哪个产品都成立的画面。
-- 标题上方的胶囊徽标，「重新定义」「一站式」「下一代」这类口号，按钮下面的一行小字。
-- 编造的用户数、可用率、评分和客户标志墙；没有真实数据的区块整节不放。
-- 每节都是同一个结构；「左图右文、右图左文」一直交替；一排图标加三行介绍的功能卡片；功能超过三节。
-- 轮播图、自动播放的有声视频、每个区块都在动的滚动特效。
-- 「了解更多」「立即体验」这类说不清去哪的按钮；链接文字后面加箭头。
-- 把安装命令、API 说明放在首屏；放到文档或页面末尾。
+- Centered hero stack, generic gradients/3D icons/tilted mockups, eyebrows, buzzwords ("Next-gen"), or fine print below CTAs.
+- Fabricated metrics, ratings, or logo walls; identical sections, left/right alternation, 3-column icon grids, or 4+ feature sections.
+- Carousels, unmuted autoplay video, scroll effects on every block, vague CTAs ("Learn more"), arrowed links, or install commands in the hero.

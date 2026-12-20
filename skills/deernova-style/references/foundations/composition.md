@@ -1,69 +1,65 @@
-# 组合与间距
+# Composition & Spacing
 
-组件单独看是对的，放在一起才是用户看到的样子。这里规定常见组合之间隔多远、怎么摆。单个组件的尺寸见各组件说明，间距的刻度见[间距](spacing.md)，做完怎么验收见[精致度标准](craft.md)。
+Component sizes live in component docs; scale in [Spacing](spacing.md); QA in [Craft](craft.md).
 
-## 按关系取间距
+## Spacing by Relationship
 
-先认出两个东西是什么关系，再取对应的变量。同一种关系全页只用一个值。
+Match the relationship first; use one value per relationship page-wide.
 
-| 关系 | 变量 | 桌面 | 触控 |
+| Relationship | Token | Desktop | Touch |
 | --- | --- | --- | --- |
-| 图标和文字；按钮里的图标和字 | `gap-inline` | 6 | 6 |
-| 图标按钮成组：工具栏、消息操作行 | `gap-tight` | 2 | 8 |
-| 一排按钮 | `gap-stack` | 8 | 8 |
-| 表单里一个字段和下一个字段 | `gap-field` | 16 | 20 |
-| 表单里分组和分组 | `gap-field` × 2 | 32 | 40 |
-| 按钮排和它上面的内容（卡片、区块里） | `space-4` | 16 | 16 |
-| 区块标题和它的内容 | `space-2` | 8 | 8 |
-| 区块标题和它下面的一句说明 | `space-1` | 4 | 4 |
-| 区块和区块；页面标题和第一个区块；表单最后一项和按钮区 | `gap-group` | 24 | 20 |
-| 页面顶部留白（顶栏下方到页面标题） | `space-8` | 32 | 32 |
+| Icon + text; button icon + label | `gap-inline` | 6 | 6 |
+| Icon button group (toolbar, message actions) | `gap-tight` | 2 | 8 |
+| Action button row | `gap-stack` | 8 | 8 |
+| Form field to field | `gap-field` | 16 | 20 |
+| Form section to section | `gap-field` × 2 | 32 | 40 |
+| Action row to content above (card, section) | `space-4` | 16 | 16 |
+| Section heading to content | `space-2` | 8 | 8 |
+| Section heading to one-line description | `space-1` | 4 | 4 |
+| Section to section; title to first section; last field to actions | `gap-group` | 24 | 20 |
+| Page top padding (below top bar to page title) | `space-8` | 32 | 32 |
 
-表单内部（标签、输入框、说明之间）按[表单](../components/form.md)的规定，弹窗内部按[弹窗](../components/sheet.md)的规定，Composer 按 [Composer](../components/composer.md) 的规定。
+Internal spacing: [Form](../components/form.md), [Sheet](../components/sheet.md), [Composer](../components/composer.md).
 
-## 控件放进行里
+## Controls in Rows
 
-设置行、列表行、表格行里放开关、按钮、下拉时：
+- **Row grows with control:** Backgrounded/bordered controls need `space-2` top/bottom clearance (`button-height-sm` row >= 44, default >= 48; never squeeze 32px into 36px). Borderless icon buttons ("More") and switches sit tighter without raising row height.
+- **Symmetric inset:** Trailing control inset equals leading text inset (`row-padding-x`).
+- **One button per row max**, secondary or text—never primary.
+- **Text before inputs:** Show editable values right-aligned in `ink-secondary` (inline edit or sheet on click). Persistent inputs belong in [Forms](../components/form.md) (top label, full width), not list rows.
+- **One alignment per group:** All rows end-align values/controls, or all use form layout—never mixed.
+- **Full-row actions need no button:** "Sign out" / "Delete account" are clickable full rows (left-aligned, `danger` if destructive, grouped last).
 
-- **行跟着控件长高。** 有底色或边框的控件（按钮、输入框、下拉）放进行里，上下各留 `space-2`：小按钮（`button-height-sm`）的行至少 44，默认按钮至少 48。不要把 32 的按钮塞进 36 的行里，让它顶着上下边。平时透明的图标按钮（比如表格行尾的「更多」）和开关可以更贴近，行不用加高。
-- **两边对称。** 行尾控件离行右边缘等于左边文字离行左边缘（`row-padding-x`）。
-- **一行最多一个按钮**，用次按钮或文字按钮。主按钮不进列表行。
-- **能显示成文字的值就不放输入框。** 名字、邮箱这类值在行尾显示成靠右的纯文字（`ink-secondary`），点一下在原位变成输入框，或者打开弹窗修改。要常驻输入框时，换成[表单](../components/form.md)的排法：标签在上，输入框占满栏宽，不放进列表行。
-- **一组里只有一种对齐。** 同一组的行尾要么都是靠右的值和控件，要么整组是表单；不要靠右的文字和从中间开始的输入框混在一组里。
-- **整行就是动作时，不再放按钮。** 「退出登录」「删除账户」这类，整行做成按钮：文字靠左，危险操作用 `danger` 色，单独成一组放在最后；不要写成「退出登录」加一个「退出」按钮。
+## Action Rows
 
-## 按钮排
-
-| 在哪里 | 对齐 | 顺序 |
+| Context | Alignment | Order |
 | --- | --- | --- |
-| 弹窗、表单页末尾（桌面） | 靠右 | 主按钮在最右，取消在它左边 |
-| 卡片底部、区块末尾 | 靠左，和卡片里的文字对齐 | 主要的在前 |
-| 区块标题右侧、页面标题右侧 | 靠右，和标题按中线对齐 | 主要的在最右 |
-| 空状态 | 居中 | 最多两个，主要的在前 |
-| 工具栏、消息操作行 | 成组，组内 `gap-tight` | 常用的在前 |
-| 触屏整页底部 | 通栏，一行一个 | 主按钮在最上 |
+| Sheet / form end (desktop) | Right | Primary rightmost, Cancel left |
+| Card / section bottom | Left with card text | Primary first |
+| Section / page header right | Right, centered on title | Primary rightmost |
+| Empty state | Centered | Max 2, primary first |
+| Toolbar, message actions | Grouped (`gap-tight`) | Frequent first |
+| Touch sheet bottom | Full-width stacked | Primary on top |
 
-- 一排按钮同一档高度，最多一个主按钮。超过三个时，把次要的收进「更多」菜单。
-- 文字按钮和有底色的按钮混排时也用 `gap-stack`；文字按钮的命中区不能和旁边的按钮重叠。
-- 按钮文字不重复上下文已经说过的词：区块标题是「成员」，按钮写「邀请」，不写「邀请成员」也可以。
+- Match height across a row; max one primary; overflow >3 buttons into "More".
+- Mixed text + solid buttons keep `gap-stack`; hit areas never overlap.
+- Omit context already in the heading ("Invite" under "Members").
 
-## 区块和页面的节奏
+## Section and Page Rhythm
 
-- 标题属于它下面的内容：标题上方的距离（`gap-group`）比下方（`space-2`）大得多。
-- 区块标题和右侧的操作按中线对齐，操作用小按钮或文字按钮。
-- 同一页里装内容的方式最多两种（比如分组列表和纯文字区块），不要每个区块都套一张卡片，卡片里也不再套卡片。
-- 重复的区块（几张同类卡片、几行同类设置）真的同类才排成一样；有主有次时，主要的那个更大或更靠前。
+- Headings bind downward: space above (`gap-group`) >> below (`space-2`).
+- Header actions (small/text button) center vertically with the title.
+- Max two container styles per page; never card-wrap every section or nest cards.
+- Match layout only for parallel items; lead or enlarge primary ones.
 
-## 宽屏多出来的空间
+## Extra Space on Wide Screens
 
-- 先定内容要多宽：表单和设置不超过 `form-max`，阅读不超过 `content-max`，表格、看板、卡片网格可以铺满。
-- 窄内容放在宽主区里时，按[布局与对齐](layout.md)在剩下的区域里居中。
-- 内容只占主区一小块、两边空得发虚时，先看是不是内容本身太少、太小：分组里缺了该有的说明和状态、行和控件太矮，比单纯加宽更该先补。还是空，再考虑在右边放一栏有用的东西（预览、帮助、属性），不要把表单拉宽到超过 `form-max`。
+- Cap content: forms/settings <= `form-max`, reading <= `content-max`; tables, boards, grids may fill.
+- Center narrow content in the remaining main pane ([Layout](layout.md)).
+- If sparse, check missing descriptions/statuses or undersized rows first; otherwise add a useful side pane (preview, help, properties) rather than stretching forms past `form-max`.
 
-## 不要
+## Don'ts
 
-- 控件几乎顶到行、卡片、输入框的边。
-- 一组里一半靠右、一半从中间开始。
-- 一页里一排按钮的间距有好几种。
-- 每个区块都套卡片，或者卡片里再套卡片。
-- 用大片空白代替分组，或者为了填满宽屏把表单拉宽。
+- Controls touching row, card, or input edges.
+- Mixing right-aligned values and mid-row inputs in one group; inconsistent action-row gaps.
+- Wrapping every section in cards, nesting cards, giant spacing instead of grouping, or wide-stretched forms.

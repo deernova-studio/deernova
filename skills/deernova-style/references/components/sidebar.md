@@ -1,35 +1,27 @@
-# 侧边栏
+# Sidebar
 
-应用的主导航。由上到下：带图标的全局入口（新建、搜索、定时任务……）、按项目分组的会话（组标题可以折叠，会话名不带图标）、底部的账号和设置。macOS、iPadOS 和桌面 Web 应用都用它；iPhone 和窄屏 Web 收起成导航栈或抽屉。
+Primary app navigation, top to bottom: global entries with icons (New, Search, Scheduled…), collapsible project-grouped threads (plain text, no icons), and an account/settings footer. Used on macOS, iPadOS, and desktop Web; collapses to a navigation stack or drawer on iPhone and narrow Web viewports.
 
-**需要提供**：全局入口（图标、名称、可选的快捷键）；分组（名称、是否展开）和每组的条目；当前选中项；账号信息和设置入口。
+**Required**: global entries (icon, label, optional shortcut), groups (name, open state, items), active item, and account/settings footer.
 
-## 尺寸
+## Sizes
 
 <!-- tokens:sidebar -->
-| Token | 桌面<br>Web 应用、macOS 内容区 | 触控<br>iOS、iPadOS、Web 触屏 | 舒展<br>官网与文档 | 用途 |
+| Token | Desktop<br>Web App, macOS content area | Touch<br>iOS, iPadOS, Web Touch | Comfortable<br>Website & Docs | Usage |
 | --- | --- | --- | --- | --- |
-| `row-height` | 36 | 44 | 40 | 侧边栏项、列表行的最小高度。 |
-| `row-padding-x` | 10 | 16 | 12 | 行的左右内边距；分隔线从这里开始。 |
-| `row-radius` | 8 | 10 | 8 | 悬停和选中底色的圆角。 |
-| `row-gap` | 2 | 0 | 2 | 侧边栏项之间的间隔。触屏上的列表用分隔线，不留间隔。 |
+| `row-height` | 36 | 44 | 40 | Minimum height for sidebar items and list rows. |
+| `row-padding-x` | 10 | 16 | 12 | Horizontal row padding; inset dividers align here. |
+| `row-radius` | 8 | 10 | 8 | Corner radius for hover and selected row fills. |
+| `row-gap` | 2 | 0 | 2 | Gap between sidebar items. Touch lists use dividers with zero gap. |
 <!-- /tokens -->
 
-- **macOS / iPadOS**：用系统的 `NavigationSplitView` 侧边栏，它是悬浮的玻璃面板；行高、字号交给系统，不要加实色背景。
-- **Web**：宽 `sidebar-width`，`surface` 底（比内容区亮一层），右边一条 1px `line`；用户可以拖动调整宽度。
-- 每项高 `row-height`，项与项之间 `row-gap`，左右内边距 `row-padding-x`，选中块离侧边栏边缘 `space-2`，圆角 `row-radius`。
-- 全局入口：图标 `icon-size-md`、`ink-secondary`，文字 `type-body`、`ink`。
-- 分组标题：`footnote` 字号、**常规字重**、`ink-tertiary`，后面一个小箭头，点击折叠。组与组之间 `space-4`。
-- 会话名：`callout` 字号、`ink`，不带图标，末尾截断，悬停时显示完整名称。
-- 会话的状态放在名字后面，`icon-size-sm`：AI 正在做用 `spinner` 加载动效，等你确认用 `warning` 色的图标，有新回复用一个 6px 的 `ink` 圆点。没有状态就什么都不放。
-- 会话的操作（重命名、置顶、删除）收进一个「更多」：悬停这一行时出现在最右端，状态先让开，名字截断得更早一点；触屏上没有这个按钮，用长按菜单。
-- 分组标题和会话名太长时都截断成一行；分组标题的名字放在 `<span>` 里，后面的小箭头留在原地。不能折叠的标题（`p` 或 `legend`）只是一行字，悬停没有变化。
-- 一个分组空了，写一行「还没有会话」，`ink-tertiary`，不删掉标题。
-- 会话多了，全局入口和底部账号行不动，只有中间的分组（`dn-sidebar-scroll`）滚动。
-- 悬停 `fill-hover`；选中 `fill-selected`，字重不变。选中块不用黑色填满，保持安静。
-- 底部：头像、账号名（`callout`）、设置齿轮，上方一条 1px `line`。
-- 底部账号行的头像用默认档；头像和标记的档位、写法见[头像与标记](avatar.md)。
-- 计数和快捷键放在右侧，`caption` 字号、`ink-tertiary`，用等宽数字。
+- **macOS / iPadOS**: use native `NavigationSplitView` sidebar (floating glass, system row sizing—never paint a solid background).
+- **Web**: width `sidebar-width`, `surface` background (one step brighter than canvas), 1px `line` right border, user-resizable.
+- **Rows**: height `row-height`, gap `row-gap`, horizontal padding `row-padding-x`, `row-radius`, inset `space-2` from sidebar edges. Hover `fill-hover`; active `fill-selected` (keep weight regular, never solid black).
+- **Global entries**: `icon-size-md` icon in `ink-secondary`, `type-body` `ink` label.
+- **Groups**: `footnote` regular `ink-tertiary` heading (`<span>` + trailing chevron to collapse; non-collapsible `p`/`legend` headings have no hover state), `space-4` between groups. Empty groups keep their heading with "No threads yet" in `ink-tertiary`.
+- **Threads**: `callout` `ink`, no icons, single-line ellipsis (show full title on hover). Trailing `icon-size-sm` status: `spinner` when running, `warning` icon when awaiting approval, 6px `ink` dot for unread replies. On hover, swap the status slot for a trailing "More" button (rename, pin, delete); use a context/long-press menu on touch.
+- **Scrolling & footer**: keep global entries and footer pinned while `.dn-sidebar-scroll` scrolls. Footer has a 1px `line` top border, default [Avatar](avatar.md), `callout` name, and settings gear. Counts and shortcuts sit right-aligned in `caption` tabular figures (`ink-tertiary`).
 
 ## Web
 
@@ -45,14 +37,14 @@
   border-right: var(--stroke-line) solid var(--line);
   background: var(--surface);
 }
-/* 会话多了只滚中间这一段，全局入口和底部账号行不动 */
+/* Only the middle list scrolls; global entries and footer stay pinned */
 .dn-sidebar-scroll { display: flex; flex: 1; flex-direction: column; gap: var(--space-4); min-height: 0; margin-inline: calc(var(--space-2) * -1); padding-inline: var(--space-2); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
 .dn-sidebar-section, .dn-sidebar-group { display: flex; flex-direction: column; gap: var(--row-gap); }
 .dn-sidebar-group { interpolate-size: allow-keywords; }
 .dn-sidebar-group::details-content { display: flex; flex-direction: column; gap: var(--row-gap); block-size: 0; overflow: clip; transition: block-size var(--duration-base) var(--ease-standard), content-visibility var(--duration-base) allow-discrete; }
 .dn-sidebar-group[open]::details-content { block-size: auto; }
 @media (prefers-reduced-motion: reduce) { .dn-sidebar-group::details-content { transition: none; } }
-/* 窄于 breakpoint-sm 时侧边栏不占位，收进抽屉，由顶栏左边的按钮打开（见场景说明） */
+/* Below breakpoint-sm, hide the docked sidebar and open it via the top-bar drawer button */
 @media (max-width: 760px) { .dn-app > .dn-sidebar { display: none; } }
 .dn-sidebar-heading {
   display: flex;
@@ -68,7 +60,7 @@
   white-space: nowrap;
   list-style: none;
 }
-/* 只有能折叠的标题（summary）可点；p 或 legend 写的标题只是一行字 */
+/* Only collapsible summary headings are clickable; p or legend headings stay static */
 summary.dn-sidebar-heading { cursor: pointer; }
 .dn-sidebar-heading > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .dn-sidebar-heading::-webkit-details-marker { display: none; }
@@ -94,11 +86,11 @@ summary.dn-sidebar-heading { cursor: pointer; }
 .dn-sidebar-item:active { background: var(--fill-selected); }
 .dn-sidebar-item[aria-current="page"] { background: var(--fill-selected); }
 .dn-sidebar-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-/* 会话的状态，在名字后面：进行中转圈、等你确认、有新回复的圆点 */
+/* Thread status after the title: running spinner, awaiting approval, or unread dot */
 .dn-sidebar-item > .dn-sidebar-status { --loader-size: var(--icon-size-sm); flex: none; width: var(--icon-size-sm); height: var(--icon-size-sm); color: var(--ink-tertiary); }
 .dn-sidebar-item > .dn-sidebar-status.is-waiting { color: var(--warning); }
 .dn-sidebar-item > .dn-sidebar-status.is-unread { width: 6px; height: 6px; margin-inline: 3px; border-radius: var(--radius-full); background: var(--ink); }
-/* 会话行：悬停时右端换成「更多」，状态先让开；底色画在整行上，名字和按钮各占一段，不叠在一起。触屏上用长按菜单 */
+/* Thread row: swap status for More on hover; keep background on the row wrapper */
 .dn-sidebar-row { display: flex; align-items: center; min-width: 0; border-radius: var(--row-radius); transition: background-color var(--duration-instant) var(--ease-standard); }
 .dn-sidebar-row > .dn-sidebar-item { flex: 1; background: transparent; }
 @media (hover: hover) { .dn-sidebar-row:hover { background: var(--fill-hover); } }
@@ -123,36 +115,36 @@ summary.dn-sidebar-heading { cursor: pointer; }
 ```
 
 ```html
-<nav class="dn-sidebar" aria-label="侧边栏">
+<nav class="dn-sidebar" aria-label="Sidebar">
   <div class="dn-sidebar-section">
-    <a class="dn-sidebar-item" href="#"><svg class="dn-icon" aria-hidden="true"><use href="#dn-plus"/></svg><span class="dn-sidebar-label">新建</span><span class="dn-sidebar-count">⌘N</span></a>
-    <a class="dn-sidebar-item" href="#"><svg class="dn-icon" aria-hidden="true"><use href="#dn-search"/></svg><span class="dn-sidebar-label">搜索</span></a>
-    <a class="dn-sidebar-item" href="#"><svg class="dn-icon" aria-hidden="true"><use href="#dn-history"/></svg><span class="dn-sidebar-label">定时任务</span></a>
+    <a class="dn-sidebar-item" href="#"><svg class="dn-icon" aria-hidden="true"><use href="#dn-plus"/></svg><span class="dn-sidebar-label">New</span><span class="dn-sidebar-count">⌘N</span></a>
+    <a class="dn-sidebar-item" href="#"><svg class="dn-icon" aria-hidden="true"><use href="#dn-search"/></svg><span class="dn-sidebar-label">Search</span></a>
+    <a class="dn-sidebar-item" href="#"><svg class="dn-icon" aria-hidden="true"><use href="#dn-history"/></svg><span class="dn-sidebar-label">Automations</span></a>
   </div>
   <div class="dn-sidebar-scroll">
   <details class="dn-sidebar-group" open>
     <summary class="dn-sidebar-heading"><span>deernova-style</span><svg class="dn-icon" aria-hidden="true"><use href="#dn-chevron-down"/></svg></summary>
-    <div class="dn-sidebar-row"><a class="dn-sidebar-item" href="#" aria-current="page"><span class="dn-sidebar-label">Acme UI 风格指南优化</span><dn-loader class="dn-sidebar-status" name="spinner" aria-label="进行中"></dn-loader></a><button class="dn-icon-button is-sm dn-sidebar-action" type="button" aria-label="更多" aria-haspopup="menu"><svg class="dn-icon" aria-hidden="true"><use href="#dn-more"/></svg></button></div>
-    <div class="dn-sidebar-row"><a class="dn-sidebar-item" href="#"><span class="dn-sidebar-label">首页麋鹿的散步动画</span><span class="dn-sidebar-status is-unread" role="img" aria-label="有新回复"></span></a><button class="dn-icon-button is-sm dn-sidebar-action" type="button" aria-label="更多" aria-haspopup="menu"><svg class="dn-icon" aria-hidden="true"><use href="#dn-more"/></svg></button></div>
+    <div class="dn-sidebar-row"><a class="dn-sidebar-item" href="#" aria-current="page"><span class="dn-sidebar-label">Acme UI style guide cleanup</span><dn-loader class="dn-sidebar-status" name="spinner" aria-label="Running"></dn-loader></a><button class="dn-icon-button is-sm dn-sidebar-action" type="button" aria-label="More" aria-haspopup="menu"><svg class="dn-icon" aria-hidden="true"><use href="#dn-more"/></svg></button></div>
+    <div class="dn-sidebar-row"><a class="dn-sidebar-item" href="#"><span class="dn-sidebar-label">Homepage elk walk animation</span><span class="dn-sidebar-status is-unread" role="img" aria-label="Unread reply"></span></a><button class="dn-icon-button is-sm dn-sidebar-action" type="button" aria-label="More" aria-haspopup="menu"><svg class="dn-icon" aria-hidden="true"><use href="#dn-more"/></svg></button></div>
   </details>
   <details class="dn-sidebar-group" open>
     <summary class="dn-sidebar-heading"><span>dumbo</span><svg class="dn-icon" aria-hidden="true"><use href="#dn-chevron-down"/></svg></summary>
-    <a class="dn-sidebar-item" href="#"><span class="dn-sidebar-label">沙箱个人助理实现审查</span></a>
+    <a class="dn-sidebar-item" href="#"><span class="dn-sidebar-label">Sandboxed assistant code review</span></a>
   </details>
   </div>
-  <div class="dn-sidebar-footer"><span class="dn-avatar" aria-hidden="true">林</span><span class="dn-sidebar-label">林一</span><span class="dn-sidebar-count">Pro</span><button class="dn-icon-button" type="button" aria-label="设置"><svg class="dn-icon" aria-hidden="true"><use href="#dn-settings"/></svg></button></div>
+  <div class="dn-sidebar-footer"><span class="dn-avatar" aria-hidden="true">A</span><span class="dn-sidebar-label">Alex Lin</span><span class="dn-sidebar-count">Pro</span><button class="dn-icon-button" type="button" aria-label="Settings"><svg class="dn-icon" aria-hidden="true"><use href="#dn-settings"/></svg></button></div>
 </nav>
 ```
 
 ## SwiftUI
 
-系统侧边栏自带玻璃和系统行高，直接用；分组用可折叠的 `Section`。
+Use the native `NavigationSplitView` sidebar with collapsible `Section` groups; it handles glass and row metrics automatically.
 
 ```swift
 NavigationSplitView {
     List(selection: $selection) {
-        Label("新建", systemImage: "plus").tag(Item.new)
-        Label("搜索", systemImage: "magnifyingglass").tag(Item.search)
+        Label("New", systemImage: "plus").tag(Item.new)
+        Label("Search", systemImage: "magnifyingglass").tag(Item.search)
         ForEach(projects) { project in
             Section(project.name, isExpanded: $expanded[project.id]) {
                 ForEach(project.chats) { chat in
@@ -162,16 +154,16 @@ NavigationSplitView {
         }
     }
     .navigationSplitViewColumnWidth(min: 220, ideal: Deernova.sidebarWidth, max: 360)
-    .safeAreaInset(edge: .bottom) { AccountRow() }    // 头像、账号名、设置
+    .safeAreaInset(edge: .bottom) { AccountRow() }    // Avatar, name, settings
 } detail: {
     DetailView(selection: selection)
 }
 .tint(.brandAccent)
 ```
 
-## 不要
+## Don'ts
 
-- 在 SwiftUI 端给侧边栏加实色背景盖掉系统玻璃；在 Web 上给侧边栏加模糊效果。
-- 分组标题用粗体或大写字母；会话名前加图标。
-- 会话的「更多」一直显示；会话多了把底部账号行一起推出屏幕。
-- 一级导航超过两层；用彩色图标区分每一项（图标一律灰色）。
+- Paint a solid background over the SwiftUI glass sidebar, or add backdrop blur to the Web sidebar.
+- Set group headings in bold or all caps, or put icons on thread rows.
+- Keep the thread "More" button permanently visible, or let long lists scroll the footer off-screen.
+- Nest navigation beyond two levels or color-code sidebar icons (keep icons monochrome gray).

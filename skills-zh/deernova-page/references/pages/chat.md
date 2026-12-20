@@ -1,0 +1,231 @@
+# AI 对话页
+
+和 AI 来回对话：新对话首页、进行中的对话与产物预览。主角是对话本身，界面尽量退后。组件见 style 的 [AI 输入框](../../../deernova-style/references/components/composer.md)、[消息](../../../deernova-style/references/components/message.md)、[思考与工具调用](../../../deernova-style/references/components/step-row.md)和[产物预览](../../../deernova-style/references/components/artifact.md)。
+
+## 区块
+
+| 区块 | 放什么 | 必须 |
+| --- | --- | --- |
+| 侧边栏 | 新对话、搜索、按今天/本周/更早分组的历史对话（AI 起名可改）、账号设置；打开预览时自动收起 | 桌面是 |
+| 顶栏 | 收起/展开侧边栏（窄屏开抽屉）、当前对话菜单（重命名、分享、删除）、分享；首页只留左边按钮 | 是 |
+| 新对话首页 | 问候、输入框、三到四个[建议](../../../deernova-style/references/components/suggestion.md)，视觉居中 | 新对话时 |
+| 对话 | 用户消息靠右气泡；回答直接排版不套气泡；思考和工具调用收成一行灰字 | 是 |
+| 输入框 | 固定底部且与对话栏同宽；附件、`@`、`/` 在框内，模型与上下文在右下方；发送与停止同位 | 是 |
+| 预览面板 | 生成文件、页面或图片时在右边打开，对话栏变窄，不跳转页面 | 有产物时 |
+
+- **对话栏居中，宽不超过 `content-max`。** 消息比输入框左右多缩进 `space-3`。
+- **建议要具体。** 写三四个拿手功能（「总结一份文件」），不写「问我任何问题」；首条消息后消失，追问最多三条。
+- **跟随到底，让位用户。** 上翻即停并出「回到底部」，回到底后恢复。
+- **回答直接说事。** 不寒暄、不复述、不用 emoji 当小标题；复制、重新生成、反馈悬停才出。
+- **危险操作停在对话里确认。** [权限确认](../../../deernova-style/references/components/approval.md)卡片停在当前位置，确认后收成一行。
+- 连续几分钟的自主任务用 [AI 任务页](task.md)；免责提示只在输入框下出现一次（[AI 输入框](../../../deernova-style/references/components/composer.md)）。
+
+## 网页
+
+桌面和手机浏览器的布局写法，窄屏规则见本节末尾。
+
+```css
+.dn-chat { display: grid; grid-template-columns: minmax(0, 1fr) auto; flex: 1; min-height: 0; }
+.dn-chat-main { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.dn-chat-scroll { flex: 1; min-height: 0; overflow-y: auto; scrollbar-gutter: stable both-edges; padding: var(--space-6) 0; }
+.dn-chat-dock { padding-bottom: var(--space-4); }
+.dn-chat-scroll .dn-thread { padding-inline: calc(var(--page-margin) + var(--space-3)); }
+.dn-chat .dn-preview { width: min(48vw, 560px); }
+/* 新对话首页：输入框和它下面的模型一行占满栏宽 */
+.dn-home-main > .dn-composer-stack { width: 100%; }
+/* 预览里的文档：标题、正文和一张小表，左右留白和顶栏的标题对齐 */
+.dn-chat-doc { padding: var(--space-6) var(--space-4) var(--space-8); overflow-y: auto; }
+.dn-chat-doc > h3 { margin: 0 0 var(--space-3); font: var(--type-title); }
+.dn-chat-doc > p { margin: 0 0 var(--space-4); color: var(--ink-secondary); }
+.dn-chat-doc > .dn-table { margin-bottom: var(--space-4); }
+@media (max-width: 960px) {
+  .dn-chat { grid-template-columns: minmax(0, 1fr); }
+  .dn-chat .dn-preview { position: fixed; inset: 0 0 0 auto; z-index: var(--z-overlay); width: min(100%, var(--sheet-width-md)); box-shadow: var(--shadow-float); }
+}
+```
+
+新对话首页（分组侧边栏、极简顶栏、居中输入框与建议）：
+
+```html
+<div class="dn-app ex-page">
+  <nav class="dn-sidebar" aria-label="侧边栏">
+    <div class="dn-sidebar-section">
+      <a class="dn-sidebar-item" href="#" aria-current="page"><svg class="dn-icon" aria-hidden="true"><use href="#dn-new-chat"/></svg><span class="dn-sidebar-label">新对话</span><span class="dn-sidebar-count">⌘N</span></a>
+      <a class="dn-sidebar-item" href="#"><svg class="dn-icon" aria-hidden="true"><use href="#dn-search"/></svg><span class="dn-sidebar-label">搜索</span><span class="dn-sidebar-count">⌘K</span></a>
+    </div>
+    <div class="dn-sidebar-scroll">
+      <details class="dn-sidebar-group" open><summary class="dn-sidebar-heading"><span>今天</span><svg class="dn-icon" aria-hidden="true"><use href="#dn-chevron-down"/></svg></summary><a class="dn-sidebar-item" href="#"><span class="dn-sidebar-label">第三季度经营分析</span></a></details>
+      <details class="dn-sidebar-group" open><summary class="dn-sidebar-heading"><span>本周</span><svg class="dn-icon" aria-hidden="true"><use href="#dn-chevron-down"/></svg></summary><a class="dn-sidebar-item" href="#"><span class="dn-sidebar-label">起草一封邮件给设计组</span></a></details>
+    </div>
+    <div class="dn-sidebar-footer"><span class="dn-avatar" aria-hidden="true">林</span><span class="dn-sidebar-label">林一</span><span class="dn-sidebar-count">个人版</span><button class="dn-icon-button" type="button" aria-label="设置"><svg class="dn-icon" aria-hidden="true"><use href="#dn-settings"/></svg></button></div>
+  </nav>
+  <div class="dn-app-main">
+    <header class="dn-toolbar"><button class="dn-icon-button" type="button" aria-label="收起侧边栏"><svg class="dn-icon" aria-hidden="true"><use href="#dn-sidebar"/></svg></button></header>
+    <div class="dn-app-content"><div class="dn-home"><div class="dn-home-main">
+      <h2 class="dn-home-title">下午好，林一</h2>
+      <div class="dn-composer-stack">
+        <div class="dn-composer is-stacked">
+          <textarea rows="2" aria-label="消息" placeholder="描述你要做的事，可以拖入文件"></textarea>
+          <div class="dn-composer-toolbar">
+            <button class="dn-icon-button" type="button" aria-label="添加" aria-haspopup="menu"><svg class="dn-icon" aria-hidden="true"><use href="#dn-plus"/></svg></button>
+            <button class="dn-icon-button" type="button" aria-label="工具" aria-haspopup="menu"><svg class="dn-icon" aria-hidden="true"><use href="#dn-options"/></svg></button>
+            <div class="dn-composer-end"><button class="dn-icon-button" type="button" aria-label="语音输入"><svg class="dn-icon" aria-hidden="true"><use href="#dn-voice"/></svg></button><button class="dn-send" type="button" aria-label="发送" disabled><svg class="dn-icon" aria-hidden="true"><use href="#dn-send"/></svg></button></div>
+          </div>
+        </div>
+        <div class="dn-composer-meta"><button class="dn-meta-button" type="button" aria-haspopup="menu"><b>DeepSeek V3</b><svg class="dn-icon" aria-hidden="true"><use href="#dn-chevron-down"/></svg></button></div>
+      </div>
+      <div class="dn-suggestions" role="group" aria-label="建议">
+        <button class="dn-suggestion" type="button"><svg class="dn-icon" aria-hidden="true"><use href="#dn-document"/></svg><span>总结一份文件</span></button>
+        <button class="dn-suggestion" type="button"><svg class="dn-icon" aria-hidden="true"><use href="#dn-mail"/></svg><span>起草一封邮件</span></button>
+        <button class="dn-suggestion" type="button"><svg class="dn-icon" aria-hidden="true"><use href="#dn-table"/></svg><span>整理一张表格</span></button>
+      </div>
+    </div></div></div>
+  </div>
+</div>
+```
+
+进行中的对话（工具步骤折叠、产物卡片与右侧预览）：
+
+```html
+<div class="dn-app ex-page is-tall">
+  <div class="dn-app-main">
+    <header class="dn-toolbar">
+      <button class="dn-icon-button" type="button" aria-label="展开侧边栏"><svg class="dn-icon" aria-hidden="true"><use href="#dn-sidebar"/></svg></button>
+      <button class="dn-toolbar-title" type="button"><span>第三季度经营分析</span><svg class="dn-icon" aria-hidden="true"><use href="#dn-chevron-down"/></svg></button>
+      <div class="dn-toolbar-actions"><button class="dn-icon-button" type="button" aria-label="分享"><svg class="dn-icon" aria-hidden="true"><use href="#dn-share"/></svg></button></div>
+    </header>
+    <div class="dn-chat">
+      <div class="dn-chat-main">
+        <div class="dn-chat-scroll"><div class="dn-column dn-thread">
+          <div class="dn-message-user">把这三个月的订阅数据整理成一份分析，重点看年付</div>
+          <details class="dn-activity"><summary><svg class="dn-icon" aria-hidden="true"><use href="#dn-tool"/></svg>已读取 3 个文件<svg class="dn-icon" aria-hidden="true"><use href="#dn-chevron-right"/></svg></summary></details>
+          <div class="dn-message-assistant">
+            <p>年付占比从 31% 升到 44%，主要来自 9 月的定价调整。</p>
+            <ul><li>9 月年付新订阅比 8 月多 62%，月付没有下降。</li><li>年付退款率 1.2%，和上季度持平。</li></ul>
+            <p>分析放在右边的文档里，结论在第一页。</p>
+            <div class="dn-artifact" role="button" tabindex="0" aria-current="true"><span class="dn-artifact-icon"><svg class="dn-icon" aria-hidden="true"><use href="#dn-document"/></svg></span><span class="dn-artifact-text"><span class="dn-artifact-title">第三季度经营分析</span><span class="dn-artifact-meta">文档，3 页</span></span></div>
+          </div>
+        </div></div>
+        <div class="dn-column dn-chat-dock"><div class="dn-composer-stack">
+          <div class="dn-composer"><button class="dn-icon-button" type="button" aria-label="添加" aria-haspopup="menu"><svg class="dn-icon" aria-hidden="true"><use href="#dn-plus"/></svg></button><textarea rows="1" aria-label="消息" placeholder="接着问"></textarea><button class="dn-send" type="button" aria-label="发送" disabled><svg class="dn-icon" aria-hidden="true"><use href="#dn-send"/></svg></button></div>
+          <div class="dn-composer-meta"><button class="dn-meta-button" type="button" aria-haspopup="menu"><b>DeepSeek V3</b><svg class="dn-icon" aria-hidden="true"><use href="#dn-chevron-down"/></svg></button><span class="dn-context-ring" role="img" aria-label="上下文已用 30%"></span></div>
+        </div></div>
+      </div>
+      <aside class="dn-preview" aria-label="预览">
+        <div class="dn-preview-head"><span class="dn-preview-title">第三季度经营分析</span><div class="dn-preview-head-end"><button class="dn-icon-button" type="button" aria-label="下载"><svg class="dn-icon" aria-hidden="true"><use href="#dn-download"/></svg></button><button class="dn-icon-button" type="button" aria-label="关闭"><svg class="dn-icon" aria-hidden="true"><use href="#dn-close"/></svg></button></div></div>
+        <div class="dn-preview-frame dn-chat-doc">
+          <h3>年付占比升到 44%</h3>
+          <p>九月起年付首月优惠改为直接折扣，年付新订阅比八月多 62%，月付没有下降。</p>
+          <table class="dn-table">
+            <thead><tr><th scope="col">月份</th><th class="is-number" scope="col">年付占比</th><th class="is-number" scope="col">新订阅</th></tr></thead>
+            <tbody><tr><td>8 月</td><td class="is-number">33%</td><td class="is-number">1,310</td></tr><tr><td>9 月</td><td class="is-number">44%</td><td class="is-number">2,120</td></tr></tbody>
+          </table>
+        </div>
+      </aside>
+    </div>
+  </div>
+</div>
+```
+
+### 窄屏和手机浏览器
+
+- 窄于 `breakpoint-md`：预览变成从右侧滑出的[抽屉](../../../deernova-style/references/components/sheet.md)。
+- 窄于 `breakpoint-sm`：侧边栏收成抽屉；输入框避开安全区与键盘；用户气泡最宽八成，回答占满栏宽。
+
+## Mac 应用
+
+原生 SwiftUI 外壳；区块、变量和文案同网页。尺寸见 [macOS](../../../deernova-style/references/scenes/macos.md)。
+
+- `NavigationSplitView`：系统 Liquid Glass 侧边栏，`.inspector` 放预览（⌥⌘I），标题菜单与分享在工具栏。
+- 快捷键：⌘N 新对话，⌘K 搜索，⌘. 或 Esc 停止，⌘⇧C 复制最后一条回答。
+
+```swift
+NavigationSplitView {
+    List(conversations, selection: $selected) { Text($0.title) }
+        .toolbar { Button("新对话", systemImage: "square.and.pencil", action: newChat) }
+} detail: {
+    ThreadView(conversation: selected)
+        .safeAreaInset(edge: .bottom) { Composer() }
+        .navigationTitle(selected?.title ?? "")
+        .toolbar { ShareLink(item: shareURL) }
+        .inspector(isPresented: $showsPreview) { ArtifactPreview() }
+}
+```
+
+```html
+<div class="ex-mac">
+  <nav class="ex-mac-sidebar" aria-label="对话">
+    <div class="ex-lights" aria-hidden="true"><i></i><i></i><i></i></div>
+    <a class="dn-sidebar-item" href="#"><svg class="dn-icon" aria-hidden="true"><use href="#dn-new-chat"/></svg><span class="dn-sidebar-label">新对话</span></a>
+    <a class="dn-sidebar-item" href="#"><svg class="dn-icon" aria-hidden="true"><use href="#dn-search"/></svg><span class="dn-sidebar-label">搜索</span></a>
+    <p class="dn-sidebar-heading">今天</p>
+    <a class="dn-sidebar-item" href="#" aria-current="page"><span class="dn-sidebar-label">第三季度经营分析</span></a>
+    <p class="dn-sidebar-heading">本周</p>
+    <a class="dn-sidebar-item" href="#"><span class="dn-sidebar-label">起草一封邮件给设计组</span></a>
+  </nav>
+  <div class="ex-mac-main">
+    <div class="ex-mac-bar"><span class="ex-mac-title">第三季度经营分析</span><button class="dn-glass dn-glass-button" type="button" aria-label="分享"><svg class="dn-icon" aria-hidden="true"><use href="#dn-share"/></svg></button></div>
+    <div class="ex-mac-body"><div class="dn-thread">
+      <div class="dn-message-user">把这三个月的订阅数据整理成一份分析，重点看年付</div>
+      <details class="dn-activity"><summary><svg class="dn-icon" aria-hidden="true"><use href="#dn-tool"/></svg>已读取 3 个文件<svg class="dn-icon" aria-hidden="true"><use href="#dn-chevron-right"/></svg></summary></details>
+      <div class="dn-message-assistant"><p>年付占比从 31% 升到 44%，主要来自 9 月的定价调整。</p><div class="dn-artifact" role="button" tabindex="0" aria-current="true"><span class="dn-artifact-icon"><svg class="dn-icon" aria-hidden="true"><use href="#dn-document"/></svg></span><span class="dn-artifact-text"><span class="dn-artifact-title">第三季度经营分析</span><span class="dn-artifact-meta">文档，3 页</span></span></div></div>
+    </div></div>
+    <div class="ex-mac-dock"><div class="dn-composer"><button class="dn-icon-button" type="button" aria-label="添加"><svg class="dn-icon" aria-hidden="true"><use href="#dn-plus"/></svg></button><textarea rows="1" aria-label="消息"></textarea><button class="dn-send" type="button" aria-label="发送" disabled><svg class="dn-icon" aria-hidden="true"><use href="#dn-send"/></svg></button></div></div>
+  </div>
+</div>
+```
+
+## iPhone 应用
+
+原生 iOS SwiftUI 外壳；区块、变量和文案同网页。iPad 用 Mac 结构与触控尺寸。
+
+- 首页对话列表（`NavigationStack`）点入对话；输入框贴键盘上方。
+- 预览用全屏 sheet；建议两行可横滑；长按回答出复制/重新生成菜单。
+
+```swift
+NavigationStack {
+    List(conversations) { NavigationLink($0.title, value: $0) }
+        .navigationTitle("对话")
+        .toolbar { Button("新对话", systemImage: "square.and.pencil", action: newChat) }
+        .navigationDestination(for: Conversation.self) { conversation in
+            ThreadView(conversation: conversation).safeAreaInset(edge: .bottom) { Composer() }.navigationBarTitleDisplayMode(.inline)
+        }
+}
+```
+
+```html
+<div class="ex-device">
+  <div class="ex-phone" data-density="touch">
+    <div class="ex-phone-status" aria-hidden="true"><span>9:41</span><span>100%</span></div>
+    <div class="ex-phone-body">
+      <div class="ex-ios-nav"><button class="dn-icon-button" type="button" aria-label="返回"><svg class="dn-icon" aria-hidden="true"><use href="#dn-chevron-left"/></svg></button><span class="ex-ios-nav-title">第三季度经营分析</span><button class="dn-icon-button" type="button" aria-label="分享"><svg class="dn-icon" aria-hidden="true"><use href="#dn-share"/></svg></button></div>
+      <div class="dn-thread">
+        <div class="dn-message-user">把这三个月的订阅数据整理成一份分析，重点看年付</div>
+        <details class="dn-activity"><summary><svg class="dn-icon" aria-hidden="true"><use href="#dn-tool"/></svg>已读取 3 个文件<svg class="dn-icon" aria-hidden="true"><use href="#dn-chevron-right"/></svg></summary></details>
+        <div class="dn-message-assistant"><p>年付占比从 31% 升到 44%。</p><div class="dn-artifact" role="button" tabindex="0"><span class="dn-artifact-icon"><svg class="dn-icon" aria-hidden="true"><use href="#dn-document"/></svg></span><span class="dn-artifact-text"><span class="dn-artifact-title">第三季度经营分析</span><span class="dn-artifact-meta">文档，3 页</span></span></div></div>
+      </div>
+    </div>
+    <div class="ex-ios-dock"><div class="dn-composer"><button class="dn-icon-button" type="button" aria-label="添加"><svg class="dn-icon" aria-hidden="true"><use href="#dn-plus"/></svg></button><textarea rows="1" aria-label="消息"></textarea><button class="dn-send" type="button" aria-label="发送" disabled><svg class="dn-icon" aria-hidden="true"><use href="#dn-send"/></svg></button></div></div>
+  </div>
+</div>
+```
+
+## 状态
+
+| 情况 | 样子 |
+| --- | --- |
+| 正在生成 | 回答流式显示；发送换成停止，`Esc` 也能停 |
+| 已停止 | 保留已写部分，末尾一行灰字「已停止」加「继续」 |
+| 出错 | 回答位一行说明（「网络断开了」）加「重试」，用户消息不丢 |
+| 对话太长 | 上下文满后提示「开一个新对话，带上这段的摘要」加按钮 |
+| 等待确认 | 权限卡片停在对话里，侧边栏该对话旁显示圆点 |
+| 没有记录 | 侧边栏只留「新对话」，不放空状态插图 |
+
+## 不要
+
+- 给回答套气泡，或开头寒暄、结尾客套、用 emoji 当小标题。
+- 常驻五个胶囊按钮，或把工具过程整段展开在正文前。
+- 首页建议写「问我任何问题」，或建议超过四条。
+- 用户上翻阅读时强行把页面拉回底部。
+- 点开产物跳新页面导致位置丢失。
+- 多处重复写「AI 可能出错」。

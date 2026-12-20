@@ -47,7 +47,7 @@ test('the skills draw every icon from the icon set and every loader from the loa
   const { icons } = await readIcons();
   const names = new Set(icons.map(icon => icon.name));
   const docs = [];
-  for (const dir of ['skills/deernova-style', 'skills/deernova-material']) {
+  for (const dir of ['skills/deernova-style', 'skills/deernova-material', 'skills-zh/deernova-style', 'skills-zh/deernova-material']) {
     docs.push(join(dir, 'SKILL.md'), ...(await readdir(join(dir, 'references'), { recursive: true })).filter(file => file.endsWith('.md')).map(file => join(dir, 'references', file)));
   }
   for (const file of docs) {

@@ -1,42 +1,41 @@
-# 空状态与错误页
+# Empty State & Error Pages
 
-列表、搜索结果或整个页面没有内容时显示：说明现在是什么状态，再给出下一步。页面打不开（找不到、没有权限、离线、服务出错）时的**错误页**用同一种版式，见下面的[错误页](#错误页)。
+Shown when a list, search, or view has no content—explain the state and offer the next step. Full-area failures (404, 403, offline, 5xx) share this same layout under [Error Pages](#error-pages).
 
-**需要提供**：图标、标题（描述状态）、一句正文（告诉用户怎么开始），以及最多一个主操作和一个次操作。
+**Provide**: icon, title (describing state), one-line body (how to start), and at most one primary + one secondary action.
 
-## 尺寸
+## Sizes
 
 <!-- tokens:empty-state -->
-| Token | 桌面<br>Web 应用、macOS 内容区 | 触控<br>iOS、iPadOS、Web 触屏 | 舒展<br>官网与文档 | 用途 |
+| Token | Desktop<br>Web App, macOS content area | Touch<br>iOS, iPadOS, Web Touch | Comfortable<br>Website & Docs | Usage |
 | --- | --- | --- | --- | --- |
-| `empty-title-size` | 24 | 20 | 32 | 空状态标题（衬线）字号。 |
-| `empty-icon-size` | 32 | 36 | 40 | 空状态图标的边长。 |
+| `empty-title-size` | 24 | 20 | 32 | Empty state title (serif) font size. |
+| `empty-icon-size` | 32 | 36 | 40 | Empty state icon size. |
 <!-- /tokens -->
 
-- 在可用区域里视觉居中：水平居中，垂直方向略高于正中（上下留白约 2 : 3），见 [布局与对齐](../foundations/layout.md)。图标 `empty-icon-size`、细线、`ink-tertiary`；标题用衬线 `empty-title-size`、半粗；正文 `type-body`、`ink-secondary`，最大宽度 320。
-- 按钮用[大号](button.md)。
-- 搜索没有结果时不放按钮，标题写成「没有找到“关键词”」，正文给出修改建议。
+- Center horizontally and optically above vertical center (2:3 top/bottom split; see [Layout](../foundations/layout.md)). Icon: `empty-icon-size`, thin stroke, `ink-tertiary`. Title: serif `empty-title-size`, semibold. Body: `type-body`, `ink-secondary`, max-width 320.
+- Use [large buttons](button.md).
+- For empty search results, omit buttons: title `No results for "<query>"`, body suggesting query adjustments.
 
-## 错误页
+## Error Pages
 
-整个页面或一整块内容打不开时，在内容区里显示，版式和空状态相同。
+Used in-place inside the content area when a view or route fails to load.
 
-- **只换内容区**：侧边栏、顶栏照常显示，用户可以直接去别的地方；不跳到一个独立的错误网站。
-- **图标**仍是 `ink-tertiary` 细线，不用红色，不放插画；标题、正文、按钮的规格同空状态。
-- **错误编号**放在按钮下面一行，`caption`、`ink-tertiary`、等宽，例如「错误编号 7f3a-92c1」，可以选中复制；没有编号就不写。不在标题里写「404」「500」。
-- **按钮**最多两个，主按钮是最可能解决问题的动作。
+- **Swap content area only**: keep sidebar and toolbar intact so users can navigate elsewhere.
+- **Icon**: `ink-tertiary` thin stroke (never red or illustrated); typography and buttons match empty states.
+- **Error code**: optional monospaced `caption` (`ink-tertiary`, selectable) below buttons (`Error code 7f3a-92c1`). Never put `404` or `500` in the title.
+- **Actions**: up to two buttons, leading with the most likely recovery action.
 
-| 情况 | 标题 | 正文 | 按钮 |
+| Case | Title | Body | Actions |
 | --- | --- | --- | --- |
-| 找不到（404） | 找不到这个页面 | 链接可能已经失效，或者内容已被删除。 | 返回首页 |
-| 没有权限（403） | 你没有访问权限 | 这个文档属于「设计组」，可以向所有者申请。 | 申请访问、切换账号 |
-| 离线 | 网络已断开 | 恢复连接后会自动重新加载。 | 重试 |
-| 服务出错（5xx） | 页面没有加载出来 | 这不是你的问题，我们已经收到报告。 | 重试、复制错误详情 |
-| 页面崩溃 | 这个页面出了问题 | 你的内容已经保存。重新加载通常能解决。 | 重新加载 |
+| Not found (404) | Page not found | The link may be broken or the content was removed. | Go home |
+| No access (403) | Access required | This document belongs to Design. Request access from the owner. | Request access, Switch account |
+| Offline | You're offline | Reloads automatically once connected. | Retry |
+| Server error (5xx) | Couldn't load this page | It's on our end and we've been notified. | Retry, Copy error details |
+| Crash | Something went wrong | Your work is saved. Reloading usually fixes this. | Reload |
 
-- **局部出错**：只有一块（一个面板、一张卡片）出错时，不用整页错误，在那一块里显示一行原因加「重试」，见[加载状态](skeleton.md)。
-- **离线时自动恢复**：网络恢复后自动重新加载，不需要用户点「重试」。
-- 写法见[反馈与通知](../foundations/feedback.md)的「错误怎么写」。
+- **Scoped error**: if only one panel or card fails, show an inline line + "Retry" inside that container (see [Skeletons](skeleton.md)).
+- **Auto-recover offline**: reload automatically on reconnect. See [Feedback](../foundations/feedback.md) for error copy rules.
 
 ## Web
 
@@ -52,27 +51,27 @@
 ```html
 <div class="dn-empty">
   <svg class="dn-icon" aria-hidden="true"><use href="#dn-file"/></svg>
-  <h3 class="dn-empty-title">还没有笔记</h3>
-  <p class="dn-empty-body">写下第一条想法，它会同步到你所有的设备。</p>
+  <h3 class="dn-empty-title">No notes yet</h3>
+  <p class="dn-empty-body">Write your first note and it will sync across your devices.</p>
   <div class="dn-empty-actions">
-    <button class="dn-button is-primary is-lg" type="button">新建笔记</button>
-    <button class="dn-button is-lg" type="button">从文件导入</button>
+    <button class="dn-button is-primary is-lg" type="button">New note</button>
+    <button class="dn-button is-lg" type="button">Import file</button>
   </div>
 </div>
 ```
 
-错误页（服务出错）：
+Error page (server failure):
 
 ```html
 <div class="dn-empty" role="alert">
   <svg class="dn-icon" aria-hidden="true"><use href="#dn-error"/></svg>
-  <h3 class="dn-empty-title">页面没有加载出来</h3>
-  <p class="dn-empty-body">这不是你的问题，我们已经收到报告。</p>
+  <h3 class="dn-empty-title">Couldn't load this page</h3>
+  <p class="dn-empty-body">It's on our end and we've been notified.</p>
   <div class="dn-empty-actions">
-    <button class="dn-button is-primary is-lg" type="button">重试</button>
-    <button class="dn-button is-lg" type="button">复制错误详情</button>
+    <button class="dn-button is-primary is-lg" type="button">Retry</button>
+    <button class="dn-button is-lg" type="button">Copy error details</button>
   </div>
-  <p class="dn-empty-code">错误编号 7f3a-92c1</p>
+  <p class="dn-empty-code">Error code 7f3a-92c1</p>
 </div>
 ```
 
@@ -80,32 +79,32 @@
 
 ```swift
 ContentUnavailableView {
-    Label("还没有笔记", systemImage: "doc.text")
+    Label("No notes yet", systemImage: "doc.text")
         .font(.system(size: Deernova.emptyTitleSize, weight: .semibold, design: .serif))
 } description: {
-    Text("写下第一条想法，它会同步到你所有的设备。")
+    Text("Write your first note and it will sync across your devices.")
 } actions: {
-    Button("新建笔记") { create() }.buttonStyle(.borderedProminent).controlSize(.large)
-    Button("从文件导入") { importFile() }.controlSize(.large)
+    Button("New note") { create() }.buttonStyle(.borderedProminent).controlSize(.large)
+    Button("Import file") { importFile() }.controlSize(.large)
 }
 
-// 搜索没有结果
+// Empty search
 ContentUnavailableView.search(text: query)
 
-// 错误页
+// Error page
 ContentUnavailableView {
-    Label("页面没有加载出来", systemImage: "exclamationmark.icloud")
+    Label("Couldn't load this page", systemImage: "exclamationmark.icloud")
 } description: {
-    Text("这不是你的问题，我们已经收到报告。")
+    Text("It's on our end and we've been notified.")
 } actions: {
-    Button("重试") { reload() }.buttonStyle(.borderedProminent).controlSize(.large)
+    Button("Retry") { reload() }.buttonStyle(.borderedProminent).controlSize(.large)
 }
 ```
 
-## 不要
+## Don'ts
 
-- 用插画或吉祥物填满空白。
-- 标题写「空空如也」这种玩笑话。
-- 出现三个以上的按钮。
-- 错误页用红色大图标、标题写「404」「出错了」，或者把堆栈和内部错误名给用户看。
-- 出错时把侧边栏和顶栏一起拿掉，让用户只能点浏览器的返回。
+- Fill empty views with illustrations or mascots.
+- Use playful filler titles like "Nothing to see here!".
+- Render three or more action buttons.
+- Show giant red icons, "404" / "Error" titles, or stack traces to users.
+- Hide the sidebar and toolbar on errors, stranding users on the browser back button.

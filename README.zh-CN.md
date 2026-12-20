@@ -4,10 +4,10 @@
 
 Deernova 的设计仓库——一套写给 AI agent 读的界面设计体系，不是组件库。
 
-[官网](https://deernova.me) · [Style 规范](https://deernova.me/guide.html) · [Page 布局](https://deernova.me/page.html) · [Material 素材](https://deernova.me/material.html)
+[中文官网](https://deernova.me/zh/) · [English Site](https://deernova.me) · [Style 规范](https://deernova.me/zh/guide.html) · [Page 布局](https://deernova.me/zh/page.html) · [Material 素材](https://deernova.me/zh/material.html)
 
 <p align="center">
-  <img src="docs/preview-compare.png" alt="同一段需求用和不用 Deernova 生成的看板对比" width="100%" />
+  <img src="docs/preview-compare.png" alt="同一段需求用和不用 Deernova 生成的 AI 工作区对比" width="100%" />
 </p>
 
 ## 这是什么
@@ -42,6 +42,11 @@ npx @deernova/material@latest install
 npx @deernova/style@latest install --agent claude
 npx @deernova/page@latest install --agent claude
 npx @deernova/material@latest install --agent claude
+
+# 安装简体中文版 skill（默认安装英文版）
+npx @deernova/style@latest install --lang zh
+npx @deernova/page@latest install --lang zh
+npx @deernova/material@latest install --lang zh
 ```
 
 **装到全局**：装到用户目录，所有项目都能用。
@@ -67,6 +72,7 @@ npx @deernova/style@latest doctor   # 检查是否安装、是否被改过、是
 
 然后直接告诉 agent：「参考 `deernova-style`、`deernova-page` 和 `deernova-material`，给这个应用做一个设置页。」
 
+- `--lang en|zh` 选择 skill 语言（默认 `en`，加 `--lang zh` 安装中文版；`update` 自动沿用已安装语言，`doctor` 会显示当前语言）。
 - `--agent agents|codex|claude` 选择写入 `.agents/skills`、`.codex/skills` 或 `.claude/skills`；`--repo <path>` 指定其他仓库；`--dir <skills-parent>` 写到自定义目录；`--global` 装到用户目录（默认 `$CODEX_HOME/skills`）。`--repo`、`--dir`、`--global` 只能选一个。
 - 更新是手动执行的。安装后的文件被改过时，CLI 拒绝覆盖；加 `--force` 会先备份再替换。
 - Web 项目如需直接引用图标、动效和 Logo 资源，可额外安装：`npm install @deernova/material`。
@@ -78,7 +84,8 @@ npx @deernova/style@latest doctor   # 检查是否安装、是否被改过、是
 | --- | --- |
 | `skills/deernova-style/` | **skill 本体，也是规范的唯一来源。** `SKILL.md` 是入口；`references/` 分成 `foundations/`、`components/`、`scenes/` 以及变量表和审查清单；`assets/` 是 `tokens.json` 和由它生成的 `tokens.css`、`tailwind.css`、`DeernovaTokens.swift` 及效果截图 |
 | `skills/deernova-page/` | 页面布局 skill：每种页面的区块顺序、取舍与窄屏适配，数值和组件都引用 style |
-| `skills/deernova-material/` | 素材 skill：图标名单与对应 SF Symbol、加载动效与 Logo 的用法和全部 id |
+| `skills/deernova-material/` | 素材 skill（英文版）：图标名单与对应 SF Symbol、加载动效与 Logo 的用法和全部 id |
+| `skills-zh/` | 三个 skill 的简体中文 Markdown 镜像（与 `skills/` 共用 tokens、资源和脚本） |
 | `packages/style/` | npm 包 `@deernova/style` 及共用 skill 安装 CLI |
 | `packages/page/` | npm 包 `@deernova/page` |
 | `packages/material/` | npm 包 `@deernova/material`（SVG 图标、数学曲线加载动效、三套 Logo 与 skill） |
@@ -105,8 +112,8 @@ npm test             # 构建并运行全部测试
 npm run pack         # 在 releases/ 生成 npm 包，不发布
 ```
 
-- **改规则**：直接编辑 `skills/deernova-style/` 里的 Markdown。`SKILL.md` 只放每次都要用到的核心规则，细节放进 `references/`。
-- **改变量**：编辑 `skills/deernova-style/assets/tokens.json`，再运行 `npm run tokens` 同步生成文件（测试会校验一致性）。尺寸 token 按三种密度（`desktop`、`touch`、`comfortable`）取值，名字里不写平台。
+- **改规则**：编辑 `skills/`（英文）和 `skills-zh/`（中文）里的 Markdown。`SKILL.md` 只放每次都要用到的核心规则，细节放进 `references/`。
+- **改变量**：编辑 `skills/deernova-style/assets/tokens.json`，再运行 `npm run tokens` 同步双语生成文件（测试会校验一致性）。尺寸 token 按三种密度（`desktop`、`touch`、`comfortable`）取值，名字里不写平台。
 - **开发服务**：CSS 保存后热更新；规范 Markdown 和 `tokens.json` 修改会实时刷新规范页。默认端口 4173 被占用时可加 `-- --port 4174`。首页动画支持 `?t=24.5` 固定时刻、`?halftone=0` 查看灰度原图。
 - 架构和改动边界见 [ARCHITECTURE.md](ARCHITECTURE.md)，当前验证结果见 [验收记录](reviews/verification.md)。
 

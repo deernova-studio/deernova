@@ -1,24 +1,24 @@
-# 标签
+# Tag
 
-一到四个字的标签，标出状态或分类，放在标题旁边或元信息里。
+Compact 1–4 word labels for status or category, placed beside titles or inside metadata.
 
-**需要提供**：文字、语气（中性 / 强调 / success / warning / danger / info）；表示状态时加一个圆点。
+**Provide**: text, tone (neutral / accent / success / warning / danger / info), and a dot for status tags.
 
-## 尺寸
+## Sizes
 
 <!-- tokens:tag -->
-| Token | 桌面<br>Web 应用、macOS 内容区 | 触控<br>iOS、iPadOS、Web 触屏 | 舒展<br>官网与文档 | 用途 |
+| Token | Desktop<br>Web App, macOS content area | Touch<br>iOS, iPadOS, Web Touch | Comfortable<br>Website & Docs | Usage |
 | --- | --- | --- | --- | --- |
-| `tag-height` | 20 | 22 | 24 | 标签高度。 |
-| `tag-padding-x` | 6 | 8 | 10 | 标签左右内边距。 |
-| `tag-font-size` | 12 | 12 | 12 | 标签字号。 |
-| `tag-radius` | 4 | 胶囊 | 胶囊 | 标签圆角。 |
+| `tag-height` | 20 | 22 | 24 | Tag height. |
+| `tag-padding-x` | 6 | 8 | 10 | Horizontal tag padding. |
+| `tag-font-size` | 12 | 12 | 12 | Tag font size. |
+| `tag-radius` | 4 | Pill | Pill | Tag corner radius. |
 <!-- /tokens -->
 
-- 中性标签：`fill-selected` 底、`ink-secondary` 字。
-- 强调标签：`accent` 底、`on-accent` 字，只用于「新」「Pro」这类需要跳出来的少数标记。
-- 有语气的标签：对应的 `-soft` 作底色，语气色作文字和圆点，例如 `success-soft` 底配 `success` 字。
-- 表示状态时一定加 5px 圆点，文字本身就要说清楚状态是什么，不能只靠颜色。
+- Neutral: `fill-selected` background, `ink-secondary` text.
+- Accent: `accent` background, `on-accent` text — reserved for sparse highlights like "New" or "Pro".
+- Semantic tones: `-soft` background with matching tone text and dot (e.g., `success-soft` + `success`).
+- Status tags always include a 5px dot and self-explanatory text; never rely on color alone.
 
 ## Web
 
@@ -45,12 +45,12 @@
 
 ```html
 <div class="dn-row">
-  <span class="dn-tag">草稿</span>
-  <span class="dn-tag is-accent">新</span>
-  <span class="dn-tag is-success"><span class="dn-dot"></span>已同步</span>
-  <span class="dn-tag is-warning"><span class="dn-dot"></span>即将到期</span>
-  <span class="dn-tag is-danger"><span class="dn-dot"></span>同步失败</span>
-  <span class="dn-tag is-info">测试版</span>
+  <span class="dn-tag">Draft</span>
+  <span class="dn-tag is-accent">New</span>
+  <span class="dn-tag is-success"><span class="dn-dot"></span>Synced</span>
+  <span class="dn-tag is-warning"><span class="dn-dot"></span>Expiring soon</span>
+  <span class="dn-tag is-danger"><span class="dn-dot"></span>Sync failed</span>
+  <span class="dn-tag is-info">Beta</span>
 </div>
 ```
 
@@ -76,11 +76,11 @@ struct Tag: View {
     }
 }
 
-Tag(text: "已同步", tone: .success, background: .successSoft, showsDot: true)
+Tag(text: "Synced", tone: .success, background: .successSoft, showsDot: true)
 ```
 
-## 不要
+## Don'ts
 
-- 用标签当按钮。
-- 一行里放超过三个标签。
-- 大量使用强调标签（它和主按钮长得像，多了就分不清）。
+- Use tags as interactive buttons.
+- Stack more than three tags in one row.
+- Overuse accent tags, which compete visually with primary buttons.

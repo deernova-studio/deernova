@@ -24,6 +24,6 @@ The CLI writes only the skill directory. It does not add application code, CSS i
 
 The skill is guidance, not a component library: `SKILL.md` picks the scene (macOS, iOS, iPadOS, web app, website) and routes to `references/` (`foundations/`, `components/` with size tables and reference CSS/SwiftUI, `scenes/`, the token table and a review checklist). `assets/` holds `tokens.json` and the files generated from it — `tokens.css` (themes × densities), `tailwind.css` (Tailwind v4) and `DeernovaTokens.swift` — plus reference screenshots. Agents apply it through the project's existing framework and components.
 
-Use `--agent claude|codex|agents` to choose the skill directory, `--dir <skills-parent>` for a custom destination, or `--global` for a user installation; these three destination modes are mutually exclusive. Repeat the same options on update.
+Use `--lang en|zh` to choose the skill language (defaults to `en`; preserved automatically on `update` and reported by `doctor`). Use `--agent claude|codex|agents` to choose the skill directory, `--dir <skills-parent>` for a custom destination, or `--global` for a user installation; these three destination modes are mutually exclusive. Repeat destination options on update.
 
 Updates are explicit. Modified skills are protected; `--force` backs up before replacing them. `doctor` exits non-zero if the skill is missing, modified or out of date.

@@ -1,61 +1,57 @@
-# 加载状态
+# Loading & Skeletons
 
-等待时给用户什么看：加载动效、骨架和进度条。原则是让人知道「正在进行」以及「大概还要多久」，同时不让布局在加载完成时跳动。
+Feedback while waiting: loaders, skeletons, and progress bars. Show what is happening and roughly how long it will take without shifting layout when content arrives.
 
-**需要提供**：要等待的内容的大致形状（几行、几张卡片、一张表），能不能知道进度，预计时长。
+**Required**: approximate content shape (lines, cards, table), whether progress is known, and expected duration.
 
-## 先选对样式
+## Picking the Right Style
 
-| 情况 | 用 | 位置 |
+| Situation | Use | Placement |
 | --- | --- | --- |
-| 按钮触发的短操作（不到 2 秒） | 按钮里的 `spinner` 动效，按钮宽度不变 | 按钮里，见[按钮](button.md) |
-| 内容区第一次加载，知道大致形状 | 骨架 | 内容原本的位置 |
-| AI 正在思考、搜索、读写文件、运行工具 | 对应的曲线动效加一句状态（见下方「加载动效」） | 对话末尾的运行状态行，见[思考、工具调用与执行步骤](step-row.md) |
-| 列表里、侧边栏里某一项正在进行 | `spinner` 动效 | 那一项的图标位置 |
-| 知道进度的长任务（上传、导出、索引） | 确定进度条 + 百分比或剩余时间 | 任务所在的位置 |
-| 不知道进度、但会持续一会儿（翻页、刷新） | 不确定进度条，细细一条 | 区域顶部 |
+| Short button action (<2s) | `spinner` inside button, fixed width | Inside [Button](button.md) |
+| Initial content load with known shape | Skeleton | In place of content |
+| AI thinking, searching, file I/O, tool run | Matching curve loader + status line | End of thread, see [Step Row](step-row.md) |
+| Active list or sidebar item | `spinner` loader | Item's icon slot |
+| Long task with known progress | Determinate progress bar + % or ETA | Task container |
+| Unknown-duration wait (paging, refresh) | Thin indeterminate bar | Top of region |
 
-## 尺寸
+## Sizes
 
 <!-- tokens:skeleton -->
-| Token | 桌面<br>Web 应用、macOS 内容区 | 触控<br>iOS、iPadOS、Web 触屏 | 舒展<br>官网与文档 | 用途 |
+| Token | Desktop<br>Web App, macOS content area | Touch<br>iOS, iPadOS, Web Touch | Comfortable<br>Website & Docs | Usage |
 | --- | --- | --- | --- | --- |
-| `skeleton-line-height` | 12 | 14 | 12 | 骨架里每一行文字块的高度。 |
+| `skeleton-line-height` | 12 | 14 | 12 | Height of each skeleton text line. |
 
-| Token | 值 | 用途 |
+| Token | Value | Usage |
 | --- | --- | --- |
-| `progress-height` | `4px` | 进度条的高度。 |
-| `shimmer-duration` | `1600ms` | 骨架微光和文字微光扫过一次的时间。（仅网页） |
+| `progress-height` | `4px` | Progress bar height. |
+| `shimmer-duration` | `1600ms` | Duration of one shimmer sweep across skeletons and text. (Web only) |
 <!-- /tokens -->
 
-- **骨架**：`fill-selected` 底的圆角块，形状照着真实内容画：文字行高 `skeleton-line-height`、圆角 `radius-xs`，最后一行短一些（60%）；头像、图标画成圆；卡片画成卡片的轮廓。上面有一道缓慢移动的微光，周期 `shimmer-duration`。
-- **文字微光**：用在「正在思考」这类运行状态的文字上：文字本身是 `ink-tertiary`，一道 `ink-secondary` 的亮带从左到右扫过，周期同上。
-- **进度条**：高 `progress-height`、`radius-full`，底是 `fill-selected`，已完成部分 `accent`；旁边写百分比或「还剩约 2 分钟」（`caption`、等宽数字）。不确定进度时，一段 30% 长的 `accent` 在轨道上来回移动。
-- **文字微光**只用在放不下动效、又需要表示「正在生成」的文字上，例如侧边栏里正在生成的会话标题；AI 运行状态行用动效，不再给文字加微光（一处在动就够了）。
+- **Skeleton**: `fill-selected` shapes matching final layout (`skeleton-line-height`, `radius-xs`, 60% last line; circles for avatars/icons; card outlines) with a `shimmer-duration` sweep.
+- **Text shimmer**: `ink-tertiary` text swept by `ink-secondary` over `shimmer-duration`. Use only where a loader icon won't fit (e.g., an active sidebar title); never pair with a running curve loader.
+- **Progress bar**: height `progress-height`, `radius-full`, `fill-selected` track, `accent` fill, paired with `caption` tabular percentage or ETA (or a 30% oscillating bar when indeterminate).
 
-## 加载动效
+## Loaders
 
-动效本身（七种动效各表示什么、怎么停下、Web 和 SwiftUI 写法）见 deernova-material 的[加载动效](../../../deernova-material/references/loaders.md)。在界面上：
+Loader definitions, stop behavior, and Web/SwiftUI usage live in [Loaders](../../../deernova-material/references/loaders.md) (`deernova-material`). In UI:
 
-- **AI 的运行状态用曲线**：思考 `thinking`（深度思考 `deep-thinking`）、搜索 `searching`、读取 `reading`、写入 `writing`、运行工具 `working`。只出现在对话末尾的运行状态行，同一屏最多一个。
-- **其他加载都用 `spinner`**：按钮里、列表和侧边栏里正在进行的一项、正在进行的步骤和任务。
-- **等待用户时不动**：等待确认、等待回答时不放动效，显示 `waiting` 图标。
-- **尺寸**：默认 `icon-size-md`，按钮里 `icon-size-sm`，任务清单里同状态圈；用 `--loader-size` 改。颜色默认继承文字，运行状态行里是 `ink-secondary`，进行中的步骤和任务是 `ink`。
+- **AI running states**: `thinking`, `deep-thinking`, `searching`, `reading`, `writing`, `working`—only in the thread's trailing status line, max one per screen.
+- **All other loading**: `spinner` (buttons, list/sidebar items, active steps and tasks).
+- **Awaiting user**: replace animation with static `waiting` icon.
+- **Size & color**: `icon-size-md` default (`icon-size-sm` in buttons, status-circle size in task lists) via `--loader-size`. Inherits text color (`ink-secondary` in status row, `ink` in active steps).
 
-## 规则
+## Rules
 
-- **等一下再出现**：预计很快的操作，300ms 内完成就不显示加载状态；一旦出现，至少显示 500ms，避免一闪而过。
-- **骨架和真实内容一样大**：加载完成时内容原地替换骨架，位置不跳；骨架不超过一屏，不画细节（不画按钮上的字）。
-- **一个区域只用一种**：不要在骨架上再叠转圈；页面级只出现一个加载状态，局部更新用局部的。
-- **超过预期就说明**：等待超过 10 秒时，在加载状态旁边补一句说明（「文件较大，还需要一会儿」）；可以取消的任务给一个「取消」。
-- **失败**：在原位置换成一句原因和「重试」，不弹窗。
-- **减弱动态效果**：微光和来回移动的进度条停止，骨架保持静止的 `fill-selected` 底，进度条只显示数字；`spinner` 放慢到 2.4 秒一圈，其他曲线直接显示静止的完整曲线（动效包里已经处理）。
+- Skip loading UI if resolved within 300ms; once shown, hold for at least 500ms to prevent flicker.
+- Size skeletons to real content so nothing jumps; cap at one viewport; omit button text and fine details.
+- Use one indicator per region (never stack a spinner on a skeleton; one page-level loader at a time).
+- After 10s, add a brief note ("Large file, taking a moment") and a Cancel button if cancellable. On failure, swap in-place to reason + Retry without modals.
+- Under reduced motion, freeze shimmers and indeterminate bars (show numeric progress only), slow `spinner` to 2.4s/turn, and render curves statically (handled by `deernova-material`).
 
 ## Web
 
-加载动效用自定义元素 `<dn-loader name="thinking">`，引入方法见 deernova-material 的[加载动效](../../../deernova-material/references/loaders.md)；下面的 CSS 只管它在组件里多大。
-
-骨架区域加 `aria-busy="true"`，并用一个视觉隐藏的文字（「正在加载」）告诉读屏；加载完成后去掉 `aria-busy`。进度条用 `<progress>` 或 `role="progressbar"` 加 `aria-valuenow`。
+Render loaders with `<dn-loader name="thinking">` per `deernova-material` ([Loaders](../../../deernova-material/references/loaders.md)); the CSS below handles component sizing. Mark skeletons with `aria-busy="true"` and an accessible loading label, then clear on load; use `<progress>` or `role="progressbar"` with `aria-valuenow`.
 
 ```css
 dn-loader { display: inline-grid; flex: none; place-items: center; }
@@ -96,32 +92,30 @@ dn-loader > .dn-loader { width: var(--loader-size, var(--icon-size-md)); height:
 
 ```html
 <div class="dn-stack">
-  <div class="dn-skeleton-row" aria-busy="true" aria-label="正在加载">
+  <div class="dn-skeleton-row" aria-busy="true" aria-label="Loading">
     <span class="dn-skeleton-dot"></span>
     <div class="dn-skeleton"><span class="dn-skeleton-line"></span><span class="dn-skeleton-line"></span></div>
   </div>
-  <div class="dn-skeleton" aria-busy="true" aria-label="正在加载">
+  <div class="dn-skeleton" aria-busy="true" aria-label="Loading">
     <span class="dn-skeleton-line"></span><span class="dn-skeleton-line"></span><span class="dn-skeleton-line"></span>
   </div>
-  <div class="dn-running" role="status"><dn-loader name="thinking"></dn-loader>正在思考<span class="dn-running-time">8 秒</span></div>
-  <div class="dn-running" role="status"><dn-loader name="working"></dn-loader>正在运行 命令<span class="dn-running-time">npm test</span></div>
-  <div class="dn-row"><button class="dn-button is-primary" type="button" aria-busy="true"><dn-loader name="spinner"></dn-loader>保存</button><span class="dn-running"><dn-loader name="spinner"></dn-loader>正在搜索</span></div>
-  <div class="dn-progress"><div class="dn-progress-track" role="progressbar" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100" aria-label="上传进度"><div class="dn-progress-bar"></div></div><span class="dn-progress-label">40%，还剩约 2 分钟</span></div>
-  <div class="dn-progress"><div class="dn-progress-track is-indeterminate" role="progressbar" aria-label="正在刷新"><div class="dn-progress-bar"></div></div></div>
+  <div class="dn-running" role="status"><dn-loader name="thinking"></dn-loader>Thinking<span class="dn-running-time">8s</span></div>
+  <div class="dn-running" role="status"><dn-loader name="working"></dn-loader>Running command<span class="dn-running-time">npm test</span></div>
+  <div class="dn-row"><button class="dn-button is-primary" type="button" aria-busy="true"><dn-loader name="spinner"></dn-loader>Save</button><span class="dn-running"><dn-loader name="spinner"></dn-loader>Searching</span></div>
+  <div class="dn-progress"><div class="dn-progress-track" role="progressbar" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100" aria-label="Upload progress"><div class="dn-progress-bar"></div></div><span class="dn-progress-label">40%, ~2 min left</span></div>
+  <div class="dn-progress"><div class="dn-progress-track is-indeterminate" role="progressbar" aria-label="Refreshing"><div class="dn-progress-bar"></div></div></div>
 </div>
 ```
 
-真实页面里，进度条用脚本把 `--value` 设成当前百分比。
+Update `--value` dynamically from JS for determinate progress.
 
 ## SwiftUI
 
-普通加载用系统的 `ProgressView()`；曲线动效的画法见 deernova-material 的[加载动效](../../../deernova-material/references/loaders.md)。骨架用真实的视图加 `.redacted(reason: .placeholder)`，系统会按内容画出灰块；需要微光时在上面叠一个移动的渐变遮罩，减弱动态效果时去掉。进度用 `ProgressView(value:)`（确定）和 `ProgressView()`（转圈），用 `.tint(.brandAccent)`。
+Use system `ProgressView()` for standard spinners and `ProgressView(value:)` with `.tint(.brandAccent)` for progress bars; see `deernova-material` ([Loaders](../../../deernova-material/references/loaders.md)) for curve loaders. Build skeletons by applying `.redacted(reason: .placeholder)` to real views (with an optional moving gradient mask disabled under Reduce Motion).
 
-## 不要
+## Don'ts
 
-- 自己画转圈或加载动画：用 CSS 边框转圈、旋转的 `@keyframes`、GIF 或别的图标库的 spinner。转圈、思考、搜索这些都用 `<dn-loader>`。
-- 整页白屏加一个大转圈；骨架画得比真实内容复杂。
-- 很快的操作也闪一下加载状态；加载完成时内容跳动。
-- 在骨架上再叠加载动效；同一屏出现好几个转圈，或者两个曲线动效。
-- 把 `spinner` 以外的曲线动效用在按钮、列表或普通页面加载上；等待用户确认时还放着动效。
-- 用彩色的进度条或彩色的微光。
+- Hand-roll CSS border spinners, rotating `@keyframes`, GIFs, or third-party spinners—always use `<dn-loader>`.
+- Show a blank screen with a centered spinner, over-detail skeletons, or flash loaders for <300ms actions.
+- Stack a spinner on a skeleton, run multiple spinners or >1 curve loader on screen, or use AI curve loaders for buttons/lists.
+- Keep animating while waiting for user input, or use colored progress bars and shimmers.

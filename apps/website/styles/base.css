@@ -118,6 +118,7 @@ p { margin: 0; }
   .masthead-action:hover::before { background: var(--fill-hover); }
 }
 .masthead-action:active { color: var(--ink); }
+.lang-toggle { font-size: 12px; font-weight: var(--weight-medium); letter-spacing: 0.02em; line-height: 1; }
 .masthead-action:active::before { background: var(--fill-selected); }
 .masthead-action svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 

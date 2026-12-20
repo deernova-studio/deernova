@@ -104,7 +104,9 @@ class Site:
                     path = Path(member.name)
                     if path.is_absolute() or '..' in path.parts or not path.parts:
                         raise DeployError('Invalid archive path')
-                    if path.parts[0] not in {*PAGES, 'styles', 'scripts', 'assets'}:
+                    if path.parts[0] not in {*PAGES, 'zh', 'styles', 'scripts', 'assets'}:
+                        raise DeployError('Unexpected archive entry')
+                    if path.parts[0] == 'zh' and len(path.parts) > 1 and path.parts[1] not in PAGES:
                         raise DeployError('Unexpected archive entry')
                     if not (member.isfile() or member.isdir()):
                         raise DeployError('Links and special files are forbidden')

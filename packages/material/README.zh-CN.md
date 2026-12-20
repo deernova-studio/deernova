@@ -16,12 +16,12 @@ Deernova 的素材，一个包里有四样东西：
 ## 装 skill
 
 ```sh
-npx @deernova/material@latest install --agent claude   # 写入 .claude/skills/deernova-material/
+npx @deernova/material@latest install --agent claude --lang zh   # 写入中文版到 .claude/skills/deernova-material/（默认英文）
 npx @deernova/material@latest update
 npx @deernova/material@latest doctor
 ```
 
-命令和 `@deernova/style` 一样。`bin/cli.mjs` 和 `skill/` 由 `npm run build:skill` 生成：CLI 从 `packages/style/bin/cli.mjs` 复制，skill 从 `skills/deernova-material/` 复制。
+命令和 `@deernova/style` 一样（支持 `--lang en|zh`）。`bin/cli.mjs`、`skill/` 和 `skill-zh/` 由 `npm run build:skill` 生成。
 
 ## 用素材
 

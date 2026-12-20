@@ -1,58 +1,55 @@
-# 字体
+# Typography
 
-全部使用系统字体，不打包字体文件。无衬线做界面，衬线只用来点题。
+Use system fonts exclusively — never bundle web fonts for UI text. Sans-serif for UI; serif for display accents and long-form prose.
 
-| 角色 | 西文 | 中文 | 用在哪里 |
+| Role | Latin | Chinese | Usage |
 | --- | --- | --- | --- |
-| 无衬线 `--font-sans` | SF Pro | 苹方 | 所有界面文字：按钮、标签、列表、表单、标题栏、AI 回答、用户消息 |
-| 等宽 `--font-mono` | SF Mono | 苹方 | 代码、命令、文件路径、需要对齐的数据 |
-| 衬线 `--font-serif` | New York | 苹方 | 只用在页面大标题、空状态标题、官网与文档、文章类长文 |
+| Sans `--font-sans` | SF Pro | PingFang SC | All UI text: buttons, tags, lists, forms, headers, AI replies, user messages |
+| Mono `--font-mono` | SF Mono | PingFang SC | Code, commands, file paths, aligned figures |
+| Serif `--font-serif` | New York | PingFang SC | Display titles, empty-state titles, website/docs, long-form articles only |
 
-Windows 和 Android 上会落到各自的系统字体，这是预期的，不要为此加载网络字体。
+Windows and Android fall back to native system fonts by design; never load web fonts to override them.
 
-## 字号角色
+## Type Roles
 
-字号按角色组织，不按平台。每个角色在三种密度下各有一组字号和行高，完整数值见 [设计变量](../tokens.md) 的「字号角色」。
+Roles scale across three densities; full values live under "Type Roles" in [Tokens](../tokens.md).
 
-| 角色 | 字族 | 用途 |
+| Role | Family | Usage |
 | --- | --- | --- |
-| `display` | 衬线 600 | 空状态、引导页、页面的大标题，每屏最多一个 |
-| `title` | 衬线 600 | 文章标题、弹窗标题 |
-| `headline` | 无衬线 600 | 区块标题、卡片标题、横幅标题、列表行标题 |
-| `body` | 无衬线 400 | 界面正文、AI 回答、用户消息、列表、表单。桌面档 15/24 |
-| `prose` | 衬线 400 | 文章、文档这类长文阅读。AI 回答不用它 |
-| `callout` | 无衬线 400 | 说明文字、弹窗正文、AI 输入框右下方的模型、权限和上下文用量 |
-| `footnote` | 无衬线 400 | 侧边栏分组标题、分组列表的页头页脚、卡片摘要 |
-| `caption` | 无衬线 400 | 时间戳、计数、标签 |
-| `code` | 等宽 400 | 代码块、命令、文件路径 |
+| `display` | Serif 600 | Hero, empty-state, and page display titles (max one per screen) |
+| `title` | Serif 600 | Article and dialog titles |
+| `headline` | Sans 600 | Section, card, banner, and list-row headings |
+| `body` | Sans 400 | UI body, AI replies, user messages, lists, forms (15/24 on Desktop) |
+| `prose` | Serif 400 | Articles and documentation reading (never AI replies) |
+| `callout` | Sans 400 | Helper copy, dialog body, Composer footer metadata |
+| `footnote` | Sans 400 | Sidebar group headers, grouped list headers/footers, card summaries |
+| `caption` | Sans 400 | Timestamps, counts, tags |
+| `code` | Mono 400 | Code blocks, commands, file paths |
 
-- Web：`font: var(--type-body)` 一次写全字重、字号、行高和字族；只要字号时用 `--type-body-size`。
-- SwiftUI：`.font(.deernovaBody)`。macOS 上是固定字号（`.system(size: 15)`），只用在自己画的内容区；系统控件保持系统字号。iOS 上是文本样式（`.body`、`.headline`），动态字体会生效，不要写死 `size:`。
-- 按钮、输入框、标签有自己的字号 token（`button-font-size-*`、`field-font-size`、`tag-font-size`），见组件说明。
+- **Web:** Use `font: var(--type-body)` to set weight, size, line-height, and family together; use `--type-body-size` when only size is needed.
+- **SwiftUI:** Use `.font(.deernovaBody)`. macOS custom content uses fixed sizes (`.system(size: 15)`), leaving native controls at system defaults; iOS uses Dynamic Type text styles (`.body`, `.headline`) — never hardcode `size:`.
+- Controls use dedicated size tokens (`button-font-size-*`, `field-font-size`, `tag-font-size`) in their component docs.
 
-## 字重
+## Weights
 
-只用 400、500、600（`weight-regular`、`weight-medium`、`weight-semibold`），不用 700 以上。层次先靠字号和灰度，再考虑字重：
+Use only `400`, `500`, and `600` (`weight-regular`, `weight-medium`, `weight-semibold`), never `700+`. Establish hierarchy with size and ink tone before weight:
 
-- 600：`display`、`title`、`headline`，以及 AI 回答里的加粗。
-- 500：按钮、标签、表单标签，以及一行里需要先被看到的名字（列表、信息流、表格第一列里的标题和人名）。侧边栏的选中项靠底色区分，不加粗。
-- 400：其余全部，包括侧边栏分组标题（`footnote` + `ink-tertiary`）、会话名、顶栏标题、说明、时间戳。
-- **深色主题减 40**：浅字在深底上显得更粗，深色主题里三档自动变成 360、460、560，浅色和深色看起来一样重。这由变量完成，代码里照常写 `var(--weight-regular)` 或 `font: var(--type-body)`，不要自己写数字。组件变量自带字重时（例如 `--button-font-weight`），写成 `calc(var(--button-font-weight) + var(--weight-shift))`。SF Pro 能渲染中间字重；中文的苹方没有这些档位，保持原来的字重。SwiftUI 只有固定档位，原生端不补偿。
+- **600:** `display`, `title`, `headline`, and bold spans inside AI replies.
+- **500:** Buttons, tags, form labels, and primary row titles/names in lists, feeds, and table leading columns (sidebar selection uses fill, not bold).
+- **400:** Everything else, including sidebar group headers (`footnote` + `ink-tertiary`), thread titles, top-bar titles, captions, and timestamps.
+- **Dark-mode `-40` compensation:** Light text on dark surfaces looks heavier, so dark mode shifts weights to `360`/`460`/`560` via tokens. Keep writing `var(--weight-regular)` or `font: var(--type-body)` (or `calc(var(--button-font-weight) + var(--weight-shift))` for component tokens). SF Pro interpolates smoothly; PingFang SC and SwiftUI stay at fixed weights.
 
-## 规则
+## Rules
 
-- 界面文字行高约为字号的 1.4–1.6 倍；正文 15/24，中文读起来不挤。
-- 只有 `display` 收紧字距（`--type-display-tracking`），其余保持默认。
-- 需要上下对齐的数字（计数、价格、时间）用等宽数字：`font-variant-numeric: tabular-nums` 或 `.monospacedDigit()`。只有一个数字、自己居中在圆形或胶囊里的（今天的日期、步骤序号、引用角标）用比例数字 `proportional-nums`：等宽数字里的「1」左边空一截，放进圆里会往右偏一两像素。
-- **官网和文档的标题用宋体。** 这类页面的大标题、区块标题、文章标题用 `--font-display`：英文是 New York，中文是思源宋体（Noto Serif SC 或 Source Han Serif SC，SIL OFL，可商用）。字重 `weight-semibold`。中文标题在语义停顿处手动换行（`<br>`），不让浏览器从词中间断开；英文标题加 `text-wrap: balance`。
-  - 字体自己托管：用 fontTools 把标题里出现的字切成 WOFF2 子集（`pyftsubset 字体.otf --text-file=标题.txt --flavor=woff2`），控制在 200 KB 以内，`@font-face` 里写 `font-display: swap`。国内访问不到 Google Fonts，不要从那里加载。
-  - 没加载到时退回苹方，页面照常可读。
-  - 只用在标题上：正文、按钮、表单和整个应用界面都不用宋体，`--type-display` 和 `--type-title` 用 display 字族，应用里的页面标题和弹窗标题中文也是宋体：先用思源宋体（网站里放了只含示例用字的子集），没装时落到系统的宋体。
-- 界面紧凑不等于字小：最小的字是 12（`caption`）。
+- Keep UI line height around `1.4–1.6×` (`15/24` body keeps CJK airy).
+- Tighten letter-spacing only on `display` (`--type-display-tracking`).
+- Use `tabular-nums` / `.monospacedDigit()` for vertically aligned figures (counts, prices, times); use `proportional-nums` for solo numbers centered inside circles or pills (e.g., `1` shifts off-center in tabular mode).
+- **Display serif on website & docs headings:** Use `--font-display` (`weight-semibold`: New York for Latin, Noto Serif SC / Source Han Serif SC under SIL OFL for Chinese) on marketing/docs titles, and for Chinese page/dialog titles in apps. Break Chinese headings manually with `<br>` at semantic pauses; apply `text-wrap: balance` to English headings. Self-host a WOFF2 subset under 200 KB (`pyftsubset` with `font-display: swap`; never load Google Fonts), falling back cleanly to PingFang SC. Never use display serif on body copy, buttons, or forms.
+- Minimum font size is `12px` (`caption`).
 
-## 不要
+## Don'ts
 
-- 给按钮、标签、表单、AI 回答用衬线。
-- 用粗体做分组标题，或在一屏里堆很多粗体。
-- 让按钮、输入框继承页面的行高。控件里的文字行高设为 1，高度交给 `height`。
-- 在 iOS 上写死字号让动态字体失效。
+- Apply serif to buttons, tags, forms, or AI replies.
+- Bold group headers or clutter a screen with heavy weights.
+- Let buttons or inputs inherit page line-height (use `line-height: 1` and size via `height`).
+- Hardcode `size:` on iOS and break Dynamic Type.

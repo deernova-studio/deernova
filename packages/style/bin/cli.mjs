@@ -6,21 +6,24 @@ import { homedir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const bundledSkill = fileURLToPath(new URL('../skill/', import.meta.url));
+const BUNDLED_DIRS = {
+  en: fileURLToPath(new URL('../skill/', import.meta.url)),
+  zh: fileURLToPath(new URL('../skill-zh/', import.meta.url))
+};
 // Every Deernova package ships this same CLI; the bundled manifest says which skill it installs.
 let bundled = {};
 try {
-  bundled = JSON.parse(readFileSync(join(bundledSkill, 'manifest.json'), 'utf8'));
+  bundled = JSON.parse(readFileSync(join(BUNDLED_DIRS.en, 'manifest.json'), 'utf8'));
 } catch {
   // main() reads the manifest again and reports the error.
 }
 const NAME = bundled.name || 'deernova-style';
 const PACKAGE = bundled.package || '@deernova/style';
-const HELP = `${NAME} install|update|doctor [--repo <existing-repository>] [--global] [--agent codex|claude|agents] [--dir <skills-parent>] [--force]
+const HELP = `${NAME} install|update|doctor [--repo <existing-repository>] [--global] [--agent codex|claude|agents] [--dir <skills-parent>] [--lang en|zh] [--force]
 ${NAME} init [existing-repository]  (alias for install --repo)
 ${NAME} version
-Installs design reference files only; does not add app code or package dependencies. Default: project .agents/skills/${NAME}. --global defaults to CODEX_HOME/skills.
-update installs the version bundled in this CLI; use npx ${PACKAGE}@latest update to fetch latest.
+Installs design reference files only; does not add app code or package dependencies. Default: English (--lang en) in project .agents/skills/${NAME}. --global defaults to CODEX_HOME/skills.
+Use --lang zh for Chinese skill docs. update keeps the installed language unless --lang is passed; use npx ${PACKAGE}@latest update to fetch latest.
 --force keeps a timestamped backup before replacing a locally modified skill.`;
 
 function parseArgs(args) {
@@ -32,7 +35,7 @@ function parseArgs(args) {
     const flag = flags[i];
     if (['--global', '--force'].includes(flag)) {
       options[flag.slice(2)] = true;
-    } else if (['--dir', '--agent', '--repo'].includes(flag)) {
+    } else if (['--dir', '--agent', '--repo', '--lang'].includes(flag)) {
       if (!flags[i + 1] || flags[i + 1].startsWith('--')) {
         throw Error(`${flag} needs a value`);
       }
@@ -44,6 +47,10 @@ function parseArgs(args) {
     } else {
       positional = flag;
     }
+  }
+
+  if (options.lang && !['en', 'zh'].includes(options.lang)) {
+    throw Error('Language must be en or zh');
   }
 
   if (command === 'init') {
@@ -136,12 +143,13 @@ async function inspectInstallation(dest) {
   return { exists: Boolean(state), manifest, clean };
 }
 
-function reportInstallation(dest, installed, bundled) {
-  const sourceMatches = installed.manifest?.sourceHash === bundled.sourceHash;
+function reportInstallation(dest, installed, bundledManifest) {
+  const sourceMatches = installed.manifest?.sourceHash === bundledManifest.sourceHash;
   console.log(JSON.stringify({
     path: dest,
+    lang: installed.manifest?.lang || 'en',
     installedVersion: installed.manifest?.version || null,
-    bundledVersion: bundled.version,
+    bundledVersion: bundledManifest.version,
     sourceMatches,
     localChanges: installed.exists ? !installed.clean : null
   }, null, 2));
@@ -149,14 +157,14 @@ function reportInstallation(dest, installed, bundled) {
   if (!installed.manifest || !installed.clean || !sourceMatches) process.exitCode = 1;
 }
 
-async function replaceInstallation({ base, dest }, installed, manifest, force) {
+async function replaceInstallation({ base, dest }, installed, bundledSkillDir, manifest, force) {
   await mkdir(base, { recursive: true });
   const temp = await mkdtemp(join(base, `.${NAME}-`));
   let backup;
 
   try {
     // Prepare the complete replacement before touching the installed directory.
-    await cp(bundledSkill, temp, { recursive: true });
+    await cp(bundledSkillDir, temp, { recursive: true });
     const installedHash = await installedDigest(temp, manifest);
     await writeFile(join(temp, 'manifest.json'), JSON.stringify({
       ...manifest,
@@ -177,7 +185,7 @@ async function replaceInstallation({ base, dest }, installed, manifest, force) {
 
     const keepBackup = backup && (!installed.clean || force);
     if (backup && !keepBackup) await rm(backup, { recursive: true });
-    console.log(`Installed ${manifest.package ?? "Deernova"} v${manifest.version}: ${dest}`);
+    console.log(`Installed ${manifest.package ?? 'Deernova'} v${manifest.version} (${manifest.lang || 'en'}): ${dest}`);
     if (keepBackup) console.log(`Backup: ${backup}`);
   } finally {
     await rm(temp, { recursive: true, force: true });
@@ -194,9 +202,9 @@ async function main() {
     throw Error(`Unknown command: ${command}`);
   }
 
-  const manifest = JSON.parse(await readFile(join(bundledSkill, 'manifest.json'), 'utf8'));
+  const defaultManifest = JSON.parse(await readFile(join(BUNDLED_DIRS.en, 'manifest.json'), 'utf8'));
   if (command === 'version') {
-    console.log(manifest.version);
+    console.log(defaultManifest.version);
     return;
   }
   if (positional !== undefined) {
@@ -205,6 +213,13 @@ async function main() {
 
   const destination = await resolveDestination(options);
   const installed = await inspectInstallation(destination.dest);
+  const lang = options.lang || ((command === 'update' || command === 'doctor') ? (installed.manifest?.lang || 'en') : 'en');
+  const bundledSkillDir = BUNDLED_DIRS[lang];
+  if (!(await statIfExists(bundledSkillDir))?.isDirectory()) {
+    throw Error(`Language bundle "${lang}" is not available in this package`);
+  }
+  const manifest = JSON.parse(await readFile(join(bundledSkillDir, 'manifest.json'), 'utf8'));
+
   if (command === 'doctor') {
     reportInstallation(destination.dest, installed, manifest);
     return;
@@ -216,7 +231,7 @@ async function main() {
     throw Error('Skill exists or contains local changes. Use update for clean installs, or --force to back up and replace.');
   }
 
-  await replaceInstallation(destination, installed, manifest, options.force);
+  await replaceInstallation(destination, installed, bundledSkillDir, manifest, options.force);
 }
 
 main().catch(error => {

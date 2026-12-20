@@ -1,65 +1,60 @@
-# AI 交互
+# AI Interaction
 
-AI 工具里反复出现的那组界面：用户怎么把意图和上下文交给 AI，AI 怎么展示它在想什么、在做什么、需要什么确认，结果怎么呈现、怎么追溯。这里定义它们共同的规则和摆放顺序，每个部件的规格见各自的组件说明。
+## Turn Order
 
-## 一轮对话的顺序
+AI output grows top-to-bottom after a user message (skip unused blocks):
 
-用户发出一条消息后，AI 的回答在对话里从上到下依次长出这些块，没有的就跳过：
-
-| 顺序 | 块 | 平时的样子 | 组件 |
+| Order | Block | Default | Component |
 | --- | --- | --- | --- |
-| 1 | 思考 | 一行灰色的「已思考 12 秒」，折叠 | [思考、工具调用与执行步骤](../components/step-row.md) |
-| 2 | 工具调用 | 一行灰色的摘要「已运行 2 个命令，已读取 3 个文件」，折叠 | 同上 |
-| 3 | 任务清单 | 一张描边卡片，原地更新进度 | [任务清单](../components/task-list.md) |
-| 4 | 需要确认或回答 | 一张确认卡等用户决定「做不做」，或一张提问卡让用户选「怎么做」 | [确认与审批](../components/approval.md)、[AI 提问](../components/question.md) |
-| 5 | 回答正文 | 直接排在内容区上的正文，流式出现 | [消息](../components/message.md) |
-| 6 | 引用来源 | 正文里的编号角标，末尾一行来源 | 同上 |
-| 7 | 操作 | 复制、重新生成、反馈、分支切换 | 同上 |
+| 1 | Thinking | Gray single line ("Thought for 12s"), collapsed | [Step Rows](../components/step-row.md) |
+| 2 | Tool calls | Gray summary ("Ran 2 commands, read 3 files"), collapsed | Same |
+| 3 | Task list | Bordered card updating in place | [Task List](../components/task-list.md) |
+| 4 | Approval / question | Approval ("do it?") or question ("choose how") card | [Approval](../components/approval.md), [AI Questions](../components/question.md) |
+| 5 | Response body | Streamed directly on canvas | [Messages](../components/message.md) |
+| 6 | Citations | Inline numbered badges + source row | Same |
+| 7 | Actions | Copy, regenerate, feedback, branch switcher | Same |
 
-思考、工具调用、确认可以交替出现多次（想一下、调用、再想、再调用），按发生的先后排列。正文只有一段，在最后。
+Thinking, tool calls, and approvals may interleave chronologically; one response body appears at the end.
 
-回答里做出来的文档、网页、图片放在[产物与预览](../components/artifact.md)里；等待时的样子见[加载状态](../components/skeleton.md)。
+Outputs go in [Artifacts & Previews](../components/artifact.md); loading in [Loading States](../components/skeleton.md); input uses [Suggestions & New Chat](../components/suggestion.md), [Composer](../components/composer.md), and `@`/`/`/`#` [Mentions & Commands](../components/mention.md).
 
-输入一侧：新对话首页和建议见[建议与新对话](../components/suggestion.md)；[Composer](../components/composer.md) 承载文字、附件和设置；在里面输入 `@`、`/`、`#` 会弹出[提及与命令](../components/mention.md)的浮层。
+## Principles
 
-## 原则
+- **Process is gray, output is black.** Thinking, tool calls, and status lines use `ink-secondary` (collapsed); responses and approval cards use `ink`.
+- **Show active state.** While running, show a status line + elapsed time at the bottom; Composer swaps send for stop.
+- **Interrupt anytime.** Keep Stop fixed; stopped replies remain labeled "Stopped". Mid-run inputs queue above Composer.
+- **Ask before acting.** File edits, spending, external sends, or irreversible steps show an approval card with exact impact and verb buttons (max one pending). Pause to ask only when only the user can decide; recommended option first.
+- **Traceable.** Every step, read file, and citation expands; rejected or failed steps stay inline with reasons.
+- **Vermilion means working.** Active loaders and status lines use `brand`, reverting to status color or ink when paused, done, or failed.
+- **No hype.** No "✨", "magic", or gradients; responses share the UI sans-serif and ink.
 
-- **过程是灰的，结果是黑的。** 思考、工具调用、运行状态用 `ink-secondary` 的一行字，默认折叠；回答正文和需要用户动手的确认卡用 `ink`。用户扫一眼就知道哪里要看、哪里可以跳过。
-- **始终知道 AI 在干什么。** 只要 AI 在工作，对话末尾就有一行运行状态（「正在思考」「正在运行 命令」「等待你确认」）和已用时间；Composer 的发送按钮变成停止。不留没有反馈的空白。
-- **随时可以打断。** 停止按钮一直在原位；停止后已经生成的内容保留，并标上「已停止」。运行中继续输入的消息进入队列，显示在 Composer 上方。
-- **要动手的事先问。** 会改变文件、花钱、对外发送、不能撤销的操作，都先出确认卡；问一次说清楚做什么、影响什么，按钮写动作本身。同一时间只有一张待确认的卡。只有用户能定的事才停下来提问，选项给全，推荐的排第一。
-- **结果可以追溯。** 每一步做了什么、读了哪些文件、引用了哪些来源，都能展开看到；被拒绝或失败的步骤也留在原处，写清原因。
-- **正在做事时用朱砂。** AI 在生成、思考、运行一步时，加载动画和那一行状态字用 `brand`；它一停下来（做完、等你确认、出错），朱砂就换成状态色或墨色。用户扫一眼朱砂在哪，就知道 AI 在哪儿忙。
-- **不夸张。** 不用「✨」「魔法」这类修饰，不用彩色渐变表示 AI；AI 的回答正文和界面用同一种无衬线字、同样的墨色。
+## States
 
-## 状态
-
-同一套状态词贯穿运行状态、执行步骤、确认卡和侧边栏，不要各写各的：
-
-| 状态 | 运行状态行 | 执行步骤的图标 | 侧边栏会话 |
+| State | Status Line | Step Icon | Sidebar Thread |
 | --- | --- | --- | --- |
-| 思考中 | `thinking` 动效 +「正在思考」；深度思考模式用 `deep-thinking` +「正在深度思考」 | — | `spinner` |
-| 调用工具 | 按工具选曲线：搜索 `searching`「正在搜索 …」，读取 `reading`「正在读取 3 个文件」，写入 `writing`「正在写入 app.tsx」，其他 `working`「正在运行 命令」 | `spinner`（`ink`） | `spinner` |
-| 等待确认 | `waiting` 图标 +「等待你确认」，不放动效 | `ink` 的暂停图标 | 实心圆点（`ink`） |
-| 等待回答 | `waiting` 图标 +「等待你回答」，不放动效 | `ink` 的暂停图标 | 实心圆点（`ink`） |
-| 生成回答 | 不显示状态行，正文在长 | — | `spinner` |
-| 完成 | 消失 | `success` 的对勾 | 无 |
-| 已停止 | 回答末尾「已停止」 | `ink-tertiary` 的方块 | 无 |
-| 被拒绝 | 确认卡收起成「已拒绝写入 3 个文件」 | `ink-tertiary` 的斜线圆 | 无 |
-| 失败 | 原位显示原因和「重试」 | `danger` 的叉号 | `danger` 圆点 |
+| Thinking | `thinking` + "Thinking" / `deep-thinking` + "Deep thinking" | — | `spinner` |
+| Tool call | `searching` ("Searching…"), `reading` ("Reading 3 files"), `writing` ("Writing app.tsx"), `working` ("Running command") | `spinner` (`ink`) | `spinner` |
+| Waiting approval | `waiting` + "Waiting for approval" (static) | `ink` pause | Solid dot (`ink`) |
+| Waiting answer | `waiting` + "Waiting for your answer" (static) | `ink` pause | Solid dot (`ink`) |
+| Generating | Hidden; body streams | — | `spinner` |
+| Done | Disappears | `success` check | None |
+| Stopped | "Stopped" at reply end | `ink-tertiary` square | None |
+| Rejected | Collapses to "Rejected writing 3 files" | `ink-tertiary` slash-circle | None |
+| Failed | Inline reason + "Retry" | `danger` cross | `danger` dot |
 
-- 状态色只用在失败和完成的图标上，并且同时有文字；等待确认用 `ink` 而不是黄色，靠「等待你确认」这几个字和动效停下来区分。曲线动效（除 `spinner` 以外）只出现在对话末尾的运行状态行，同一屏最多一个；其他地方正在进行的事都用 `spinner`。
-- 用户离开当前会话时，等待确认和失败要能被看见：侧边栏的会话前出现圆点，系统允许时发一条通知，见 [通知](../components/notification.md)。
+- Status colors appear only on done/failed icons paired with text; waiting uses `ink` (never yellow).
+- Curve loaders (except `spinner`) appear only on the bottom status line (max one per screen); use `spinner` elsewhere.
+- Background waiting/failures trigger sidebar dots and system notifications ([Notifications](../components/notification.md)).
 
-## 文案
+## Copy
 
-- 用户是「你」；AI 指自己时用「我」，不自称「助手」或产品名。过程描述用完成态加数量：「已读取 3 个文件」「已运行 2 个命令」。
-- 确认卡的标题写 AI 想做的动作：「运行命令」「写入 3 个文件」「访问 github.com」，不写「需要授权」「是否继续」。
-- 错误写清楚原因和下一步：「网络中断，已生成的内容已保留。」加「重试」，不写「出错了」。
-- 免责提示「AI 可能会出错，请核对重要信息」整个界面只出现一次，放在 Composer 信息行的最左端，写法见 [Composer](../components/composer.md#提示条和信息行)；不要每条消息都重复。
+- User is "you", AI is "I" (never "Assistant" or product name). Completed steps use past tense + count ("Read 3 files").
+- Approval titles name the action ("Run command", "Write 3 files", "Visit github.com"), not "Permission required".
+- Errors give cause + next step ("Network disconnected. Output saved." + "Retry"), never "Something went wrong".
+- Show the disclaimer ("AI can make mistakes. Check important info.") once on the left of the Composer info row ([Composer](../components/composer.md)).
 
-## 无障碍
+## Accessibility
 
-- 流式正文不要逐字朗读：回答生成期间用 `aria-busy="true"`，结束后整体读一次；运行状态行用 `role="status"`。
-- 确认卡出现时，用 `aria-live="assertive"` 读出标题，但不抢焦点；键盘用户按 Tab 能直接到达卡片里的按钮。
-- 所有折叠的过程块都用 `<details>`，展开状态读屏能感知。
+- Set `aria-busy="true"` while streaming (announce once complete); status line uses `role="status"`.
+- Approval cards use `aria-live="assertive"` on title without stealing focus; Tab reaches buttons directly.
+- Wrap collapsible process blocks in `<details>`.

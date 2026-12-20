@@ -1,54 +1,53 @@
-# 交互状态
+# Interaction States
 
-悬停、按下、选中、焦点、禁用分别怎么表现。颜色只有两个半透明的底色：悬停 `fill-hover`，按下和选中 `fill-selected`，数值见 [设计变量](../tokens.md) 的「颜色」。
+Hover uses translucent `fill-hover`; pressed and selected share `fill-selected`. Color values live under "Color" in [Tokens](../tokens.md).
 
-## 各元素的状态
+## State Matrix
 
-| 元素 | 悬停 | 按下 | 选中（当前项） |
+| Element | Hover | Pressed | Selected / Current |
 | --- | --- | --- | --- |
-| 文字按钮、图标按钮、工具栏按钮 | `fill-hover` 底，文字和图标从 `ink-secondary` 变 `ink` | `fill-selected` 底 | `fill-selected` 底、`ink`（`aria-pressed`） |
-| 次按钮（灰底） | 在 `fill-selected` 上再叠一层 `fill-hover` | 再叠一层 `fill-selected` | — |
-| 主按钮、实色危险按钮 | 不透明度 `opacity-solid-hover` | 同悬停 | — |
-| 浅底危险按钮 | 在 `danger-soft` 上叠一层 `fill-hover` | 叠一层 `fill-selected` | — |
-| 列表行、侧边栏项、菜单项、步骤行 | `fill-hover` 底 | `fill-selected` 底 | `fill-selected` 底，字重不变；选中项悬停时保持 `fill-selected`，不再叠加 |
-| 可点的卡片 | 描边从 `line` 变 `line-control`，底色不变 | 同悬停 | `fill-selected` 底，原有 `line` 边线不加深 |
-| 分段控件、标签页、折叠标题 | 文字从 `ink-secondary` 变 `ink`，不加底色 | — | 分段控件的选中块；标签页 `fill-selected` 底 |
-| 本身是 `ink` 的文字链接（字标、页眉的产品名） | 变 `ink-secondary` | — | — |
-| 正文里的链接 | 下划线从 `line-control` 变成文字颜色 | — | — |
-| 输入框、下拉选择 | 不变 | — | 不用选中底色；聚焦见下文 |
-| 玻璃按钮 | 比命中区小一圈的 `fill-hover` | `fill-selected` | `fill-selected`，图标 `ink` |
+| Text button, icon button, toolbar button | `fill-hover` fill; text/icon shifts from `ink-secondary` to `ink` | `fill-selected` fill | `fill-selected` fill, `ink` (`aria-pressed`) |
+| Secondary button (gray fill) | `fill-hover` layered over `fill-selected` | `fill-selected` layered over | — |
+| Primary button, solid danger button | Opacity `opacity-solid-hover` | Same as hover | — |
+| Soft danger button | `fill-hover` layered over `danger-soft` | `fill-selected` layered over | — |
+| List row, sidebar item, menu item, step row | `fill-hover` fill | `fill-selected` fill | `fill-selected` fill, same weight; stays `fill-selected` on hover |
+| Clickable card | Stroke shifts `line` → `line-control`; fill unchanged | Same as hover | `fill-selected` fill; keep `line` border |
+| Segmented control, tabs, collapse header | Text shifts `ink-secondary` → `ink`, no fill | — | Segmented thumb; `fill-selected` on tab |
+| `ink` text links (wordmark, header title) | Shifts to `ink-secondary` | — | — |
+| Inline body links | Underline shifts `line-control` → text color | — | — |
+| Text field, select | Unchanged | — | No selected fill; see focus below |
+| Glass button | Inset `fill-hover` inside hit area | `fill-selected` | `fill-selected`, `ink` icon |
 
-## 规则
+## Rules
 
-- **悬停底色只用 `fill-hover`。** 它是半透明的黑（深色主题是白），叠在 `canvas`、`surface`、`surface-raised` 和玻璃上都成立。不要另选一个实色灰（比如 `#f2f2f2`），换一张纸面或换到深色主题就不对了。
-- **底色是圆角块。** 行的悬停和选中底色用 `row-radius` 的圆角，不画直角灰带。带分隔线的行（[表格](../components/table.md)、列表），这一行上下的两条线让开，底色看起来是完整的一块；表头和分组标题下面那条线保留。
-- **三档，不叠加。** 悬停最轻，按下和选中一样深。选中项被悬停时保持选中的底色；按下时用 `fill-selected` 换掉 `fill-hover`，不是两层叠在一起。次按钮本身就是灰底，悬停和按下在它上面叠一层，这是唯一的叠加。
-- **反馈只改颜色。** 悬停和按下只改底色、文字颜色或描边颜色（三者可以一起变，比如图标按钮底色和图标颜色一起变），不加阴影，不上浮，不改字重和尺寸。
-- **按下时底色轻轻一缩。** 唯一的形变：按钮、图标按钮、发送按钮和可点的卡片，把底色画在单独一层（Web 用 `::after`）上，按下时只有这一层缩到 `press-scale`（97.5%），文字和图标不动。按下用 `duration-press`（60ms）立刻跟手，松开用 `duration-release`（450ms）和 `ease-release` 带一点回弹。列表行、侧边栏项、菜单项不缩放，按下只加深底色；悬停不缩放；减弱动态效果时不缩放。写法见 [按钮](../components/button.md)。
-- **底色的形状和元素一样。** 悬停底色和元素同样大、同样的圆角（`row-radius`、`button-radius`、`menu-radius` 减内边距）。列表行在容器里左右缩进，不铺满整栏；命中区比可见尺寸大时，底色只画在可见范围里。
-- **只在能悬停的设备上。** `:hover` 一律写在 `@media (hover: hover)` 里，触屏上不会停在悬停状态。触屏没有悬停，按下时（`:active`）立即给 `fill-selected` 反馈。
-- **过渡要快。** 底色、文字颜色、描边在 `duration-instant` 内变化，进入和离开一样快，不加延迟。
-- **聚焦不改外观。** 聚焦时什么都不变，见下文；按下和选中只改底色或不透明度。
-- **禁用没有反馈。** 禁用的元素整体降到 `opacity-disabled`，没有悬停和按下的变化，光标恢复默认；不要隐藏，保持在原位。
-- **光标。** 可以点的元素（按钮、行、标签、卡片、链接）用 `cursor: pointer`；文字输入用 `text`；可以拖动的用 `grab`，拖动中用 `grabbing`。
-- **拖放。** 拖起来的元素用 `shadow-float` 浮起；放进一块区域（上传文件、拖进文件夹）时，那块区域用 `fill-selected` 底或 `line-style-dropzone` 的虚线框；在列表里排顺序时，只在要插入的位置画一条 2px 墨线。
+- **Hover uses `fill-hover` only.** Translucent black (white in dark mode) works across `canvas`, `surface`, `surface-raised`, and glass — never hardcode solid gray like `#f2f2f2`.
+- **Rounded row fills.** Use `row-radius` and hide top/bottom row dividers on hovered or selected rows while keeping header and section dividers ([Table](../components/table.md)).
+- **Three non-stacking tiers.** Hover is lightest; pressed equals selected. Selected items keep `fill-selected` on hover, and pressed replaces `fill-hover` with `fill-selected`. Only secondary buttons layer onto their base fill.
+- **Color-only feedback.** Change only fill, text, or stroke color — no shadows, elevation lift, weight jumps, or layout shifts.
+- **Press scale on fill layer only.** Buttons, icon buttons, send buttons, and clickable cards draw their background on a separate layer (`::after` on Web) that scales to `press-scale` (97.5%) in `duration-press` (60ms) and springs back over `duration-release` (450ms) with `ease-release`, keeping labels still. Rows, sidebar items, and menu items do not scale; hover and reduced motion do not scale (see [Button](../components/button.md)).
+- **Match visible bounds.** Keep hover fills sized and rounded to the visible element (`row-radius`, `button-radius`, `menu-radius` minus padding), inset in lists, and never expanded to oversized hit areas.
+- **Gate `:hover` to pointer devices.** Wrap `:hover` in `@media (hover: hover)` so touch never gets sticky hover; `:active` gives immediate `fill-selected` on touch.
+- **Snappy transitions.** Transition fill, text, and stroke symmetrically in `duration-instant` with zero delay.
+- **Disabled.** Apply `opacity-disabled`, disable hover/press feedback, restore default cursor, and keep in place.
+- **Cursors.** Use `pointer` for clickable items, `text` for inputs, and `grab`/`grabbing` for draggables.
+- **Drag & drop.** Elevate dragged items with `shadow-float`; mark drop zones with `fill-selected` or `line-style-dropzone`; show list insertion with a 2px ink line.
 
-## 聚焦：没有聚焦样式
+## Focus: No Visual Focus Ring
 
-所有控件聚焦时外观都不变：不画焦点环，不换底色，不加阴影、描边或下划线。用鼠标点、用 Tab 和方向键进入都一样。
+Controls keep the exact same appearance on focus — no focus rings, background swaps, shadows, borders, or underlines for mouse or keyboard navigation.
 
-| 控件 | 聚焦时 |
+| Control | On Focus |
 | --- | --- |
-| 按钮、图标按钮、链接、卡片、开关、复选框、单选、滑块、分段控件、侧边栏项、列表行、选项行 | 外观不变 |
-| 输入框、下拉选择、Composer | 外观不变，闪烁的光标就是提示；出错的保持 `danger-soft` 底 |
-| 菜单项、`@` 和 `/` 建议项、命令面板的结果 | 方向键移到的那一项铺 `fill-hover`，和鼠标悬停是同一个样子；这是「当前会选中哪一项」，不是聚焦样式。菜单当前值仍用对勾区分 |
-| 平时隐藏、悬停才出现的操作（消息下的复制、图片上的按钮） | 用 Tab 进到这一组时照样显示出来，和悬停一样，否则用键盘点不到；显示出来的按钮本身不加聚焦样式 |
+| Buttons, icon buttons, links, cards, switches, checkboxes, radios, sliders, segmented, sidebar/list/choice rows | Unchanged |
+| Text fields, selects, Composer | Unchanged; blinking caret indicates focus (errors keep `danger-soft`) |
+| Menu items, `@`/`/` suggestions, command palette results | Arrow-key active item uses `fill-hover` (matching hover to show pending selection, not focus); current value keeps checkmark |
+| Hover-revealed actions (message copy, image actions) | Reveal on Tab focus into the group just like hover; buttons themselves show no focus style |
 
-组件规则要替换浏览器和组件库默认的 outline、ring（浏览器默认会给按钮、链接画一圈）。SwiftUI 自己画的控件加 `.focusEffectDisabled()`，不出现系统的焦点效果。
+Override default browser `outline`/`ring` globally, and apply `.focusEffectDisabled()` to custom SwiftUI controls.
 
 ## Web
 
-第一条放在全局样式里：去掉浏览器给所有元素画的焦点外圈。下面的 `.dn-state` 是通用写法，适合行、文字按钮这类「透明底、悬停出底色」的元素。按钮、卡片、分段控件的写法见各自的组件说明。示例里的 `.is-hover`、`.is-active` 只用来在文档里把状态画出来。
+Reset browser focus outlines globally. `.dn-state` handles transparent-base items with hover/selected fills; `.is-hover` and `.is-active` below are for documentation specimens only:
 
 ```css
 :focus, :focus-visible { outline: none; }
@@ -61,30 +60,30 @@
 .dn-state-row { display: flex; align-items: center; height: var(--row-height); padding: 0 var(--row-padding-x); border-radius: var(--row-radius); color: var(--ink-secondary); font: var(--weight-regular) var(--type-callout-size)/1 var(--font-sans); }
 ```
 
-同一组状态放在 `canvas` 和卡片的 `surface` 上，半透明的底色在两种纸面上都成立：
+Translucent fills hold up on both `canvas` and card `surface`:
 
 ```html
 <div class="dn-row is-top">
   <div class="dn-state-list">
-    <div class="dn-state dn-state-row">默认</div>
-    <div class="dn-state dn-state-row is-hover">悬停（fill-hover）</div>
-    <div class="dn-state dn-state-row is-active">按下（fill-selected）</div>
-    <div class="dn-state dn-state-row" aria-current="true">选中（fill-selected）</div>
-    <div class="dn-state dn-state-row" aria-disabled="true">禁用（opacity-disabled）</div>
+    <div class="dn-state dn-state-row">Default</div>
+    <div class="dn-state dn-state-row is-hover">Hover (fill-hover)</div>
+    <div class="dn-state dn-state-row is-active">Pressed (fill-selected)</div>
+    <div class="dn-state dn-state-row" aria-current="true">Selected (fill-selected)</div>
+    <div class="dn-state dn-state-row" aria-disabled="true">Disabled (opacity-disabled)</div>
   </div>
   <div class="dn-card dn-state-list">
-    <div class="dn-state dn-state-row">默认</div>
-    <div class="dn-state dn-state-row is-hover">悬停（fill-hover）</div>
-    <div class="dn-state dn-state-row is-active">按下（fill-selected）</div>
-    <div class="dn-state dn-state-row" aria-current="true">选中（fill-selected）</div>
-    <div class="dn-state dn-state-row" aria-disabled="true">禁用（opacity-disabled）</div>
+    <div class="dn-state dn-state-row">Default</div>
+    <div class="dn-state dn-state-row is-hover">Hover (fill-hover)</div>
+    <div class="dn-state dn-state-row is-active">Pressed (fill-selected)</div>
+    <div class="dn-state dn-state-row" aria-current="true">Selected (fill-selected)</div>
+    <div class="dn-state dn-state-row" aria-disabled="true">Disabled (opacity-disabled)</div>
   </div>
 </div>
 ```
 
 ## SwiftUI
 
-系统控件（`Button`、`List`、`Menu`、工具栏）自带悬停、按下和选中的效果，不要覆盖。自己画的可点区域：
+Keep built-in interaction states on system controls (`Button`, `List`, `Menu`, toolbars). For custom clickable rows:
 
 ```swift
 struct RowButtonStyle: ButtonStyle {
@@ -98,18 +97,17 @@ struct RowButtonStyle: ButtonStyle {
     }
 }
 
-Button(action: open) { Label("周会记录", systemImage: "doc") }
+Button(action: open) { Label("Weekly Sync", systemImage: "doc") }
     .buttonStyle(RowButtonStyle())
-    .hoverEffect(.highlight)   // iPadOS 接触控板时和系统一致
+    .hoverEffect(.highlight)   // Matches system iPadOS trackpad hover
 ```
 
-macOS 上自己画的行需要悬停底色时，用 `.onHover` 记下状态，再铺 `fillHover`；iPhone 没有悬停。
+On macOS, track hover with `.onHover` to apply `fillHover` on custom rows; iPhone has no hover state.
 
-## 不要
+## Don'ts
 
-- 用实色灰做悬停底色；悬停和选中用同一个底色，分不出当前在哪。
-- 悬停时加阴影、上浮、放大、加粗，或者改变尺寸让布局跳动。
-- 把 `:hover` 写在 `@media (hover: hover)` 外面，让触屏停在悬停状态。
-- 选中项悬停时再叠一层变得更深；一个元素同时出现两种底色。
-- 禁用的元素还有悬停效果。
-- 用外框表示按下和选中；给任何控件加聚焦样式：焦点环、换底色、阴影、描边、下划线，包括浏览器默认画的那一圈。
+- Hardcode solid gray hover fills, or share one background between hover and selected.
+- Add shadow, lift, scale, bold weight, or layout-shifting size changes on hover.
+- Write `:hover` outside `@media (hover: hover)`, causing sticky touch hover.
+- Double-stack fills on selected-hover, or disable controls without removing hover feedback.
+- Use outlines for pressed/selected states, or add any visual focus ring, tint, shadow, or underline.

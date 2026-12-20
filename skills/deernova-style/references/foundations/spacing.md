@@ -1,35 +1,35 @@
-# 间距
+# Spacing
 
-4pt 网格（间距取 4 的倍数，不是背景上的格子），整体偏紧凑。层次靠间距建立，不靠加更多的线和框。数值见 [设计变量](../tokens.md) 的「间距」。
+Built on a compact 4pt grid. Hierarchy comes from spacing rather than extra borders or boxes. Values live under "Spacing" in [Tokens](../tokens.md).
 
-## 刻度和语义间距
+## Scale & Semantic Gaps
 
-刻度 `space-1`（4）到 `space-16`（64）是固定值，日常布局基本只用 `space-1` 到 `space-4`。
+Fixed steps run from `space-1` (4) to `space-16` (64); everyday layout mostly uses `space-1`–`space-4`.
 
-更常用的是按密度取值的语义间距，写代码时优先用它们。内容区里段落、工具调用行、卡片之间统一 `space-4`（16）；对话里两轮之间多一档，用 `space-6`（24），见[消息](../components/message.md)。
+Prefer density-aware semantic tokens in code. Separate content blocks, tool rows, and cards by `space-4` (16), and chat turns by `space-6` (24) per [Messages](../components/message.md).
 
-| Token | 用在哪里 |
+| Token | Usage |
 | --- | --- |
-| `gap-inline` | 同一行里图标和文字之间、按钮里图标和标签之间 |
-| `gap-tight` | 图标按钮成组时按钮之间：工具栏、消息操作行 |
-| `gap-stack` | 同一组里相邻元素之间：卡片里的段落、并排的按钮 |
-| `gap-field` | 表单里一个字段（标签、输入框、说明）和下一个字段之间；表单分组之间是它的 2 倍 |
-| `gap-group` | 组与组之间：设置分组、页面区块。至少是 `gap-stack` 的 2 倍 |
-| `page-margin` | 页面和内容区的左右边距 |
+| `gap-inline` | Between icon and text in a row or button |
+| `gap-tight` | Between grouped icon buttons (toolbars, message actions) |
+| `gap-stack` | Between adjacent items in a group (card paragraphs, button rows) |
+| `gap-field` | Between form fields; double between form sections |
+| `gap-group` | Between sections or setting groups (at least 2× `gap-stack`) |
+| `page-margin` | Horizontal page and content-area margin |
 
-组件内部的间距（卡片内边距、按钮左右内边距等）见各组件的尺寸表。组件和组件之间按什么关系取哪个间距、一排按钮怎么摆、控件放进行里怎么留边，见[组合与间距](composition.md)。
+Internal padding lives in each component doc; component relationships and button spacing live in [Composition & Spacing](composition.md).
 
-## 规则
+## Rules
 
-- 组与组之间的间距至少是组内间距的 2 倍。
-- 控件的高度由高度 token 决定（`button-height-*`、`field-height`、`row-height`），不用上下内边距去撑。上下内边距只用于多行内容：卡片、横幅、Composer。
-- 同一行里的控件用同一个高度档位。
-- 用 1px 线和少量留白分组；不要用大块空白，也不要每组都套一个框。
+- Keep inter-group gaps at least 2× intra-group gaps.
+- Size single-line controls via height tokens (`button-height-*`, `field-height`, `row-height`), not vertical padding. Reserve vertical padding for multi-line containers (cards, banners, Composer).
+- Keep controls on the same row at one height tier.
+- Group with 1px dividers and measured whitespace — avoid oversized gaps or wrapping every group in a card.
 
-## 布局
+## Layout
 
-分栏、内容宽度、对齐（包括垂直居中）、滚动和断点，见 [布局与对齐](layout.md)。
+Columns, content widths, alignment, scrolling, and breakpoints live in [Layout & Alignment](layout.md).
 
-## 触控档比桌面档大是有意的
+## Touch Sizing
 
-手指比鼠标指针粗，触控档的控件和行高都更大（默认按钮 36 对比桌面的 32）。在 Mac 屏幕上看 iOS 设计图会比真机上大 20%–40%，判断大小时以真机为准。
+Touch targets and row heights are intentionally larger (36px vs. 32px default button). Preview iOS sizes on a real device, as Mac screens render them 20–40% larger.

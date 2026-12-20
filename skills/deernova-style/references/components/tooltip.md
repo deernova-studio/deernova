@@ -1,78 +1,76 @@
-# Tooltip 与悬停浮层
+# Tooltip & Hover Overlays
 
-指针停在一个控件上时浮出的一小段文字，用来说出只有图标的按钮叫什么、快捷键是什么，或者显示被截断的完整文字。悬停卡片是它的大号版本，用来预览链接、人名这类对象。
+Brief pointer/focus label for icon-only buttons, shortcuts, or truncated text. Hover cards are the larger preview variant for links or people.
 
-**需要提供**：一段很短的文字（通常就是按钮的名称），可选的快捷键；悬停卡片需要标题、一两行摘要。
+**Provide**: short label (typically the button's name) and optional shortcut; hover cards need a title and 1–2 lines of summary.
 
-## 什么时候用
+## When to Use
 
-| 情况 | 用 |
+| Case | Use |
 | --- | --- |
-| 只有图标的按钮，说出它的名称和快捷键 | tooltip |
-| 文字被截断，显示完整内容 | tooltip |
-| 解释一个概念、给出操作说明 | 写在界面上的说明文字，或者 [popover](sheet.md) |
-| 里面要放链接、按钮、输入框 | [popover](sheet.md) |
-| 预览一个链接、文件或人 | 悬停卡片 |
-| 必须让用户看到的信息（错误、限制、价格） | 直接写在界面上，不要藏进 tooltip |
+| Icon-only button name and shortcut | Tooltip |
+| Full text for truncated labels | Tooltip |
+| Explanations or instructions | On-page help text, or [popover](sheet.md) |
+| Links, buttons, or inputs inside overlay | [Popover](sheet.md) |
+| Preview a link, file, or person | Hover card |
+| Required info (errors, limits, pricing) | Write directly on the page, never hide in a tooltip |
 
-## 尺寸
+## Sizes
 
 <!-- tokens:tooltip -->
-| Token | 桌面<br>Web 应用、macOS 内容区 | 触控<br>iOS、iPadOS、Web 触屏 | 舒展<br>官网与文档 | 用途 |
+| Token | Desktop<br>Web App, macOS content area | Touch<br>iOS, iPadOS, Web Touch | Comfortable<br>Website & Docs | Usage |
 | --- | --- | --- | --- | --- |
-| `tooltip-height` | 24 | 28 | 28 | 单行 tooltip 的高度；折成两行时随内容长高。 |
-| `tooltip-padding-x` | 8 | 10 | 10 | tooltip 左右内边距。 |
-| `tooltip-font-size` | 12 | 13 | 13 | tooltip 字号。 |
-| `tooltip-radius` | 6 | 8 | 8 | tooltip 圆角。 |
+| `tooltip-height` | 24 | 28 | 28 | Single-line tooltip height; expands if wrapped to two lines. |
+| `tooltip-padding-x` | 8 | 10 | 10 | Horizontal tooltip padding. |
+| `tooltip-font-size` | 12 | 13 | 13 | Tooltip font size. |
+| `tooltip-radius` | 6 | 8 | 8 | Tooltip corner radius. |
 
-| Token | 值 | 用途 |
+| Token | Value | Usage |
 | --- | --- | --- |
-| `tooltip-offset` | `8px` | tooltip 和触发它的控件之间的距离。 |
-| `tooltip-max-width` | `240px` | tooltip 最大宽度，超过时折行，最多两行。 |
-| `tooltip-delay` | `500ms` | 指针停留多久后显示 tooltip 和悬停卡片。SwiftUI 的 .help() 用系统的时间。（仅网页） |
-| `tooltip-skip-window` | `300ms` | 一个 tooltip 刚关闭的这段时间里，移到相邻控件立即显示，不再等待。（仅网页） |
+| `tooltip-offset` | `8px` | Offset between tooltip and trigger control. |
+| `tooltip-max-width` | `240px` | Max tooltip width; wraps up to two lines. |
+| `tooltip-delay` | `500ms` | Hover delay before showing tooltips and hover cards. SwiftUI `.help()` uses system timing. (Web only) |
+| `tooltip-skip-window` | `300ms` | Grace window after a tooltip closes during which adjacent tooltips open immediately. (Web only) |
 <!-- /tokens -->
 
-- 外观：反色的小块，`accent` 底、`on-accent` 字（浅色主题黑底白字，深色主题白底黑字），圆角 `tooltip-radius`，阴影 `shadow-float`，叠放层级 `z-tooltip`。不加箭头，不加描边。
-- 单行高 `tooltip-height`，左右内边距 `tooltip-padding-x`，字号 `tooltip-font-size`、常规字重。超过 `tooltip-max-width` 时折行，最多两行；两行还放不下，说明内容太多，改用 popover。
-- 快捷键跟在名称后面，间距 `space-2`，颜色是 `on-accent` 的 70%，用等宽数字。
-- 文案：名词或动词短语，和按钮的无障碍名称一致，不加句号，不写「点击这里……」。
-- 悬停卡片：外观和 [popover](sheet.md) 相同（`surface-raised` 底、`line` 描边、`menu-radius`、`shadow-float`、`popover-padding`），宽度不超过 `sheet-width-sm`。
+- Inverted pill: `accent` fill, `on-accent` text, `tooltip-radius`, `shadow-float`, `z-tooltip`; no arrow, no border.
+- Single-line height `tooltip-height`, padding `tooltip-padding-x`, font `tooltip-font-size` regular; wraps up to 2 lines at `tooltip-max-width` (if longer, use a popover).
+- Shortcut follows the label with `space-2` gap at 70% `on-accent`, `tabular-nums`.
+- Copy: noun or verb phrase matching `aria-label`, no period, never "Click here...".
+- Hover cards match [popover](sheet.md) surfaces (`surface-raised`, `line` border, `menu-radius`, `shadow-float`, `popover-padding`, max width `sheet-width-sm`).
 
-## 位置
+## Placement
 
-- 默认在控件正下方，水平居中，间距 `tooltip-offset`；下方放不下时翻到上方。窗口底部的控件（例如 Composer 里的按钮）默认放在上方。
-- 靠近窗口边缘时往里推，离边缘至少 `space-2`，不要被裁掉。
-- 盖住旁边的控件没有关系，但不能盖住触发它的控件本身。
+- Center below the trigger with `tooltip-offset` gap; flip above when space is tight (bottom-edge controls like Composer default above).
+- Clamp at least `space-2` inside viewport edges.
+- Never cover the trigger itself.
 
-## 显示与关闭
+## Show & Dismiss
 
-- **指针**：停留 `tooltip-delay` 后显示。一个 tooltip 正在显示，或者刚关闭不到 `tooltip-skip-window` 时，移到相邻的控件立即显示，不再等待，这样扫过一排工具栏按钮时不会一个个卡顿。
-- **键盘**：控件获得键盘焦点（`:focus-visible`）时立即显示，失去焦点时关闭。
-- **关闭**：指针离开控件和 tooltip、按 Esc、按下或点击控件、页面滚动时关闭。指针可以从控件移到 tooltip 上而不关闭（离开后留 100ms 的余地），方便放大镜用户阅读。
-- 同一时间最多显示一个 tooltip。
-- 动效：淡入淡出，都用 `duration-instant`（进入 `ease-enter`，退出 `ease-exit`），不位移、不缩放。
-- 悬停卡片：同样停留 `tooltip-delay` 后显示；指针移到卡片上不关闭，离开控件和卡片 300ms 后关闭。卡片里的内容只是预览，点击链接本身就能看到全部，所以键盘和触屏用户不会因为看不到卡片而缺少信息。
+- **Pointer**: show after `tooltip-delay`; show immediately on adjacent controls while one is open or within `tooltip-skip-window`.
+- **Keyboard**: show immediately on `:focus-visible`, dismiss on blur.
+- **Dismiss**: on leave (100ms grace so users can move onto the tooltip), `Esc`, click, or scroll. At most one tooltip open.
+- **Motion**: `duration-instant` opacity fade (`ease-enter` / `ease-exit`), no slide or scale.
+- **Hover cards**: same `tooltip-delay`; stay open while hovered, close 300ms after leaving trigger and card. All card content must still be reachable by clicking the link.
 
-## 触屏上
+## Touch
 
-- 触屏没有悬停，不显示 tooltip 和悬停卡片，也不要把长按改成显示 tooltip。只有图标的按钮靠清晰的图标和无障碍名称；含义不明显的操作直接带文字标签。
-- iPad 接触控板或鼠标时有指针，SwiftUI 的 `.help()` 会显示系统 tooltip。
+- Never show tooltips or hover cards on touch, and never map long-press to a tooltip. Rely on clear icons, accessible labels, or visible text labels.
+- iPadOS with a trackpad or mouse shows system tooltips via SwiftUI `.help()`.
 
-## 悬停才出现的操作
+## Hover-Reveal Actions
 
-列表行、消息上悬停才出现的操作按钮（复制、更多）也属于悬停浮层，规则一样：
+Row or message action buttons (copy, more) follow the same overlay rules:
 
-- 放在 `@media (hover: hover) and (pointer: fine)` 里才隐藏；触屏上一直显示，或者收进「更多」菜单。
-- 键盘焦点进入这一行时也要显示（`:focus-within`），隐藏时用 `opacity`，按钮仍然能被 Tab 到。
-- 显示和隐藏不改变布局，不让旁边的内容跳动。
+- Hide only inside `@media (hover: hover) and (pointer: fine)`; keep visible on touch or move into "More".
+- Reveal on `:focus-within` and hide with `opacity` so buttons remain tabbable with zero layout shift.
 
 ## Web
 
-- 只有图标的按钮用 `aria-label` 命名，快捷键用 `aria-keyshortcuts`；这时 tooltip 只是把名称显示出来，加 `aria-hidden="true"`，避免读屏读两遍。tooltip 补充了名称以外的信息（被截断的全文、禁用的原因）时，用 `role="tooltip"`，并在控件上用 `aria-describedby` 指向它。
-- 禁用的按钮收不到指针事件。要用 tooltip 解释禁用原因时，用 `aria-disabled="true"` 代替 `disabled`，保留焦点和悬停。
-- 不要用 `title` 属性：显示时间不能控制，键盘聚焦时不显示，样式也和界面不一致。
-- tooltip 用脚本显示和定位。要盖在弹窗之上时，给它加 `popover="manual"`（浏览器支持时用 `popover="hint"`）放到顶层。只在工具栏这类简单场景里，可以用下面的 `.dn-tooltip-anchor` 直接定位。
+- When a tooltip only mirrors `aria-label` (plus `aria-keyshortcuts`), mark the tooltip `aria-hidden="true"` to avoid double announcements; when it adds new info (full truncated text or disabled reason), use `role="tooltip"` + `aria-describedby`.
+- Use `aria-disabled="true"` instead of `disabled` when a disabled button needs a tooltip.
+- Never use the native `title` attribute.
+- Position tooltips via script; use `popover="manual"` (or `"hint"` where supported) to render above modals, or `.dn-tooltip-anchor` for simple toolbars.
 
 ```css
 .dn-tooltip {
@@ -103,20 +101,20 @@
 
 ```html
 <div class="dn-row">
-  <button class="dn-icon-button" type="button" aria-label="新建笔记" aria-keyshortcuts="Meta+N"><svg class="dn-icon" aria-hidden="true"><use href="#dn-plus"/></svg></button>
+  <button class="dn-icon-button" type="button" aria-label="New note" aria-keyshortcuts="Meta+N"><svg class="dn-icon" aria-hidden="true"><use href="#dn-plus"/></svg></button>
   <span class="dn-tooltip-anchor">
-    <button class="dn-icon-button" type="button" aria-label="搜索" aria-keyshortcuts="Meta+K"><svg class="dn-icon" aria-hidden="true"><use href="#dn-search"/></svg></button>
-    <span class="dn-tooltip" aria-hidden="true">搜索<span class="dn-tooltip-shortcut">⌘K</span></span>
+    <button class="dn-icon-button" type="button" aria-label="Search" aria-keyshortcuts="Meta+K"><svg class="dn-icon" aria-hidden="true"><use href="#dn-search"/></svg></button>
+    <span class="dn-tooltip" aria-hidden="true">Search<span class="dn-tooltip-shortcut">⌘K</span></span>
   </span>
-  <button class="dn-icon-button" type="button" aria-label="设置"><svg class="dn-icon" aria-hidden="true"><use href="#dn-settings"/></svg></button>
+  <button class="dn-icon-button" type="button" aria-label="Settings"><svg class="dn-icon" aria-hidden="true"><use href="#dn-settings"/></svg></button>
 </div>
 ```
 
-示例里的 tooltip 画成显示状态。真实页面里由脚本按上面的时间显示和关闭。
+The specimen shows the tooltip open; in production, toggle it with the timing rules above.
 
 ## SwiftUI
 
-在 macOS 和接了指针的 iPadOS 上，`.help()` 显示系统 tooltip，时间和位置由系统决定。iPhone 上不显示。
+`.help()` renders system tooltips on macOS and pointer-connected iPadOS (hidden on iPhone):
 
 ```swift
 Button {
@@ -125,22 +123,21 @@ Button {
     Image(systemName: "magnifyingglass")
 }
 .keyboardShortcut("k")
-.accessibilityLabel("搜索")
-.help("搜索")
+.accessibilityLabel("Search")
+.help("Search")
 
-// 被截断的文字：给出完整内容
+// Truncated text: expose full value
 Text(note.title)
     .lineLimit(1)
     .help(note.title)
 ```
 
-工具栏按钮用 `Label("搜索", systemImage: "magnifyingglass")` 写，标题会成为无障碍名称，再加 `.help()` 显示 tooltip。SwiftUI 没有悬停卡片的系统组件，不要自己做；需要预览时，用 `.contextMenu(menuItems:preview:)`（右键或长按显示）。
+For toolbar items, `Label("Search", systemImage: "magnifyingglass")` sets the accessibility label; add `.help()` for the tooltip. Use `.contextMenu(menuItems:preview:)` instead of custom hover cards.
 
-## 不要
+## Don'ts
 
-- 用 tooltip 放必须看到的信息、长段说明，或者链接和按钮。
-- 给已经有文字标签的按钮再加一个重复的 tooltip（只补快捷键时除外）。
-- 用 `title` 属性代替 tooltip；只在悬停时显示，键盘聚焦时不显示。
-- 在触屏上用长按显示 tooltip。
-- 给 tooltip 加箭头、彩色底色或描边；一次显示多个 tooltip。
-- 指针一碰到就立即显示（扫过工具栏时满屏闪烁）；指针移到 tooltip 上它就消失。
+- Hide required info, long explanations, links, or buttons inside tooltips.
+- Duplicate an already visible button label in a tooltip (unless adding a shortcut).
+- Use `title`, skip keyboard focus triggers, or trigger tooltips on touch long-press.
+- Add arrows, colored backgrounds, or borders, or show multiple tooltips at once.
+- Show tooltips with zero delay or dismiss them when the pointer moves onto the tooltip.

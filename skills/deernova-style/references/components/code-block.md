@@ -1,20 +1,20 @@
-# 代码块
+# Code Blocks
 
-展示代码、命令或结构化数据，带语言标签和复制按钮。
+Code, commands, or structured data with a header label and Copy action.
 
-**需要提供**：代码文本、语言名称；可选的文件名（替代语言名显示在表头）。
+**Inputs**: code string, language, optional filename (replaces language).
 
-## 尺寸
+## Sizes
 
 <!-- tokens:code-block -->
-| Token | 桌面<br>Web 应用、macOS 内容区 | 触控<br>iOS、iPadOS、Web 触屏 | 舒展<br>官网与文档 | 用途 |
+| Token | Desktop<br>Web App, macOS content area | Touch<br>iOS, iPadOS, Web Touch | Comfortable<br>Website & Docs | Usage |
 | --- | --- | --- | --- | --- |
-| `code-header-height` | 32 | 36 | 36 | 代码块表头的高度。 |
+| `code-header-height` | 32 | 36 | 36 | Code block header height. |
 <!-- /tokens -->
 
-- `surface-sunken` 底、`line` 细线描边、`radius-md`。表头高 `code-header-height`，左边是语言名或文件名（`caption` 字号、等宽、`ink-tertiary`），右边是一个小号文字按钮「复制」；点击后显示「已复制」1.5 秒，按钮宽度不变。
-- 代码用 `type-code`，内边距上下 `space-2`、左右 `space-3`，过长时横向滚动，不自动换行。
-- 语法高亮只用灰阶：关键字 `ink` 加粗，字符串 `ink-secondary`，注释 `ink-tertiary` 加斜体，其余 `ink`。这些颜色在 `surface-sunken` 上都不低于 4.5:1。
+- `surface-sunken`, `line` border, `radius-md`; `code-header-height` header (`caption` monospace `ink-tertiary` label + small plain Copy button toggling "Copied" for 1.5s at fixed width).
+- `type-code`, `space-2` × `space-3` padding, horizontal scroll (`no-wrap`).
+- Monochrome syntax (`>= 4.5:1`): bold `ink` keywords, `ink-secondary` strings, italic `ink-tertiary` comments.
 
 ## Web
 
@@ -31,7 +31,7 @@
   font: var(--weight-regular) var(--type-caption-size)/1 var(--font-mono);
 }
 .dn-code-header .dn-button { flex: none; margin-left: auto; }
-/* 语言或文件路径太长时截断，复制按钮不被挤走 */
+/* Truncate long language names or file paths without pushing off Copy */
 .dn-code-lang { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .dn-code pre { margin: 0; padding: var(--space-2) var(--space-3); overflow-x: auto; color: var(--ink); font: var(--type-code); }
 .dn-code code { font: inherit; }
@@ -42,10 +42,10 @@
 
 ```html
 <div class="dn-code">
-  <div class="dn-code-header"><span class="dn-code-lang">swift</span><button class="dn-button is-plain is-sm" type="button"><svg class="dn-icon" aria-hidden="true"><use href="#dn-copy"/></svg>复制</button></div>
-  <pre><code><span class="tk-comment">// 统计本周完成的笔记数</span>
+  <div class="dn-code-header"><span class="dn-code-lang">swift</span><button class="dn-button is-plain is-sm" type="button"><svg class="dn-icon" aria-hidden="true"><use href="#dn-copy"/></svg>Copy</button></div>
+  <pre><code><span class="tk-comment">// Count notes completed this week</span>
 <span class="tk-keyword">let</span> done = notes.filter { $0.completedAt &gt;= start }
-<span class="tk-keyword">print</span>(<span class="tk-string">"本周完成 \(done.count) 条"</span>)</code></pre>
+<span class="tk-keyword">print</span>(<span class="tk-string">"Completed \(done.count) this week"</span>)</code></pre>
 </div>
 ```
 
@@ -56,13 +56,13 @@ VStack(alignment: .leading, spacing: 0) {
     HStack {
         Text(language).font(.caption.monospaced()).foregroundStyle(.inkTertiary)
         Spacer()
-        Button(copied ? "已复制" : "复制", systemImage: copied ? "checkmark" : "doc.on.doc") { copy() }
+        Button(copied ? "Copied" : "Copy", systemImage: copied ? "checkmark" : "doc.on.doc") { copy() }
             .buttonStyle(.borderless).controlSize(.small)
     }
     .padding(.horizontal, Deernova.space3).frame(height: Deernova.codeHeaderHeight)
     Divider()
     ScrollView(.horizontal) {
-        Text(highlighted)                 // 用 AttributedString 按上面的颜色着色
+        Text(highlighted)                 // Style with monochrome AttributedString
             .font(.deernovaCode)
             .textSelection(.enabled)
             .padding(.vertical, Deernova.space2).padding(.horizontal, Deernova.space3)
@@ -72,8 +72,6 @@ VStack(alignment: .leading, spacing: 0) {
 .overlay(RoundedRectangle(cornerRadius: Deernova.radiusMd).strokeBorder(.line, lineWidth: 1 / displayScale))
 ```
 
-## 不要
+## Don'ts
 
-- 用彩色的编辑器配色主题（和黑白灰的整体风格冲突）。
-- 给代码块加阴影。
-- 自动换行打乱缩进。
+- Use colorful syntax themes, drop shadows, or line wrapping.

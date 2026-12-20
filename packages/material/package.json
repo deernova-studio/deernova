@@ -13,6 +13,7 @@
   "files": [
     "bin",
     "skill",
+    "skill-zh",
     "icons/dist",
     "loaders",
     "logos",

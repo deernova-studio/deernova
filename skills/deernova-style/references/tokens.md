@@ -1,31 +1,31 @@
-# 设计变量
+# Design Tokens
 
-由 `assets/tokens.json` 生成（在 deernova 仓库里运行 `npm run tokens`），不要手改。同一份数据还生成了 `assets/tokens.css`（CSS 变量）、`assets/tailwind.css`（Tailwind v4 主题）和 `assets/DeernovaTokens.swift`（SwiftUI）。CSS 变量名和这里的 token 名一致，例如 `var(--ink)`、`var(--button-height-md)`。
+Generated from `assets/tokens.json` via `npm run tokens`. Do not edit by hand. The same source generates `assets/tokens.css`, `assets/tailwind.css`, and `assets/DeernovaTokens.swift`. CSS custom properties match token names (`var(--ink)`, `var(--button-height-md)`).
 
-每个 token 的值只取决于两件事：**主题**（浅色 / 深色）和**密度**（桌面 / 触控 / 舒展）。token 名字里不出现平台，平台差异全部放在值里。
+Every token depends only on **theme** (light / dark) and **density** (desktop / touch / comfortable). Token names are platform-neutral; platform differences live in density values.
 
-## 场景与密度
+## Surfaces & Densities
 
-| 场景 | 密度 | 输入 | 怎么启用 | 读这里 |
+| Surface | Density | Input | How to enable | Reference |
 | --- | --- | --- | --- | --- |
-| Web 应用 | 桌面（`desktop`） | 指针 | tokens.css 的默认值 | [scenes/web.md](scenes/web.md) |
-| Web 触屏 | 触控（`touch`） | 触摸 | `@media (pointer: coarse)` 自动切换 | [scenes/web.md](scenes/web.md) |
-| macOS | 桌面（`desktop`） | 指针 | 系统控件用系统尺寸；内容区用 `DeernovaTokens.swift` 的 `#if os(macOS)` | [scenes/macos.md](scenes/macos.md) |
-| iOS | 触控（`touch`） | 触摸 | `DeernovaTokens.swift` 的 `#else` | [scenes/ios.md](scenes/ios.md) |
-| iPadOS | 触控（`touch`） | 触摸和指针 | 同 iOS；分栏布局另见场景说明 | [scenes/ipados.md](scenes/ipados.md) |
-| 官网与文档 | 舒展（`comfortable`） | 指针 | 根元素加 `data-density="comfortable"` | [scenes/web-marketing.md](scenes/web-marketing.md) |
+| Web App | Desktop (`desktop`) | Pointer | Default in tokens.css | [scenes/web.md](scenes/web.md) |
+| Web Touch | Touch (`touch`) | Touch | Automatic via `@media (pointer: coarse)` | [scenes/web.md](scenes/web.md) |
+| macOS | Desktop (`desktop`) | Pointer | Native system sizing for controls; `#if os(macOS)` in `DeernovaTokens.swift` for content views | [scenes/macos.md](scenes/macos.md) |
+| iOS | Touch (`touch`) | Touch | `#else` branch in `DeernovaTokens.swift` | [scenes/ios.md](scenes/ios.md) |
+| iPadOS | Touch (`touch`) | Touch & pointer | Same as iOS; see scene guide for split-view layout | [scenes/ipados.md](scenes/ipados.md) |
+| Website & Docs | Comfortable (`comfortable`) | Pointer | Set `data-density="comfortable"` on root | [scenes/web-marketing.md](scenes/web-marketing.md) |
 
-| 密度 | 说明 |
+| Density | Description |
 | --- | --- |
-| 桌面（`desktop`） | 指针操作。tokens.css 的默认值：正文 15/24，控件 32，列表和侧边栏行 36。macOS 的侧边栏、工具栏、菜单用系统控件和系统尺寸，自己画的内容区用这一档。 |
-| 触控（`touch`） | 手指操作。正文 17pt，按钮看起来 36pt，点击区域至少 44pt。 |
-| 舒展（`comfortable`） | 以阅读为主。字号和留白更大，控件只用于少量导航。 |
+| Desktop (`desktop`) | Pointer input. Default in tokens.css: body 15/24, controls 32, list and sidebar rows 36. macOS sidebars, toolbars, and menus use native system controls and sizing; custom content views use this tier. |
+| Touch (`touch`) | Finger input. Body 17pt, visual button height 36pt, minimum hit target 44pt. |
+| Comfortable (`comfortable`) | Reading-first. Larger type and generous whitespace; controls limited to light navigation. |
 
-## 原始色板
+## Raw Palette
 
-原始色板。名字里的数字是 HSL 亮度（0 黑，100 白）。只在 tokens.json 里被语义颜色引用，代码里不要直接用。
+Raw palette. Numbers denote HSL lightness (0 black, 100 white). Referenced only by semantic colors in tokens.json; never use directly in code.
 
-| Token | 值 |
+| Token | Value |
 | --- | --- |
 | `gray-100` | `#ffffff` |
 | `gray-98` | `#fafafa` |
@@ -71,598 +71,598 @@
 | `indigo-40` | `#2d5aa0` |
 | `indigo-17` | `#1d2739` |
 
-## 颜色
+## Semantic Colors
 
-语义颜色，按主题取值。代码里只用这些名字。
-“= `ink`” 表示这个变量直接引用另一个语义颜色。
+Semantic colors resolved per theme. Use only these names in code.
+`= ink` means the token aliases another semantic color.
 
-| Token | 浅色 | 深色 | 用途 |
+| Token | Light | Dark | Usage |
 | --- | --- | --- | --- |
-| `canvas` | `gray-95` `#f2f2f2` | `gray-9` `#171717` | 窗口底色、Web 应用的内容区、分组列表的底色。最底层的纸面。 |
-| `surface` | `gray-98` `#fafafa` | `gray-11` `#1c1c1c` | 卡片、侧边栏（比内容区亮一层）。 |
-| `surface-raised` | `gray-100` `#ffffff` | `gray-15` `#252525` | 输入框、Composer、用户消息气泡、分组列表、弹出层。最亮的纸面。 |
-| `surface-sunken` | `gray-92` `#ebebeb` | `gray-7` `#111111` | 代码块、展开的步骤详情。凹下去的纸面。 |
-| `ink` | `gray-9` `#171717` | `gray-93` `#ededed` | 正文与标题，在四种纸面上不低于 13:1。 |
-| `ink-secondary` | `gray-32` `#525252` | `gray-64` `#a3a3a3` | 次要文字、说明、列表的值、未选中的图标，在四种纸面上不低于 6:1。 |
-| `ink-tertiary` | `gray-40` `#666666` | `gray-55` `#8c8c8c` | 占位符、时间戳、计数、分组标题，在四种纸面上不低于 4.5:1。 |
-| `line` | `gray-89` `#e3e3e3` | `gray-18` `#2f2f2f` | 分隔线、卡片描边、输入框和 Composer 的浅线、按钮描边。 |
-| `line-control` | `gray-54` `#8a8a8a` | `gray-45` `#737373` | 需要明确边界的自绘控件、拖拽条、链接下划线。在 canvas、surface、surface-raised 上不低于 3:1；输入框用浅色的 line 描边，不用它。 |
-| `accent` | = `ink` | = `ink` | 强调：主按钮填充、选中指示。就是墨色本身，浅色主题是黑，深色主题是白；不用来画激活或焦点外框。 |
-| `accent-soft` | `gray-91` `#e8e8e8` | `gray-18` `#2f2f2f` | 强调的浅底：列表图标底。上面的文字用 ink；不用作输入框的聚焦外圈。 |
-| `on-accent` | `gray-100` `#ffffff` | `gray-9` `#171717` | accent 填充上的文字和图标：浅色主题白字，深色主题黑字。 |
-| `brand` | `vermilion-41` `#ab3e26` | `vermilion-67` `#ec8a6c` | 朱砂，像纸上的一枚印章：只表示「AI 正在做事」。生成中、运行中的任务、思考、加载动画，以及 Deernova 的标志。只做图标、动画和一行状态文字的颜色，不做按钮、不做大面积填充。 |
-| `brand-soft` | `vermilion-91` `#fae6df` | `vermilion-17` `#3a221b` | 朱砂的浅底，少用：AI 正在写的那一段的标记底。上面的文字用 brand 或 ink。 |
-| `link` | `indigo-40` `#2d5aa0` | `indigo-74` `#8db0ea` | 靛青，像校对的蓝笔：可以点过去的东西。链接文字、引用（产物、文件、@ 提及）、键盘焦点环。不用于按钮填充和选中行。 |
-| `link-soft` | `indigo-93` `#e2e9f5` | `indigo-17` `#1d2739` | 引用小块的浅底：正文里的产物、文件、@ 提及。上面的文字用 link。 |
-| `success` | `teal-27` `#1f6b66` | `teal-59` `#6cc3b4` | 成功、已完成、已同步。作为文字用在纸面和 success-soft 上。网页的开关不用它（见 switch），原生开关沿用系统圆钮时用它做轨道色。 |
-| `success-soft` | `teal-90` `#ddeeec` | `teal-15` `#183230` | 成功状态的浅底（标签、横幅）。 |
-| `warning` | `amber-29` `#8a5a0b` | `amber-61` `#e2b054` | 需要注意但不阻断：额度将用完、网络较慢。 |
-| `warning-soft` | `amber-89` `#f5ead3` | `amber-16` `#3a2e17` | 警告状态的浅底。 |
-| `danger` | `crimson-42` `#b0283f` | `crimson-71` `#f07a8a` | 错误、失败、删除。永远同时配图标或文字。 |
-| `danger-soft` | `crimson-93` `#f7e1e4` | `crimson-18` `#3d2027` | 错误状态的浅底、危险按钮的底色。 |
-| `info` | `blue-35` `#2c5f86` | `blue-69` `#82b4dc` | 中性提示。 |
-| `info-soft` | `blue-92` `#e1ebf3` | `blue-17` `#1d2c3a` | 提示状态的浅底。 |
-| `fill-hover` | `#0000000a` | `#ffffff0f` | 悬停底色，叠在任何纸面上（列表行、文字按钮、侧边栏项）。 |
-| `fill-selected` | `#00000017` | `#ffffff26` | 选中底色：侧边栏当前项、分段控件底槽、次按钮、中性标签底。比悬停明显，一眼能看出当前在哪。 |
-| `knob` | `gray-100` `#ffffff` | `gray-100` `#ffffff` | 开关关闭时的圆钮，两套主题都是白色。打开时网页的圆钮换成 on-accent，和墨色轨道配对。 |
-| `scrim` | `#00000052` | `#00000080` | 弹窗背后压暗内容的遮罩。 |
-| `glass-fill` | `#ffffffa6` | `#2a2a2aa6` | 仅官网与文档的页眉：用 backdrop-filter 近似玻璃。Web 应用不用玻璃；App 里用系统玻璃。 |
-| `glass-stroke` | `#ffffffcc` | `#ffffff24` | 仅官网与文档的页眉：玻璃边缘的高光描边。 |
+| `canvas` | `gray-95` `#f2f2f2` | `gray-9` `#171717` | Window background, web app content area, grouped list backdrop. Lowest paper surface. |
+| `surface` | `gray-98` `#fafafa` | `gray-11` `#1c1c1c` | Cards and sidebars (one step lighter than canvas). |
+| `surface-raised` | `gray-100` `#ffffff` | `gray-15` `#252525` | Text fields, Composer, user message bubbles, grouped lists, popovers. Brightest paper surface. |
+| `surface-sunken` | `gray-92` `#ebebeb` | `gray-7` `#111111` | Code blocks, expanded step details. Recessed paper surface. |
+| `ink` | `gray-9` `#171717` | `gray-93` `#ededed` | Body text and headings; at least 13:1 contrast on all four paper surfaces. |
+| `ink-secondary` | `gray-32` `#525252` | `gray-64` `#a3a3a3` | Secondary copy, descriptions, list values, unselected icons; at least 6:1 contrast on all four paper surfaces. |
+| `ink-tertiary` | `gray-40` `#666666` | `gray-55` `#8c8c8c` | Placeholders, timestamps, counts, section headers; at least 4.5:1 contrast on all four paper surfaces. |
+| `line` | `gray-89` `#e3e3e3` | `gray-18` `#2f2f2f` | Dividers, card strokes, subtle borders on text fields and Composer, button outlines. |
+| `line-control` | `gray-54` `#8a8a8a` | `gray-45` `#737373` | Custom controls needing clear boundaries, grabbers, link underlines. At least 3:1 on canvas, surface, and surface-raised; inputs use subtle `line`, not this. |
+| `accent` | = `ink` | = `ink` | Emphasis: primary button fill, active indicator. The ink color itself (black in light, white in dark); never used for active or focus rings. |
+| `accent-soft` | `gray-91` `#e8e8e8` | `gray-18` `#2f2f2f` | Soft emphasis fill: list icon backing. Pair with `ink` text; never use as an input focus ring. |
+| `on-accent` | `gray-100` `#ffffff` | `gray-9` `#171717` | Text and icons on `accent` fill: white in light theme, black in dark theme. |
+| `brand` | `vermilion-41` `#ab3e26` | `vermilion-67` `#ec8a6c` | Vermilion, like a seal on paper: reserved solely for "AI is working." Streaming, running tasks, thinking, loaders, and the Deernova mark. Use only for icons, motion, and single-line status text; never for buttons or large fills. |
+| `brand-soft` | `vermilion-91` `#fae6df` | `vermilion-17` `#3a221b` | Soft vermilion tint, used sparingly: highlight backing for the paragraph AI is actively writing. Pair with `brand` or `ink` text. |
+| `link` | `indigo-40` `#2d5aa0` | `indigo-74` `#8db0ea` | Indigo, like an editor's blue pen: interactive targets. Link text, citations (artifacts, files, @mentions), and keyboard focus rings. Never for button fills or selected rows. |
+| `link-soft` | `indigo-93` `#e2e9f5` | `indigo-17` `#1d2739` | Soft tint for inline chips: artifacts, files, and @mentions in body copy. Pair with `link` text. |
+| `success` | `teal-27` `#1f6b66` | `teal-59` `#6cc3b4` | Success, completed, synced. Used as text on paper surfaces and `success-soft`. Unused on web switches (see switch); used as track tint when native switches keep the system knob. |
+| `success-soft` | `teal-90` `#ddeeec` | `teal-15` `#183230` | Soft success background (tags, banners). |
+| `warning` | `amber-29` `#8a5a0b` | `amber-61` `#e2b054` | Non-blocking caution: quota running low, slow network. |
+| `warning-soft` | `amber-89` `#f5ead3` | `amber-16` `#3a2e17` | Soft warning background. |
+| `danger` | `crimson-42` `#b0283f` | `crimson-71` `#f07a8a` | Errors, failures, destructive actions. Always pair with an icon or text. |
+| `danger-soft` | `crimson-93` `#f7e1e4` | `crimson-18` `#3d2027` | Soft error background and destructive button fill. |
+| `info` | `blue-35` `#2c5f86` | `blue-69` `#82b4dc` | Neutral notice. |
+| `info-soft` | `blue-92` `#e1ebf3` | `blue-17` `#1d2c3a` | Soft info background. |
+| `fill-hover` | `#0000000a` | `#ffffff0f` | Hover fill, layered over any paper surface (list rows, ghost buttons, sidebar items). |
+| `fill-selected` | `#00000017` | `#ffffff26` | Selected fill: active sidebar item, segmented control track, secondary buttons, neutral tag backing. Clearly stronger than hover to anchor current location. |
+| `knob` | `gray-100` `#ffffff` | `gray-100` `#ffffff` | Switch knob when off; white in both themes. When on, web knob switches to `on-accent` against the ink track. |
+| `scrim` | `#00000052` | `#00000080` | Backdrop scrim dimming content behind sheets and modals. |
+| `glass-fill` | `#ffffffa6` | `#2a2a2aa6` | Website & Docs header only: approximates glass via `backdrop-filter`. No glass in web apps; native apps use system glass. |
+| `glass-stroke` | `#ffffffcc` | `#ffffff24` | Website & Docs header only: specular highlight stroke along glass edge. |
 
-## 字体
+## Typography
 
-字号按角色组织，每个角色在三种密度下各有一组字号和行高。界面文字和 AI 回答都用无衬线；衬线只给 display、title 和文章类长文 prose；display 和 title 用 display 字族，中文落到思源宋体，所以应用里的页面标题也是衬线，这是 Deernova 在应用里最主要的个性。iOS 用文本样式，让动态字体生效。
+Sizes are organized by role, each with size/line-height pairs across three densities. UI copy and AI replies use sans-serif; serif is reserved for `display`, `title`, and long-form `prose`. `display` and `title` use the display stack (falling back to Source Han Serif SC for Chinese), keeping in-app page titles serif as Deernova's primary signature. iOS uses semantic text styles for Dynamic Type.
 
-| 字族 | CSS 变量 | 字体栈 |
+| Family | CSS Variable | Font Stack |
 | --- | --- | --- |
 | serif | `--font-serif` | `ui-serif, "New York", "Iowan Old Style", Georgia, "PingFang SC", serif` |
 | sans | `--font-sans` | `-apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", system-ui, sans-serif` |
 | mono | `--font-mono` | `ui-monospace, "SF Mono", Menlo, "PingFang SC", monospace` |
 | display | `--font-display` | `ui-serif, "New York", "Iowan Old Style", Georgia, "Noto Serif SC", "Source Han Serif SC", "Songti SC", "PingFang SC", serif` |
 
-### 字重
+### Weights
 
-深色主题里浅字在深底上显得更粗，所以每档字重减 40（400 → 360、500 → 460、600 → 560）。SF Pro 是可变字体，能渲染中间字重；苹方没有这些档位，仍按原来的字重显示。另外生成 `--weight-shift`（浅色 0、深色 -40），给自带字重的组件变量用：`calc(var(--button-font-weight) + var(--weight-shift))`。SwiftUI 只有固定档位，原生端不做补偿。
+Light text on dark surfaces reads heavier, so each weight steps down by 40 in dark theme (400 → 360, 500 → 460, 600 → 560). SF Pro is variable and renders intermediate weights; PingFang lacks them and falls back to discrete steps. `--weight-shift` (0 light, -40 dark) is also emitted for component weights: `calc(var(--button-font-weight) + var(--weight-shift))`. SwiftUI has fixed weights only, so native omits this compensation.
 
-| Token | 浅色 | 深色 | 用途 |
+| Token | Light | Dark | Usage |
 | --- | --- | --- | --- |
-| `weight-regular` | `400` | `360` | 正文、说明、输入的文字。 |
-| `weight-medium` | `500` | `460` | 按钮、标签、表单标签，以及列表、信息流、表格第一列里需要先被看到的名字。 |
-| `weight-semibold` | `600` | `560` | 标题、区块标题、卡片标题。不用 700 以上。 |
+| `weight-regular` | `400` | `360` | Body copy, descriptions, input text. |
+| `weight-medium` | `500` | `460` | Buttons, tags, form labels, and primary names in lists, feeds, and first table columns. |
+| `weight-semibold` | `600` | `560` | Headings, section titles, card titles. Never exceed 600. |
 
-### 字号角色
+### Type Roles
 
-每个角色生成 `--type-<角色>`（`font` 简写，可以直接写 `font: var(--type-body)`）、`--type-<角色>-size` 和 `--type-<角色>-line`。表里是“字号 / 行高”。
+Each role emits `--type-<role>` (`font` shorthand, e.g. `font: var(--type-body)`), `--type-<role>-size`, and `--type-<role>-line`. Values are `size / line-height`.
 
-| 角色 | 字族 | 字重 | 桌面<br>Web 应用、macOS 内容区 | 触控<br>iOS、iPadOS、Web 触屏 | 舒展<br>官网与文档 | SwiftUI（macOS / iOS） | 用途 |
+| Role | Family | Weight | Desktop<br>Web App, macOS content area | Touch<br>iOS, iPadOS, Web Touch | Comfortable<br>Website & Docs | SwiftUI (macOS / iOS) | Usage |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `display` | display | 600 | 26 / 32 | 30 / 36 | 44 / 52 | `.system(size: 26, weight: .semibold, design: .serif)` / `.system(.largeTitle, design: .serif).weight(.semibold)` | 空状态、引导页、页面的大标题（衬线）。每屏最多一个。 |
-| `title` | display | 600 | 20 / 28 | 20 / 25 | 24 / 32 | `.system(size: 18, weight: .semibold, design: .serif)` / `.system(.title3, design: .serif).weight(.semibold)` | 文章标题、弹窗标题（衬线）。 |
-| `headline` | sans | 600 | 15 / 22 | 17 / 22 | 16 / 24 | `.system(size: 15, weight: .semibold)` / `.headline` | 区块标题、卡片标题、横幅标题、列表行标题。 |
-| `body` | sans | 400 | 15 / 24 | 17 / 23 | 15 / 24 | `.system(size: 15)` / `.body` | 界面正文、AI 回答、用户消息、列表、表单。 |
-| `prose` | serif | 400 | 16 / 26 | 17 / 26 | 17 / 28 | `.system(size: 16, design: .serif)` / `.system(.body, design: .serif)` | 文章、文档这类长文阅读（衬线）。AI 回答不用它。 |
-| `callout` | sans | 400 | 14 / 20 | 15 / 20 | 14 / 22 | `.system(size: 14)` / `.callout` | 说明文字、弹窗正文、AI 输入框右下方的模型、权限和上下文用量。 |
-| `footnote` | sans | 400 | 13 / 18 | 13 / 17 | 13 / 20 | `.system(size: 13)` / `.footnote` | 侧边栏分组标题、分组列表的页头页脚、卡片摘要。 |
-| `caption` | sans | 400 | 12 / 16 | 12 / 15 | 12 / 16 | `.system(size: 12)` / `.caption` | 时间戳、计数、标签。界面里最小的字。 |
-| `code` | mono | 400 | 13 / 20 | 13 / 18 | 13 / 20 | `.system(size: 13, design: .monospaced)` / `.system(.footnote, design: .monospaced)` | 代码块、命令、文件路径、需要对齐的数据。 |
+| `display` | display | 600 | 26 / 32 | 30 / 36 | 44 / 52 | `.system(size: 26, weight: .semibold, design: .serif)` / `.system(.largeTitle, design: .serif).weight(.semibold)` | Empty states, onboarding, primary page titles (serif). At most one per screen. |
+| `title` | display | 600 | 20 / 28 | 20 / 25 | 24 / 32 | `.system(size: 18, weight: .semibold, design: .serif)` / `.system(.title3, design: .serif).weight(.semibold)` | Article titles, sheet titles (serif). |
+| `headline` | sans | 600 | 15 / 22 | 17 / 22 | 16 / 24 | `.system(size: 15, weight: .semibold)` / `.headline` | Section headers, card titles, banner titles, list row titles. |
+| `body` | sans | 400 | 15 / 24 | 17 / 23 | 15 / 24 | `.system(size: 15)` / `.body` | UI body copy, AI replies, user messages, lists, forms. |
+| `prose` | serif | 400 | 16 / 26 | 17 / 26 | 17 / 28 | `.system(size: 16, design: .serif)` / `.system(.body, design: .serif)` | Long-form reading such as articles and docs (serif). Not used for AI replies. |
+| `callout` | sans | 400 | 14 / 20 | 15 / 20 | 14 / 22 | `.system(size: 14)` / `.callout` | Helper text, sheet body copy, and model, permission, or context metadata in the Composer footer. |
+| `footnote` | sans | 400 | 13 / 18 | 13 / 17 | 13 / 20 | `.system(size: 13)` / `.footnote` | Sidebar section headers, grouped list headers/footers, card summaries. |
+| `caption` | sans | 400 | 12 / 16 | 12 / 15 | 12 / 16 | `.system(size: 12)` / `.caption` | Timestamps, counts, tags. Smallest text in the interface. |
+| `code` | mono | 400 | 13 / 20 | 13 / 18 | 13 / 20 | `.system(size: 13, design: .monospaced)` / `.system(.footnote, design: .monospaced)` | Code blocks, commands, file paths, tabular aligned data. |
 
-## 间距
+## Spacing
 
-4pt 网格。刻度是固定值；语义间距按密度取值。组与组之间的间距至少是组内的 2 倍。
+4pt grid. Scale tokens are fixed; semantic gaps vary by density. Inter-group spacing is at least 2× intra-group spacing.
 
-| Token | 值 | 用途 |
+| Token | Value | Usage |
 | --- | --- | --- |
-| `space-1` | `4px` | 图标与文字之间、标题与摘要之间。 |
-| `space-2` | `8px` | 列表项内边距、横幅上下内边距、卡片网格间距。 |
-| `space-3` | `12px` | 卡片内边距、横幅左右内边距。 |
-| `space-4` | `16px` | 内容区里段落、工具调用行、卡片之间。 |
-| `space-5` | `20px` | 分组之间、区块之间。 |
-| `space-6` | `24px` | 空状态内边距、大区块之间。 |
-| `space-8` | `32px` | 页面级留白。 |
-| `space-10` | `40px` | 引导页、首屏的留白。 |
-| `space-12` | `48px` | 官网与文档的章节间距。 |
-| `space-16` | `64px` | 官网首屏的上下留白。 |
+| `space-1` | `4px` | Between icon and label, or title and summary. |
+| `space-2` | `8px` | List item padding, vertical banner padding, card grid gap. |
+| `space-3` | `12px` | Card padding, horizontal banner padding. |
+| `space-4` | `16px` | Between paragraphs, tool-call rows, and cards in content views. |
+| `space-5` | `20px` | Between groups and sections. |
+| `space-6` | `24px` | Empty state padding, between major sections. |
+| `space-8` | `32px` | Page-level margin and breathing room. |
+| `space-10` | `40px` | Onboarding and hero whitespace. |
+| `space-12` | `48px` | Section spacing on Website & Docs. |
+| `space-16` | `64px` | Vertical hero padding on Website & Docs. |
 
-| Token | 桌面<br>Web 应用、macOS 内容区 | 触控<br>iOS、iPadOS、Web 触屏 | 舒展<br>官网与文档 | 用途 |
+| Token | Desktop<br>Web App, macOS content area | Touch<br>iOS, iPadOS, Web Touch | Comfortable<br>Website & Docs | Usage |
 | --- | --- | --- | --- | --- |
-| `gap-inline` | 6 | 6 | 8 | 同一行里图标和文字之间、按钮里图标和标签之间。 |
-| `gap-tight` | 2 | 8 | 4 | 图标按钮成组时按钮之间：工具栏、消息操作行。触屏上留够空隙，相邻按钮的命中区不重叠。 |
-| `gap-stack` | 8 | 8 | 12 | 同一组里相邻元素之间：卡片里的段落、并排的按钮。 |
-| `gap-field` | 16 | 20 | 20 | 表单里一个字段（标签、输入框、说明）和下一个字段之间。表单分组之间是它的 2 倍。 |
-| `gap-group` | 24 | 20 | 48 | 组与组之间：设置分组、页面区块。至少是 gap-stack 的 2 倍。 |
-| `page-margin` | 32 | 16 | 32 | 页面和内容区的左右边距。 |
+| `gap-inline` | 6 | 6 | 8 | Inline gap between icon and text, or inside buttons. |
+| `gap-tight` | 2 | 8 | 4 | Gap within icon-button groups: toolbars, message actions. On touch, prevents adjacent hit targets from overlapping. |
+| `gap-stack` | 8 | 8 | 12 | Adjacent items in a group: paragraphs in a card, side-by-side buttons. |
+| `gap-field` | 16 | 20 | 20 | Between form fields (label, input, hint). Form section gaps are 2× this value. |
+| `gap-group` | 24 | 20 | 48 | Between groups: settings sections, page blocks. At least 2× `gap-stack`. |
+| `page-margin` | 32 | 16 | 32 | Horizontal margin for pages and content areas. |
 
-## 圆角
+## Radius
 
-圆角刻度。各组件实际用哪一档见组件尺寸里的 *-radius。嵌套保持同心：内圆角 = 外圆角 − 内边距。
+Corner radius scale. See component `*-radius` tokens for assignments. Keep nested corners concentric: inner radius = outer radius − padding.
 
-| Token | 值 | 用途 |
+| Token | Value | Usage |
 | --- | --- | --- |
-| `radius-xs` | `4px` | 标签、复选框、小按钮。 |
-| `radius-sm` | `6px` | 桌面档的按钮、输入框、工具栏图标按钮。 |
-| `radius-md` | `8px` | 侧边栏选中块、代码块、弹出菜单。 |
-| `radius-lg` | `12px` | 卡片、用户消息气泡、分组列表、任务清单。 |
-| `radius-xl` | `24px` | 底部弹窗、触控档的单行 Composer。 |
-| `radius-full` | `999px` | 胶囊与圆形：触控档的按钮、玻璃按钮、状态圆点。 |
+| `radius-xs` | `4px` | Tags, checkboxes, small buttons. |
+| `radius-sm` | `6px` | Desktop buttons, text fields, toolbar icon buttons. |
+| `radius-md` | `8px` | Selected sidebar rows, code blocks, popup menus. |
+| `radius-lg` | `12px` | Cards, user message bubbles, grouped lists, task lists. |
+| `radius-xl` | `24px` | Bottom sheets, single-line touch Composer. |
+| `radius-full` | `999px` | Pills and circles: touch buttons, glass buttons, status dots. |
 
-## 线宽
+## Stroke
 
-线宽。
+Stroke widths.
 
-| Token | 值 | 用途 |
+| Token | Value | Usage |
 | --- | --- | --- |
-| `stroke-line` | `1px` | 分隔线、卡片、输入框、Composer、侧边栏和顶栏的边线。SwiftUI 里自己画的边框用 1pt，系统自带的分隔线保持系统样式。 |
-| `stroke-control` | `1px` | 确实需要明确边界的控件描边，配 line-control；输入框、下拉框用 stroke-line 加浅色 line，激活态不画深色边框。 |
+| `stroke-line` | `1px` | Hairlines for dividers, cards, fields, Composer, sidebars, and headers. Use 1pt for custom borders in SwiftUI; keep native dividers as system default. |
+| `stroke-control` | `1px` | Stroke for custom controls needing explicit edges, paired with `line-control`; inputs and selects use `stroke-line` with subtle `line` and no dark active border. |
 
-## 线形
+## Line style
 
-线形：线条画成什么样。
+Line styles: how strokes are drawn.
 
-| Token | 值 | 用途 |
+| Token | Value | Usage |
 | --- | --- | --- |
-| `line-style-divider` | `solid` | 分隔线、卡片等必要的边线。普通输入框不描边；界面里的线默认都是实线。 |
-| `line-style-dropzone` | `dashed` | 拖放区、待添加的占位块。只有这类“还空着”的区域用虚线。 |
-| `line-dash` | `4 4` | SVG 虚线的 stroke-dasharray。（仅网页） |
-| `line-cap` | `round` | 图标和自绘线条的端点。 |
-| `line-join` | `round` | 图标和自绘线条的拐角。 |
+| `line-style-divider` | `solid` | Dividers, cards, and necessary borders. Default line style across the interface. |
+| `line-style-dropzone` | `dashed` | Dropzones and empty add-item placeholders. Reserved exclusively for empty target areas. |
+| `line-dash` | `4 4` | `stroke-dasharray` for SVG dashed lines. (Web only) |
+| `line-cap` | `round` | Line cap for icons and custom strokes. |
+| `line-join` | `round` | Line join for icons and custom strokes. |
 
-## 阴影
+## Shadow
 
-阴影表达层级，不用于激活装饰；输入框聚焦时也不加阴影。
+Shadows express elevation, not active decoration; text fields never gain shadows on focus.
 
-| Token | 浅色 | 深色 | 用途 |
+| Token | Light | Dark | Usage |
 | --- | --- | --- | --- |
-| `shadow-control` | `0 1px 1px rgba(0, 0, 0, 0.05)` | `0 1px 1px rgba(0, 0, 0, 0.30)` | 第 1 层：次按钮、分段控件的选中块，一点点厚度。 |
-| `shadow-float` | `0 1px 2px rgba(0, 0, 0, 0.05), 0 6px 20px rgba(0, 0, 0, 0.08)` | `0 1px 2px rgba(0, 0, 0, 0.40), 0 6px 20px rgba(0, 0, 0, 0.45)` | 第 2 层：Composer、弹出菜单、弹窗、浮动面板。 |
-| `shadow-glass` | `0 4px 14px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.70)` | `0 4px 14px rgba(0, 0, 0, 0.40), inset 0 1px 0 rgba(255, 255, 255, 0.10)` | 仅网页：模拟玻璃的阴影和顶部高光。App 里系统玻璃自带阴影。 |
+| `shadow-control` | `0 1px 1px rgba(0, 0, 0, 0.05)` | `0 1px 1px rgba(0, 0, 0, 0.30)` | Elevation 1: subtle lift for secondary buttons and active segmented items. |
+| `shadow-float` | `0 1px 2px rgba(0, 0, 0, 0.05), 0 6px 20px rgba(0, 0, 0, 0.08)` | `0 1px 2px rgba(0, 0, 0, 0.40), 0 6px 20px rgba(0, 0, 0, 0.45)` | Elevation 2: Composer, popup menus, sheets, floating panels. |
+| `shadow-glass` | `0 4px 14px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.70)` | `0 4px 14px rgba(0, 0, 0, 0.40), inset 0 1px 0 rgba(255, 255, 255, 0.10)` | Web only: simulated glass shadow and top highlight. Native apps use system glass elevation. |
 
-## 层级
+## Layer
 
-叠放顺序（z-index）。和阴影的层级一一对应。
+Stacking order (z-index), aligned 1:1 with elevation layers.
 
-| Token | 值 | 用途 |
+| Token | Value | Usage |
 | --- | --- | --- |
-| `z-sticky` | `10` | 吸顶的工具栏和页眉。 |
-| `z-dropdown` | `100` | 弹出菜单、下拉列表、popover。 |
-| `z-overlay` | `1000` | 遮罩和弹窗。 |
-| `z-toast` | `1100` | 轻提示，压在弹窗之上。 |
-| `z-tooltip` | `1200` | tooltip 和悬停卡片，压在所有层之上。 |
+| `z-sticky` | `10` | Sticky toolbars and headers. |
+| `z-dropdown` | `100` | Popup menus, dropdowns, popovers. |
+| `z-overlay` | `1000` | Scrims and modal sheets. |
+| `z-toast` | `1100` | Toasts, layered above sheets. |
+| `z-tooltip` | `1200` | Tooltips and hover cards, above all other layers. |
 
-## 动效
+## Motion
 
-动效时长和缓动。进入用 ease-enter，退出用 ease-exit 并降一档时长，从屏幕边缘滑入的面板用 ease-drawer。SwiftUI 里默认用 .smooth（等同 .spring(response: 0.35, dampingFraction: 0.85) 的手感）。
+Motion durations and easings. Enter with `ease-enter`, exit with `ease-exit` one duration step faster, and slide edge panels with `ease-drawer`. SwiftUI defaults to `.smooth` (equivalent to `.spring(response: 0.35, dampingFraction: 0.85)`).
 
-| Token | 值 | 用途 |
+| Token | Value | Usage |
 | --- | --- | --- |
-| `duration-instant` | `120ms` | 悬停、按压、选中这类即时反馈；tooltip 的进出；菜单、popover 的退出。 |
-| `duration-base` | `200ms` | 菜单、popover、轻提示的进入；展开收起；弹窗和抽屉的退出。 |
-| `duration-slow` | `320ms` | 弹窗、底部弹窗、侧边抽屉的进入，页面级转场。 |
-| `duration-press` | `60ms` | 按下时底色缩小，要立刻跟手。 |
-| `duration-release` | `450ms` | 松开后底色弹回原大，配 `ease-release`。 |
-| `ease-standard` | `cubic-bezier(0.2, 0.8, 0.2, 1)` | 状态变化和展开收起：颜色、高度、箭头旋转。快进、缓停。 |
-| `ease-enter` | `cubic-bezier(0.16, 1, 0.3, 1)` | 出现：菜单、popover、弹窗、轻提示。起步快、停得很柔，前一半时间就完成大部分位移。 |
-| `ease-exit` | `cubic-bezier(0.4, 0, 0.2, 1)` | 消失：配比进入低一档的时长，不拖泥带水。 |
-| `ease-drawer` | `cubic-bezier(0.32, 0.72, 0, 1)` | 从屏幕边缘滑入滑出的面板：侧边抽屉、底部弹窗，进出都用它。 |
-| `ease-release` | `linear(0, 0.2459, 0.6526, 0.9468, 1.0764, 1.0915, 1.0585, 1.0219, 0.9993, 0.9914, 0.9921, 0.9957, 0.9988, 1.0004, 1)` | 按钮松开后底色弹回原大：带一点回弹，先冲过 1 再落回来。只用于 `transform`，配 `duration-release`。 |
-| `press-scale` | `0.975` | 按下时底色层缩小到的比例。只缩底色，文字和图标不动；用于按钮、图标按钮、发送按钮和可点的卡片，列表行、侧边栏项、菜单项不缩放。 |
+| `duration-instant` | `120ms` | Immediate feedback (hover, press, selection); tooltip enter/exit; menu and popover exit. |
+| `duration-base` | `200ms` | Menu, popover, and toast entrance; expand/collapse; sheet and drawer exit. |
+| `duration-slow` | `320ms` | Sheet, bottom sheet, and drawer entrance; page-level transitions. |
+| `duration-press` | `60ms` | Press-down backing scale; must feel immediate. |
+| `duration-release` | `450ms` | Release spring-back for backing layer, paired with `ease-release`. |
+| `ease-standard` | `cubic-bezier(0.2, 0.8, 0.2, 1)` | State changes and expand/collapse: color, height, chevron rotation. Fast start, gentle settle. |
+| `ease-enter` | `cubic-bezier(0.16, 1, 0.3, 1)` | Entrance: menus, popovers, sheets, toasts. Crisp takeoff, soft landing; most travel completes in the first half. |
+| `ease-exit` | `cubic-bezier(0.4, 0, 0.2, 1)` | Exit: paired with one step shorter duration than entrance, clean and brisk. |
+| `ease-drawer` | `cubic-bezier(0.32, 0.72, 0, 1)` | Edge-sliding panels: side drawers and bottom sheets, for both enter and exit. |
+| `ease-release` | `linear(0, 0.2459, 0.6526, 0.9468, 1.0764, 1.0915, 1.0585, 1.0219, 0.9993, 0.9914, 0.9921, 0.9957, 0.9988, 1.0004, 1)` | Release rebound for button backing: slight overshoot past 1 before settling. `transform` only, paired with `duration-release`. |
+| `press-scale` | `0.975` | Scale factor for the backing layer on press. Label and icon stay still; apply to buttons, icon buttons, send buttons, and clickable cards—never list, sidebar, or menu rows. |
 
-## 不透明度
+## Opacity
 
-不透明度。
+Opacity values.
 
-| Token | 值 | 用途 |
+| Token | Value | Usage |
 | --- | --- | --- |
-| `opacity-disabled` | `0.35` | 禁用的控件。禁用时保持原位，不隐藏。 |
-| `opacity-solid-hover` | `0.88` | 实色（accent 填充）按钮悬停和按下。 |
+| `opacity-disabled` | `0.35` | Disabled controls. Keep in place; never hide. |
+| `opacity-solid-hover` | `0.88` | Hover and press state for solid (`accent`-filled) buttons. |
 
-## 玻璃
+## Glass
 
-仅官网与文档的页眉：用 backdrop-filter 近似 Liquid Glass。Web 应用不用玻璃，App 里用系统玻璃。
+Website & Docs header only: approximates Liquid Glass via `backdrop-filter`. Web apps avoid glass; native apps use system glass.
 
-| Token | 值 | 用途 |
+| Token | Value | Usage |
 | --- | --- | --- |
-| `glass-blur` | `16px` | 官网页眉玻璃背后的模糊半径。（仅网页） |
-| `glass-saturate` | `1.4` | 官网页眉玻璃背后的饱和度增强。（仅网页） |
+| `glass-blur` | `16px` | Backdrop blur radius for website header glass. (Web only) |
+| `glass-saturate` | `1.4` | Backdrop saturation boost for website header glass. (Web only) |
 
-## 布局
+## Layout
 
-布局尺寸。断点只能写在媒体查询里，所以不生成 CSS 变量。
+Layout dimensions. Breakpoints are media-query-only and do not emit CSS custom properties.
 
-| Token | 值 | 用途 |
+| Token | Value | Usage |
 | --- | --- | --- |
-| `content-max` | `680px` | 对话栏和长文阅读栏的最大宽度。 |
-| `form-max` | `640px` | 表单页、设置页内容栏的最大宽度。 |
-| `wide-max` | `1120px` | 表格、看板和官网内容的最大宽度。 |
-| `breakpoint-sm` | `760px` | 窄屏：侧边栏收起，多栏变单栏。 |
-| `breakpoint-md` | `960px` | 中等宽度：目录和次要栏收起。 |
-| `breakpoint-lg` | `1280px` | 宽屏：内容不再继续变宽，两侧留白。 |
-| `scrollbar-size` | `10px` | 网页滚动条占的宽度（横向滚动条是高度）。（仅网页） |
-| `scrollbar-thumb-size` | `6px` | 滚动条里胶囊滑块的粗细，两边各留 (scrollbar-size − 它) ÷ 2。（仅网页） |
+| `content-max` | `680px` | Max width for chat columns and long-form reading. |
+| `form-max` | `640px` | Max width for forms and settings content. |
+| `wide-max` | `1120px` | Max width for tables, boards, and website content. |
+| `breakpoint-sm` | `760px` | Narrow viewport: sidebar collapses, multi-column stacks to single. |
+| `breakpoint-md` | `960px` | Medium viewport: table of contents and secondary panes collapse. |
+| `breakpoint-lg` | `1280px` | Wide viewport: content stops growing and centers with side margins. |
+| `scrollbar-size` | `10px` | Web scrollbar track width (height for horizontal scrollbars). (Web only) |
+| `scrollbar-thumb-size` | `6px` | Scrollbar pill thumb thickness, leaving `(scrollbar-size − thumb) ÷ 2` inset on each side. (Web only) |
 
-| Token | 桌面<br>Web 应用、macOS 内容区 | 触控<br>iOS、iPadOS、Web 触屏 | 舒展<br>官网与文档 | 用途 |
+| Token | Desktop<br>Web App, macOS content area | Touch<br>iOS, iPadOS, Web Touch | Comfortable<br>Website & Docs | Usage |
 | --- | --- | --- | --- | --- |
-| `hit-min` | 24 | 44 | 24 | 最小点击区域。可见尺寸比它小时，用透明的命中区补足，不加大可见的按钮。 |
-| `sidebar-width` | 288 | 320 | 260 | 侧边栏默认宽度。iPhone 没有侧边栏；macOS 用系统侧边栏，宽度只作参考。 |
-| `sidebar-width-min` | 200 | 260 | 200 | 侧边栏拖动时的最小宽度。 |
-| `sidebar-width-max` | 400 | 400 | 320 | 侧边栏拖动时的最大宽度。 |
-| `pane-width` | 320 | 360 | 320 | 列表加详情里列表栏的默认宽度，也是右侧 inspector 的默认宽度。 |
-| `toolbar-height` | 44 | 44 | 52 | Web 应用顶栏、侧面板标签头的高度。macOS 用系统工具栏。 |
-| `grid-gutter` | 24 | 16 | 32 | 官网和文档 12 栏网格的栏间距。应用里的卡片网格用 card-gap。 |
+| `hit-min` | 24 | 44 | 24 | Minimum hit target. When visual size is smaller, expand with an invisible hit area rather than enlarging the visible control. |
+| `sidebar-width` | 288 | 320 | 260 | Default sidebar width. Omitted on iPhone; macOS uses system sidebar (reference only). |
+| `sidebar-width-min` | 200 | 260 | 200 | Minimum resizable sidebar width. |
+| `sidebar-width-max` | 400 | 400 | 320 | Maximum resizable sidebar width. |
+| `pane-width` | 320 | 360 | 320 | Default width for list pane in list-detail views and right inspector pane. |
+| `toolbar-height` | 44 | 44 | 52 | Height for web app top bars and side-panel tab headers. macOS uses system toolbar. |
+| `grid-gutter` | 24 | 16 | 32 | Column gutter for the 12-column Website & Docs grid. In-app card grids use `card-gap`. |
 
-## 组件尺寸
+## Component Sizes
 
-按密度取值。每个组件的完整规格和写法见对应的组件说明。
+Scaled by density. See each component spec for states, CSS, and SwiftUI.
 
-### 按钮
+### Buttons
 
-见 [components/button.md](components/button.md)。
+See [components/button.md](components/button.md).
 
-| Token | 桌面<br>Web 应用、macOS 内容区 | 触控<br>iOS、iPadOS、Web 触屏 | 舒展<br>官网与文档 | 用途 |
+| Token | Desktop<br>Web App, macOS content area | Touch<br>iOS, iPadOS, Web Touch | Comfortable<br>Website & Docs | Usage |
 | --- | --- | --- | --- | --- |
-| `button-height-sm` | 28 | 30 | 32 | 小按钮的可见高度：列表行、卡片角落里的行内操作。 |
-| `button-height-md` | 32 | 36 | 36 | 默认按钮、图标按钮、发送按钮、步骤行的高度。 |
-| `button-height-lg` | 36 | 46 | 44 | 大按钮：空状态、引导页；触屏上用作整页唯一的通栏主按钮。 |
-| `button-padding-x-sm` | 8 | 12 | 14 | 小按钮左右内边距。上下内边距永远是 0。 |
-| `button-padding-x-md` | 12 | 16 | 18 | 默认按钮左右内边距。 |
-| `button-padding-x-lg` | 16 | 20 | 24 | 大按钮左右内边距。 |
-| `button-font-size-sm` | 12 | 13 | 13 | 小按钮字号。 |
-| `button-font-size-md` | 14 | 15 | 14 | 默认按钮字号。 |
-| `button-font-size-lg` | 14 | 16 | 15 | 大按钮字号。 |
-| `button-font-weight` | 500 | 600 | 500 | 按钮字重。 |
-| `button-radius` | 6 | 胶囊 | 胶囊 | 默认和大按钮的圆角：桌面档是 radius-sm，触控档和官网是胶囊。 |
-| `button-radius-sm` | 4 | 胶囊 | 胶囊 | 小按钮的圆角。 |
+| `button-height-sm` | 28 | 30 | 32 | Visual height for small buttons: inline actions in list rows and card corners. |
+| `button-height-md` | 32 | 36 | 36 | Height for default buttons, icon buttons, send buttons, and step rows. |
+| `button-height-lg` | 36 | 46 | 44 | Large button: empty states, onboarding; full-width primary page CTA on touch. |
+| `button-padding-x-sm` | 8 | 12 | 14 | Horizontal padding for small buttons. Vertical padding is always 0. |
+| `button-padding-x-md` | 12 | 16 | 18 | Horizontal padding for default buttons. |
+| `button-padding-x-lg` | 16 | 20 | 24 | Horizontal padding for large buttons. |
+| `button-font-size-sm` | 12 | 13 | 13 | Font size for small buttons. |
+| `button-font-size-md` | 14 | 15 | 14 | Font size for default buttons. |
+| `button-font-size-lg` | 14 | 16 | 15 | Font size for large buttons. |
+| `button-font-weight` | 500 | 600 | 500 | Button font weight. |
+| `button-radius` | 6 | Pill | Pill | Corner radius for default and large buttons: `radius-sm` on desktop, pill on touch and website. |
+| `button-radius-sm` | 4 | Pill | Pill | Corner radius for small buttons. |
 
-### 顶栏与侧面板
+### Toolbars & Side Panels
 
-见 [components/toolbar.md](components/toolbar.md)。
+See [components/toolbar.md](components/toolbar.md).
 
-| Token | 桌面<br>Web 应用、macOS 内容区 | 触控<br>iOS、iPadOS、Web 触屏 | 舒展<br>官网与文档 | 用途 |
+| Token | Desktop<br>Web App, macOS content area | Touch<br>iOS, iPadOS, Web Touch | Comfortable<br>Website & Docs | Usage |
 | --- | --- | --- | --- | --- |
-| `toolbar-title-size` | 15 | 17 | 15 | 顶栏标题字号（常规字重）。 |
-| `panel-tab-height` | 28 | 36 | 32 | 侧面板标签头里每个标签的高度。 |
+| `toolbar-title-size` | 15 | 17 | 15 | Toolbar title font size (regular weight). |
+| `panel-tab-height` | 28 | 36 | 32 | Tab height inside side-panel tab headers. |
 
-### 玻璃操作层
+### Glass Controls
 
-见 [components/glass-controls.md](components/glass-controls.md)。
+See [components/glass-controls.md](components/glass-controls.md).
 
-| Token | 桌面<br>Web 应用、macOS 内容区 | 触控<br>iOS、iPadOS、Web 触屏 | 舒展<br>官网与文档 | 用途 |
+| Token | Desktop<br>Web App, macOS content area | Touch<br>iOS, iPadOS, Web Touch | Comfortable<br>Website & Docs | Usage |
 | --- | --- | --- | --- | --- |
-| `glass-button-size` | 34 | 44 | 36 | 玻璃按钮的边长：macOS 26 工具栏按钮约 34（系统绘制，这里只作参考和自绘时对齐），官网页眉的图标按钮也用它；按钮组里的按钮比它小 8。Web 应用的工具栏不用玻璃，用 button-height-md。 |
+| `glass-button-size` | 34 | 44 | 36 | Glass button size: macOS 26 toolbar buttons are ~34 (system-rendered; reference for alignment), also used by website header icon buttons; grouped buttons are 8px smaller. Web app toolbars skip glass and use `button-height-md`. |
 
-### 分段控件
+### Segmented Control
 
-见 [components/segmented.md](components/segmented.md)。
+See [components/segmented.md](components/segmented.md).
 
-| Token | 桌面<br>Web 应用、macOS 内容区 | 触控<br>iOS、iPadOS、Web 触屏 | 舒展<br>官网与文档 | 用途 |
+| Token | Desktop<br>Web App, macOS content area | Touch<br>iOS, iPadOS, Web Touch | Comfortable<br>Website & Docs | Usage |
 | --- | --- | --- | --- | --- |
-| `segmented-height` | 28 | 28 | 28 | 选项块的高度；外层再加上下各 segmented-padding。 |
-| `segmented-padding` | 2 | 2 | 2 | 底槽内边距。 |
-| `segmented-padding-x` | 12 | 16 | 16 | 选项块左右内边距。 |
-| `segmented-font-size` | 13 | 14 | 14 | 选项字号。 |
-| `segmented-radius` | 6 | 胶囊 | 胶囊 | 底槽圆角；选项块圆角 = 它减去 segmented-padding。 |
+| `segmented-height` | 28 | 28 | 28 | Segment item height; outer track adds `segmented-padding` top and bottom. |
+| `segmented-padding` | 2 | 2 | 2 | Track inset padding. |
+| `segmented-padding-x` | 12 | 16 | 16 | Horizontal padding for each segment. |
+| `segmented-font-size` | 13 | 14 | 14 | Segment label font size. |
+| `segmented-radius` | 6 | Pill | Pill | Track corner radius; segment radius = track radius − `segmented-padding`. |
 
-### 文本框
+### Text Fields
 
-见 [components/text-field.md](components/text-field.md)。
+See [components/text-field.md](components/text-field.md).
 
-| Token | 桌面<br>Web 应用、macOS 内容区 | 触控<br>iOS、iPadOS、Web 触屏 | 舒展<br>官网与文档 | 用途 |
+| Token | Desktop<br>Web App, macOS content area | Touch<br>iOS, iPadOS, Web Touch | Comfortable<br>Website & Docs | Usage |
 | --- | --- | --- | --- | --- |
-| `field-height` | 32 | 44 | 40 | 单行输入框和下拉选择的高度。 |
-| `field-padding-x` | 10 | 12 | 14 | 输入框左右内边距。 |
-| `field-font-size` | 14 | 17 | 15 | 输入文字字号。触控档不小于 16，避免浏览器放大页面。 |
-| `field-radius` | 6 | 8 | 8 | 输入框圆角。 |
-| `field-action-size` | 20 | 32 | 28 | 输入框内部图标按钮（清除、显示密码）的可见尺寸，四周离边缘相等；命中区用 hit-min 补足。 |
+| `field-height` | 32 | 44 | 40 | Height for single-line text fields and select inputs. |
+| `field-padding-x` | 10 | 12 | 14 | Horizontal padding inside text fields. |
+| `field-font-size` | 14 | 17 | 15 | Input text font size. At least 16 on touch to prevent browser auto-zoom. |
+| `field-radius` | 6 | 8 | 8 | Text field corner radius. |
+| `field-action-size` | 20 | 32 | 28 | Visual size of trailing icon actions inside fields (clear, reveal password), centered with equal edge insets; expand hit area to `hit-min`. |
 
-### Composer 输入区（AI 输入框）
+### Composer (AI Input)
 
-见 [components/composer.md](components/composer.md)。
+See [components/composer.md](components/composer.md).
 
-| Token | 桌面<br>Web 应用、macOS 内容区 | 触控<br>iOS、iPadOS、Web 触屏 | 舒展<br>官网与文档 | 用途 |
+| Token | Desktop<br>Web App, macOS content area | Touch<br>iOS, iPadOS, Web Touch | Comfortable<br>Website & Docs | Usage |
 | --- | --- | --- | --- | --- |
-| `composer-radius` | 14 | 24 | 16 | Composer 外框圆角。 |
-| `composer-min-height` | 44 | 44 | 48 | 单行布局的高度：加号、输入、发送排在同一行，输入多行时向上长高。 |
-| `composer-thumb-size` | 48 | 56 | 56 | 图片附件缩略图的边长。 |
+| `composer-radius` | 14 | 24 | 16 | Outer corner radius for Composer. |
+| `composer-min-height` | 44 | 44 | 48 | Single-row layout height (plus, input, send inline); grows upward on multiline input. |
+| `composer-thumb-size` | 48 | 56 | 56 | Side length for image attachment thumbnails. |
 
-| Token | 值 | 用途 |
+| Token | Value | Usage |
 | --- | --- | --- |
-| `composer-attachment-max-width` | `240px` | 文件附件条的最大宽度，文件名放不下时中间省略。 |
+| `composer-attachment-max-width` | `240px` | Max width for file attachment chips; middle-truncate overflowing filenames. |
 
-### 提及与命令
+### Mentions & Commands
 
-见 [components/mention.md](components/mention.md)。
+See [components/mention.md](components/mention.md).
 
-| Token | 桌面<br>Web 应用、macOS 内容区 | 触控<br>iOS、iPadOS、Web 触屏 | 舒展<br>官网与文档 | 用途 |
+| Token | Desktop<br>Web App, macOS content area | Touch<br>iOS, iPadOS, Web Touch | Comfortable<br>Website & Docs | Usage |
 | --- | --- | --- | --- | --- |
-| `mention-height` | 20 | 24 | 22 | 文字里提及标签的高度，放进正文的一行里不撑高行距。 |
-| `mention-padding-x` | 4 | 6 | 6 | 提及标签左右内边距。 |
-| `mention-radius` | 4 | 6 | 6 | 提及标签圆角。 |
+| `mention-height` | 20 | 24 | 22 | Inline mention chip height; fits within body line height without expanding lines. |
+| `mention-padding-x` | 4 | 6 | 6 | Horizontal padding for mention chips. |
+| `mention-radius` | 4 | 6 | 6 | Corner radius for mention chips. |
 
-| Token | 值 | 用途 |
+| Token | Value | Usage |
 | --- | --- | --- |
-| `suggest-width` | `360px` | @、/、# 建议浮层的宽度；窄屏时和 Composer 同宽。 |
+| `suggest-width` | `360px` | Width of `@`, `/`, `#` suggestion popover; matches Composer width on narrow screens. |
 
-### 侧边栏与列表行
+### Sidebars & List Rows
 
-见 [components/sidebar.md](components/sidebar.md)。
+See [components/sidebar.md](components/sidebar.md).
 
-| Token | 桌面<br>Web 应用、macOS 内容区 | 触控<br>iOS、iPadOS、Web 触屏 | 舒展<br>官网与文档 | 用途 |
+| Token | Desktop<br>Web App, macOS content area | Touch<br>iOS, iPadOS, Web Touch | Comfortable<br>Website & Docs | Usage |
 | --- | --- | --- | --- | --- |
-| `row-height` | 36 | 44 | 40 | 侧边栏项、列表行的最小高度。 |
-| `row-padding-x` | 10 | 16 | 12 | 行的左右内边距；分隔线从这里开始。 |
-| `row-radius` | 8 | 10 | 8 | 悬停和选中底色的圆角。 |
-| `row-gap` | 2 | 0 | 2 | 侧边栏项之间的间隔。触屏上的列表用分隔线，不留间隔。 |
+| `row-height` | 36 | 44 | 40 | Minimum height for sidebar items and list rows. |
+| `row-padding-x` | 10 | 16 | 12 | Horizontal row padding; inset dividers align here. |
+| `row-radius` | 8 | 10 | 8 | Corner radius for hover and selected row fills. |
+| `row-gap` | 2 | 0 | 2 | Gap between sidebar items. Touch lists use dividers with zero gap. |
 
-### 分组列表与设置页
+### Grouped Lists & Settings
 
-见 [components/list.md](components/list.md)。
+See [components/list.md](components/list.md).
 
-| Token | 桌面<br>Web 应用、macOS 内容区 | 触控<br>iOS、iPadOS、Web 触屏 | 舒展<br>官网与文档 | 用途 |
+| Token | Desktop<br>Web App, macOS content area | Touch<br>iOS, iPadOS, Web Touch | Comfortable<br>Website & Docs | Usage |
 | --- | --- | --- | --- | --- |
-| `row-icon-size` | 20 | 28 | 24 | 列表行左侧图标底的边长。 |
-| `switch-width` | 36 | 51 | 44 | 开关宽度。 |
-| `switch-height` | 20 | 31 | 24 | 开关高度；圆钮直径 = 高度 − 4。 |
+| `row-icon-size` | 20 | 28 | 24 | Size of the leading icon badge in list rows. |
+| `switch-width` | 36 | 51 | 44 | Switch width. |
+| `switch-height` | 20 | 31 | 24 | Switch height; knob diameter = height − 4. |
 
-### 卡片
+### Cards
 
-见 [components/card.md](components/card.md)。
+See [components/card.md](components/card.md).
 
-| Token | 桌面<br>Web 应用、macOS 内容区 | 触控<br>iOS、iPadOS、Web 触屏 | 舒展<br>官网与文档 | 用途 |
+| Token | Desktop<br>Web App, macOS content area | Touch<br>iOS, iPadOS, Web Touch | Comfortable<br>Website & Docs | Usage |
 | --- | --- | --- | --- | --- |
-| `card-padding-x` | 16 | 16 | 24 | 卡片左右内边距。 |
-| `card-padding-y` | 12 | 14 | 24 | 卡片上下内边距。 |
-| `card-radius` | 12 | 12 | 12 | 卡片、分组列表、任务清单的圆角。 |
-| `card-gap` | 12 | 12 | 16 | 卡片网格的间距。 |
+| `card-padding-x` | 16 | 16 | 24 | Horizontal card padding. |
+| `card-padding-y` | 12 | 14 | 24 | Vertical card padding. |
+| `card-radius` | 12 | 12 | 12 | Corner radius for cards, grouped lists, and task lists. |
+| `card-gap` | 12 | 12 | 16 | Gap between cards in a grid. |
 
-### 标签
+### Tags
 
-见 [components/tag.md](components/tag.md)。
+See [components/tag.md](components/tag.md).
 
-| Token | 桌面<br>Web 应用、macOS 内容区 | 触控<br>iOS、iPadOS、Web 触屏 | 舒展<br>官网与文档 | 用途 |
+| Token | Desktop<br>Web App, macOS content area | Touch<br>iOS, iPadOS, Web Touch | Comfortable<br>Website & Docs | Usage |
 | --- | --- | --- | --- | --- |
-| `tag-height` | 20 | 22 | 24 | 标签高度。 |
-| `tag-padding-x` | 6 | 8 | 10 | 标签左右内边距。 |
-| `tag-font-size` | 12 | 12 | 12 | 标签字号。 |
-| `tag-radius` | 4 | 胶囊 | 胶囊 | 标签圆角。 |
+| `tag-height` | 20 | 22 | 24 | Tag height. |
+| `tag-padding-x` | 6 | 8 | 10 | Horizontal tag padding. |
+| `tag-font-size` | 12 | 12 | 12 | Tag font size. |
+| `tag-radius` | 4 | Pill | Pill | Tag corner radius. |
 
-### 代码块
+### Code Blocks
 
-见 [components/code-block.md](components/code-block.md)。
+See [components/code-block.md](components/code-block.md).
 
-| Token | 桌面<br>Web 应用、macOS 内容区 | 触控<br>iOS、iPadOS、Web 触屏 | 舒展<br>官网与文档 | 用途 |
+| Token | Desktop<br>Web App, macOS content area | Touch<br>iOS, iPadOS, Web Touch | Comfortable<br>Website & Docs | Usage |
 | --- | --- | --- | --- | --- |
-| `code-header-height` | 32 | 36 | 36 | 代码块表头的高度。 |
+| `code-header-height` | 32 | 36 | 36 | Code block header height. |
 
-### 任务清单
+### Task Lists
 
-见 [components/task-list.md](components/task-list.md)。
+See [components/task-list.md](components/task-list.md).
 
-| Token | 桌面<br>Web 应用、macOS 内容区 | 触控<br>iOS、iPadOS、Web 触屏 | 舒展<br>官网与文档 | 用途 |
+| Token | Desktop<br>Web App, macOS content area | Touch<br>iOS, iPadOS, Web Touch | Comfortable<br>Website & Docs | Usage |
 | --- | --- | --- | --- | --- |
-| `task-row-height` | 28 | 44 | 32 | 任务清单每一行的高度。 |
-| `task-glyph-size` | 16 | 20 | 18 | 左侧状态圈的直径。 |
+| `task-row-height` | 28 | 44 | 32 | Row height in task lists. |
+| `task-glyph-size` | 16 | 20 | 18 | Diameter of the leading status glyph. |
 
-### 空状态
+### Empty States
 
-见 [components/empty-state.md](components/empty-state.md)。
+See [components/empty-state.md](components/empty-state.md).
 
-| Token | 桌面<br>Web 应用、macOS 内容区 | 触控<br>iOS、iPadOS、Web 触屏 | 舒展<br>官网与文档 | 用途 |
+| Token | Desktop<br>Web App, macOS content area | Touch<br>iOS, iPadOS, Web Touch | Comfortable<br>Website & Docs | Usage |
 | --- | --- | --- | --- | --- |
-| `empty-title-size` | 24 | 20 | 32 | 空状态标题（衬线）字号。 |
-| `empty-icon-size` | 32 | 36 | 40 | 空状态图标的边长。 |
+| `empty-title-size` | 24 | 20 | 32 | Empty state title (serif) font size. |
+| `empty-icon-size` | 32 | 36 | 40 | Empty state icon size. |
 
-### 横幅与轻提示
+### Banners & Toasts
 
-见 [components/banner.md](components/banner.md)。
+See [components/banner.md](components/banner.md).
 
-| Token | 桌面<br>Web 应用、macOS 内容区 | 触控<br>iOS、iPadOS、Web 触屏 | 舒展<br>官网与文档 | 用途 |
+| Token | Desktop<br>Web App, macOS content area | Touch<br>iOS, iPadOS, Web Touch | Comfortable<br>Website & Docs | Usage |
 | --- | --- | --- | --- | --- |
-| `toast-height` | 36 | 40 | 40 | 轻提示胶囊的高度。 |
-| `banner-radius` | 10 | 12 | 12 | 横幅和贴在输入区上方的提示条的圆角。 |
+| `toast-height` | 36 | 40 | 40 | Toast pill height. |
+| `banner-radius` | 10 | 12 | 12 | Corner radius for banners and Composer-attached notice strips. |
 
-| Token | 值 | 用途 |
+| Token | Value | Usage |
 | --- | --- | --- |
-| `toast-max-width` | `420px` | 轻提示的最大宽度，文字超出时截断。 |
+| `toast-max-width` | `420px` | Max toast width; overflowing text truncates. |
 
-### 菜单与下拉
+### Menus & Dropdowns
 
-见 [components/menu.md](components/menu.md)。
+See [components/menu.md](components/menu.md).
 
-| Token | 桌面<br>Web 应用、macOS 内容区 | 触控<br>iOS、iPadOS、Web 触屏 | 舒展<br>官网与文档 | 用途 |
+| Token | Desktop<br>Web App, macOS content area | Touch<br>iOS, iPadOS, Web Touch | Comfortable<br>Website & Docs | Usage |
 | --- | --- | --- | --- | --- |
-| `menu-item-height` | 28 | 44 | 36 | 菜单项和下拉选项的高度。 |
-| `menu-item-padding-x` | 8 | 10 | 10 | 菜单项左右内边距。 |
-| `menu-font-size` | 14 | 17 | 15 | 菜单项字号。 |
-| `menu-padding` | 4 | 6 | 6 | 菜单面板的内边距，也是分隔线上下的间距。 |
-| `menu-radius` | 8 | 12 | 12 | 菜单和 popover 的圆角；菜单项的圆角 = 它减去 menu-padding。 |
-| `menu-offset` | 4 | 8 | 8 | 菜单和触发它的控件之间的距离。 |
-| `menu-min-width` | 160 | 220 | 200 | 菜单最小宽度；同时不窄于触发器。 |
+| `menu-item-height` | 28 | 44 | 36 | Height for menu items and dropdown options. |
+| `menu-item-padding-x` | 8 | 10 | 10 | Horizontal padding for menu items. |
+| `menu-font-size` | 14 | 17 | 15 | Menu item font size. |
+| `menu-padding` | 4 | 6 | 6 | Menu panel padding and vertical spacing around dividers. |
+| `menu-radius` | 8 | 12 | 12 | Corner radius for menus and popovers; item radius = `menu-radius` − `menu-padding`. |
+| `menu-offset` | 4 | 8 | 8 | Offset between menu and its trigger control. |
+| `menu-min-width` | 160 | 220 | 200 | Minimum menu width; never narrower than its trigger. |
 
-| Token | 值 | 用途 |
+| Token | Value | Usage |
 | --- | --- | --- |
-| `menu-max-width` | `320px` | 菜单最大宽度；放不下的文字用省略号。 |
+| `menu-max-width` | `320px` | Maximum menu width; overflowing text truncates with ellipsis. |
 
-### 弹窗、抽屉与 popover
+### Sheets, Drawers & Popovers
 
-见 [components/sheet.md](components/sheet.md)。
+See [components/sheet.md](components/sheet.md).
 
-| Token | 桌面<br>Web 应用、macOS 内容区 | 触控<br>iOS、iPadOS、Web 触屏 | 舒展<br>官网与文档 | 用途 |
+| Token | Desktop<br>Web App, macOS content area | Touch<br>iOS, iPadOS, Web Touch | Comfortable<br>Website & Docs | Usage |
 | --- | --- | --- | --- | --- |
-| `sheet-width-sm` | 360 | 360 | 400 | 确认弹窗、只有一两句话的提示。 |
-| `sheet-width-md` | 480 | 540 | 560 | 默认宽度：短表单、选择分享方式这类短任务。 |
-| `sheet-width-lg` | 720 | 720 | 800 | 预览、较长的设置，或分两栏的内容。 |
-| `sheet-padding` | 20 | 20 | 24 | 弹窗内边距；标题、内容和按钮区都和它对齐。 |
-| `sheet-margin` | 32 | 8 | 32 | 弹窗离窗口边缘的最小距离；触屏上底部弹窗悬浮时离屏幕边缘的距离。 |
-| `sheet-radius` | 12 | 24 | 16 | 弹窗和底部弹窗的圆角。 |
-| `popover-padding` | 12 | 16 | 16 | popover 的内边距；圆角用 menu-radius，宽度不超过 sheet-width-sm。 |
+| `sheet-width-sm` | 360 | 360 | 400 | Confirmation dialogs and brief one- or two-line prompts. |
+| `sheet-width-md` | 480 | 540 | 560 | Default width: short forms, share pickers, and quick tasks. |
+| `sheet-width-lg` | 720 | 720 | 800 | Previews, longer settings, or two-column layouts. |
+| `sheet-padding` | 20 | 20 | 24 | Sheet padding; header, body, and footer actions align to it. |
+| `sheet-margin` | 32 | 8 | 32 | Minimum margin from window edge; edge inset for floating bottom sheets on touch. |
+| `sheet-radius` | 12 | 24 | 16 | Corner radius for sheets and bottom sheets. |
+| `popover-padding` | 12 | 16 | 16 | Popover padding; uses `menu-radius`, max width `sheet-width-sm`. |
 
-| Token | 值 | 用途 |
+| Token | Value | Usage |
 | --- | --- | --- |
-| `sheet-grabber-width` | `36px` | 底部弹窗顶部拖拽条的宽度。 |
-| `sheet-grabber-height` | `5px` | 拖拽条的高度。 |
+| `sheet-grabber-width` | `36px` | Width of the top grabber bar on bottom sheets. |
+| `sheet-grabber-height` | `5px` | Grabber bar height. |
 
-### Tooltip 与悬停浮层
+### Tooltips & Hover Cards
 
-见 [components/tooltip.md](components/tooltip.md)。
+See [components/tooltip.md](components/tooltip.md).
 
-| Token | 桌面<br>Web 应用、macOS 内容区 | 触控<br>iOS、iPadOS、Web 触屏 | 舒展<br>官网与文档 | 用途 |
+| Token | Desktop<br>Web App, macOS content area | Touch<br>iOS, iPadOS, Web Touch | Comfortable<br>Website & Docs | Usage |
 | --- | --- | --- | --- | --- |
-| `tooltip-height` | 24 | 28 | 28 | 单行 tooltip 的高度；折成两行时随内容长高。 |
-| `tooltip-padding-x` | 8 | 10 | 10 | tooltip 左右内边距。 |
-| `tooltip-font-size` | 12 | 13 | 13 | tooltip 字号。 |
-| `tooltip-radius` | 6 | 8 | 8 | tooltip 圆角。 |
+| `tooltip-height` | 24 | 28 | 28 | Single-line tooltip height; expands if wrapped to two lines. |
+| `tooltip-padding-x` | 8 | 10 | 10 | Horizontal tooltip padding. |
+| `tooltip-font-size` | 12 | 13 | 13 | Tooltip font size. |
+| `tooltip-radius` | 6 | 8 | 8 | Tooltip corner radius. |
 
-| Token | 值 | 用途 |
+| Token | Value | Usage |
 | --- | --- | --- |
-| `tooltip-offset` | `8px` | tooltip 和触发它的控件之间的距离。 |
-| `tooltip-max-width` | `240px` | tooltip 最大宽度，超过时折行，最多两行。 |
-| `tooltip-delay` | `500ms` | 指针停留多久后显示 tooltip 和悬停卡片。SwiftUI 的 .help() 用系统的时间。（仅网页） |
-| `tooltip-skip-window` | `300ms` | 一个 tooltip 刚关闭的这段时间里，移到相邻控件立即显示，不再等待。（仅网页） |
+| `tooltip-offset` | `8px` | Offset between tooltip and trigger control. |
+| `tooltip-max-width` | `240px` | Max tooltip width; wraps up to two lines. |
+| `tooltip-delay` | `500ms` | Hover delay before showing tooltips and hover cards. SwiftUI `.help()` uses system timing. (Web only) |
+| `tooltip-skip-window` | `300ms` | Grace window after a tooltip closes during which adjacent tooltips open immediately. (Web only) |
 
-### 消息
+### Messages
 
-见 [components/message.md](components/message.md)。
+See [components/message.md](components/message.md).
 
-| Token | 桌面<br>Web 应用、macOS 内容区 | 触控<br>iOS、iPadOS、Web 触屏 | 舒展<br>官网与文档 | 用途 |
+| Token | Desktop<br>Web App, macOS content area | Touch<br>iOS, iPadOS, Web Touch | Comfortable<br>Website & Docs | Usage |
 | --- | --- | --- | --- | --- |
-| `message-font-size` | 15 | 15 | 15 | 用户消息气泡的字号。AI 回答用 type-body，和界面正文一致。 |
-| `message-action-size` | 24 | 32 | 28 | AI 消息下方操作按钮的可见尺寸。 |
-| `cite-height` | 16 | 18 | 18 | 正文里引用角标的高度。 |
+| `message-font-size` | 15 | 15 | 15 | User message bubble font size. AI replies use `type-body`, matching UI body text. |
+| `message-action-size` | 24 | 32 | 28 | Visual size of action buttons below AI messages. |
+| `cite-height` | 16 | 18 | 18 | Height of inline citation badges in body copy. |
 
-### 确认与审批
+### Confirmations & Approvals
 
-见 [components/approval.md](components/approval.md)。
+See [components/approval.md](components/approval.md).
 
-| Token | 桌面<br>Web 应用、macOS 内容区 | 触控<br>iOS、iPadOS、Web 触屏 | 舒展<br>官网与文档 | 用途 |
+| Token | Desktop<br>Web App, macOS content area | Touch<br>iOS, iPadOS, Web Touch | Comfortable<br>Website & Docs | Usage |
 | --- | --- | --- | --- | --- |
-| `diff-line-height` | 20 | 22 | 22 | 变更对比里每一行的高度。 |
+| `diff-line-height` | 20 | 22 | 22 | Line height in diff views. |
 
-| Token | 值 | 用途 |
+| Token | Value | Usage |
 | --- | --- | --- |
-| `diff-gutter-width` | `40px` | 变更对比左侧行号栏的宽度。 |
-| `approval-code-max-height` | `160px` | 确认卡里命令、参数块的最大高度，超出时内部滚动。 |
+| `diff-gutter-width` | `40px` | Line-number gutter width in diff views. |
+| `approval-code-max-height` | `160px` | Max height for command and argument blocks in approval cards; scrolls internally. |
 
-### 思考、工具调用与执行步骤
+### Thinking, Tool Calls & Steps
 
-见 [components/step-row.md](components/step-row.md)。
+See [components/step-row.md](components/step-row.md).
 
-| Token | 桌面<br>Web 应用、macOS 内容区 | 触控<br>iOS、iPadOS、Web 触屏 | 舒展<br>官网与文档 | 用途 |
+| Token | Desktop<br>Web App, macOS content area | Touch<br>iOS, iPadOS, Web Touch | Comfortable<br>Website & Docs | Usage |
 | --- | --- | --- | --- | --- |
-| `tool-key-width` | 88 | 96 | 96 | 工具详情预览里参数名一栏的宽度，超长时截断。 |
+| `tool-key-width` | 88 | 96 | 96 | Parameter key column width in tool detail previews; truncates on overflow. |
 
-| Token | 值 | 用途 |
+| Token | Value | Usage |
 | --- | --- | --- |
-| `tool-detail-max-height` | `320px` | 工具详情（预览或 JSON）的最大高度，超出时在块内滚动。 |
+| `tool-detail-max-height` | `320px` | Max height for tool details (preview or JSON); scrolls inside the block. |
 
-### AI 提问
+### AI Questions
 
-见 [components/question.md](components/question.md)。
+See [components/question.md](components/question.md).
 
-| Token | 桌面<br>Web 应用、macOS 内容区 | 触控<br>iOS、iPadOS、Web 触屏 | 舒展<br>官网与文档 | 用途 |
+| Token | Desktop<br>Web App, macOS content area | Touch<br>iOS, iPadOS, Web Touch | Comfortable<br>Website & Docs | Usage |
 | --- | --- | --- | --- | --- |
-| `question-option-height` | 36 | 48 | 40 | 提问卡里每个选项的最小高度（只有一行字时的高度）。 |
+| `question-option-height` | 36 | 48 | 40 | Minimum height per option in question cards (single-line height). |
 
-### 通知
+### Notifications
 
-见 [components/notification.md](components/notification.md)。
+See [components/notification.md](components/notification.md).
 
-| Token | 桌面<br>Web 应用、macOS 内容区 | 触控<br>iOS、iPadOS、Web 触屏 | 舒展<br>官网与文档 | 用途 |
+| Token | Desktop<br>Web App, macOS content area | Touch<br>iOS, iPadOS, Web Touch | Comfortable<br>Website & Docs | Usage |
 | --- | --- | --- | --- | --- |
-| `badge-size` | 16 | 18 | 16 | 数字角标的高度和最小宽度。 |
+| `badge-size` | 16 | 18 | 16 | Height and minimum width for numeric badges. |
 
-| Token | 值 | 用途 |
+| Token | Value | Usage |
 | --- | --- | --- |
-| `badge-dot-size` | `8px` | 未读和状态小圆点的直径。 |
-| `notification-panel-width` | `360px` | 通知中心浮层的宽度。 |
-| `notification-panel-max-height` | `480px` | 通知中心浮层的最大高度，超出时列表内部滚动。 |
+| `badge-dot-size` | `8px` | Diameter of unread and status indicator dots. |
+| `notification-panel-width` | `360px` | Notification center popover width. |
+| `notification-panel-max-height` | `480px` | Max height for notification center popover; list scrolls internally. |
 
-### 选择控件
+### Selection Controls
 
-见 [components/choice.md](components/choice.md)。
+See [components/choice.md](components/choice.md).
 
-| Token | 桌面<br>Web 应用、macOS 内容区 | 触控<br>iOS、iPadOS、Web 触屏 | 舒展<br>官网与文档 | 用途 |
+| Token | Desktop<br>Web App, macOS content area | Touch<br>iOS, iPadOS, Web Touch | Comfortable<br>Website & Docs | Usage |
 | --- | --- | --- | --- | --- |
-| `check-size` | 16 | 22 | 18 | 复选框和单选的边长。 |
-| `slider-thumb-size` | 16 | 24 | 20 | 滑块圆钮的直径。 |
+| `check-size` | 16 | 22 | 18 | Side length for checkboxes and radio buttons. |
+| `slider-thumb-size` | 16 | 24 | 20 | Slider thumb diameter. |
 
-| Token | 值 | 用途 |
+| Token | Value | Usage |
 | --- | --- | --- |
-| `slider-track-height` | `4px` | 滑块轨道的高度。 |
+| `slider-track-height` | `4px` | Slider track height. |
 
-### 表单
+### Forms
 
-见 [components/form.md](components/form.md)。
+See [components/form.md](components/form.md).
 
-| Token | 桌面<br>Web 应用、macOS 内容区 | 触控<br>iOS、iPadOS、Web 触屏 | 舒展<br>官网与文档 | 用途 |
+| Token | Desktop<br>Web App, macOS content area | Touch<br>iOS, iPadOS, Web Touch | Comfortable<br>Website & Docs | Usage |
 | --- | --- | --- | --- | --- |
 
-| Token | 值 | 用途 |
+| Token | Value | Usage |
 | --- | --- | --- |
-| `form-label-width` | `160px` | 标签在左的表单里标签栏的宽度。 |
+| `form-label-width` | `160px` | Label column width in horizontal-label forms. |
 
-### 表格
+### Tables
 
-见 [components/table.md](components/table.md)。
+See [components/table.md](components/table.md).
 
-| Token | 桌面<br>Web 应用、macOS 内容区 | 触控<br>iOS、iPadOS、Web 触屏 | 舒展<br>官网与文档 | 用途 |
+| Token | Desktop<br>Web App, macOS content area | Touch<br>iOS, iPadOS, Web Touch | Comfortable<br>Website & Docs | Usage |
 | --- | --- | --- | --- | --- |
-| `table-row-height` | 40 | 44 | 40 | 表格每一行（包括表头）的高度。 |
-| `table-cell-padding-x` | 12 | 16 | 12 | 单元格左右内边距。 |
+| `table-row-height` | 40 | 44 | 40 | Height for table rows, including header. |
+| `table-cell-padding-x` | 12 | 16 | 12 | Horizontal table cell padding. |
 
-### 命令面板
+### Command Palette
 
-见 [components/command.md](components/command.md)。
+See [components/command.md](components/command.md).
 
-| Token | 桌面<br>Web 应用、macOS 内容区 | 触控<br>iOS、iPadOS、Web 触屏 | 舒展<br>官网与文档 | 用途 |
+| Token | Desktop<br>Web App, macOS content area | Touch<br>iOS, iPadOS, Web Touch | Comfortable<br>Website & Docs | Usage |
 | --- | --- | --- | --- | --- |
-| `command-input-height` | 48 | 52 | 52 | 命令面板搜索框的高度。 |
+| `command-input-height` | 48 | 52 | 52 | Command palette search input height. |
 
-| Token | 值 | 用途 |
+| Token | Value | Usage |
 | --- | --- | --- |
-| `command-width` | `560px` | 命令面板的宽度。 |
+| `command-width` | `560px` | Command palette width. |
 
-### 加载状态
+### Loading States
 
-见 [components/skeleton.md](components/skeleton.md)。
+See [components/skeleton.md](components/skeleton.md).
 
-| Token | 桌面<br>Web 应用、macOS 内容区 | 触控<br>iOS、iPadOS、Web 触屏 | 舒展<br>官网与文档 | 用途 |
+| Token | Desktop<br>Web App, macOS content area | Touch<br>iOS, iPadOS, Web Touch | Comfortable<br>Website & Docs | Usage |
 | --- | --- | --- | --- | --- |
-| `skeleton-line-height` | 12 | 14 | 12 | 骨架里每一行文字块的高度。 |
+| `skeleton-line-height` | 12 | 14 | 12 | Height of each skeleton text line. |
 
-| Token | 值 | 用途 |
+| Token | Value | Usage |
 | --- | --- | --- |
-| `progress-height` | `4px` | 进度条的高度。 |
-| `shimmer-duration` | `1600ms` | 骨架微光和文字微光扫过一次的时间。（仅网页） |
+| `progress-height` | `4px` | Progress bar height. |
+| `shimmer-duration` | `1600ms` | Duration of one shimmer sweep across skeletons and text. (Web only) |
 
-### 建议与新对话
+### Suggestions & New Chat
 
-见 [components/suggestion.md](components/suggestion.md)。
+See [components/suggestion.md](components/suggestion.md).
 
-| Token | 桌面<br>Web 应用、macOS 内容区 | 触控<br>iOS、iPadOS、Web 触屏 | 舒展<br>官网与文档 | 用途 |
+| Token | Desktop<br>Web App, macOS content area | Touch<br>iOS, iPadOS, Web Touch | Comfortable<br>Website & Docs | Usage |
 | --- | --- | --- | --- | --- |
 
-| Token | 值 | 用途 |
+| Token | Value | Usage |
 | --- | --- | --- |
-| `suggestion-max-width` | `260px` | 起始建议按钮的最大宽度。 |
+| `suggestion-max-width` | `260px` | Max width for starter suggestion buttons. |
 
-### 产物与预览
+### Artifacts & Previews
 
-见 [components/artifact.md](components/artifact.md)。
+See [components/artifact.md](components/artifact.md).
 
-| Token | 桌面<br>Web 应用、macOS 内容区 | 触控<br>iOS、iPadOS、Web 触屏 | 舒展<br>官网与文档 | 用途 |
+| Token | Desktop<br>Web App, macOS content area | Touch<br>iOS, iPadOS, Web Touch | Comfortable<br>Website & Docs | Usage |
 | --- | --- | --- | --- | --- |
-| `artifact-card-height` | 56 | 64 | 60 | 回答里产物卡片的高度。 |
-| `artifact-icon-size` | 36 | 40 | 40 | 产物卡片左侧类型图标块的边长。 |
+| `artifact-card-height` | 56 | 64 | 60 | Height of artifact cards inside replies. |
+| `artifact-icon-size` | 36 | 40 | 40 | Size of the leading type icon tile in artifact cards. |
 
-### 图标
+### Icons
 
-见 [foundations/iconography.md](foundations/iconography.md)。
+See [foundations/iconography.md](foundations/iconography.md).
 
-| Token | 桌面<br>Web 应用、macOS 内容区 | 触控<br>iOS、iPadOS、Web 触屏 | 舒展<br>官网与文档 | 用途 |
+| Token | Desktop<br>Web App, macOS content area | Touch<br>iOS, iPadOS, Web Touch | Comfortable<br>Website & Docs | Usage |
 | --- | --- | --- | --- | --- |
-| `icon-size-sm` | 14 | 17 | 16 | 按钮和标签里的图标。 |
-| `icon-size-md` | 16 | 20 | 18 | 侧边栏、列表、横幅、工具栏里的图标。 |
-| `icon-size-lg` | 20 | 24 | 24 | 玻璃按钮、标签栏里的图标。 |
+| `icon-size-sm` | 14 | 17 | 16 | Icons inside buttons and tags. |
+| `icon-size-md` | 16 | 20 | 18 | Icons in sidebars, lists, banners, and toolbars. |
+| `icon-size-lg` | 20 | 24 | 24 | Icons in glass buttons and tab bars. |
 
-| Token | 值 | 用途 |
+| Token | Value | Usage |
 | --- | --- | --- |
-| `icon-stroke` | `1.75px` | 线性图标在 24×24 viewBox 里的描边宽度，接近 SF Symbols 的常规粗细。（仅网页） |
+| `icon-stroke` | `1.75px` | Stroke width for line icons on a 24×24 viewBox, matching SF Symbols regular weight. (Web only) |

@@ -1,84 +1,81 @@
-# 布局与对齐
+# Layout & Alignment
 
-页面怎么分栏、内容多宽、元素怎么对齐、哪里滚动。间距刻度见 [间距](spacing.md)，数值见 [设计变量](../tokens.md) 的「布局」。
+How pages split into columns, constrain width, align elements, and scroll. See [Spacing](spacing.md) for spacing scale and "Layout" in [Tokens](../tokens.md) for values.
 
-## 页面结构
+## Page Structure
 
-| 页面 | 结构 | 内容宽度 |
+| Page | Structure | Content Width |
 | --- | --- | --- |
-| 对话、编辑器 | 侧边栏、顶栏、居中的内容栏、底部 Composer，右边可以开侧面板 | 内容栏不超过 `content-max` |
-| 列表加详情（笔记、邮件、任务） | 侧边栏、列表栏（`pane-width`）、详情 | 详情里的正文不超过 `content-max` |
-| 设置页、表单页 | 单栏居中，分组列表或表单 | 不超过 `form-max` |
-| 表格、看板、数据页 | 顶部一行筛选和操作，下面是表格或卡片网格 | 不超过 `wide-max`，表格比它宽时在表格内部横向滚动 |
-| 文档、长文 | 左侧目录（`sidebar-width`），正文栏居中 | 正文不超过 `content-max` |
-| 官网 | 12 栏网格，栏间距 `grid-gutter` | 不超过 `wide-max` |
+| Chat, editor | Sidebar, top bar, centered content column, bottom Composer, optional right side panel | Max `content-max` |
+| Master-detail (notes, mail, tasks) | Sidebar, list pane (`pane-width`), detail | Detail body max `content-max` |
+| Settings, forms | Single centered column with grouped lists or form | Max `form-max` |
+| Tables, boards, data | Filter/action bar above table or card grid | Max `wide-max`; scroll wide tables horizontally inside table |
+| Docs, long-form | Left TOC (`sidebar-width`), centered body column | Body max `content-max` |
+| Website | 12-column grid with `grid-gutter` | Max `wide-max` |
 
-- 对话栏：消息左右各留 44，Composer 左右各留 32，宽度不超过 `content-max`。
-- 一屏只有一个主内容区。侧边栏、列表栏、侧面板是辅助栏，宽度固定或可以拖动，主内容区占剩下的空间。
-- 侧边栏可以在 `sidebar-width-min` 和 `sidebar-width-max` 之间拖动，双击分隔线恢复默认宽度 `sidebar-width`。
-- 内容比可用宽度窄时，在主内容区里水平居中，两边留白；不要把文字拉满宽屏。左右至少留 `page-margin`。例外是分栏里紧挨着另一栏的区域（任务详情里过程栏右边的工作区）：内容从那一栏的边上开始排，空白留在右边（`margin-inline: 0 auto`），不在两栏之间空出一大片。
-- 左边有分类栏或步骤栏的页面（设置、配置、向导）也一样：内容列在分类栏右边剩下的区域里居中，不贴着分类栏、把留白全堆在右边。
-- 各平台的具体骨架见场景说明：[Web 应用](../scenes/web.md)、[官网与文档](../scenes/web-marketing.md)、[macOS](../scenes/macos.md)、[iPadOS](../scenes/ipados.md)。
+- Chat column: 44px horizontal padding on messages, 32px on Composer, max `content-max`.
+- One primary content area per screen; sidebars, list panes, and side panels are fixed or resizable secondary panes.
+- Resize sidebars between `sidebar-width-min` and `sidebar-width-max`; double-clicking the divider resets to `sidebar-width`.
+- Center narrow content horizontally inside the main area with at least `page-margin` side padding — never stretch body text full-width. Exception: a workspace adjacent to another pane (e.g., task detail next to a progress pane) starts flush at that pane's edge with trailing space (`margin-inline: 0 auto`). Settings/wizard pages with a left category or step rail still center the content column within the remaining area.
+- Platform skeletons live in [Web App](../scenes/web.md), [Website & Docs](../scenes/web-marketing.md), [macOS](../scenes/macos.md), and [iPadOS](../scenes/ipados.md).
 
-## 网格
+## Grid
 
-- 官网和文档用 12 栏网格，栏间距 `grid-gutter`，左右边距 `page-margin`；窄于 `breakpoint-md` 时变成 6 栏，窄于 `breakpoint-sm` 时变成单栏。
-- 应用界面不用栏网格，用 flex 和 grid 加间距 token 排版。卡片网格按可用宽度自动增减列数，见 [卡片](../components/card.md)。
+- Website & Docs use a 12-column grid (`grid-gutter`, `page-margin`), dropping to 6 columns below `breakpoint-md` and 1 column below `breakpoint-sm`.
+- App UI uses flex and CSS Grid with spacing tokens rather than column grids; card grids auto-fit available width per [Card](../components/card.md).
 
-## 水平对齐
+## Horizontal Alignment
 
-- 文字左对齐，标题也是，官网首屏也一样。只有空状态、加载状态和整页提示居中；系统 Alert 的排法交给系统。
-- 同一栏里的标题、正文、表单和列表共用一条左边线，也就是容器的内边距。分组标题和它下面的行左边缘对齐。
-- 行尾的元素（计数、快捷键、开关、箭头、按钮）用 `margin-left: auto` 推到最右边，不要用空格或固定宽度去凑。
-- 表格里的数字、金额、时间右对齐，并用等宽数字（`tabular-nums`）；文字列左对齐，表头和本列的内容对齐方式一致。
-- 弹窗和表单底部的按钮靠右，主按钮在最右边；页面级的操作放在顶栏右侧，或者内容区顶部的右侧。
+- Left-align text and headings (including marketing hero). Center only empty, loading, and full-page states (system alerts follow OS defaults).
+- Align headings, body, forms, and lists to one shared left edge (container padding); align section titles with their rows.
+- Push trailing elements (counts, shortcuts, switches, chevrons, buttons) right with `margin-left: auto`, never fixed widths or spaces.
+- Right-align table numbers, currency, and timestamps using `tabular-nums`; left-align text; headers match column alignment.
+- Align dialog/form buttons right with the primary action rightmost; place page actions on the right of the top bar or content header.
 
-## 垂直对齐
+## Vertical Alignment
 
-按内容选一种，不要混用：
+Pick one rule per context and avoid mixing:
 
-1. **单行控件和行：在固定高度里垂直居中。** 按钮、输入框、列表行、菜单项、标签、顶栏都用 `height`（或 `min-height`）加 `display: flex; align-items: center`，文字行高为 1。不要用上下内边距撑，也不要用 `padding-top`、`top: 1px` 微调。
-2. **图标和文字：按中线对齐。** 同一行的图标和文字用 `align-items: center`，不按基线，也不用 `vertical-align: middle`。图标尺寸跟着字号：12–13 号字配 `icon-size-sm`，14–15 号配 `icon-size-md`，更大的配 `icon-size-lg`。
-3. **不同字号的文字并排：按基线对齐。** 标题旁边的计数、单位、时间（例如 18 号标题旁边 13 号的「128 条」）用 `align-items: baseline`；按中线对齐时小字看起来会往上飘。
-4. **两行条目（标题加一行说明）：前导按大小选，尾部整行居中。** 设置项、列表行、横幅里，不带底的小图标（`icon-size-md`）对齐第一行，和标题的中线对齐，写法同第 5 条；小图标放在两行字中间会悬空，看不出属于哪一行。头像和带框的标记用 `button-height-md`，和两行字差不多高，在整行里居中，看起来是一个整体；不要用 `button-height-sm` 及以下的头像或标记配两行字，它比文字矮一截，也会悬在两行中间。尾部的开关、箭头、按钮在整行里居中。同一个列表里，所有行的前导用同一种。
+1. **Single-line controls & rows:** Center inside fixed `height` (or `min-height`) with `display: flex; align-items: center` and `line-height: 1` — never pad vertically or nudge with `top: 1px`.
+2. **Icons & text:** Center via `align-items: center`, never baseline or `vertical-align: middle`. Match icon size to text: `icon-size-sm` (12–13px), `icon-size-md` (14–15px), `icon-size-lg` (larger).
+3. **Mixed font sizes:** Align with `align-items: baseline` (e.g., 13px count next to an 18px heading) so small text doesn't float high.
+4. **Two-line items (title + detail):** Align unboxed small icons (`icon-size-md`) to line 1 (same formula as #5). Avatars and boxed marks use `button-height-md` (never `button-height-sm` or smaller) centered on the full row; trailing switches, chevrons, and buttons also center on the row. Keep leading treatment uniform across a list.
+   **One pattern for title + detail:** Always use `dn-item-text` across lists, settings, and table cells (`body` in lists, `callout` in tables; `footnote` + `ink-secondary` for detail; `ink-tertiary` for times/counts; `is-success`/`is-warning`/`is-danger` only for status).
+5. **Long content (3+ lines or variable height):** Use `align-items: flex-start` and align leading icon/avatar/checkbox to the center of line 1 (`margin-top: (line-height - icon-height) / 2`). A single short trailing button may center vertically (banners); for long blocks, align trailing actions to line 1 or place below.
+6. **Side-by-side label & control:** Center-align vertically; align to line 1 next to multi-line textareas.
+7. **Tables:** Center single-line cells; top-align the entire row if any cell wraps.
+8. **Card grids:** Top-align cards in each row; let content determine height.
+9. **Empty, loading & full-page states:** Center horizontally and optically vertically with a `2:3` top-to-bottom whitespace ratio (geometric center looks too low).
+10. **Optical correction:** Asymmetric icons (play, send) may shift 1px inside circular buttons — the only manual offset allowed.
 
-**名字加一行说明只有一种写法。** 列表行、设置行、表格里的名字、成员和工具，都用 `dn-item-text`：标题跟着所在位置的字号（列表行是 `body`，表格里是 `callout`），说明是 `footnote`、`ink-secondary`；`ink-tertiary` 留给时间、计数这类更次要的字。说明要表达状态时，只用 `is-success`、`is-warning`、`is-danger` 三种颜色。页面里不要另写一套名字加说明的样式。
-5. **长内容（三行以上，或者高度不固定）：对齐第一行。** 消息、任务说明、多行横幅里，前导的图标、头像、复选框和第一行文字的中线对齐，不跟着整块内容居中。写法是 `align-items: flex-start`，图标的上外边距等于（行高 − 图标高）÷ 2。尾部只有一个短按钮时可以在整块里居中（横幅）；内容很长时，尾部操作也对齐第一行，或者放到内容下方。
-6. **标签和控件左右并排：中线对齐。** 设置项、筛选条里的标签和控件中线对齐；控件是多行文本框时，标签对齐它的第一行。
-7. **表格：** 单行的单元格垂直居中；有单元格会折行时，整行改成顶部对齐。
-8. **卡片网格：** 同一行的卡片顶部对齐，高度由内容决定。
-9. **空状态、加载、整页提示：视觉居中。** 在可用区域里水平居中，垂直方向放在略高于正中的位置：上方留白和下方留白大约是 2 : 3。正好放在几何中心看起来会偏下，贴顶又像没加载完。
-10. **光学修正：** 播放、发送这类不对称的图标，在圆形按钮里按视觉重心居中，可以偏移 1px；这是唯一允许手动微调的情况。
+Keep controls on one row at the same height tier; if mixed, center-align. Where supported, use `text-box: trim-both cap alphabetic` beside large headings to trim font vertical spacing.
 
-同一行的控件用同一个高度档位；必须混用时（输入框旁边一个小按钮），按中线对齐。大号标题和图标并排时，支持 `text-box: trim-both cap alphabetic` 的浏览器可以用它去掉字体上下的留白，让字的可见部分居中。
+## Scrolling & Sticky
 
-## 滚动与固定
+- In apps, the viewport itself doesn't scroll — sidebar, list pane, content area, and side panel each scroll independently. Docs and websites scroll the whole page with a sticky header.
+- Keep top bars, panel tabs, and table headers fixed; pin the Composer at the bottom with matching content clearance.
+- Never nest same-axis scroll containers; keep horizontal table scrolling inside the table only.
+- Set `overscroll-behavior: contain` on overlays/panels and `scroll-padding-top` for anchor links under sticky headers.
 
-- 应用里页面本身不滚动：侧边栏、列表栏、内容区、侧面板各自是一个纵向滚动区域，互不带动。文档和官网整页滚动，页眉吸顶。
-- 顶栏、侧面板的标签头、表头固定，内容从下面滚过去。Composer 固定在内容区底部，内容区底部留出它的高度。
-- 同一方向不要嵌套两个滚动区域。表格横向滚动只发生在表格内部，页面不能横向滚动。
-- 弹出层和面板内部滚动时加 `overscroll-behavior: contain`，不带动后面的页面。
-- 跳到页面锚点时，用 `scroll-padding-top` 留出吸顶元素的高度。
+## Scrollbars
 
-## 滚动条
+- **One thin Web scrollbar everywhere:** `scrollbar-size` (10px) track, `scrollbar-thumb-size` (6px) pill thumb in `line-control` (`ink-tertiary` on hover/active), transparent track, no arrow buttons. Theme colors update via tokens.
+- **Define once globally:** Use `::-webkit-scrollbar` for WebKit/Blink and `scrollbar-width: thin; scrollbar-color` under `@supports not`. Setting `scrollbar-width` or `scrollbar-color` on an element disables `::-webkit-scrollbar` in Chrome — never set them on components (except hiding horizontal rails) or emulate scrollbars in JS.
+- **SwiftUI:** Keep system scroll indicators untouched.
+- **Reserve gutters against layout shift:** Put `scrollbar-gutter: stable` on `html` for full-page docs/marketing, and `scrollbar-gutter: stable both-edges` on centered chat scroll containers so messages stay aligned with the Composer outside. Never set gutters on `html` in apps.
+- **Inner clearance:** Apply scroll padding inside the scroll container (`>= space-2` on the right) so overlay scrollbars never overlap text.
+- **Hide only horizontal rails:** Horizontal tag/filter/card strips may hide scrollbars (`scrollbar-width: none`) if paired with a cue (trailing fade removed at end, peeking card, or arrow buttons). Never hide vertical scrollbars.
+- **Keyboard access:** Add `tabindex="0"`, `role="region"`, and `aria-label` when a scroll region contains no focusable elements.
+- **Budget scrollbar width:** Thin scrollbars stay visible (`scrollbar-size`) in Chrome/Edge/Safari on macOS too — verify panes and centering so nothing squeezes or overflows horizontally.
+- **No scroll hijacking:** Never intercept wheel/trackpad physics; limit `scroll-behavior: smooth` to anchor jumps (disabled under reduced motion) and `scroll-snap` to horizontal card strips.
+- **Use lines for overflow cues:** Top bars and table headers keep their 1px line; overlays/sheets add a 1px divider only while scrollable ([Sheet](../components/sheet.md)). Never add edge shadows or gradients (except horizontal rail fades).
 
-- **Web 统一用一种细滚动条。** 所有滚动区域，包括页面本身，都用同一种：占 `scrollbar-size`（10px），中间是 `scrollbar-thumb-size`（6px）粗的胶囊滑块，`line-control` 色，悬停和拖动时变 `ink-tertiary`；轨道透明，没有两端的箭头按钮。滑块颜色来自 token，深色主题自动跟着换。
-- **在全局样式里写一次。** 用下面的 CSS：Chrome、Edge、Safari 用 `::-webkit-scrollbar` 画，Firefox 用 `scrollbar-width: thin` 加 `scrollbar-color`。Chrome 里一个元素只要设置了 `scrollbar-width` 或 `scrollbar-color`，`::-webkit-scrollbar` 对它就失效，所以除了隐藏滚动条，组件里不要再写这两个属性，也不要给某个组件单独写一套滚动条或用脚本模拟。
-- **SwiftUI 用系统滚动条。** 原生端的滚动指示条跟随用户的系统设置，不要改。
-- **预留位置，不让内容跳动。** 整页滚动的页面（文档、官网）在 `html` 上设 `scrollbar-gutter: stable`；内容居中的主滚动区域（对话栏）用 `scrollbar-gutter: stable both-edges`，两侧对称预留，居中的对话栏才能和滚动区外面的输入框对齐。这样内容从不满一屏变成超出一屏、或者弹窗打开锁住页面滚动时，滚动条出现和消失不会让内容左右跳。应用里页面本身不滚动，不要在 `html` 上预留。
-- **内容别被压住。** 滚动区域的内边距写在滚动容器里面，右侧至少留 `space-2`，滚动时才浮现的滚动条不会盖住文字。
-- **能隐藏的只有横向滑动条。** 标签、筛选项、卡片排成一行横向滑动时，可以隐藏滚动条（`scrollbar-width: none`），但必须有提示：末端渐隐、露出半张卡片，或者左右翻页按钮；滚到底时去掉渐隐。纵向的滚动区域一律不隐藏滚动条。
-- **键盘也能滚。** 滚动区域里没有可以聚焦的内容时，给容器加 `tabindex="0"`、`role="region"` 和 `aria-label`，键盘用户才能用方向键滚动它，读屏也能读出它是什么。
-- **把宽度算进去。** 细滚动条在 Chrome、Edge、Safari 里一直显示，占 `scrollbar-size`，在 Mac 上也不再是滚动时才浮现；Firefox 跟随系统设置。栏宽、居中和右侧留白按占位的情况检查：内容不被挤窄，没有多出来的横向滚动条。
-- **滚动不加戏。** 不接管滚轮和触控板，不改滚动速度和惯性；`scroll-behavior: smooth` 只用于页内锚点跳转，开启「减弱动态效果」时去掉；吸附滚动（`scroll-snap`）只用于横向卡片条。
-- **提示还有内容，用线不用阴影。** 顶栏、表头本来就有 1px 底线；弹窗、面板这类平时没有分隔线的区域，内容能滚动时才加上（见[弹窗](../components/sheet.md)）。不在内容边缘加阴影或渐变遮罩，横向滑动条的末端渐隐除外。
+## Responsive
 
-## 响应式
-
-- `breakpoint-sm`（760）以下侧边栏收起成抽屉，多栏变单栏；`breakpoint-md`（960）以下侧面板变成抽屉，目录这类次要栏收起；`breakpoint-lg`（1280）以上内容不再变宽，两侧留白。断点只能写在媒体查询里，没有对应的 CSS 变量。
-- 页面骨架跟着窗口宽度变（媒体查询）；组件跟着自己容器的宽度变（`@container`），同一张卡片放在主内容区和侧面板里都能排好。
-- 任何宽度、200% 缩放下都不能横向滚动。
-- 手机网页里固定在边缘的元素（底部操作条、轻提示）要让出安全区：`env(safe-area-inset-bottom)`，页面的 viewport 加 `viewport-fit=cover`。
+- Below `breakpoint-sm` (760): sidebar becomes a drawer, columns stack. Below `breakpoint-md` (960): side panel becomes a drawer, TOC collapses. Above `breakpoint-lg` (1280): content stops widening. Use breakpoints in media queries only (no CSS vars).
+- Drive page structure with media queries and component layouts with `@container` queries.
+- Never allow horizontal page scroll at any viewport width or 200% zoom.
+- Honor `env(safe-area-inset-bottom)` with `viewport-fit=cover` on fixed mobile bottom bars and toasts.
 
 ## Web
 
@@ -121,109 +118,109 @@ a.dn-item-title:hover { text-decoration: underline; text-underline-offset: 3px; 
 }
 ```
 
-不同字号并排，按基线对齐：
+Mixed font sizes aligned to baseline:
 
 ```html
 <div class="dn-baseline">
-  <h3 class="dn-baseline-title">笔记</h3>
-  <span class="dn-baseline-meta">128 条</span>
+  <h3 class="dn-baseline-title">Notes</h3>
+  <span class="dn-baseline-meta">128 items</span>
 </div>
 ```
 
-两行条目：小图标对齐标题那一行，尾部按钮在整行里居中；头像用 `button-height-md`，在整行里居中：
+Two-line items — small icon aligns to title line while trailing button centers; `button-height-md` avatar centers on the row:
 
 ```html
 <div class="dn-item">
   <svg class="dn-icon" aria-hidden="true"><use href="#dn-cloud"/></svg>
   <div class="dn-item-text">
-    <p class="dn-item-title">iCloud 同步</p>
-    <p class="dn-item-detail">在登录同一账户的设备之间保持一致。</p>
+    <p class="dn-item-title">iCloud Sync</p>
+    <p class="dn-item-detail">Keep notes in sync across devices signed in to your account.</p>
   </div>
-  <button class="dn-button is-sm dn-item-end" type="button">管理</button>
+  <button class="dn-button is-sm dn-item-end" type="button">Manage</button>
 </div>
 <div class="dn-item">
-  <span class="dn-avatar is-lg" aria-hidden="true">林</span>
+  <span class="dn-avatar is-lg" aria-hidden="true">M</span>
   <div class="dn-item-text">
-    <p class="dn-item-title">林一</p>
-    <p class="dn-item-detail">lin@example.com，所有者</p>
+    <p class="dn-item-title">Maya Lin</p>
+    <p class="dn-item-detail">maya@example.com, Owner</p>
   </div>
-  <button class="dn-button is-sm dn-item-end" type="button">移除</button>
+  <button class="dn-button is-sm dn-item-end" type="button">Remove</button>
 </div>
 ```
 
-长内容，图标和按钮对齐第一行：
+Long content — icon and trailing button align to line 1:
 
 ```html
 <div class="dn-item is-top">
   <svg class="dn-icon" aria-hidden="true"><use href="#dn-check"/></svg>
   <div class="dn-item-text">
-    <p class="dn-item-title">会议纪要已整理</p>
-    <p class="dn-item-detail">按议题分成了三段，待办事项单独列在最后，负责人和截止日期都已经补上。原始录音的转写保留在附件里，需要核对时可以打开对照。</p>
+    <p class="dn-item-title">Meeting notes organized</p>
+    <p class="dn-item-detail">Grouped into three agenda sections with action items, owners, and due dates listed at the end. The original transcript stays attached for quick verification.</p>
   </div>
-  <button class="dn-button is-sm dn-item-end" type="button">打开</button>
+  <button class="dn-button is-sm dn-item-end" type="button">Open</button>
 </div>
 ```
 
-空状态在可用区域里视觉居中（上下留白约 2 : 3）：
+Empty state optically centered (`2:3` vertical whitespace):
 
 ```html
 <div class="dn-centered">
   <div class="dn-empty">
     <svg class="dn-icon" aria-hidden="true"><use href="#dn-file"/></svg>
-    <p class="dn-empty-title">还没有笔记</p>
-    <p class="dn-empty-body">点右上角的加号新建一条。</p>
+    <p class="dn-empty-title">No notes yet</p>
+    <p class="dn-empty-body">Click the plus button in the top right to create one.</p>
   </div>
 </div>
 ```
 
-滚动区域用细滚动条；横向滑动条隐藏滚动条、末端渐隐：
+Thin vertical scrollbar and hidden-scrollbar horizontal strip with trailing fade:
 
 ```html
-<div class="dn-scroll" tabindex="0" role="region" aria-label="最近的会话">
-  <p class="dn-item-title">整理周会记录</p>
-  <p class="dn-item-title">修复登录页的焦点顺序</p>
-  <p class="dn-item-title">起草发布说明</p>
-  <p class="dn-item-title">对比三种排版方案</p>
-  <p class="dn-item-title">检查深色主题的对比度</p>
-  <p class="dn-item-title">补全弹窗的键盘操作</p>
-  <p class="dn-item-title">写 tooltip 的测试</p>
-  <p class="dn-item-title">更新安装说明</p>
-  <p class="dn-item-title">导出图标</p>
+<div class="dn-scroll" tabindex="0" role="region" aria-label="Recent threads">
+  <p class="dn-item-title">Organize weekly meeting notes</p>
+  <p class="dn-item-title">Fix sign-in focus order</p>
+  <p class="dn-item-title">Draft release notes</p>
+  <p class="dn-item-title">Compare three layout options</p>
+  <p class="dn-item-title">Check dark-theme contrast</p>
+  <p class="dn-item-title">Add keyboard navigation to sheets</p>
+  <p class="dn-item-title">Write tooltip tests</p>
+  <p class="dn-item-title">Update install guide</p>
+  <p class="dn-item-title">Export icons</p>
 </div>
-<div class="dn-scroll-x" tabindex="0" role="region" aria-label="筛选">
-  <span class="dn-tag">全部</span><span class="dn-tag">今天</span><span class="dn-tag">本周</span><span class="dn-tag">已完成</span><span class="dn-tag">进行中</span><span class="dn-tag">有附件</span><span class="dn-tag">我创建的</span><span class="dn-tag">共享给我</span><span class="dn-tag">已归档</span><span class="dn-tag">草稿</span>
+<div class="dn-scroll-x" tabindex="0" role="region" aria-label="Filters">
+  <span class="dn-tag">All</span><span class="dn-tag">Today</span><span class="dn-tag">This week</span><span class="dn-tag">Completed</span><span class="dn-tag">In progress</span><span class="dn-tag">Has attachments</span><span class="dn-tag">Created by me</span><span class="dn-tag">Shared with me</span><span class="dn-tag">Archived</span><span class="dn-tag">Drafts</span>
 </div>
 ```
 
 ## SwiftUI
 
-`Form`、`List`、`NavigationSplitView` 自带对齐和滚动，不要改；滚动指示条保持系统默认，跟随用户的系统设置。只有横向卡片条可以用 `.scrollIndicators(.hidden)`，并露出半张卡片提示还能滑动。自己排的内容按下面写：
+Leave `Form`, `List`, `NavigationSplitView`, and system scroll indicators as-is. Only horizontal card strips use `.scrollIndicators(.hidden)` with a peeking next card:
 
 ```swift
-// 图标和文字：用 Label，图标会对齐到第一行文字
-Label("同步", systemImage: "arrow.triangle.2.circlepath")
+// Icon and text: Label aligns the icon to line 1
+Label("Sync", systemImage: "arrow.triangle.2.circlepath")
 
-// 不同字号并排：按基线
+// Mixed font sizes: baseline alignment
 HStack(alignment: .firstTextBaseline, spacing: Deernova.space2) {
-    Text("笔记").font(.deernovaTitle)
-    Text("128 条").font(.footnote).monospacedDigit().foregroundStyle(.inkTertiary)
+    Text("Notes").font(.deernovaTitle)
+    Text("128 items").font(.footnote).monospacedDigit().foregroundStyle(.inkTertiary)
 }
 
-// 两行条目：Label 把小图标对齐到第一行，开关在整行里居中
+// Two-line row: Label aligns small icon to line 1; toggle centers on row
 HStack(spacing: Deernova.space3) {
     Label {
         VStack(alignment: .leading, spacing: 2) {
-            Text("iCloud 同步")
-            Text("在登录同一账户的设备之间保持一致。").font(.footnote).foregroundStyle(.inkSecondary)
+            Text("iCloud Sync")
+            Text("Keep notes in sync across devices signed in to your account.").font(.footnote).foregroundStyle(.inkSecondary)
         }
     } icon: {
         Image(systemName: "icloud")
     }
     Spacer()
-    Toggle("iCloud 同步", isOn: $sync).labelsHidden()
+    Toggle("iCloud Sync", isOn: $sync).labelsHidden()
 }
 
-// 内容栏限宽并居中
+// Max-width centered content column
 ScrollView {
     content
         .frame(maxWidth: Deernova.contentMax, alignment: .leading)
@@ -231,7 +228,7 @@ ScrollView {
         .frame(maxWidth: .infinity)
 }
 
-// 横向卡片条：隐藏滚动条，按卡片吸附，露出下一张的一部分
+// Horizontal card rail: hidden indicator, snapped cards, peeking next card
 ScrollView(.horizontal) {
     LazyHStack(spacing: Deernova.cardGap) {
         ForEach(notes) { NoteCard(note: $0).frame(width: 240) }
@@ -242,18 +239,16 @@ ScrollView(.horizontal) {
 .scrollTargetBehavior(.viewAligned)
 .contentMargins(.horizontal, Deernova.pageMargin)
 
-// 空状态：系统组件已经处理了视觉居中
-ContentUnavailableView("还没有笔记", systemImage: "doc", description: Text("点右上角的加号新建一条。"))
+// Empty state: system view handles optical centering
+ContentUnavailableView("No notes yet", systemImage: "doc", description: Text("Click the plus button in the top right to create one."))
 ```
 
-## 不要
+## Don'ts
 
-- 用 `padding-top`、`margin-top`、`position: relative; top: 1px` 去凑垂直居中（第一行对齐的公式和图标的 1px 光学修正除外）。
-- 用和高度相等的 `line-height` 让单行文字居中：文字一折行就会溢出。用 flex 居中。
-- 用 `vertical-align: middle` 对齐图标和文字。
-- 不同字号并排时按中线对齐；多行内容里让图标、头像跟着整块内容居中。
-- 把空状态贴在顶部，或者正好放在几何中心。
-- 把正文拉满宽屏；正文和普通标题居中排版。
-- 页面和里面的栏同时滚动；同一方向嵌套滚动；页面出现横向滚动。
-- 给单个组件另写一套滚动条，或者用脚本模拟滚动条；隐藏纵向滚动区域的滚动条；接管滚轮或改滚动速度；在应用的 `html` 上预留滚动条位置。
-- 按设备型号写死布局；用可用宽度和尺寸类别判断。
+- Fudge vertical centering with `padding-top`, `margin-top`, or `top: 1px` (except first-line alignment and 1px optical icon offsets).
+- Center single-line text with `line-height: height` (breaks when text wraps); use flex centering.
+- Align icons and text with `vertical-align: middle` or center icons/avatars across multi-line blocks.
+- Center mixed font sizes instead of baseline-aligning them, or place empty states flush top or at dead geometric center.
+- Stretch body text full-width or center body/regular headings.
+- Nest same-axis scroll containers, allow page horizontal scroll, hide vertical scrollbars, hijack wheel physics, or reserve `scrollbar-gutter` on `html` in apps.
+- Hardcode layouts by device model instead of available width and size classes.

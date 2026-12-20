@@ -1,29 +1,29 @@
-# 短视频流
+# Video Feed
 
-竖屏视频一条占满一屏，上下滑动切换，看的人不用做任何选择。这一页的任务是让视频本身占满注意力：界面退到边上，文字压在视频底部，操作排成一列，评论打开时视频继续播。文字和图片为主、一屏好几条的那种见[图文信息流](feed.md)。
+Full-bleed 9:16 vertical videos switched by vertical swipe. Chrome stays quiet: text sits along the bottom edge, actions stack at the right, and comments open without pausing playback. For multi-post streams, see [Feed](feed.md).
 
-## 区块
+## Sections
 
-| 区块 | 放什么 | 必须 |
+| Section | Contents | Required |
 | --- | --- | --- |
-| 视频 | 9:16 竖屏，一次一条；上下滑、滚轮或方向键切换，下一条提前加载 | 是 |
-| 来源 | 视频上方居中两个标签：关注、推荐 | 是 |
-| 作者和文案 | 压在视频底部：头像、名字、「关注」；文案最多两行，点开看全；话题和 @ 用靛青；最后一行是声音的来源 | 是 |
-| 操作列 | 竖排在视频右边：喜欢、评论、收藏、分享，图标下面是计数 | 是 |
-| 进度 | 视频最底下一条 2 像素的线，按住可以拖动；拖动时放大并显示时间 | 是 |
-| 声音 | 网页默认静音，左上角「打开声音」；打开后后面的视频都有声音 | 网页 |
-| 评论 | 点评论：桌面在右边打开一栏，手机从底部升起占半屏；视频继续播 | 是 |
+| Video | 9:16 frame, one per screen; swipe, wheel, or arrow keys switch, preloading next | Yes |
+| Source | Centered top tabs: Following, For You | Yes |
+| Author & caption | Bottom overlay: avatar, name, "Follow"; max 2-line caption (tap expands) with indigo `#`/`@`; audio source | Yes |
+| Action rail | Right vertical stack: Like, Comment, Bookmark, Share with counts below | Yes |
+| Progress | 2px bottom scrubber; drag expands and shows timestamp | Yes |
+| Audio | Muted by default on Web with top-left "Unmute"; persists once enabled | Web |
+| Comments | Desktop side column, mobile half-height sheet; playback continues | Yes |
 
-- **整页固定深色。** 视频边上的白色会抢走视线，所以这一页不跟随系统外观，始终用深色主题的设计变量（在页面根元素上写 `data-theme="dark"`）。
-- **字压在视频上，靠遮罩保证能读。** 视频下半部分有一层从透明到 `canvas`（88%）的遮罩，顶部有一层更浅的，只为压在上面的字在任何画面上都能读；不加别的装饰。
-- **操作列只有图标和数字。** 圆形底用 `fill-selected`，喜欢之后心变实心，不变红、不放特效；计数用缩写（「1.2 万」）。
-- **评论不打断视频。** 评论栏打开时视频继续播，只是让出位置；关掉评论回到原来的进度。
-- **键盘和鼠标也能刷。** 网页上 ↑ ↓ 切换，空格暂停，M 静音；视频右边一对上下按钮，给不习惯滚轮的人。
-- **能停下来。** 不自动连播到天亮：播放满一段时间后，在两条视频之间插一屏「已经看了 40 分钟」，给「继续」和「休息一下」。
+- **Pin to dark theme.** Set `data-theme="dark"` on root so white chrome never competes with video.
+- **Minimal legibility scrims.** Top fade and bottom gradient to 88% `canvas` exist solely for contrast.
+- **Icons and counts only.** `fill-selected` circles; liking fills heart solid without red or confetti; abbreviate counts (`12.4k`).
+- **Comments never pause video.** Player shifts aside cleanly and restores layout when closed.
+- **Keyboard and button parity.** On Web: `↑`/`↓` switch, `Space` pauses, `M` mutes, plus adjacent prev/next buttons.
+- **Built-in stopping cue.** After 40 minutes of continuous play, insert a break screen ("Continue" / "Take a break").
 
-## 网页
+## Web
 
-HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机浏览器见本节最后。头像的写法同[图文信息流](feed.md)。
+Desktop and narrow/mobile layouts; avatar rules follow [Feed](feed.md).
 
 ```css
 .dn-reels { display: grid; grid-template-columns: minmax(0, 1fr) auto; flex: 1; min-height: 0; gap: var(--space-4); padding: var(--space-4) var(--space-6); background: var(--canvas); color: var(--ink); }
@@ -59,7 +59,7 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 .dn-comment { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--space-2); padding: var(--space-3) 0; font: var(--type-callout); }
 .dn-comment b { display: block; color: var(--ink-secondary); font: var(--type-footnote); }
 .dn-comment-like { display: grid; justify-items: center; color: var(--ink-tertiary); font: var(--type-caption); }
-/* Narrow: the video fills the screen; the actions sit on it, bottom right; the source tabs sit on its top. */
+/* Narrow: video fills screen; actions sit bottom-right; source tabs sit top-center. */
 .dn-reels-stage > .dn-reel > .dn-reel-tabs { display: none; }
 @media (max-width: 760px) {
   .dn-reels { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 0; }
@@ -74,80 +74,71 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 }
 ```
 
-视频居中占满高度，作者和文案压在底部，操作列在视频右边，最右边一对上下按钮；网页默认静音，左上角是「打开声音」：
-
 ```html
 <div class="dn-app ex-page is-tall" data-theme="dark">
-  <nav class="dn-sidebar" aria-label="导航">
+  <nav class="dn-sidebar" aria-label="Navigation">
     <div class="dn-sidebar-section">
-      <a class="dn-sidebar-item" href="#" aria-current="page"><svg class="dn-icon" aria-hidden="true"><use href="#dn-home"/></svg><span class="dn-sidebar-label">推荐</span></a>
-      <a class="dn-sidebar-item" href="#"><svg class="dn-icon" aria-hidden="true"><use href="#dn-user"/></svg><span class="dn-sidebar-label">关注</span></a>
-      <a class="dn-sidebar-item" href="#"><svg class="dn-icon" aria-hidden="true"><use href="#dn-search"/></svg><span class="dn-sidebar-label">搜索</span></a>
-      <a class="dn-sidebar-item" href="#"><svg class="dn-icon" aria-hidden="true"><use href="#dn-bookmark"/></svg><span class="dn-sidebar-label">收藏</span></a>
+      <a class="dn-sidebar-item" href="#" aria-current="page"><svg class="dn-icon" aria-hidden="true"><use href="#dn-home"/></svg><span class="dn-sidebar-label">For You</span></a>
+      <a class="dn-sidebar-item" href="#"><svg class="dn-icon" aria-hidden="true"><use href="#dn-user"/></svg><span class="dn-sidebar-label">Following</span></a>
+      <a class="dn-sidebar-item" href="#"><svg class="dn-icon" aria-hidden="true"><use href="#dn-search"/></svg><span class="dn-sidebar-label">Search</span></a>
+      <a class="dn-sidebar-item" href="#"><svg class="dn-icon" aria-hidden="true"><use href="#dn-bookmark"/></svg><span class="dn-sidebar-label">Bookmarks</span></a>
     </div>
   </nav>
   <div class="dn-app-main">
     <div class="dn-reels">
       <div class="dn-reels-stage">
         <div class="dn-reel">
-          <img src="assets/examples/halftone-dark.png" alt="一头麋鹿在雪地里走">
-          <nav class="dn-reel-tabs" aria-label="来源"><a href="#" aria-current="page">推荐</a><a href="#">关注</a></nav>
-          <button class="dn-button is-sm dn-reel-mute" type="button"><svg class="dn-icon" aria-hidden="true"><use href="#dn-mute"/></svg>打开声音</button>
+          <img src="assets/examples/halftone-dark.png" alt="An elk walking across snow">
+          <nav class="dn-reel-tabs" aria-label="Source"><a href="#" aria-current="page">For You</a><a href="#">Following</a></nav>
+          <button class="dn-button is-sm dn-reel-mute" type="button"><svg class="dn-icon" aria-hidden="true"><use href="#dn-mute"/></svg>Unmute</button>
           <div class="dn-reel-info">
-            <div class="dn-reel-author"><span class="dn-entry-avatar" aria-hidden="true">沈</span>沈遥<button class="dn-button is-sm" type="button">关注</button></div>
-            <p class="dn-reel-caption">早上六点的雪原，它走了二十分钟才发现我。<a href="#">#野生动物</a> <a href="#">#冬天</a></p>
-            <span class="dn-reel-sound"><svg class="dn-icon" aria-hidden="true"><use href="#dn-volume"/></svg>原声：沈遥</span>
+            <div class="dn-reel-author"><span class="dn-entry-avatar" aria-hidden="true">S</span>Sam Park<button class="dn-button is-sm" type="button">Follow</button></div>
+            <p class="dn-reel-caption">Six a.m. across the snowfield—it walked twenty minutes before spotting me. <a href="#">#wildlife</a> <a href="#">#winter</a></p>
+            <span class="dn-reel-sound"><svg class="dn-icon" aria-hidden="true"><use href="#dn-volume"/></svg>Original sound: Sam Park</span>
           </div>
           <div class="dn-reel-progress" aria-hidden="true"><i style="width: 38%"></i></div>
         </div>
         <div class="dn-reel-side">
-          <button class="dn-reel-action" type="button" aria-pressed="true" aria-label="喜欢，1.2 万"><span><svg class="dn-icon" aria-hidden="true"><use href="#dn-heart"/></svg></span>1.2 万</button>
-          <button class="dn-reel-action" type="button" aria-label="评论，368"><span><svg class="dn-icon" aria-hidden="true"><use href="#dn-chat"/></svg></span>368</button>
-          <button class="dn-reel-action" type="button" aria-label="收藏，905"><span><svg class="dn-icon" aria-hidden="true"><use href="#dn-bookmark"/></svg></span>905</button>
-          <button class="dn-reel-action" type="button" aria-label="分享"><span><svg class="dn-icon" aria-hidden="true"><use href="#dn-share"/></svg></span>分享</button>
+          <button class="dn-reel-action" type="button" aria-pressed="true" aria-label="Like, 12.4k"><span><svg class="dn-icon" aria-hidden="true"><use href="#dn-heart"/></svg></span>12.4k</button>
+          <button class="dn-reel-action" type="button" aria-label="Comments, 368"><span><svg class="dn-icon" aria-hidden="true"><use href="#dn-chat"/></svg></span>368</button>
+          <button class="dn-reel-action" type="button" aria-label="Bookmark, 905"><span><svg class="dn-icon" aria-hidden="true"><use href="#dn-bookmark"/></svg></span>905</button>
+          <button class="dn-reel-action" type="button" aria-label="Share"><span><svg class="dn-icon" aria-hidden="true"><use href="#dn-share"/></svg></span>Share</button>
         </div>
       </div>
       <div class="dn-reels-nav">
-        <button class="dn-icon-button" type="button" aria-label="上一条"><svg class="dn-icon" aria-hidden="true"><use href="#dn-chevron-up"/></svg></button>
-        <button class="dn-icon-button" type="button" aria-label="下一条"><svg class="dn-icon" aria-hidden="true"><use href="#dn-chevron-down"/></svg></button>
+        <button class="dn-icon-button" type="button" aria-label="Previous video"><svg class="dn-icon" aria-hidden="true"><use href="#dn-chevron-up"/></svg></button>
+        <button class="dn-icon-button" type="button" aria-label="Next video"><svg class="dn-icon" aria-hidden="true"><use href="#dn-chevron-down"/></svg></button>
       </div>
     </div>
-    <nav class="dn-feed-tabs" aria-label="导航">
-      <a href="#" aria-current="page" aria-label="推荐"><svg class="dn-icon" aria-hidden="true"><use href="#dn-home"/></svg></a>
-      <a href="#" aria-label="关注"><svg class="dn-icon" aria-hidden="true"><use href="#dn-user"/></svg></a>
-      <a href="#" aria-label="搜索"><svg class="dn-icon" aria-hidden="true"><use href="#dn-search"/></svg></a>
-      <a href="#" aria-label="收藏"><svg class="dn-icon" aria-hidden="true"><use href="#dn-bookmark"/></svg></a>
+    <nav class="dn-feed-tabs" aria-label="Navigation">
+      <a href="#" aria-current="page" aria-label="For You"><svg class="dn-icon" aria-hidden="true"><use href="#dn-home"/></svg></a>
+      <a href="#" aria-label="Following"><svg class="dn-icon" aria-hidden="true"><use href="#dn-user"/></svg></a>
+      <a href="#" aria-label="Search"><svg class="dn-icon" aria-hidden="true"><use href="#dn-search"/></svg></a>
+      <a href="#" aria-label="Bookmarks"><svg class="dn-icon" aria-hidden="true"><use href="#dn-bookmark"/></svg></a>
     </nav>
   </div>
 </div>
 ```
 
-### 窄屏和手机浏览器
+### Narrow & Mobile Web
 
-- 视频占满整屏，没有圆角；操作列压在视频右下方，作者和文案在左下，给操作列让出 72 的宽度。
-- 来源标签压在视频顶部居中；侧边导航换成底部一排图标，写法同[图文信息流](feed.md)的 `dn-feed-tabs`。
-- 手机浏览器里默认静音，第一次点屏幕打开声音。
+- Full-bleed video with no corner radius; rail overlays bottom-right, reserving `72` beside caption.
+- Source tabs center at top; sidebar swaps to `dn-feed-tabs` ([Feed](feed.md)); first tap unmutes.
 
-## Mac 应用
+## Mac App
 
-原生 macOS 应用，用 SwiftUI 和系统控件。和网页是同一个设计：区块、设计变量、组件和文案都相同，下面只写外壳的不同：窗口、材质、导航方式、系统控件和输入方式。尺寸见 style 的 [macOS](../../../deernova-style/references/scenes/macos.md)。
+Native macOS shell (SwiftUI); layout, tokens, and copy match Web ([macOS](../../../deernova-style/references/scenes/macos.md)).
 
-- 窗口固定深色外观（`.preferredColorScheme(.dark)`），视频在内容区里按高度居中。
-- 评论放在 `.inspector` 里，打开时视频往左让，继续播放。
-- 触控板上下轻扫切换；↑ ↓、空格、M 和网页一样；全屏时侧边栏和工具栏隐藏。
+- Pinned to dark appearance (`.preferredColorScheme(.dark)`); comments open in `.inspector` while video shifts left and keeps playing.
+- Trackpad swipe, `↑`/`↓`, `Space`, `M` match Web; fullscreen hides sidebar and toolbar.
 
 ```swift
 NavigationSplitView {
     List(selection: $section) { ForEach(Section.allCases) { Label($0.title, systemImage: $0.symbol) } }
 } detail: {
     ScrollView(.vertical) {
-        LazyVStack(spacing: 0) {
-            ForEach(feed.videos) { video in
-                ReelView(video: video)                      // AVPlayer，9:16，底部文案和右侧操作列
-                    .containerRelativeFrame(.vertical)
-            }
-        }
-        .scrollTargetLayout()
+        LazyVStack(spacing: 0) { ForEach(feed.videos) { ReelView(video: $0).containerRelativeFrame(.vertical) } }
+            .scrollTargetLayout()
     }
     .scrollTargetBehavior(.paging)
     .inspector(isPresented: $showsComments) { CommentsView(video: feed.current) }
@@ -155,60 +146,46 @@ NavigationSplitView {
 .preferredColorScheme(.dark)
 ```
 
-评论在右边的 inspector 里打开，视频让出位置继续播：
-
 ```html
 <div class="ex-mac has-inspector" data-theme="dark">
   <div class="ex-mac-main">
-    <div class="ex-mac-bar"><div class="ex-lights" aria-hidden="true"><i></i><i></i><i></i></div><span class="ex-mac-title">推荐</span></div>
+    <div class="ex-mac-bar"><div class="ex-lights" aria-hidden="true"><i></i><i></i><i></i></div><span class="ex-mac-title">For You</span></div>
     <div class="ex-mac-body">
       <div class="dn-reels-stage">
         <div class="dn-reel">
-          <img src="assets/examples/halftone-dark.png" alt="一头麋鹿在雪地里走">
-          <div class="dn-reel-info">
-            <div class="dn-reel-author">沈遥</div>
-            <p class="dn-reel-caption">早上六点的雪原，它走了二十分钟才发现我。<a href="#">#野生动物</a></p>
-          </div>
+          <img src="assets/examples/halftone-dark.png" alt="An elk walking across snow">
+          <div class="dn-reel-info"><div class="dn-reel-author">Sam Park</div><p class="dn-reel-caption">Six a.m. across the snowfield—it walked twenty minutes before spotting me. <a href="#">#wildlife</a></p></div>
           <div class="dn-reel-progress" aria-hidden="true"><i style="width: 38%"></i></div>
         </div>
         <div class="dn-reel-side">
-          <button class="dn-reel-action" type="button" aria-pressed="true" aria-label="喜欢，1.2 万"><span><svg class="dn-icon" aria-hidden="true"><use href="#dn-heart"/></svg></span>1.2 万</button>
-          <button class="dn-reel-action" type="button" aria-label="评论，368"><span><svg class="dn-icon" aria-hidden="true"><use href="#dn-chat"/></svg></span>368</button>
-          <button class="dn-reel-action" type="button" aria-label="分享"><span><svg class="dn-icon" aria-hidden="true"><use href="#dn-share"/></svg></span>分享</button>
+          <button class="dn-reel-action" type="button" aria-pressed="true" aria-label="Like, 12.4k"><span><svg class="dn-icon" aria-hidden="true"><use href="#dn-heart"/></svg></span>12.4k</button>
+          <button class="dn-reel-action" type="button" aria-label="Comments, 368"><span><svg class="dn-icon" aria-hidden="true"><use href="#dn-chat"/></svg></span>368</button>
+          <button class="dn-reel-action" type="button" aria-label="Share"><span><svg class="dn-icon" aria-hidden="true"><use href="#dn-share"/></svg></span>Share</button>
         </div>
       </div>
     </div>
   </div>
-  <aside class="ex-mac-inspector dn-comments" aria-label="评论">
-    <div class="dn-comments-head">368 条评论</div>
+  <aside class="ex-mac-inspector dn-comments" aria-label="Comments">
+    <div class="dn-comments-head">368 comments</div>
     <ul>
-      <li class="dn-comment"><span class="dn-entry-avatar" aria-hidden="true">周</span><span><b>周舟</b>它回头那一下太好了</span><span class="dn-comment-like"><svg class="dn-icon" aria-hidden="true"><use href="#dn-heart"/></svg>86</span></li>
-      <li class="dn-comment"><span class="dn-entry-avatar" aria-hidden="true">林</span><span><b>林一</b>是在哪拍的？</span><span class="dn-comment-like"><svg class="dn-icon" aria-hidden="true"><use href="#dn-heart"/></svg>12</span></li>
-      <li class="dn-comment"><span class="dn-entry-avatar" aria-hidden="true">沈</span><span><b>沈遥</b>回复 林一：东北，早上六点，零下二十度。</span><span class="dn-comment-like"><svg class="dn-icon" aria-hidden="true"><use href="#dn-heart"/></svg>9</span></li>
-      <li class="dn-comment"><span class="dn-entry-avatar" aria-hidden="true">许</span><span><b>许明</b>声音也录下来了吗？雪地里的脚步一定很好。</span><span class="dn-comment-like"><svg class="dn-icon" aria-hidden="true"><use href="#dn-heart"/></svg>4</span></li>
-      <li class="dn-comment"><span class="dn-entry-avatar" aria-hidden="true">周</span><span><b>周舟</b>收藏了，冬天想去看看。</span><span class="dn-comment-like"><svg class="dn-icon" aria-hidden="true"><use href="#dn-heart"/></svg>2</span></li>
+      <li class="dn-comment"><span class="dn-entry-avatar" aria-hidden="true">A</span><span><b>Alex Chen</b>That moment when it turns back is unreal</span><span class="dn-comment-like"><svg class="dn-icon" aria-hidden="true"><use href="#dn-heart"/></svg>86</span></li>
+      <li class="dn-comment"><span class="dn-entry-avatar" aria-hidden="true">S</span><span><b>Sam Park</b>Reply Maya Lin: Northeast ridge, 6 a.m., minus twenty.</span><span class="dn-comment-like"><svg class="dn-icon" aria-hidden="true"><use href="#dn-heart"/></svg>9</span></li>
     </ul>
   </aside>
 </div>
 ```
 
-## iPhone 应用
+## iPhone App
 
-原生 iOS 应用，用 SwiftUI 和系统控件。和网页是同一个设计：区块、设计变量、组件和文案都相同，下面只写外壳的不同：窗口、材质、导航方式、系统控件和输入方式。iPad 按 Mac 应用的结构、触控的尺寸来做。
+Native iOS shell (SwiftUI); layout, tokens, and copy match Web; iPad uses Mac structure with touch sizing.
 
-- 视频铺满整个屏幕，状态栏压在视频上；来源标签在顶部居中，标签栏在底部。
-- 上下滑切换，单击暂停，双击喜欢（心在点的位置轻轻出现一次，不放满屏特效）；长按是倍速和「不感兴趣」。
-- 评论是从底部升起的 sheet，停在半屏，视频缩到上半部分继续播。
-- 开着「减弱动态效果」时不自动播放下一条，显示封面和播放按钮。
+- Full-bleed video under status bar; single tap pauses, double-tap likes (single subtle heart), long-press shows speed and "Not interested".
+- Comments open in a `.medium`/`.large` bottom sheet; Reduce Motion pauses on poster + play button instead of auto-advancing.
 
 ```swift
 ScrollView(.vertical) {
     LazyVStack(spacing: 0) {
-        ForEach(feed.videos) { video in
-            ReelView(video: video)
-                .containerRelativeFrame([.horizontal, .vertical])
-                .onTapGesture(count: 2) { like(video) }
-        }
+        ForEach(feed.videos) { ReelView(video: $0).containerRelativeFrame([.horizontal, .vertical]).onTapGesture(count: 2) { like($0) } }
     }
     .scrollTargetLayout()
 }
@@ -218,59 +195,57 @@ ScrollView(.vertical) {
 .preferredColorScheme(.dark)
 ```
 
-视频铺满屏幕，操作列压在右下，作者和文案在左下，底部是标签栏：
-
 ```html
 <div class="ex-device">
   <div class="ex-phone is-media" data-density="touch" data-theme="dark">
     <div class="ex-phone-status" aria-hidden="true"><span>9:41</span><span>100%</span></div>
     <div class="ex-phone-body">
       <div class="dn-reel is-full">
-        <img src="assets/examples/halftone-dark.png" alt="一头麋鹿在雪地里走">
-        <nav class="dn-reel-tabs" aria-label="来源"><a href="#">关注</a><a href="#" aria-current="page">推荐</a></nav>
+        <img src="assets/examples/halftone-dark.png" alt="An elk walking across snow">
+        <nav class="dn-reel-tabs" aria-label="Source"><a href="#">Following</a><a href="#" aria-current="page">For You</a></nav>
         <div class="dn-reel-side">
-          <button class="dn-reel-action" type="button" aria-pressed="true" aria-label="喜欢，1.2 万"><span><svg class="dn-icon" aria-hidden="true"><use href="#dn-heart"/></svg></span>1.2 万</button>
-          <button class="dn-reel-action" type="button" aria-label="评论，368"><span><svg class="dn-icon" aria-hidden="true"><use href="#dn-chat"/></svg></span>368</button>
-          <button class="dn-reel-action" type="button" aria-label="收藏，905"><span><svg class="dn-icon" aria-hidden="true"><use href="#dn-bookmark"/></svg></span>905</button>
-          <button class="dn-reel-action" type="button" aria-label="分享"><span><svg class="dn-icon" aria-hidden="true"><use href="#dn-share"/></svg></span>分享</button>
+          <button class="dn-reel-action" type="button" aria-pressed="true" aria-label="Like, 12.4k"><span><svg class="dn-icon" aria-hidden="true"><use href="#dn-heart"/></svg></span>12.4k</button>
+          <button class="dn-reel-action" type="button" aria-label="Comments, 368"><span><svg class="dn-icon" aria-hidden="true"><use href="#dn-chat"/></svg></span>368</button>
+          <button class="dn-reel-action" type="button" aria-label="Bookmark, 905"><span><svg class="dn-icon" aria-hidden="true"><use href="#dn-bookmark"/></svg></span>905</button>
+          <button class="dn-reel-action" type="button" aria-label="Share"><span><svg class="dn-icon" aria-hidden="true"><use href="#dn-share"/></svg></span>Share</button>
         </div>
         <div class="dn-reel-info">
-          <div class="dn-reel-author">沈遥<button class="dn-button is-sm" type="button">关注</button></div>
-          <p class="dn-reel-caption">早上六点的雪原，它走了二十分钟才发现我。<a href="#">#野生动物</a> <a href="#">#冬天</a></p>
-          <span class="dn-reel-sound"><svg class="dn-icon" aria-hidden="true"><use href="#dn-volume"/></svg>原声：沈遥</span>
+          <div class="dn-reel-author">Sam Park<button class="dn-button is-sm" type="button">Follow</button></div>
+          <p class="dn-reel-caption">Six a.m. across the snowfield—it walked twenty minutes before spotting me. <a href="#">#wildlife</a> <a href="#">#winter</a></p>
+          <span class="dn-reel-sound"><svg class="dn-icon" aria-hidden="true"><use href="#dn-volume"/></svg>Original sound: Sam Park</span>
         </div>
         <div class="dn-reel-progress" aria-hidden="true"><i style="width: 38%"></i></div>
       </div>
     </div>
     <div class="ex-ios-dock">
-      <div class="dn-glass dn-glass-group" role="group" aria-label="标签栏">
-        <button class="dn-glass-button" type="button" aria-label="首页" aria-pressed="true"><svg class="dn-icon" aria-hidden="true"><use href="#dn-home"/></svg></button>
-        <button class="dn-glass-button" type="button" aria-label="搜索"><svg class="dn-icon" aria-hidden="true"><use href="#dn-search"/></svg></button>
-        <button class="dn-glass-button" type="button" aria-label="消息"><svg class="dn-icon" aria-hidden="true"><use href="#dn-mail"/></svg></button>
-        <button class="dn-glass-button" type="button" aria-label="我"><svg class="dn-icon" aria-hidden="true"><use href="#dn-user"/></svg></button>
+      <div class="dn-glass dn-glass-group" role="group" aria-label="Tab bar">
+        <button class="dn-glass-button" type="button" aria-label="Home" aria-pressed="true"><svg class="dn-icon" aria-hidden="true"><use href="#dn-home"/></svg></button>
+        <button class="dn-glass-button" type="button" aria-label="Search"><svg class="dn-icon" aria-hidden="true"><use href="#dn-search"/></svg></button>
+        <button class="dn-glass-button" type="button" aria-label="Messages"><svg class="dn-icon" aria-hidden="true"><use href="#dn-mail"/></svg></button>
+        <button class="dn-glass-button" type="button" aria-label="Profile"><svg class="dn-icon" aria-hidden="true"><use href="#dn-user"/></svg></button>
       </div>
-      <button class="dn-glass dn-glass-button is-prominent" type="button" aria-label="拍摄"><svg class="dn-icon" aria-hidden="true"><use href="#dn-plus"/></svg></button>
+      <button class="dn-glass dn-glass-button is-prominent" type="button" aria-label="Record"><svg class="dn-icon" aria-hidden="true"><use href="#dn-plus"/></svg></button>
     </div>
   </div>
 </div>
 ```
 
-## 状态
+## States
 
-| 情况 | 样子 |
+| State | Behavior |
 | --- | --- |
-| 下一条还没加载好 | 先显示封面，中间一个小的 `spinner`；不显示黑屏 |
-| 网络变慢 | 自动降低清晰度，左上角一句「已切到流畅」，几秒后消失 |
-| 视频已删除或不可看 | 原位一屏「这条视频已被作者删除」，一秒后自动滑到下一条 |
-| 可能令人不适 | 封面模糊，中间一句「可能令人不适」加「仍要观看」 |
-| 看了很久 | 两条视频之间插一屏「已经看了 40 分钟」，给「继续」和「休息一下」 |
-| 没有关注的人发新视频 | 「关注」里是一屏「关注的人还没有新视频」，加「去推荐里看看」 |
+| Buffering next | Poster frame + centered small `spinner`—never a black frame |
+| Slow network | Auto-drop quality with transient top-left "Switched to smooth playback" |
+| Deleted / unavailable | "This video was deleted by the author", advancing after 1s |
+| Sensitive | Blurred poster + "May be sensitive" and "Watch anyway" |
+| Extended watch | After 40 min, insert "You've watched 40 minutes" with "Continue" and "Take a break" |
+| Empty Following | "No new videos from people you follow" + "Browse For You" |
 
-## 不要
+## Don'ts
 
-- 网页一打开就有声播放；或者每条都要重新点一次「打开声音」。
-- 操作按钮配彩色底、喜欢变红色并放满屏飘心；在视频上堆贴纸、倒计时和抽奖浮层。
-- 评论打开就暂停视频，或者盖住整个视频。
-- 文案不限行数，把视频下半部分全遮住；遮罩做成大块深色渐变。
-- 只能靠手势切换，网页上没有键盘和按钮的方式。
-- 无止境地自动连播，从不给停下来的机会。
+- Playing audio unmuted on Web load or re-muting each clip.
+- Colored rail buttons, red hearts with floating confetti, or sticker/countdown overlays.
+- Pausing or obscuring the video when comments open.
+- Unbounded caption lines or heavy dark gradient blocks.
+- Gesture-only Web switching without keyboard and button controls.
+- Endless auto-play with no stopping prompt.

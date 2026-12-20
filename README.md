@@ -4,10 +4,10 @@
 
 A monochrome-first design system packaged as skills for AI coding agents — not another component library.
 
-[Website](https://deernova.me) · [Style Spec](https://deernova.me/guide.html) · [Page Layouts](https://deernova.me/page.html) · [Material](https://deernova.me/material.html)
+[Website](https://deernova.me) · [中文官网](https://deernova.me/zh/) · [Style Spec](https://deernova.me/guide.html) · [Page Layouts](https://deernova.me/page.html) · [Material](https://deernova.me/material.html)
 
 <p align="center">
-  <img src="docs/preview-compare.png" alt="Kanban board built from the same prompt: default AI output vs. Deernova UI skills" width="100%" />
+  <img src="docs/preview-compare.png" alt="AI agent workspace built from the same prompt: default AI output vs. Deernova UI skills" width="100%" />
 </p>
 
 ## Why Deernova
@@ -21,7 +21,7 @@ Deernova goes the other way. It is a specification written for AI agents (`@deer
 - **Surface-aware adaptation** — native **Liquid Glass** and system controls on macOS, iOS, and iPadOS; crisp opaque surfaces with `1px` dividers on Web.
 - **Purposeful typography & density** — system sans-serif for UI and AI responses, serif only for display titles and long-form prose; desktop density benchmarked against Claude Desktop (Code), touch density for iOS/iPadOS, and comfortable density for websites and docs.
 
-> Note: Skill reference prose is currently authored in Chinese with English tokens, CSS/Tailwind/SwiftUI code specs, and identifiers. Modern coding agents (Claude Code, Codex, etc.) follow them across both English and Chinese codebases; English skill documentation is planned.
+- **Bilingual skills & website (EN / 中文)** — Every skill, token table, and interactive page at [deernova.me](https://deernova.me) ships in both English (default) and Simplified Chinese (`--lang zh` / [deernova.me/zh/](https://deernova.me/zh/)).
 
 ## Packages
 
@@ -49,6 +49,9 @@ npx @deernova/material@latest install
 npx @deernova/style@latest install --agent claude
 npx @deernova/page@latest install --agent claude
 npx @deernova/material@latest install --agent claude
+
+# Install Simplified Chinese skills instead of English (default)
+npx @deernova/style@latest install --lang zh
 ```
 
 ### Install globally
@@ -78,6 +81,7 @@ Then ask your agent:
 
 > "Using `deernova-style`, `deernova-page`, and `deernova-material`, build a settings page for this app."
 
+- Use `--lang en|zh` to choose the skill language (defaults to `en`; preserved automatically on `update` and reported by `doctor`).
 - Use `--agent agents|codex|claude` to choose the skill directory, `--repo <path>` to target another repo, `--dir <skills-parent>` for a custom folder, or `--global` for user-level installation (`--repo`, `--dir`, and `--global` are mutually exclusive).
 - Updates are explicit. Locally modified files are protected unless `--force` is passed (which creates a backup before replacing).
 - To use `@deernova/material` assets directly in Web apps, install the package: `npm install @deernova/material`.
@@ -90,6 +94,7 @@ Then ask your agent:
 | `skills/deernova-style/` | Source of truth for the design language (`SKILL.md`, `references/`, `assets/tokens.json`, generated CSS/Tailwind/SwiftUI tokens, and reference screenshots). |
 | `skills/deernova-page/` | Page layout skill (`SKILL.md` and per-page specs under `references/pages/`). Defers all tokens and components to `deernova-style`. |
 | `skills/deernova-material/` | Asset usage skill referencing icons, loaders, and logos from `@deernova/material`. |
+| `skills-zh/` | Simplified Chinese Markdown mirrors of all three skills (shares tokens, assets, and scripts with `skills/`). |
 | `packages/style/` | `@deernova/style` npm package and shared skill installer CLI. |
 | `packages/page/` | `@deernova/page` npm package. |
 | `packages/material/` | `@deernova/material` npm package (24×24 SVG icons, mathematical-curve loaders, light/dark/mono brand & file logos, and skill). |
@@ -115,7 +120,7 @@ npm run build        # Build website (dist/) and npm package skill payloads
 npm test             # Build and run the full test suite
 ```
 
-- Edit design prose in `skills/deernova-style/` Markdown files; edit numeric/color tokens only in `skills/deernova-style/assets/tokens.json` and run `npm run tokens` to sync generated outputs (tests verify they stay in sync).
+- Edit design prose in `skills/` (English) and `skills-zh/` (Simplified Chinese); edit numeric/color tokens only in `skills/deernova-style/assets/tokens.json` and run `npm run tokens` to sync generated outputs across both languages (tests verify they stay in sync).
 - Size tokens use density-based values (`desktop`, `touch`, `comfortable`) rather than platform-named keys.
 - See [ARCHITECTURE.md](ARCHITECTURE.md) for architecture boundaries and [reviews/verification.md](reviews/verification.md) for verification notes.
 

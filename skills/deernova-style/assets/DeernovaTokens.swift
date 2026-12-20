@@ -1,8 +1,8 @@
 // Generated from tokens.json by `npm run tokens`. Do not edit by hand.
 //
-// Deernova 的 SwiftUI 设计变量。把这个文件加进 App target 即可使用，不需要 Asset Catalog。
-// 颜色跟随浅色 / 深色外观；尺寸在 macOS 上是 desktop 密度，在 iOS 和 iPadOS 上是 touch 密度。
-// macOS 的侧边栏、工具栏、菜单用系统控件和系统尺寸；这里的尺寸用于自己画的内容区。
+// Deernova SwiftUI design tokens. Add this file to your App target — no Asset Catalog required.
+// Colors adapt to Light/Dark appearance; sizes use desktop density on macOS and touch density on iOS/iPadOS.
+// On macOS, use native system controls for sidebars, toolbars, and menus; use these tokens for custom content areas.
 
 import SwiftUI
 #if canImport(UIKit)
@@ -33,66 +33,66 @@ extension Color {
     }
 }
 
-/// 语义颜色。accent 命名为 brandAccent，避开系统的 accentColor。
+/// Semantic colors. `accent` is named `brandAccent` to avoid colliding with SwiftUI's `accentColor`.
 public enum DeernovaColor {
-    /// 窗口底色、Web 应用的内容区、分组列表的底色。最底层的纸面。
+    /// Window background, web app content area, grouped list backdrop. Lowest paper surface.
     public static let canvas = Color(deernovaLight: 0xF2F2F2, 1, dark: 0x171717, 1)
-    /// 卡片、侧边栏（比内容区亮一层）。
+    /// Cards and sidebars (one step lighter than canvas).
     public static let surface = Color(deernovaLight: 0xFAFAFA, 1, dark: 0x1C1C1C, 1)
-    /// 输入框、Composer、用户消息气泡、分组列表、弹出层。最亮的纸面。
+    /// Text fields, Composer, user message bubbles, grouped lists, popovers. Brightest paper surface.
     public static let surfaceRaised = Color(deernovaLight: 0xFFFFFF, 1, dark: 0x252525, 1)
-    /// 代码块、展开的步骤详情。凹下去的纸面。
+    /// Code blocks, expanded step details. Recessed paper surface.
     public static let surfaceSunken = Color(deernovaLight: 0xEBEBEB, 1, dark: 0x111111, 1)
-    /// 正文与标题，在四种纸面上不低于 13:1。
+    /// Body text and headings; at least 13:1 contrast on all four paper surfaces.
     public static let ink = Color(deernovaLight: 0x171717, 1, dark: 0xEDEDED, 1)
-    /// 次要文字、说明、列表的值、未选中的图标，在四种纸面上不低于 6:1。
+    /// Secondary copy, descriptions, list values, unselected icons; at least 6:1 contrast on all four paper surfaces.
     public static let inkSecondary = Color(deernovaLight: 0x525252, 1, dark: 0xA3A3A3, 1)
-    /// 占位符、时间戳、计数、分组标题，在四种纸面上不低于 4.5:1。
+    /// Placeholders, timestamps, counts, section headers; at least 4.5:1 contrast on all four paper surfaces.
     public static let inkTertiary = Color(deernovaLight: 0x666666, 1, dark: 0x8C8C8C, 1)
-    /// 分隔线、卡片描边、输入框和 Composer 的浅线、按钮描边。
+    /// Dividers, card strokes, subtle borders on text fields and Composer, button outlines.
     public static let line = Color(deernovaLight: 0xE3E3E3, 1, dark: 0x2F2F2F, 1)
-    /// 需要明确边界的自绘控件、拖拽条、链接下划线。在 canvas、surface、surface-raised 上不低于 3:1；输入框用浅色的 line 描边，不用它。
+    /// Custom controls needing clear boundaries, grabbers, link underlines. At least 3:1 on canvas, surface, and surface-raised; inputs use subtle `line`, not this.
     public static let lineControl = Color(deernovaLight: 0x8A8A8A, 1, dark: 0x737373, 1)
     public static let brandAccent = ink
-    /// 强调的浅底：列表图标底。上面的文字用 ink；不用作输入框的聚焦外圈。
+    /// Soft emphasis fill: list icon backing. Pair with `ink` text; never use as an input focus ring.
     public static let accentSoft = Color(deernovaLight: 0xE8E8E8, 1, dark: 0x2F2F2F, 1)
-    /// accent 填充上的文字和图标：浅色主题白字，深色主题黑字。
+    /// Text and icons on `accent` fill: white in light theme, black in dark theme.
     public static let onAccent = Color(deernovaLight: 0xFFFFFF, 1, dark: 0x171717, 1)
-    /// 朱砂，像纸上的一枚印章：只表示「AI 正在做事」。生成中、运行中的任务、思考、加载动画，以及 Deernova 的标志。只做图标、动画和一行状态文字的颜色，不做按钮、不做大面积填充。
+    /// Vermilion, like a seal on paper: reserved solely for "AI is working." Streaming, running tasks, thinking, loaders, and the Deernova mark. Use only for icons, motion, and single-line status text; never for buttons or large fills.
     public static let brand = Color(deernovaLight: 0xAB3E26, 1, dark: 0xEC8A6C, 1)
-    /// 朱砂的浅底，少用：AI 正在写的那一段的标记底。上面的文字用 brand 或 ink。
+    /// Soft vermilion tint, used sparingly: highlight backing for the paragraph AI is actively writing. Pair with `brand` or `ink` text.
     public static let brandSoft = Color(deernovaLight: 0xFAE6DF, 1, dark: 0x3A221B, 1)
-    /// 靛青，像校对的蓝笔：可以点过去的东西。链接文字、引用（产物、文件、@ 提及）、键盘焦点环。不用于按钮填充和选中行。
+    /// Indigo, like an editor's blue pen: interactive targets. Link text, citations (artifacts, files, @mentions), and keyboard focus rings. Never for button fills or selected rows.
     public static let link = Color(deernovaLight: 0x2D5AA0, 1, dark: 0x8DB0EA, 1)
-    /// 引用小块的浅底：正文里的产物、文件、@ 提及。上面的文字用 link。
+    /// Soft tint for inline chips: artifacts, files, and @mentions in body copy. Pair with `link` text.
     public static let linkSoft = Color(deernovaLight: 0xE2E9F5, 1, dark: 0x1D2739, 1)
-    /// 成功、已完成、已同步。作为文字用在纸面和 success-soft 上。网页的开关不用它（见 switch），原生开关沿用系统圆钮时用它做轨道色。
+    /// Success, completed, synced. Used as text on paper surfaces and `success-soft`. Unused on web switches (see switch); used as track tint when native switches keep the system knob.
     public static let success = Color(deernovaLight: 0x1F6B66, 1, dark: 0x6CC3B4, 1)
-    /// 成功状态的浅底（标签、横幅）。
+    /// Soft success background (tags, banners).
     public static let successSoft = Color(deernovaLight: 0xDDEEEC, 1, dark: 0x183230, 1)
-    /// 需要注意但不阻断：额度将用完、网络较慢。
+    /// Non-blocking caution: quota running low, slow network.
     public static let warning = Color(deernovaLight: 0x8A5A0B, 1, dark: 0xE2B054, 1)
-    /// 警告状态的浅底。
+    /// Soft warning background.
     public static let warningSoft = Color(deernovaLight: 0xF5EAD3, 1, dark: 0x3A2E17, 1)
-    /// 错误、失败、删除。永远同时配图标或文字。
+    /// Errors, failures, destructive actions. Always pair with an icon or text.
     public static let danger = Color(deernovaLight: 0xB0283F, 1, dark: 0xF07A8A, 1)
-    /// 错误状态的浅底、危险按钮的底色。
+    /// Soft error background and destructive button fill.
     public static let dangerSoft = Color(deernovaLight: 0xF7E1E4, 1, dark: 0x3D2027, 1)
-    /// 中性提示。
+    /// Neutral notice.
     public static let info = Color(deernovaLight: 0x2C5F86, 1, dark: 0x82B4DC, 1)
-    /// 提示状态的浅底。
+    /// Soft info background.
     public static let infoSoft = Color(deernovaLight: 0xE1EBF3, 1, dark: 0x1D2C3A, 1)
-    /// 悬停底色，叠在任何纸面上（列表行、文字按钮、侧边栏项）。
+    /// Hover fill, layered over any paper surface (list rows, ghost buttons, sidebar items).
     public static let fillHover = Color(deernovaLight: 0x000000, 0.039, dark: 0xFFFFFF, 0.059)
-    /// 选中底色：侧边栏当前项、分段控件底槽、次按钮、中性标签底。比悬停明显，一眼能看出当前在哪。
+    /// Selected fill: active sidebar item, segmented control track, secondary buttons, neutral tag backing. Clearly stronger than hover to anchor current location.
     public static let fillSelected = Color(deernovaLight: 0x000000, 0.09, dark: 0xFFFFFF, 0.149)
-    /// 开关关闭时的圆钮，两套主题都是白色。打开时网页的圆钮换成 on-accent，和墨色轨道配对。
+    /// Switch knob when off; white in both themes. When on, web knob switches to `on-accent` against the ink track.
     public static let knob = Color(deernovaLight: 0xFFFFFF, 1, dark: 0xFFFFFF, 1)
-    /// 弹窗背后压暗内容的遮罩。
+    /// Backdrop scrim dimming content behind sheets and modals.
     public static let scrim = Color(deernovaLight: 0x000000, 0.322, dark: 0x000000, 0.502)
 }
 
-/// 让 .foregroundStyle(.inkSecondary)、.background(.surface, in: …) 直接可用。
+/// Enables `.foregroundStyle(.inkSecondary)`, `.background(.surface, in: ...)`, etc.
 public extension ShapeStyle where Self == Color {
     static var canvas: Color { DeernovaColor.canvas }
     static var surface: Color { DeernovaColor.surface }
@@ -124,106 +124,106 @@ public extension ShapeStyle where Self == Color {
     static var scrim: Color { DeernovaColor.scrim }
 }
 
-/// 尺寸、间距、圆角、时长。
+/// Sizes, spacing, radii, and motion durations.
 public enum Deernova {
-    /// 图标与文字之间、标题与摘要之间。
+    /// Between icon and label, or title and summary.
     public static let space1: CGFloat = 4
-    /// 列表项内边距、横幅上下内边距、卡片网格间距。
+    /// List item padding, vertical banner padding, card grid gap.
     public static let space2: CGFloat = 8
-    /// 卡片内边距、横幅左右内边距。
+    /// Card padding, horizontal banner padding.
     public static let space3: CGFloat = 12
-    /// 内容区里段落、工具调用行、卡片之间。
+    /// Between paragraphs, tool-call rows, and cards in content views.
     public static let space4: CGFloat = 16
-    /// 分组之间、区块之间。
+    /// Between groups and sections.
     public static let space5: CGFloat = 20
-    /// 空状态内边距、大区块之间。
+    /// Empty state padding, between major sections.
     public static let space6: CGFloat = 24
-    /// 页面级留白。
+    /// Page-level margin and breathing room.
     public static let space8: CGFloat = 32
-    /// 引导页、首屏的留白。
+    /// Onboarding and hero whitespace.
     public static let space10: CGFloat = 40
-    /// 官网与文档的章节间距。
+    /// Section spacing on Website & Docs.
     public static let space12: CGFloat = 48
-    /// 官网首屏的上下留白。
+    /// Vertical hero padding on Website & Docs.
     public static let space16: CGFloat = 64
-    /// 标签、复选框、小按钮。
+    /// Tags, checkboxes, small buttons.
     public static let radiusXs: CGFloat = 4
-    /// 桌面档的按钮、输入框、工具栏图标按钮。
+    /// Desktop buttons, text fields, toolbar icon buttons.
     public static let radiusSm: CGFloat = 6
-    /// 侧边栏选中块、代码块、弹出菜单。
+    /// Selected sidebar rows, code blocks, popup menus.
     public static let radiusMd: CGFloat = 8
-    /// 卡片、用户消息气泡、分组列表、任务清单。
+    /// Cards, user message bubbles, grouped lists, task lists.
     public static let radiusLg: CGFloat = 12
-    /// 底部弹窗、触控档的单行 Composer。
+    /// Bottom sheets, single-line touch Composer.
     public static let radiusXl: CGFloat = 24
-    /// 胶囊与圆形：触控档的按钮、玻璃按钮、状态圆点。
+    /// Pills and circles: touch buttons, glass buttons, status dots.
     public static let radiusFull: CGFloat = 999
-    /// 分隔线、卡片、输入框、Composer、侧边栏和顶栏的边线。SwiftUI 里自己画的边框用 1pt，系统自带的分隔线保持系统样式。
+    /// Hairlines for dividers, cards, fields, Composer, sidebars, and headers. Use 1pt for custom borders in SwiftUI; keep native dividers as system default.
     public static let strokeLine: CGFloat = 1
-    /// 确实需要明确边界的控件描边，配 line-control；输入框、下拉框用 stroke-line 加浅色 line，激活态不画深色边框。
+    /// Stroke for custom controls needing explicit edges, paired with `line-control`; inputs and selects use `stroke-line` with subtle `line` and no dark active border.
     public static let strokeControl: CGFloat = 1
-    /// 悬停、按压、选中这类即时反馈；tooltip 的进出；菜单、popover 的退出。
+    /// Immediate feedback (hover, press, selection); tooltip enter/exit; menu and popover exit.
     public static let durationInstant: Double = 0.12
-    /// 菜单、popover、轻提示的进入；展开收起；弹窗和抽屉的退出。
+    /// Menu, popover, and toast entrance; expand/collapse; sheet and drawer exit.
     public static let durationBase: Double = 0.2
-    /// 弹窗、底部弹窗、侧边抽屉的进入，页面级转场。
+    /// Sheet, bottom sheet, and drawer entrance; page-level transitions.
     public static let durationSlow: Double = 0.32
-    /// 按下时底色缩小，要立刻跟手。
+    /// Press-down backing scale; must feel immediate.
     public static let durationPress: Double = 0.06
-    /// 松开后底色弹回原大，配 `ease-release`。
+    /// Release spring-back for backing layer, paired with `ease-release`.
     public static let durationRelease: Double = 0.45
-    /// 按下时底色层缩小到的比例。只缩底色，文字和图标不动；用于按钮、图标按钮、发送按钮和可点的卡片，列表行、侧边栏项、菜单项不缩放。
+    /// Scale factor for the backing layer on press. Label and icon stay still; apply to buttons, icon buttons, send buttons, and clickable cards—never list, sidebar, or menu rows.
     public static let pressScale: CGFloat = 0.975
-    /// 禁用的控件。禁用时保持原位，不隐藏。
+    /// Disabled controls. Keep in place; never hide.
     public static let opacityDisabled: Double = 0.35
-    /// 实色（accent 填充）按钮悬停和按下。
+    /// Hover and press state for solid (`accent`-filled) buttons.
     public static let opacitySolidHover: Double = 0.88
-    /// 对话栏和长文阅读栏的最大宽度。
+    /// Max width for chat columns and long-form reading.
     public static let contentMax: CGFloat = 680
-    /// 表单页、设置页内容栏的最大宽度。
+    /// Max width for forms and settings content.
     public static let formMax: CGFloat = 640
-    /// 表格、看板和官网内容的最大宽度。
+    /// Max width for tables, boards, and website content.
     public static let wideMax: CGFloat = 1120
-    /// 文件附件条的最大宽度，文件名放不下时中间省略。
+    /// Max width for file attachment chips; middle-truncate overflowing filenames.
     public static let composerAttachmentMaxWidth: CGFloat = 240
-    /// @、/、# 建议浮层的宽度；窄屏时和 Composer 同宽。
+    /// Width of `@`, `/`, `#` suggestion popover; matches Composer width on narrow screens.
     public static let suggestWidth: CGFloat = 360
-    /// 轻提示的最大宽度，文字超出时截断。
+    /// Max toast width; overflowing text truncates.
     public static let toastMaxWidth: CGFloat = 420
-    /// 菜单最大宽度；放不下的文字用省略号。
+    /// Maximum menu width; overflowing text truncates with ellipsis.
     public static let menuMaxWidth: CGFloat = 320
-    /// 底部弹窗顶部拖拽条的宽度。
+    /// Width of the top grabber bar on bottom sheets.
     public static let sheetGrabberWidth: CGFloat = 36
-    /// 拖拽条的高度。
+    /// Grabber bar height.
     public static let sheetGrabberHeight: CGFloat = 5
-    /// tooltip 和触发它的控件之间的距离。
+    /// Offset between tooltip and trigger control.
     public static let tooltipOffset: CGFloat = 8
-    /// tooltip 最大宽度，超过时折行，最多两行。
+    /// Max tooltip width; wraps up to two lines.
     public static let tooltipMaxWidth: CGFloat = 240
-    /// 变更对比左侧行号栏的宽度。
+    /// Line-number gutter width in diff views.
     public static let diffGutterWidth: CGFloat = 40
-    /// 确认卡里命令、参数块的最大高度，超出时内部滚动。
+    /// Max height for command and argument blocks in approval cards; scrolls internally.
     public static let approvalCodeMaxHeight: CGFloat = 160
-    /// 工具详情（预览或 JSON）的最大高度，超出时在块内滚动。
+    /// Max height for tool details (preview or JSON); scrolls inside the block.
     public static let toolDetailMaxHeight: CGFloat = 320
-    /// 未读和状态小圆点的直径。
+    /// Diameter of unread and status indicator dots.
     public static let badgeDotSize: CGFloat = 8
-    /// 通知中心浮层的宽度。
+    /// Notification center popover width.
     public static let notificationPanelWidth: CGFloat = 360
-    /// 通知中心浮层的最大高度，超出时列表内部滚动。
+    /// Max height for notification center popover; list scrolls internally.
     public static let notificationPanelMaxHeight: CGFloat = 480
-    /// 滑块轨道的高度。
+    /// Slider track height.
     public static let sliderTrackHeight: CGFloat = 4
-    /// 标签在左的表单里标签栏的宽度。
+    /// Label column width in horizontal-label forms.
     public static let formLabelWidth: CGFloat = 160
-    /// 命令面板的宽度。
+    /// Command palette width.
     public static let commandWidth: CGFloat = 560
-    /// 进度条的高度。
+    /// Progress bar height.
     public static let progressHeight: CGFloat = 4
-    /// 起始建议按钮的最大宽度。
+    /// Max width for starter suggestion buttons.
     public static let suggestionMaxWidth: CGFloat = 260
 
-    // 按密度取值的尺寸：macOS 是 desktop（只用于自己画的内容区），iOS 和 iPadOS 是 touch。
+    // Density-scaled sizes: desktop on macOS (custom content areas), touch on iOS and iPadOS.
     #if os(macOS)
     public static let gapInline: CGFloat = 6
     public static let gapTight: CGFloat = 2
@@ -433,9 +433,9 @@ public enum Deernova {
     #endif
 }
 
-/// 字体角色。iOS 上是文本样式，支持动态字体。
+/// Typography roles. Uses Dynamic Type text styles on iOS.
 public extension Font {
-    /// 空状态、引导页、页面的大标题（衬线）。每屏最多一个。
+    /// Empty states, onboarding, primary page titles (serif). At most one per screen.
     static var deernovaDisplay: Font {
         #if os(macOS)
         .system(size: 26, weight: .semibold, design: .serif)
@@ -443,7 +443,7 @@ public extension Font {
         .system(.largeTitle, design: .serif).weight(.semibold)
         #endif
     }
-    /// 文章标题、弹窗标题（衬线）。
+    /// Article titles, sheet titles (serif).
     static var deernovaTitle: Font {
         #if os(macOS)
         .system(size: 18, weight: .semibold, design: .serif)
@@ -451,7 +451,7 @@ public extension Font {
         .system(.title3, design: .serif).weight(.semibold)
         #endif
     }
-    /// 区块标题、卡片标题、横幅标题、列表行标题。
+    /// Section headers, card titles, banner titles, list row titles.
     static var deernovaHeadline: Font {
         #if os(macOS)
         .system(size: 15, weight: .semibold)
@@ -459,7 +459,7 @@ public extension Font {
         .headline
         #endif
     }
-    /// 界面正文、AI 回答、用户消息、列表、表单。
+    /// UI body copy, AI replies, user messages, lists, forms.
     static var deernovaBody: Font {
         #if os(macOS)
         .system(size: 15)
@@ -467,7 +467,7 @@ public extension Font {
         .body
         #endif
     }
-    /// 文章、文档这类长文阅读（衬线）。AI 回答不用它。
+    /// Long-form reading such as articles and docs (serif). Not used for AI replies.
     static var deernovaProse: Font {
         #if os(macOS)
         .system(size: 16, design: .serif)
@@ -475,7 +475,7 @@ public extension Font {
         .system(.body, design: .serif)
         #endif
     }
-    /// 说明文字、弹窗正文、AI 输入框右下方的模型、权限和上下文用量。
+    /// Helper text, sheet body copy, and model, permission, or context metadata in the Composer footer.
     static var deernovaCallout: Font {
         #if os(macOS)
         .system(size: 14)
@@ -483,7 +483,7 @@ public extension Font {
         .callout
         #endif
     }
-    /// 侧边栏分组标题、分组列表的页头页脚、卡片摘要。
+    /// Sidebar section headers, grouped list headers/footers, card summaries.
     static var deernovaFootnote: Font {
         #if os(macOS)
         .system(size: 13)
@@ -491,7 +491,7 @@ public extension Font {
         .footnote
         #endif
     }
-    /// 时间戳、计数、标签。界面里最小的字。
+    /// Timestamps, counts, tags. Smallest text in the interface.
     static var deernovaCaption: Font {
         #if os(macOS)
         .system(size: 12)
@@ -499,7 +499,7 @@ public extension Font {
         .caption
         #endif
     }
-    /// 代码块、命令、文件路径、需要对齐的数据。
+    /// Code blocks, commands, file paths, tabular aligned data.
     static var deernovaCode: Font {
         #if os(macOS)
         .system(size: 13, design: .monospaced)

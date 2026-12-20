@@ -104,6 +104,7 @@ test('invalid CLI arguments report concise errors before writing files', async t
     ['install', '--repo', root, '--global'],
     ['install', '--repo', root, ...args],
     ['install', ...args, '--agent', 'unknown'],
+    ['install', ...args, '--lang', 'fr'],
     ['install', '--repo', join(root, 'missing')],
     ['init', root, '--repo', root],
     ['unknown']
@@ -143,4 +144,20 @@ test('the page package installs its own skill beside the style skill', async t =
   succeeds('doctor', ...args);
   assert.match(runPage('unknown').stderr, /^deernova-page: .+\n$/);
   assert.match(runPage('help').stdout, /npx @deernova\/page@latest/);
+});
+
+test('install supports --lang zh and preserves language on update and doctor', async t => {
+  const { skill, args } = await fixture(t);
+  succeeds('install', ...args, '--lang', 'zh');
+  const zhReport = JSON.parse(succeeds('doctor', ...args));
+  assert.equal(zhReport.lang, 'zh');
+  assert.equal(zhReport.sourceMatches, true);
+  assert.equal(zhReport.localChanges, false);
+  assert.match(await readFile(join(skill, 'SKILL.md'), 'utf8'), /[\u4e00-\u9fff]/);
+  succeeds('update', ...args);
+  assert.equal(JSON.parse(succeeds('doctor', ...args)).lang, 'zh');
+  succeeds('update', ...args, '--lang', 'en');
+  const enReport = JSON.parse(succeeds('doctor', ...args));
+  assert.equal(enReport.lang, 'en');
+  assert.equal(enReport.sourceMatches, true);
 });

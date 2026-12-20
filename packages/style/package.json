@@ -13,7 +13,8 @@
   },
   "files": [
     "bin",
-    "skill"
+    "skill",
+    "skill-zh"
   ],
   "description": "Install the Deernova design reference skill into an existing repository"
 }

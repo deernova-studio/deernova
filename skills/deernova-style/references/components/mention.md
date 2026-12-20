@@ -1,59 +1,55 @@
-# 提及与命令
+# Mentions & Commands
 
-在 [Composer](composer.md) 里输入一个触发符，从光标处弹出建议浮层；选中一项后，它变成文字里一个不可拆开的标签。`@` 用来提到文件、文件夹、网页、人或子 agent，`/` 用来执行命令，`#` 用来引用笔记、文档或历史会话。三种触发符共用同一种浮层和同一种标签，只是数据源不同。
+Typing a trigger inside [Composer](composer.md) opens a suggestion popover at the caret; selecting an item inserts an atomic inline chip. `@` targets files, folders, web pages, people, or sub-agents; `/` runs commands; `#` references notes, docs, or threads. All three share one popover and chip design.
 
-**需要提供**：每种触发符对应的数据源（名称、类型图标、一句说明、路径或快捷键），选中后插入的标签内容，没有结果时的说明。
+**Provide**: per-trigger items (label, type icon, description, path or shortcut), inserted chip data, and empty-state copy.
 
-## 尺寸
+## Sizes
 
 <!-- tokens:mention -->
-| Token | 桌面<br>Web 应用、macOS 内容区 | 触控<br>iOS、iPadOS、Web 触屏 | 舒展<br>官网与文档 | 用途 |
+| Token | Desktop<br>Web App, macOS content area | Touch<br>iOS, iPadOS, Web Touch | Comfortable<br>Website & Docs | Usage |
 | --- | --- | --- | --- | --- |
-| `mention-height` | 20 | 24 | 22 | 文字里提及标签的高度，放进正文的一行里不撑高行距。 |
-| `mention-padding-x` | 4 | 6 | 6 | 提及标签左右内边距。 |
-| `mention-radius` | 4 | 6 | 6 | 提及标签圆角。 |
+| `mention-height` | 20 | 24 | 22 | Inline mention chip height; fits within body line height without expanding lines. |
+| `mention-padding-x` | 4 | 6 | 6 | Horizontal padding for mention chips. |
+| `mention-radius` | 4 | 6 | 6 | Corner radius for mention chips. |
 
-| Token | 值 | 用途 |
+| Token | Value | Usage |
 | --- | --- | --- |
-| `suggest-width` | `360px` | @、/、# 建议浮层的宽度；窄屏时和 Composer 同宽。 |
+| `suggest-width` | `360px` | Width of `@`, `/`, `#` suggestion popover; matches Composer width on narrow screens. |
 <!-- /tokens -->
 
-- 浮层外观和[菜单](menu.md)相同：`surface-raised` 底、`line` 描边、`menu-radius`、`shadow-float`、内边距 `menu-padding`，每一项高 `menu-item-height`；宽 `suggest-width`，窄屏时和 Composer 同宽。
-- 标签在文字里占一个字的位置：高 `mention-height`，左右内边距 `mention-padding-x`，圆角 `mention-radius`，`link-soft` 底、`link` 字（靛青，表示能点过去；`/` 命令不是引用，用 `fill-selected` 底、`ink` 字），前面一个 `icon-size-sm` 的类型图标；文字和正文同字号，基线和正文对齐。
+- **Popover**: matches [Menu](menu.md) (`surface-raised`, `line` border, `menu-radius`, `shadow-float`, `menu-padding`, item height `menu-item-height`), width `suggest-width` (matching Composer on narrow viewports).
+- **Chip**: sits inline at `mention-height`, `mention-padding-x`, `mention-radius`; `link-soft` fill and `link` text (`fill-selected` + `ink` for `/` commands since they aren't references), leading `icon-size-sm` icon, baseline-aligned with body text.
 
-## 触发
+## Triggers
 
-| 触发符 | 用途 | 浮层里的每一项 |
+| Trigger | Scope | Row contents |
 | --- | --- | --- |
-| `@` | 文件、文件夹、网页、人、子 agent | 类型图标、名称、右侧灰色的路径或说明 |
-| `/` | 命令：总结、翻译、审查、清空上下文 | 命令名（等宽）、一句说明、右侧快捷键 |
-| `#` | 笔记、文档、历史会话 | 类型图标、标题、右侧的更新时间 |
+| `@` | Files, folders, pages, people, sub-agents | Type icon, name, secondary path/detail |
+| `/` | Commands: summarize, translate, review, clear | Monospaced command, description, right shortcut |
+| `#` | Notes, docs, past threads | Type icon, title, right updated time |
 
-- 只在行首或空格后面输入触发符时弹出，邮箱地址里的 `@`、网址里的 `/` 不触发。`/` 命令只在整段的开头有效，写在句子中间按普通文字处理。
-- 输入法正在选词时不触发，选完再判断。
-- 只有一种触发符的产品，也可以在 Composer 里放一个对应的按钮（「添加上下文」），点开是同一个浮层。
+- Trigger only at line start or after whitespace (never mid-email `@` or URL `/`); `/` activates only at paragraph start.
+- Ignore triggers during IME composition.
+- Single-trigger apps may also pair a Composer "Add context" button that opens the same popover.
 
-## 浮层
+## Popover
 
-- **位置**：从光标所在的行向上弹出，左边缘和触发符对齐，间距 `menu-offset`；上方放不下才翻到下方。Composer 通常在窗口底部，向下弹会被挡住。
-- **焦点留在输入框里**：用户可以继续打字筛选。↑↓ 移动高亮（到头后回到另一端），Enter 或 Tab 选中，Esc 只关闭浮层、保留已经输入的「@文字」，不会同时停止正在进行的生成（Esc 的先后顺序见 [Composer](composer.md#键盘和输入法)）；继续删除到触发符之前也会关闭。鼠标悬停只移动高亮，点击选中。
-- **筛选**：边输入边过滤，匹配上的字用 `weight-semibold`；按「最近用过」「当前项目」等分组，组标题见菜单的分组标题；最多显示 8 项，更多时浮层内部滚动。
-- **加载和空结果**：远程搜索时第一项位置显示「正在搜索」和 `spinner` 动效；没有结果时显示一行「没有匹配的文件」，`ink-tertiary`，浮层不消失，直到用户删除或按 Esc。
-- 高亮项用 `fill-hover`；当前项右侧的说明可以比其他项多显示一些（比如完整路径）。
+- **Placement**: opens upward from the caret line (`menu-offset` gap, left-aligned to trigger), flipping below only if cramped above.
+- **Keep focus in input**: typing filters live; ↑↓ wrap highlights (`fill-hover`), Enter/Tab inserts, Esc closes without clearing typed `@query` or stopping generation (see [Composer](composer.md#keyboard--ime)). Backspacing past the trigger closes the popover.
+- **Filtering & states**: bold matched characters (`weight-semibold`), group under menu headings (`Recent`, `Current project`), show up to 8 rows before scrolling. Remote queries show `Searching` + `spinner`; zero results show `No matching files` (`ink-tertiary`) until deleted or dismissed.
 
-## 标签
+## Chips
 
-- 选中后，触发符和输入的字被替换成一个标签，后面自动补一个空格，光标停在空格后面。
-- 标签是一个整体：光标不能进入标签里；在标签后按一次退格，先选中整个标签，再按一次删除，避免误删。
-- 悬停标签显示完整信息（文件的完整路径、网页标题、人的全名），用 [tooltip](tooltip.md)；文件已经不存在时，标签变成删除线和 `ink-tertiary`，发送前提示。
-- `/` 命令的标签固定在整段最前面，用等宽字显示命令名；一段里只能有一个命令。
-- 发送后，消息里的标签保持同样的外观；点击文件标签可以打开预览。
-- 被提到的文件、网页也算进上下文：它们和附件一样会随消息发出，上下文用量跟着更新。
+- Selecting replaces `@query` with an atomic chip plus a trailing space.
+- Cursor cannot enter chips; one Backspace at the trailing edge selects the chip, a second deletes it.
+- Hovering shows full path/title/name via [tooltip](tooltip.md). Missing targets render with `ink-tertiary` + strikethrough and warn before sending.
+- `/` command chips lock to paragraph start in monospaced type (max one per prompt).
+- Sent messages preserve the same chips (file chips open preview on click) and count referenced targets toward context usage.
 
 ## Web
 
-- 输入框用 `contenteditable` 或编辑器库实现标签；如果只能用 `<textarea>`，就把标签渲染成覆盖层，并在提交时还原成结构化数据，不要只发一串「@文件名」文字。
-- 读屏：输入框用 `role="combobox"`、`aria-expanded`、`aria-controls` 指向浮层，浮层 `role="listbox"`，项 `role="option"`，高亮项用 `aria-activedescendant` 指出；焦点不离开输入框。
+Use `contenteditable` or a rich-text editor so chips stay atomic and serialize as structured data (not plain `@name` strings). Keep focus on the `role="combobox"` input and track the highlighted `role="option"` inside `role="listbox"` via `aria-activedescendant`.
 
 ```css
 .dn-suggest {
@@ -104,7 +100,7 @@
   vertical-align: baseline;
   user-select: all;
   max-width: 100%;
-  overflow: hidden; /* 名字很长的文件，标签不超出输入框 */
+  overflow: hidden; /* prevent long filenames from overflowing Composer */
 }
 .dn-mention > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .dn-mention > .dn-icon { flex: none; width: var(--icon-size-sm); height: var(--icon-size-sm); color: inherit; }
@@ -115,31 +111,31 @@
 
 ```html
 <div class="dn-composer-stack">
-  <div class="dn-suggest" role="listbox" id="suggest" aria-label="文件">
-    <div class="dn-suggest-heading">最近用过</div>
-    <div class="dn-suggest-item" role="option" aria-selected="true" id="s1"><svg class="dn-icon" aria-hidden="true"><use href="#dn-file"/></svg><span class="dn-suggest-name"><mark>周</mark>报草稿.md</span><span class="dn-suggest-meta">docs/weekly</span></div>
-    <div class="dn-suggest-item" role="option" aria-selected="false"><svg class="dn-icon" aria-hidden="true"><use href="#dn-file"/></svg><span class="dn-suggest-name"><mark>周</mark>会记录.md</span><span class="dn-suggest-meta">notes</span></div>
-    <div class="dn-suggest-heading">当前项目</div>
-    <div class="dn-suggest-item" role="option" aria-selected="false"><svg class="dn-icon" aria-hidden="true"><use href="#dn-folder"/></svg><span class="dn-suggest-name"><mark>周</mark>报模板</span><span class="dn-suggest-meta">templates</span></div>
+  <div class="dn-suggest" role="listbox" id="suggest" aria-label="Files">
+    <div class="dn-suggest-heading">Recent</div>
+    <div class="dn-suggest-item" role="option" aria-selected="true" id="s1"><svg class="dn-icon" aria-hidden="true"><use href="#dn-file"/></svg><span class="dn-suggest-name"><mark>week</mark>ly-draft.md</span><span class="dn-suggest-meta">docs/weekly</span></div>
+    <div class="dn-suggest-item" role="option" aria-selected="false"><svg class="dn-icon" aria-hidden="true"><use href="#dn-file"/></svg><span class="dn-suggest-name"><mark>week</mark>ly-sync.md</span><span class="dn-suggest-meta">notes</span></div>
+    <div class="dn-suggest-heading">Current project</div>
+    <div class="dn-suggest-item" role="option" aria-selected="false"><svg class="dn-icon" aria-hidden="true"><use href="#dn-folder"/></svg><span class="dn-suggest-name"><mark>week</mark>ly-templates</span><span class="dn-suggest-meta">templates</span></div>
   </div>
   <div class="dn-composer">
-    <button class="dn-icon-button" type="button" aria-label="添加" aria-haspopup="menu"><svg class="dn-icon" aria-hidden="true"><use href="#dn-plus"/></svg></button>
-    <div class="dn-compose-text" role="combobox" aria-expanded="true" aria-controls="suggest" aria-activedescendant="s1" aria-label="消息"><span class="dn-mention is-command">/总结</span> 把 <span class="dn-mention"><svg class="dn-icon" aria-hidden="true"><use href="#dn-file"/></svg><span>需求文档.md</span></span> 和 @周</div>
-    <button class="dn-send" type="button" aria-label="发送"><svg class="dn-icon" aria-hidden="true"><use href="#dn-send"/></svg></button>
+    <button class="dn-icon-button" type="button" aria-label="Add" aria-haspopup="menu"><svg class="dn-icon" aria-hidden="true"><use href="#dn-plus"/></svg></button>
+    <div class="dn-compose-text" role="combobox" aria-expanded="true" aria-controls="suggest" aria-activedescendant="s1" aria-label="Message"><span class="dn-mention is-command">/summarize</span> compare <span class="dn-mention"><svg class="dn-icon" aria-hidden="true"><use href="#dn-file"/></svg><span>requirements.md</span></span> and @week</div>
+    <button class="dn-send" type="button" aria-label="Send"><svg class="dn-icon" aria-hidden="true"><use href="#dn-send"/></svg></button>
   </div>
 </div>
 ```
 
-示例里浮层画在 Composer 上方的静态位置；真实页面里它跟着光标定位。
+Specimen renders statically above Composer; live implementations anchor the popover to the caret.
 
 ## SwiftUI
 
-SwiftUI 的 `TextField` 不支持行内标签。原生端有两种做法：用 `TextEditor` 加 `AttributedString` 给提及的文字加底色，标签之外的文字照常编辑；或者把选中的提及显示成 Composer 附件行里的上下文标签，文字里只保留名称。浮层用 `.popover` 或自己画在 Composer 上方，列表用 `List(selection:)`，方向键和回车交给系统。
+Because `TextField` does not support inline atomic chips, either style ranges in `TextEditor` via `AttributedString` or place selected mentions as context chips in the Composer attachment row while keeping names in text. Present the suggestion list in `.popover` or above Composer using `List(selection:)`.
 
-## 不要
+## Don'ts
 
-- 邮箱、网址里的 `@`、`/` 也弹浮层；输入法选词时弹浮层。
-- 选中后只插入一串「@文件名」文字，删除时一个字一个字删；光标能进到标签中间。
-- 浮层把输入框挡住，或者焦点跳进浮层，打字被打断。
-- 没有结果时浮层直接消失，用户不知道发生了什么。
-- 给标签用彩色区分类型；类型靠图标。
+- Trigger on `@` inside emails, `/` inside URLs, or during IME composition.
+- Insert plain `@filename` strings that delete character-by-character or allow cursor placement inside a chip.
+- Cover the input with the popover or steal focus from typing.
+- Hide the popover silently when zero items match.
+- Color-code chips by type; distinguish types via icons.

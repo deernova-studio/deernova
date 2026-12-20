@@ -1,67 +1,57 @@
-# 精致度标准
+# Craft Standard
 
-一个模块或一页做完，按这里逐条过。每一条都能在截图或浏览器算出的样式里量出来；「看着差不多」不算过，有一条不过就不算完成。组件之间隔多远、怎么摆，见[组合与间距](composition.md)。
+Measurable checklist for finished modules and pages; one fail means incomplete. Rules live in [Composition](composition.md).
 
-## 怎么验收
+## Verification
 
-1. 截图：手机 390×844、桌面 1280×800 和宽屏 2000×1200，浅色、深色各一张。宽屏这张看多出来的宽度去了哪里、各栏的比例对不对。组件在样板页里看（仓库里 `npm run dev` 后打开 `/lab.html`），整页在真实页面里看。
-2. 跑检查：`node <这个 skill 的目录>/scripts/check-ui.mjs <页面文件或网址>`，需要 Node 22 以上和 Google Chrome。下面标了「（自动）」的条目由它检查，它同时输出上面那几张截图。它只量得出组件之间的几何关系，量不出页面结构对不对、某栏该多宽、原有的功能是不是丢了：没有报错只说明这些条目过了，不说明做完了。整页还要按[审查清单](../review.md)的「页面结构」对照 deernova-page。
-3. 和参照并排看：同一类东西，找一个做得好的产品（macOS 系统设置、Claude 桌面端、Linear 等）放在旁边，我们的不能比它粗糙。
-4. 其余条目对着截图逐条看。
+1. **Screenshots:** 390×844 (mobile), 1280×800 (desktop), 2000×1200 (wide) in light & dark; check extra-width usage on wide screens. Components via `/lab.html` (`npm run dev`), pages in live app.
+2. **Script:** `node <skill-dir>/scripts/check-ui.mjs <file-or-url>` (Node 22+ & Chrome) generates screenshots and checks `(auto)` items. Passing geometry != done; verify page structure against `deernova-page` ([Review Checklist](../review.md)).
+3. **Benchmark:** Compare side-by-side against macOS Settings, Claude Desktop, Linear.
+4. **Visual pass:** Check remaining items manually.
 
-## 边缘
+## Edges
 
-- 同一个容器里，左边的文字、图标、分隔线起点对齐到同一条线，就是容器的内边距；右边的值、控件、箭头对齐到另一条线。（自动：同一组的行尾元素右边缘一致）
-- 同一组里的值只用一种对齐：设置行都靠右，表单都在标签下面靠左。不要一行是靠右的文字、下一行是从中间开始的输入框。（自动）
-- 控件离容器边缘：左右等于容器的文字内边距；有底色或边框的控件上下至少 `space-2`，不能几乎顶到行或卡片的上下边。（自动：有底色或边框的控件上下空隙小于 6px）
-- 框里不套框：列表行、卡片里不放一个占满整行的灰底输入框，做法见[组合与间距](composition.md#控件放进行里)。（自动）
+- Align leading text/icons/dividers and trailing values/controls/arrows to container insets. `(auto: trailing edges align per group)`
+- One alignment per group: right-aligned setting values or left-aligned form inputs—never mixed. `(auto)`
+- Control clearance: horizontal equals text inset; backgrounded/bordered controls need >= `space-2` top/bottom. `(auto: < 6px flags)`
+- No box-in-box: no full-width gray inputs inside list rows or cards ([Controls in Rows](composition.md#controls-in-rows)). `(auto)`
 
-## 留白和节奏
+## Whitespace and Rhythm
 
-- 组内紧、组间松：组与组之间至少是组内的 2 倍。
-- 标题上方的空白比下方多，标题属于它下面的内容。（自动）
-- 同一种关系只用一个距离：整页里「一排按钮」的间距只有一种，「图标按钮组」只有一种。（自动：列出用到的种数）
-- 有底色的按钮（主按钮、次按钮、`fill-selected` 底的芯片）和旁边任何按钮至少隔 `gap-stack`，图标按钮组里也一样，写法见[顶栏](../components/toolbar.md)。（自动：小于 `gap-stack` 报错）
-- 按钮里图标和文字隔 `gap-inline`，用 `gap` 一处给出，不再叠 `margin`；跟在文字后面的箭头可以更近，不能更远。（自动）
-- 内容不要缩在宽屏中间的一小块里，多出来的宽度要么有用途，要么按[组合与间距](composition.md#宽屏多出来的空间)处理。（自动：内容宽度不到主区 60% 时提醒）
+- Tight inside groups, loose between groups (>= 2× intra-group gap).
+- More space above headings than below. `(auto)`
+- One spacing value per relationship page-wide (button rows, icon groups). `(auto: reports counts)`
+- Backgrounded buttons (primary, secondary, `fill-selected` chips) >= `gap-stack` from neighbors; same in icon groups ([Toolbar](../components/toolbar.md)). `(auto: errors < gap-stack)`
+- Button icon-to-text gap uses `gap-inline` via `gap` (no extra `margin`); trailing arrows may be tighter, never wider. `(auto)`
+- Never strand narrow content on wide screens ([Extra Space on Wide Screens](composition.md#extra-space-on-wide-screens)). `(auto: warns < 60% main width)`
 
-## 尺寸和比例
+## Size and Proportion
 
-- 同一行的控件同一档高度。
-- 头像和标记只用[头像与标记](../components/avatar.md)里的几档，按旁边有几行字选：一行字用默认档或小档，两行字用大档。（自动：不在档位里报错，大档旁边只有一行字时提醒）
-- 控件和装它的东西成比例：行和卡片比里面的控件至少高出上下各 `space-2`。
-- 圆角跟着尺寸走，嵌套的圆角同心。
-- 文字不撑破、不互相压住；截断时有省略号，并且能看到完整内容（tooltip 或详情）。（自动：溢出、重叠）
+- Controls on one row share one height tier.
+- Avatars/marks match [Avatar & Mark](../components/avatar.md) tiers by line count (default/sm for 1 line, lg for 2). `(auto: errors off-tier; warns lg + 1 line)`
+- Rows/cards exceed inner controls by >= `space-2` top/bottom; concentric radii scale with size.
+- Zero overflow/overlap; truncated text has ellipsis + tooltip/details access. `(auto: overflow, overlap)`
 
-## 状态
+## States
 
-- 每个能操作的东西都有默认、悬停、按下、禁用；需要时还有加载、出错、空。聚焦没有样式，聚焦时外观不变（见[交互状态](states.md)）。
-- 换状态时宽度和高度不变，旁边的东西不跳。
-- 浅色、深色都看过；这个模块会用到的密度（桌面、触控、舒展）都看过。
+- Default, hover, pressed, disabled—plus loading, error, empty as needed; zero focus ring or style shift ([States](states.md)).
+- State changes preserve width and height; check both themes and every applicable density.
 
-## 真实和极端内容
+## Real and Extreme Content
 
-样板页和验收都用真实内容，不写「标题」「内容」「Lorem ipsum」。每个模块至少放这些：
+No "Title", "Content", or "Lorem ipsum". Test: 1-char, 30-char Chinese, 80-char English, long URL/email; `0`, `1`, `999`, `12,345,678.90`, negatives, `%`; `0`, `1`, scrollable list; mixed CJK/Latin & English-only; just now, today, yesterday, last year.
 
-- 最短和最长：一个字的名字；30 个字的中文名；80 个字母的英文；长网址、长邮箱。
-- 数字：0、1、999、12,345,678.90、负数、百分比。
-- 数量：0 条、1 条、多到超过一屏。
-- 中英混排和纯英文。
-- 时间：刚刚、今天、昨天、去年。
+## Copy
 
-## 文案
+- Say it once (no "Sign out" label + "Sign out" button); verb labels; destructive actions state consequences.
+- Tabular figures for aligned digits; consistent unit/currency placement.
 
-- 一件事只说一次：行名和行里的按钮不重复同一个词。行名是「退出登录」，就让整行是按钮，不再放一个「退出」。
-- 按钮文字是动作；危险操作写清后果。
-- 对齐的数字用等宽数字；单位、货币符号的位置全页一致。
+## Browser Defaults
 
-## 浏览器自带的部分
+Style text selection, caret, scrollbars, focus outline (none), link underline offset, and table numerals so defaults never leak.
 
-页面里不是我们画的东西也要统一：选中文字的底色、输入光标、滚动条、浏览器默认的焦点外圈（要去掉）、链接下划线的位置、表格里的数字。它们默认是浏览器的样子，最容易被漏掉。
+## Usability
 
-## 可用
-
-- 键盘能走完整页，焦点顺序和看到的顺序一致；任何控件聚焦时都不出现外圈或底色变化。
-- 点击区不小于 24×24，触屏不小于 44×44。（自动：可见尺寸小于 24 的可点元素）
-- 手机宽度下没有横向滚动。（自动）
-- 容器变窄时，文字不被挤成一两个字一行，也不被容器左右切掉半截；放不下就换行、省略号或让整块横向滚动。（自动）
+- Keyboard order matches visual order; zero focus ring/fill shift.
+- Hit targets >= 24×24 desktop / 44×44 touch `(auto: clickable < 24px)`; zero mobile horizontal scroll `(auto)`.
+- Narrow containers wrap, truncate with ellipsis, or scroll horizontally—never squeeze to 1–2 chars/line or clip mid-glyph. `(auto)`

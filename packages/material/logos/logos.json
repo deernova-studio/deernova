@@ -9,13 +9,15 @@
     {
       "id": "ai",
       "title": "AI logo",
+      "titleEn": "AI logos",
       "source": "lobe",
       "groups": [
         {
           "id": "global",
           "title": "海外模型与公司",
+          "titleEn": "Global models & labs",
           "logos": [
-            { "id": "openai", "name": "OpenAI", "for": "GPT、ChatGPT、o 系列" },
+            { "id": "openai", "name": "OpenAI", "for": "GPT、ChatGPT、o 系列", "forEn": "GPT, ChatGPT, o-series" },
             { "id": "anthropic", "name": "Anthropic" },
             { "id": "claude", "name": "Claude" },
             { "id": "gemini", "name": "Gemini" },
@@ -34,36 +36,38 @@
         {
           "id": "china",
           "title": "国内模型与公司",
+          "titleEn": "Chinese models & labs",
           "logos": [
             { "id": "deepseek", "name": "DeepSeek" },
-            { "id": "qwen", "name": "通义千问", "for": "Qwen" },
-            { "id": "alibabacloud", "name": "阿里云" },
-            { "id": "bailian", "name": "阿里云百炼" },
-            { "id": "modelscope", "name": "魔搭 ModelScope" },
+            { "id": "qwen", "name": "通义千问", "nameEn": "Qwen", "for": "Qwen" },
+            { "id": "alibabacloud", "name": "阿里云", "nameEn": "Alibaba Cloud" },
+            { "id": "bailian", "name": "阿里云百炼", "nameEn": "Alibaba Cloud Bailian" },
+            { "id": "modelscope", "name": "魔搭 ModelScope", "nameEn": "ModelScope" },
             { "id": "kimi", "name": "Kimi" },
-            { "id": "moonshot", "name": "月之暗面" },
-            { "id": "zhipu", "name": "智谱" },
+            { "id": "moonshot", "name": "月之暗面", "nameEn": "Moonshot AI" },
+            { "id": "zhipu", "name": "智谱", "nameEn": "Zhipu AI" },
             { "id": "chatglm", "name": "ChatGLM", "for": "GLM" },
-            { "id": "qingyan", "name": "智谱清言" },
-            { "id": "doubao", "name": "豆包" },
-            { "id": "volcengine", "name": "火山引擎" },
-            { "id": "hunyuan", "name": "腾讯混元" },
-            { "id": "yuanbao", "name": "腾讯元宝" },
-            { "id": "wenxin", "name": "文心", "for": "ERNIE" },
-            { "id": "spark", "name": "讯飞星火" },
+            { "id": "qingyan", "name": "智谱清言", "nameEn": "Zhipu Qingyan" },
+            { "id": "doubao", "name": "豆包", "nameEn": "Doubao" },
+            { "id": "volcengine", "name": "火山引擎", "nameEn": "Volcengine" },
+            { "id": "hunyuan", "name": "腾讯混元", "nameEn": "Tencent Hunyuan" },
+            { "id": "yuanbao", "name": "腾讯元宝", "nameEn": "Tencent Yuanbao" },
+            { "id": "wenxin", "name": "文心", "nameEn": "ERNIE", "for": "ERNIE" },
+            { "id": "spark", "name": "讯飞星火", "nameEn": "iFlytek Spark" },
             { "id": "minimax", "name": "MiniMax" },
-            { "id": "stepfun", "name": "阶跃星辰", "for": "Step" },
-            { "id": "baichuan", "name": "百川智能" },
-            { "id": "yi", "name": "零一万物", "for": "Yi" },
-            { "id": "internlm", "name": "书生", "for": "InternLM" },
-            { "id": "sensenova", "name": "商汤日日新" },
-            { "id": "tiangong", "name": "天工" },
-            { "id": "xiaomimimo", "name": "小米 MiMo" }
+            { "id": "stepfun", "name": "阶跃星辰", "nameEn": "StepFun", "for": "Step" },
+            { "id": "baichuan", "name": "百川智能", "nameEn": "Baichuan" },
+            { "id": "yi", "name": "零一万物", "nameEn": "01.AI", "for": "Yi" },
+            { "id": "internlm", "name": "书生", "nameEn": "InternLM", "for": "InternLM" },
+            { "id": "sensenova", "name": "商汤日日新", "nameEn": "SenseNova" },
+            { "id": "tiangong", "name": "天工", "nameEn": "Tiangong / Skywork" },
+            { "id": "xiaomimimo", "name": "小米 MiMo", "nameEn": "Xiaomi MiMo" }
           ]
         },
         {
           "id": "media",
           "title": "图像、视频与声音",
+          "titleEn": "Image, video & audio",
           "logos": [
             { "id": "sora", "name": "Sora" },
             { "id": "dalle", "name": "DALL·E" },
@@ -73,9 +77,9 @@
             { "id": "ideogram", "name": "Ideogram" },
             { "id": "runway", "name": "Runway" },
             { "id": "pika", "name": "Pika" },
-            { "id": "kling", "name": "可灵" },
-            { "id": "jimeng", "name": "即梦" },
-            { "id": "hailuo", "name": "海螺" },
+            { "id": "kling", "name": "可灵", "nameEn": "Kling" },
+            { "id": "jimeng", "name": "即梦", "nameEn": "Jimeng / Dreamina" },
+            { "id": "hailuo", "name": "海螺", "nameEn": "Hailuo AI" },
             { "id": "vidu", "name": "Vidu" },
             { "id": "suno", "name": "Suno" },
             { "id": "elevenlabs", "name": "ElevenLabs" }
@@ -84,6 +88,7 @@
         {
           "id": "agents",
           "title": "编程与智能体",
+          "titleEn": "Coding & agents",
           "logos": [
             { "id": "claude-code", "name": "Claude Code", "lobe": "claudecode" },
             { "id": "codex", "name": "Codex" },
@@ -100,7 +105,7 @@
             { "id": "devin", "name": "Devin" },
             { "id": "manus", "name": "Manus" },
             { "id": "dify", "name": "Dify" },
-            { "id": "coze", "name": "扣子", "for": "Coze" },
+            { "id": "coze", "name": "扣子", "nameEn": "Coze", "for": "Coze" },
             { "id": "n8n", "name": "n8n" },
             { "id": "langchain", "name": "LangChain" },
             { "id": "llamaindex", "name": "LlamaIndex" },
@@ -110,9 +115,10 @@
         {
           "id": "platforms",
           "title": "平台与本地运行",
+          "titleEn": "Platforms & local runtimes",
           "logos": [
             { "id": "openrouter", "name": "OpenRouter" },
-            { "id": "siliconcloud", "name": "硅基流动", "for": "SiliconCloud" },
+            { "id": "siliconcloud", "name": "硅基流动", "nameEn": "SiliconFlow", "for": "SiliconCloud" },
             { "id": "groq", "name": "Groq" },
             { "id": "together", "name": "Together AI" },
             { "id": "fireworks", "name": "Fireworks AI" },
@@ -133,11 +139,13 @@
     {
       "id": "app",
       "title": "App logo",
+      "titleEn": "App logos",
       "source": "simple",
       "groups": [
         {
           "id": "global",
           "title": "海外常用应用",
+          "titleEn": "Global apps",
           "logos": [
             { "id": "google", "name": "Google", "lobe": "google" },
             { "id": "gmail", "name": "Gmail", "logos": "google-gmail" },
@@ -161,7 +169,7 @@
             { "id": "discord", "name": "Discord", "logos": "discord-icon" },
             { "id": "reddit", "name": "Reddit", "logos": "reddit-icon" },
             { "id": "pinterest", "name": "Pinterest", "logos": "pinterest" },
-            { "id": "tiktok", "name": "TikTok", "for": "抖音", "logos": "tiktok-icon" },
+            { "id": "tiktok", "name": "TikTok", "for": "抖音", "forEn": "Douyin", "logos": "tiktok-icon" },
             { "id": "snapchat", "name": "Snapchat" },
             { "id": "spotify", "name": "Spotify", "logos": "spotify-icon" },
             { "id": "netflix", "name": "Netflix", "logos": "netflix-icon" },
@@ -174,12 +182,13 @@
             { "id": "medium", "name": "Medium" },
             { "id": "amazon", "name": "Amazon", "theme": { "light": "color", "dark": "mono" }, "png": true, "from": "Wikimedia Commons Amazon icon.svg" },
             { "id": "linkedin", "name": "LinkedIn", "png": true, "from": "Wikimedia Commons LinkedIn icon.svg" },
-            { "id": "canva", "name": "Canva", "for": "Canva 可画", "png": true, "from": "App Store icon" }
+            { "id": "canva", "name": "Canva", "for": "Canva 可画", "forEn": "Canva China", "png": true, "from": "App Store icon" }
           ]
         },
         {
           "id": "work",
           "title": "办公与开发",
+          "titleEn": "Work & developer tools",
           "logos": [
             { "id": "slack", "name": "Slack", "logos": "slack-icon", "mono": "flatten" },
             { "id": "zoom", "name": "Zoom", "logos": "zoom-icon" },
@@ -198,46 +207,47 @@
             { "id": "docker", "name": "Docker", "logos": "docker-icon" },
             { "id": "vercel", "name": "Vercel" },
             { "id": "xcode", "name": "Xcode", "logos": "xcode" },
-            { "id": "dingtalk", "name": "钉钉", "for": "DingTalk", "png": true, "from": "dingtalk.com site icon" },
-            { "id": "feishu", "name": "飞书", "for": "Lark", "png": true, "from": "Wikimedia Commons Lark Suite logo 2022.png" },
-            { "id": "wecom", "name": "企业微信", "for": "WeCom", "png": true, "from": "App Store icon" },
-            { "id": "tencent-meeting", "name": "腾讯会议", "png": true, "from": "App Store icon" }
+            { "id": "dingtalk", "name": "钉钉", "nameEn": "DingTalk", "for": "DingTalk", "png": true, "from": "dingtalk.com site icon" },
+            { "id": "feishu", "name": "飞书", "nameEn": "Feishu / Lark", "for": "Lark", "png": true, "from": "Wikimedia Commons Lark Suite logo 2022.png" },
+            { "id": "wecom", "name": "企业微信", "nameEn": "WeCom", "for": "WeCom", "png": true, "from": "App Store icon" },
+            { "id": "tencent-meeting", "name": "腾讯会议", "nameEn": "Tencent Meeting", "png": true, "from": "App Store icon" }
           ]
         },
         {
           "id": "china",
           "title": "国内常用应用",
+          "titleEn": "Chinese apps",
           "logos": [
-            { "id": "wechat", "name": "微信", "for": "WeChat" },
+            { "id": "wechat", "name": "微信", "nameEn": "WeChat", "for": "WeChat" },
             { "id": "qq", "name": "QQ" },
-            { "id": "alipay", "name": "支付宝", "for": "Alipay" },
-            { "id": "taobao", "name": "淘宝" },
-            { "id": "tmall", "name": "天猫", "png": true, "from": "Wikimedia Commons Tmall logo.svg" },
-            { "id": "jd", "name": "京东", "png": true, "from": "jd.com site icon" },
-            { "id": "pinduoduo", "name": "拼多多", "png": true, "from": "Wikimedia Commons Pinduoduologo.png" },
-            { "id": "meituan", "name": "美团" },
-            { "id": "taobao-shangou", "name": "淘宝闪购", "for": "饿了么", "png": true, "from": "App Store icon" },
-            { "id": "didi", "name": "滴滴", "png": true, "from": "Wikimedia Commons DiDi Logo.svg" },
-            { "id": "amap", "name": "高德地图", "png": { "threshold": 0.55 }, "from": "App Store icon" },
-            { "id": "kuaishou", "name": "快手" },
-            { "id": "xiaohongshu", "name": "小红书" },
-            { "id": "weibo", "name": "微博", "simple": "sinaweibo" },
-            { "id": "zhihu", "name": "知乎" },
-            { "id": "bilibili", "name": "哔哩哔哩", "lobe": "bilibili" },
-            { "id": "douban", "name": "豆瓣" },
-            { "id": "iqiyi", "name": "爱奇艺", "png": true, "from": "Wikimedia Commons IQIYI logo (2022).svg" },
-            { "id": "youku", "name": "优酷", "png": true, "from": "Wikimedia Commons Youku logo.svg" },
-            { "id": "tencent-video", "name": "腾讯视频", "png": true, "from": "App Store icon" },
-            { "id": "qq-music", "name": "QQ 音乐", "png": { "threshold": 0.5 }, "from": "App Store icon" },
-            { "id": "netease-cloud-music", "name": "网易云音乐", "simple": "neteasecloudmusic" },
-            { "id": "weread", "name": "微信读书" },
-            { "id": "capcut", "name": "剪映", "for": "CapCut", "lobe": "capcut" },
+            { "id": "alipay", "name": "支付宝", "nameEn": "Alipay", "for": "Alipay" },
+            { "id": "taobao", "name": "淘宝", "nameEn": "Taobao" },
+            { "id": "tmall", "name": "天猫", "nameEn": "Tmall", "png": true, "from": "Wikimedia Commons Tmall logo.svg" },
+            { "id": "jd", "name": "京东", "nameEn": "JD.com", "png": true, "from": "jd.com site icon" },
+            { "id": "pinduoduo", "name": "拼多多", "nameEn": "Pinduoduo", "png": true, "from": "Wikimedia Commons Pinduoduologo.png" },
+            { "id": "meituan", "name": "美团", "nameEn": "Meituan" },
+            { "id": "taobao-shangou", "name": "淘宝闪购", "nameEn": "Taobao Shangou", "for": "饿了么", "forEn": "Ele.me", "png": true, "from": "App Store icon" },
+            { "id": "didi", "name": "滴滴", "nameEn": "DiDi", "png": true, "from": "Wikimedia Commons DiDi Logo.svg" },
+            { "id": "amap", "name": "高德地图", "nameEn": "Amap", "png": { "threshold": 0.55 }, "from": "App Store icon" },
+            { "id": "kuaishou", "name": "快手", "nameEn": "Kuaishou" },
+            { "id": "xiaohongshu", "name": "小红书", "nameEn": "Xiaohongshu / RedNote" },
+            { "id": "weibo", "name": "微博", "nameEn": "Weibo", "simple": "sinaweibo" },
+            { "id": "zhihu", "name": "知乎", "nameEn": "Zhihu" },
+            { "id": "bilibili", "name": "哔哩哔哩", "nameEn": "Bilibili", "lobe": "bilibili" },
+            { "id": "douban", "name": "豆瓣", "nameEn": "Douban" },
+            { "id": "iqiyi", "name": "爱奇艺", "nameEn": "iQIYI", "png": true, "from": "Wikimedia Commons IQIYI logo (2022).svg" },
+            { "id": "youku", "name": "优酷", "nameEn": "Youku", "png": true, "from": "Wikimedia Commons Youku logo.svg" },
+            { "id": "tencent-video", "name": "腾讯视频", "nameEn": "Tencent Video", "png": true, "from": "App Store icon" },
+            { "id": "qq-music", "name": "QQ 音乐", "nameEn": "QQ Music", "png": { "threshold": 0.5 }, "from": "App Store icon" },
+            { "id": "netease-cloud-music", "name": "网易云音乐", "nameEn": "NetEase Cloud Music", "simple": "neteasecloudmusic" },
+            { "id": "weread", "name": "微信读书", "nameEn": "WeRead" },
+            { "id": "capcut", "name": "剪映", "nameEn": "CapCut", "for": "CapCut", "lobe": "capcut" },
             { "id": "trip", "name": "Trip.com", "simple": "tripdotcom" },
-            { "id": "baidu", "name": "百度", "lobe": "baidu" },
-            { "id": "tencent", "name": "腾讯", "lobe": "tencent" },
-            { "id": "bytedance", "name": "字节跳动", "lobe": "bytedance" },
-            { "id": "xiaomi", "name": "小米" },
-            { "id": "huawei", "name": "华为" },
+            { "id": "baidu", "name": "百度", "nameEn": "Baidu", "lobe": "baidu" },
+            { "id": "tencent", "name": "腾讯", "nameEn": "Tencent", "lobe": "tencent" },
+            { "id": "bytedance", "name": "字节跳动", "nameEn": "ByteDance", "lobe": "bytedance" },
+            { "id": "xiaomi", "name": "小米", "nameEn": "Xiaomi" },
+            { "id": "huawei", "name": "华为", "nameEn": "Huawei" },
             { "id": "oppo", "name": "OPPO", "theme": { "light": "color", "dark": "mono" } },
             { "id": "vivo", "name": "vivo" }
           ]
@@ -247,48 +257,53 @@
     {
       "id": "file",
       "title": "文件类型",
+      "titleEn": "File types",
       "source": "deernova",
       "groups": [
         {
           "id": "office",
           "title": "办公文档",
+          "titleEn": "Office documents",
           "logos": [
-            { "id": "ppt", "name": "PPT", "for": "PowerPoint 演示文稿：.ppt、.pptx", "label": "PPT", "color": "#c43e1c" },
-            { "id": "doc", "name": "DOC", "for": "Word 文档：.doc、.docx", "label": "DOC", "color": "#185abd" },
-            { "id": "xls", "name": "XLS", "for": "Excel 表格：.xls、.xlsx", "label": "XLS", "color": "#107c41" },
-            { "id": "pdf", "name": "PDF", "for": "PDF 文件：.pdf", "label": "PDF", "color": "#d93025" },
-            { "id": "key", "name": "KEY", "for": "Keynote 演示文稿：.key", "label": "KEY", "color": "#1a73e8" },
-            { "id": "pages", "name": "PAGES", "for": "Pages 文稿：.pages", "label": "PAGES", "color": "#e8590c" },
-            { "id": "numbers", "name": "NUM", "for": "Numbers 表格：.numbers", "label": "NUM", "color": "#2f9e44" }
+            { "id": "ppt", "name": "PPT", "for": "PowerPoint 演示文稿：.ppt、.pptx", "forEn": "PowerPoint presentation: .ppt, .pptx", "label": "PPT", "color": "#c43e1c" },
+            { "id": "doc", "name": "DOC", "for": "Word 文档：.doc、.docx", "forEn": "Word document: .doc, .docx", "label": "DOC", "color": "#185abd" },
+            { "id": "xls", "name": "XLS", "for": "Excel 表格：.xls、.xlsx", "forEn": "Excel spreadsheet: .xls, .xlsx", "label": "XLS", "color": "#107c41" },
+            { "id": "pdf", "name": "PDF", "for": "PDF 文件：.pdf", "forEn": "PDF document: .pdf", "label": "PDF", "color": "#d93025" },
+            { "id": "key", "name": "KEY", "for": "Keynote 演示文稿：.key", "forEn": "Keynote presentation: .key", "label": "KEY", "color": "#1a73e8" },
+            { "id": "pages", "name": "PAGES", "for": "Pages 文稿：.pages", "forEn": "Pages document: .pages", "label": "PAGES", "color": "#e8590c" },
+            { "id": "numbers", "name": "NUM", "for": "Numbers 表格：.numbers", "forEn": "Numbers spreadsheet: .numbers", "label": "NUM", "color": "#2f9e44" }
           ]
         },
         {
           "id": "text",
           "title": "文本与数据",
+          "titleEn": "Text & data",
           "logos": [
-            { "id": "txt", "name": "TXT", "for": "纯文本：.txt", "label": "TXT", "color": "#868e96" },
-            { "id": "md", "name": "MD", "for": "Markdown：.md", "label": "MD", "color": "#495057" },
-            { "id": "csv", "name": "CSV", "for": "表格数据：.csv、.tsv", "label": "CSV", "color": "#0ca678" },
-            { "id": "json", "name": "JSON", "for": "结构化数据：.json、.yaml", "label": "JSON", "color": "#ae3ec9" },
-            { "id": "html", "name": "HTML", "for": "网页：.html", "label": "HTML", "color": "#e34f26" },
-            { "id": "code", "name": "代码", "for": "代码文件：.js、.py、.swift 等", "label": "</>", "color": "#364fc7" }
+            { "id": "txt", "name": "TXT", "for": "纯文本：.txt", "forEn": "Plain text: .txt", "label": "TXT", "color": "#868e96" },
+            { "id": "md", "name": "MD", "for": "Markdown：.md", "forEn": "Markdown: .md", "label": "MD", "color": "#495057" },
+            { "id": "csv", "name": "CSV", "for": "表格数据：.csv、.tsv", "forEn": "Tabular data: .csv, .tsv", "label": "CSV", "color": "#0ca678" },
+            { "id": "json", "name": "JSON", "for": "结构化数据：.json、.yaml", "forEn": "Structured data: .json, .yaml", "label": "JSON", "color": "#ae3ec9" },
+            { "id": "html", "name": "HTML", "for": "网页：.html", "forEn": "Web page: .html", "label": "HTML", "color": "#e34f26" },
+            { "id": "code", "name": "代码", "nameEn": "Code", "for": "代码文件：.js、.py、.swift 等", "forEn": "Source code: .js, .py, .swift, etc.", "label": "</>", "color": "#364fc7" }
           ]
         },
         {
           "id": "media",
           "title": "图片与音视频",
+          "titleEn": "Images, video & audio",
           "logos": [
-            { "id": "image", "name": "图片", "for": "图片：.png、.jpg、.gif、.svg 等", "glyph": "image", "color": "#0b7285" },
-            { "id": "video", "name": "视频", "for": "视频：.mp4、.mov 等", "glyph": "video", "color": "#7048e8" },
-            { "id": "audio", "name": "音频", "for": "音频：.mp3、.wav、.m4a 等", "glyph": "audio", "color": "#d6336c" }
+            { "id": "image", "name": "图片", "nameEn": "Image", "for": "图片：.png、.jpg、.gif、.svg 等", "forEn": "Images: .png, .jpg, .gif, .svg, etc.", "glyph": "image", "color": "#0b7285" },
+            { "id": "video", "name": "视频", "nameEn": "Video", "for": "视频：.mp4、.mov 等", "forEn": "Videos: .mp4, .mov, etc.", "glyph": "video", "color": "#7048e8" },
+            { "id": "audio", "name": "音频", "nameEn": "Audio", "for": "音频：.mp3、.wav、.m4a 等", "forEn": "Audio: .mp3, .wav, .m4a, etc.", "glyph": "audio", "color": "#d6336c" }
           ]
         },
         {
           "id": "other",
           "title": "压缩包与其他",
+          "titleEn": "Archives & other",
           "logos": [
-            { "id": "zip", "name": "ZIP", "for": "压缩包：.zip、.rar、.7z", "label": "ZIP", "color": "#9c6644" },
-            { "id": "file", "name": "文件", "for": "其他格式，或者认不出的格式" }
+            { "id": "zip", "name": "ZIP", "for": "压缩包：.zip、.rar、.7z", "forEn": "Archive: .zip, .rar, .7z", "label": "ZIP", "color": "#9c6644" },
+            { "id": "file", "name": "文件", "nameEn": "File", "for": "其他格式，或者认不出的格式", "forEn": "Other or unrecognized formats" }
           ]
         }
       ]

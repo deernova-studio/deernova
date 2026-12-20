@@ -31,21 +31,24 @@ if (canvas) {
     return [event.clientX - box.left, event.clientY - box.top];
   };
 
+  const isZh = (document.documentElement?.lang || '').startsWith('zh');
   const status = stage.querySelector('[data-animation-status]');
   const message = stage.querySelector('[data-animation-message]');
   const retry = stage.querySelector('[data-animation-retry]');
   function settled(result) {
     assetsSettled = true;
     status.hidden = result.complete;
-    message.textContent = result.complete ? '' : result.available ? '动画未完整加载' : '动画暂时无法加载';
+    message.textContent = result.complete ? '' : result.available
+      ? (isZh ? '动画未完整加载' : 'Animation partially loaded')
+      : (isZh ? '动画暂时无法加载' : 'Animation failed to load');
     retry.disabled = false;
-    retry.textContent = '重试';
+    retry.textContent = isZh ? '重试' : 'Retry';
     render();
     sync();
   }
   retry.addEventListener('click', () => {
     retry.disabled = true;
-    retry.textContent = '重试中…';
+    retry.textContent = isZh ? '重试中…' : 'Retrying…';
     renderer.retry().then(settled);
   });
 

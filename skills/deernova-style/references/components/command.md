@@ -1,38 +1,38 @@
-# 命令面板
+# Command Palette
 
-按 ⌘K（Windows 上 Ctrl-K）在屏幕上方弹出一个搜索框，输入几个字就能找到任何命令、页面、会话或文件，回车执行。它是全局的入口，和输入框里的 [`/` 命令](mention.md)是两回事：`/` 作用于正在写的这条消息，命令面板作用于整个应用。
+Press ⌘K (Ctrl-K on Windows) to open a top search bar for jumping to any command, page, thread, or file. Unlike [`/` commands](mention.md) scoped to the active message, the command palette acts across the whole app.
 
-**需要提供**：可以搜索的内容（命令、页面、会话、文件、设置项），每项的名称、类型图标、快捷键，最近用过的项，以及没有结果时可以做的事（例如「用 AI 回答」）。
+**Provide**: searchable items (commands, pages, threads, files, settings), item label, type icon, shortcut, recent items, and fallback actions on empty results (e.g. "Ask AI").
 
-## 尺寸
+## Sizes
 
 <!-- tokens:command -->
-| Token | 桌面<br>Web 应用、macOS 内容区 | 触控<br>iOS、iPadOS、Web 触屏 | 舒展<br>官网与文档 | 用途 |
+| Token | Desktop<br>Web App, macOS content area | Touch<br>iOS, iPadOS, Web Touch | Comfortable<br>Website & Docs | Usage |
 | --- | --- | --- | --- | --- |
-| `command-input-height` | 48 | 52 | 52 | 命令面板搜索框的高度。 |
+| `command-input-height` | 48 | 52 | 52 | Command palette search input height. |
 
-| Token | 值 | 用途 |
+| Token | Value | Usage |
 | --- | --- | --- |
-| `command-width` | `560px` | 命令面板的宽度。 |
+| `command-width` | `560px` | Command palette width. |
 <!-- /tokens -->
 
-- 面板：宽 `command-width`（窗口窄时两边留 `sheet-margin`），离窗口顶部 15% 的高度；`surface-raised` 底、`line` 描边、`sheet-radius`、`shadow-float`；背后是比弹窗更淡的遮罩（`scrim` 的一半），页面仍然隐约可见。
-- 搜索框：高 `command-input-height`，在面板顶部，左边搜索图标，右边 `caption` 的「Esc」提示；没有底色和边框，下面一条 1px `line`。文字 `type-body`。
-- 结果列表：项和[菜单](menu.md)的菜单项同规格（`menu-item-height`、`menu-radius` 减内边距的圆角）；分组标题和菜单的分组标题一样；列表最高 8 项，超出时内部滚动。
-- 每一项：类型图标（`icon-size-md`、`ink-secondary`）、名称（匹配的字 `weight-semibold`）、右侧灰色的说明或所在位置、最右边的快捷键（`caption`、`ink-tertiary`、键帽之间不加空格）。
+- **Panel**: width `command-width` (`sheet-margin` on narrow viewports), `15vh` from top; `surface-raised` fill, `line` border, `sheet-radius`, `shadow-float`, over a half-strength `scrim` backdrop so underlying content stays visible.
+- **Search input**: height `command-input-height`, flush at top with a leading search icon, trailing `caption` "Esc" hint, no box fill, and a 1px `line` bottom divider; `type-body` text.
+- **Results**: same item spec as [menu](menu.md) (`menu-item-height`, `menu-radius - menu-padding` corners, matching group headings); max 8 visible items before scrolling.
+- **Row**: type icon (`icon-size-md`, `ink-secondary`), name (matched characters `weight-semibold`), secondary path/detail on the right, and shortcut (`caption`, `ink-tertiary`, no spaces between keycaps).
 
-## 行为
+## Behavior
 
-- **打开**：⌘K 在任何地方都能打开（输入框里也可以）；再按一次 ⌘K 或 Esc 关闭，焦点回到原处。打开时搜索框自动获得焦点，上次的输入不保留。
-- **没有输入时**：显示「最近」和「常用」两组，每组最多 5 项。
-- **搜索**：边输入边过滤，按匹配程度排序，同一类放在一组；拼音首字母也能匹配（输入「zbcg」找到「周报草稿」）。远程搜索时，列表底部显示「正在搜索」。
-- **键盘**：↑↓ 移动（到头后回到另一端），Enter 执行，⌘-Enter 在新标签或侧面板里打开；输入 `>` 只搜命令，输入 `#` 只搜会话（可选）。
-- **执行**：执行后面板关闭；需要参数的命令（「移到…」）在面板里进入第二级，搜索框左边出现一个可以删除的标签显示当前命令，Backspace 退回上一级。
-- **没有结果**：显示「没有找到“关键词”」，下面给一两个可以做的事：「用 AI 回答“关键词”」「在全部笔记里搜索」。
+- **Open/Close**: ⌘K toggles from anywhere (even inside inputs); Esc or clicking outside closes and restores prior focus. Input auto-focuses empty on every open.
+- **Empty query**: show "Recent" and "Frequent" groups (up to 5 items each).
+- **Search**: filter as you type, ranked by match relevance and grouped by type (supporting initials/pinyin matching). Show "Searching" at bottom during remote queries.
+- **Keyboard**: ↑↓ wrap around ends, Enter executes, ⌘-Enter opens in a new tab or side panel; optional `>` (commands) or `#` (threads) prefixes.
+- **Execution**: closes on run; commands needing an argument ("Move to…") enter a scoped sub-mode with a removable scope chip before the input (Backspace exits scope).
+- **No results**: show `No results for "<query>"` plus 1–2 actions ("Ask AI about…", "Search all notes").
 
 ## Web
 
-用 `<dialog>` 的 `showModal()` 承载，焦点管理和 Esc 交给浏览器；搜索框 `role="combobox"`，列表 `role="listbox"`，用 `aria-activedescendant` 指出当前项，焦点始终留在搜索框里。开合动效和[弹窗](sheet.md)相同但更快：进入 `duration-base`、退出 `duration-instant`。
+Use `<dialog>` with `showModal()` for focus trapping and Esc handling. Keep focus in the `role="combobox"` input and point `aria-activedescendant` at the active `role="option"` inside `role="listbox"`. Animate faster than [sheets](sheet.md): `duration-base` in, `duration-instant` out.
 
 ```css
 .dn-command {
@@ -61,32 +61,32 @@ dialog.dn-command { margin: 15vh auto auto; }
 ```
 
 ```html
-<div class="dn-command" role="dialog" aria-label="命令面板">
+<div class="dn-command" role="dialog" aria-label="Command palette">
   <div class="dn-command-search">
     <svg class="dn-icon" aria-hidden="true"><use href="#dn-search"/></svg>
-    <input role="combobox" aria-expanded="true" aria-controls="cmd-list" aria-activedescendant="cmd-1" aria-label="搜索命令、会话和文件" value="周报" placeholder="搜索命令、会话和文件">
+    <input role="combobox" aria-expanded="true" aria-controls="cmd-list" aria-activedescendant="cmd-1" aria-label="Search commands, threads, and files" value="Weekly" placeholder="Search commands, threads, and files">
     <span class="dn-kbd">Esc</span>
   </div>
   <div class="dn-command-list" role="listbox" id="cmd-list">
-    <div class="dn-suggest-heading">会话</div>
-    <div class="dn-suggest-item" role="option" id="cmd-1" aria-selected="true"><svg class="dn-icon" aria-hidden="true"><use href="#dn-chat"/></svg><span class="dn-suggest-name"><mark>周报</mark>整理成三条要点</span><span class="dn-suggest-detail">昨天</span></div>
-    <div class="dn-suggest-heading">文件</div>
-    <div class="dn-suggest-item" role="option" aria-selected="false"><svg class="dn-icon" aria-hidden="true"><use href="#dn-file"/></svg><span class="dn-suggest-name"><mark>周报</mark>草稿.md</span><span class="dn-suggest-detail">docs/weekly</span></div>
-    <div class="dn-suggest-heading">命令</div>
-    <div class="dn-suggest-item" role="option" aria-selected="false"><svg class="dn-icon" aria-hidden="true"><use href="#dn-plus"/></svg><span class="dn-suggest-name">新建<mark>周报</mark></span><span class="dn-suggest-detail">从模板创建</span><span class="dn-kbd">⌘N</span></div>
+    <div class="dn-suggest-heading">Threads</div>
+    <div class="dn-suggest-item" role="option" id="cmd-1" aria-selected="true"><svg class="dn-icon" aria-hidden="true"><use href="#dn-chat"/></svg><span class="dn-suggest-name">Summarize <mark>weekly</mark> report in 3 bullets</span><span class="dn-suggest-detail">Yesterday</span></div>
+    <div class="dn-suggest-heading">Files</div>
+    <div class="dn-suggest-item" role="option" aria-selected="false"><svg class="dn-icon" aria-hidden="true"><use href="#dn-file"/></svg><span class="dn-suggest-name"><mark>weekly</mark>-draft.md</span><span class="dn-suggest-detail">docs/weekly</span></div>
+    <div class="dn-suggest-heading">Commands</div>
+    <div class="dn-suggest-item" role="option" aria-selected="false"><svg class="dn-icon" aria-hidden="true"><use href="#dn-plus"/></svg><span class="dn-suggest-name">New <mark>weekly</mark> note</span><span class="dn-suggest-detail">From template</span><span class="dn-kbd">⌘N</span></div>
   </div>
 </div>
 ```
 
-示例里面板画在页面里；真实页面用 `<dialog class="dn-command">` 加 `showModal()`。
+Specimen renders inline; production pages use `<dialog class="dn-command">` with `showModal()`.
 
 ## SwiftUI
 
-Mac 上命令面板是自己画的浮动面板：用 `.sheet` 或一个无标题栏的 `Window`，内容是 `TextField` 加 `List(selection:)`，用 `.keyboardShortcut("k")` 打开、`.onKeyPress(.escape)` 关闭；同时把常用命令放进菜单栏（`CommandMenu`），让系统的「帮助 › 搜索」也能找到。iOS 上用 `.searchable` 加搜索建议，不做浮动面板。
+On macOS, build a floating panel via `.sheet` or a titleless `Window` containing `TextField` + `List(selection:)`, toggled with `.keyboardShortcut("k")` and dismissed via `.onKeyPress(.escape)`. Also expose common commands in `CommandMenu` so Help › Search indexes them. On iOS, use `.searchable` with search suggestions instead of a floating panel.
 
-## 不要
+## Don'ts
 
-- 把命令面板做成只有命令、找不到会话和文件的列表。
-- 打开时不自动聚焦搜索框；关闭后焦点丢失。
-- 每次打开都保留上次的输入；没有结果时只显示一片空白。
-- 背景压得太暗，或者面板从屏幕中间弹出挡住正在看的内容。
+- Limit the palette to commands while omitting threads and files.
+- Skip auto-focusing the search field on open, or drop prior focus on close.
+- Persist the previous query across opens, or leave an empty blank box when nothing matches.
+- Over-darken the backdrop or center the panel vertically over active content.

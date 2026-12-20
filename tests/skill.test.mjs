@@ -11,22 +11,27 @@ const readJson = async () => JSON.parse(await readFile(join(SKILL_DIR, 'assets/t
 const cssBlocks = text => [...text.matchAll(/```css\n([\s\S]*?)```/g)].map(match => match[1]);
 
 test('SKILL.md has the frontmatter agents use to find it', async () => {
-  const text = await readFile(join(SKILL_DIR, 'SKILL.md'), 'utf8');
-  const frontmatter = text.match(/^---\n([\s\S]*?)\n---\n/)?.[1];
-  assert.ok(frontmatter, 'missing frontmatter');
-  assert.match(frontmatter, /^name: deernova-style$/m);
-  const description = frontmatter.match(/^description: (.+)$/m)?.[1] ?? '';
-  assert.ok(description.length > 40 && description.length <= 1024, 'description must say when to use the skill and stay under 1024 characters');
+  for (const dir of [SKILL_DIR, 'skills-zh/deernova-style']) {
+    const text = await readFile(join(dir, 'SKILL.md'), 'utf8');
+    const frontmatter = text.match(/^---\n([\s\S]*?)\n---\n/)?.[1];
+    assert.ok(frontmatter, `${dir}: missing frontmatter`);
+    assert.match(frontmatter, /^name: deernova-style$/m);
+    const description = frontmatter.match(/^description: (.+)$/m)?.[1] ?? '';
+    assert.ok(description.length > 40 && description.length <= 1024, `${dir}: description must say when to use the skill and stay under 1024 characters`);
+  }
 });
 
 test('links and asset paths in the skill resolve inside the skill', async () => {
-  for (const file of await markdownFiles()) {
-    const text = await readFile(file, 'utf8');
-    for (const [, target] of text.matchAll(/\]\(([^)#\s]+)(?:#[^)]*)?\)/g)) {
-      if (/^https?:/.test(target)) continue;
-      await stat(join(dirname(file), target));
+  for (const dir of [SKILL_DIR, 'skills-zh/deernova-style']) {
+    for (const rel of await skillMarkdownFiles(ROOT, dir)) {
+      const file = join(dir, rel);
+      const text = await readFile(file, 'utf8');
+      for (const [, target] of text.matchAll(/\]\(([^)#\s]+)(?:#[^)]*)?\)/g)) {
+        if (/^https?:/.test(target)) continue;
+        await stat(join(dirname(file), target));
+      }
+      for (const [, path] of text.matchAll(/`(assets\/[^`*]+)`/g)) await stat(join(SKILL_DIR, path));
     }
-    for (const [, path] of text.matchAll(/`(assets\/[^`*]+)`/g)) await stat(join(SKILL_DIR, path));
   }
 });
 
@@ -63,26 +68,35 @@ test('token names are platform-neutral and every density has a value', async () 
 
 test('every component documents its sizes and every reference is reachable', async () => {
   const tokens = await readJson();
-  for (const component of tokens.components) {
-    const text = await readFile(join(SKILL_DIR, component.reference), 'utf8');
-    if (component.reference.includes('/components/')) assert.match(text, new RegExp(`<!-- tokens:${component.id} -->`), `${component.reference} must embed its size table`);
-  }
-  const skill = await readFile(join(SKILL_DIR, 'SKILL.md'), 'utf8');
-  for (const file of await skillMarkdownFiles(ROOT)) {
-    if (file === 'SKILL.md' || file === 'references/review.md' || file === 'references/tokens.md') continue;
-    assert.match(skill, new RegExp(`\\]\\(${file.replace(/[.]/g, '\\.')}\\)`), `SKILL.md must link to ${file}`);
+  for (const dir of [SKILL_DIR, 'skills-zh/deernova-style']) {
+    for (const component of tokens.components) {
+      const text = await readFile(join(dir, component.reference), 'utf8');
+      if (component.reference.includes('/components/')) assert.match(text, new RegExp(`<!-- tokens:${component.id} -->`), `${dir}/${component.reference} must embed its size table`);
+    }
+    const skill = await readFile(join(dir, 'SKILL.md'), 'utf8');
+    for (const file of await skillMarkdownFiles(ROOT, dir)) {
+      if (file === 'SKILL.md' || file === 'references/review.md' || file === 'references/tokens.md') continue;
+      assert.match(skill, new RegExp(`\\]\\(${file.replace(/[.]/g, '\\.')}\\)`), `${dir}/SKILL.md must link to ${file}`);
+    }
   }
 });
 
 test('component docs share one section order and the name index covers each of them', async () => {
-  const skill = await readFile(join(SKILL_DIR, 'SKILL.md'), 'utf8');
-  const index = skill.match(/### 按代码里的名字找\n([\s\S]*?)\n### /)?.[1] ?? '';
-  const dir = join(SKILL_DIR, 'references/components');
-  for (const name of (await readdir(dir)).filter(file => file.endsWith('.md'))) {
-    const headings = [...(await readFile(join(dir, name), 'utf8')).matchAll(/^## (.+)$/gm)].map(match => match[1]);
-    assert.ok(headings.includes('尺寸'), `${name} needs a 尺寸 section`);
-    assert.deepEqual(headings.slice(-3), ['Web', 'SwiftUI', '不要'], `${name} must end with Web, SwiftUI, 不要`);
-    assert.match(index, new RegExp(`\\]\\(references/components/${name.replace('.', '\\.')}\\)`), `the name index must route to ${name}`);
+  const specs = [
+    { dir: SKILL_DIR, indexHeading: '### Lookup by Code Name', sizeHeading: 'Sizes', tail: ['Web', 'SwiftUI', "Don'ts"] },
+    { dir: 'skills-zh/deernova-style', indexHeading: '### 按代码里的名字找', sizeHeading: '尺寸', tail: ['Web', 'SwiftUI', '不要'] }
+  ];
+  for (const { dir, indexHeading, sizeHeading, tail } of specs) {
+    const skill = await readFile(join(dir, 'SKILL.md'), 'utf8');
+    const escaped = indexHeading.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const index = skill.match(new RegExp(`${escaped}\\n([\\s\\S]*?)\\n### `))?.[1] ?? '';
+    const compDir = join(dir, 'references/components');
+    for (const name of (await readdir(compDir)).filter(file => file.endsWith('.md'))) {
+      const headings = [...(await readFile(join(compDir, name), 'utf8')).matchAll(/^## (.+)$/gm)].map(match => match[1]);
+      assert.ok(headings.includes(sizeHeading), `${dir}/${name} needs a ${sizeHeading} section`);
+      assert.deepEqual(headings.slice(-3), tail, `${dir}/${name} must end with ${tail.join(', ')}`);
+      assert.match(index, new RegExp(`\\]\\(references/components/${name.replace('.', '\\.')}\\)`), `${dir} name index must route to ${name}`);
+    }
   }
 });
 

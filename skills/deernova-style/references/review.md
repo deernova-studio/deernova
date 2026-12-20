@@ -1,37 +1,35 @@
-# 审查清单
+# Review Checklist
 
-用来检查一个界面是否符合 Deernova。先确认它属于哪个场景（macOS、iOS、iPadOS、Web 应用、官网与文档），再按下面的顺序逐项看，只报告实际发现的问题。能量的地方实际去量，不要凭感觉。
+Confirm the target surface (macOS, iOS, iPadOS, Web App, Website & Docs), check items in order, measure rather than eyeball, and report only verified findings.
 
-## 检查项
+## Checks
 
-- **页面结构**：审查一整页，或者用户说「优化」「页面不好看」时，先看结构再看样式。找到 deernova-page 里对应的页面文档，按区块表逐项对：区块齐不齐、顺序对不对、有没有多出模板里写了「不要」的东西；各栏宽度和比例对不对（例如任务页的过程栏约 `clamp(300px, 30%, 440px)`，工作区只有文字时从过程栏边上开始，不在剩下的宽度里居中）；原有的功能有没有丢（新建弹窗被换成一个输入框、分组被拍平、长说明挤进窄栏都算问题）。区块表是参考，不是清单：原来的页面有、模板里没有的功能要保留，并写出和模板不同的地方。截图看三个宽度：约 390（手机）、1280（桌面）、2000（宽屏），宽屏这张看多出来的宽度去了哪里。
-- **文字量**：先看字，再看样式。每块只有一个标题，没有眉标和重复标题的副标题；没有教用户怎么用界面的说明、欢迎语和套话；说明只出现在后果、费用、不能撤销、谁能看到这些地方，每处一句；列表行和卡片最多一行元信息（最多 3 项）；徽标、状态点、统计数字都对应真实的状态和数据；图标不是装饰，只放图标的是常见动作且有名称。逐行遮住小字，遮住后意思不变的都算问题。
-- **总则**：按 SKILL.md 总则每条的检查方法过一遍，对照[整页示例](examples.md)。没有彩色图标底块、渐变、插画、emoji 这类装饰，卡片里没有套卡片，一块内容只用一种分隔；应用首页是用户自己的内容，不是欢迎语和统计卡片；一屏一个主操作，同一个操作只出现一次，没有空壳控件，控件数量和数据量相称；看得见结果的操作不再弹提示，能撤销的没有先确认，没有庆祝动效；空、加载、出错、没有权限、离线、超长文本、上千条都有样子并给出下一步。
-- **组合与精致度**：按[精致度标准](foundations/craft.md)逐条过，并跑 `scripts/check-ui.mjs`：控件没有顶着行和卡片的边，行里没有套占满整行的输入框，同一组只有一种对齐，一页里一排按钮的间距只有一种，有底色的按钮和旁边的按钮至少隔 `gap-stack`，按钮里图标和文字隔 `gap-inline`，头像和标记在[允许的几档](components/avatar.md)里，标题上方的空白比下方多。check-ui 没有报错不等于做完：它看不出页面结构、栏宽比例和丢掉的功能，这些按上面的「页面结构」看。组合的规则见[组合与间距](foundations/composition.md)。
-- **场景与密度**：用的是这个场景对应的密度。应用界面没有用官网的尺寸，触屏上没有用桌面尺寸。Web 应用在触屏设备上切到了 `touch`。macOS 的系统控件保持系统尺寸，只有自己画的内容区用桌面 token。
-- **控件高度**：实际测量默认按钮、输入框、列表行、顶栏、单行 Composer 的高度，等于对应 token（Web 应用的桌面档是 32、32、36、44、44）。按钮的上下内边距是 0，文字行高是 1，高度不随页面行高变化。
-- **点击区域**：可见尺寸小于 `hit-min` 的控件，有透明的命中区补足（Web 用 `::before`，SwiftUI 用 `.buttonStyle` 之后的 `.padding` 加 `.contentShape`）；没有为了凑点击区域把可见的控件做大。相邻控件的命中区不重叠。
-- **层级与玻璃**：内容在不透明的纸面上。SwiftUI 端的侧边栏、工具栏、标签栏用系统玻璃，没有被实色背景盖掉；Web 应用里没有玻璃和模糊效果，操作层是不透明平面加 1px 线（官网页眉除外）。玻璃上没有段落和列表，没有玻璃叠玻璃；侧边栏比内容区亮一层。
-- **颜色**：黑白灰为底；`accent` 跟随 `ink`，主按钮文字用 `on-accent`（深色主题下是黑字）；朱砂只出现在正在运行的 AI 上，AI 停下就消失；靛青只在正文链接和引用小块上；状态色同时有图标或文字；没有写死的十六进制颜色；应用里的底色是纯色，没有网格、点阵、噪点这类底纹。
-- **对比度**：实际测量前景和背景的组合，正文不低于 4.5:1；必须靠边界识别的控件，其边界不低于 3:1。输入框用标签、浅灰底和 1px `line` 浅线标识，不用深色描边。不要因为用了 token 就假定一定达标，要看它放在哪种纸面上。
-- **线条与阴影**：分组靠 1px 线和间距；卡片没有阴影；`shadow-float` 只出现在菜单、弹窗、浮动面板和 Composer 上，`shadow-control` 只出现在分段控件的选中块和开关圆钮上，聚焦的输入框没有阴影；虚线只用在拖放区和占位块上。
-- **字体**：界面文字和 AI 回答是无衬线；衬线只出现在大标题、空状态标题、官网和文章类长文；代码是等宽；字号来自角色变量（`--type-*`、`.deernovaX`）；iOS 用文本样式，没有写死字号；对齐的数字用等宽数字。
-- **字重**：粗体只出现在真正的标题上；分组标题、会话名、顶栏标题、说明是常规字重，靠灰度区分。
-- **对齐**：单行控件在固定高度里垂直居中，没有用内边距、`top` 或等高行高去凑；图标和文字按中线，不同字号按基线；两行条目里小图标对齐第一行、头像和标记用 `button-height-md`、整行居中；三行以上的内容图标对齐第一行；表格数字右对齐；空状态略高于正中；内容栏限宽居中（有分类栏时在剩下的区域里居中），页面没有横向滚动，每一栏各自滚动。
-- **间距与圆角**：间距在 4pt 网格上；组与组之间至少是组内的 2 倍；圆角来自组件的 `*-radius` token，嵌套圆角同心；阅读栏宽不超过 `content-max`。
-- **输入框**：占位符是例子或格式，不是唯一的说明；图标、前后缀、清除按钮在固定位置，出现时文字不跳；数字右对齐；多行文本框第一行和单行输入框对齐。
-- **AI 输入框**：添加、工具在左，语音、发送在右；模型、权限、上下文用量在框外右下方的信息行，右边缘和输入框对齐；免责提示只在信息行左端出现一次；各页面一致；所有按钮同高，发送永远在最右；附件在文字上方一行；中文输入法选词时按 Return 不发送；上传中不能发送；发送失败不丢内容。
-- **AI 过程与确认**：思考、工具调用是折叠的灰色一行，正文是黑的；AI 工作时末尾始终有运行状态；会改文件、花钱、对外发送的操作先出确认卡，卡片标题写动作、命令原样显示，危险操作没有「总是允许」；决定后卡片收起成一行留在原处；`@`、`/` 浮层不抢焦点，选中后是整体删除的标签；流式输出时用户往上翻不被拉回；失败和停止都保留已生成的内容。
-- **交互**：一屏最多一个主按钮；按钮文字以动词开头；有悬停、按下、选中、禁用、加载、空、错误这些需要的状态，悬停底色是 `fill-hover`、选中和按下是 `fill-selected`，选中项悬停不加深，悬停没有阴影和位移，`:hover` 都在 `@media (hover: hover)` 里；禁用和加载时布局不跳动；键盘焦点清楚；菜单和下拉点击才打开，Esc、点外面、选中一项都能关闭，焦点回到触发器，方向键能走完所有项；弹窗打开时背景不能操作也不滚动，关闭后焦点回到原处，危险确认默认聚焦「取消」。
-- **反馈与通知**：能在原位显示的不弹出来；可以撤销的操作不先问，轻提示带「撤销」；同时只有一个轻提示、一条页面横幅（全局状态可以另有一条）；成功的自动消失，错误一直在、写清原因和下一步，错误编号能复制；Web 上的轻提示是不透明浮层，不用玻璃；错误页保留侧边栏和顶栏；用户正看着的事不发通知，系统通知点开直达那件事。
-- **动效**：打开和关闭都有过程，退出比进入快一档，抽屉和底部弹窗用 `ease-drawer`，中途反向能平滑退回；时长来自 `duration-*`；动效说明因果；没有无目的的循环；减弱动态效果时只剩淡入淡出；切换内容时阅读位置不跳。
-- **焦点**：用 Tab 走一遍：顺序合理，Esc 能关闭弹层；任何控件聚焦时外观都不变，没有焦点环、底色变化或下划线，浏览器默认的外圈已去掉。菜单和建议列表里方向键移到的那一项铺 `fill-hover`，和悬停一样。悬停才出现的操作在 Tab 进来时照样显示。错误底色和说明不被聚焦覆盖。
-- **无障碍**：两套主题都看过；最大字号或 200% 缩放下不截断；只有图标的按钮有标签，用鼠标或触控板时有 tooltip（不是 `title` 属性），键盘聚焦时也显示；降低透明度时玻璃变成实色。
-- **文案**：用“你”；没有感叹号和 emoji；按钮是具体的动作，没有「确定」「了解更多」；会再弹出一步的菜单项带「…」；同一个东西只有一个名字；完成态用「已保存」；错误说明原因和解决办法；数量用阿拉伯数字，中文与英文、数字之间有半角空格；示例内容像真的，没有编造的数据。
-- **破例**：用户要求的破例只在那一处（写在那一处自己的类名或修饰类上），用到同一个组件的其他页面没有跟着变；汇报里列出了「和规范不同的地方」。
+- **Page structure**: Before styling a full page or fixing an "ugly" layout, compare against `deernova-page`: verify sections, order, omissions, column widths (e.g. task activity column `clamp(300px, 30%, 440px)`; text-only workspace flush left next to activity, not centered in leftover space), and preserved product features. Screenshot at ~390, ~1280, and ~2000px to verify where extra width goes.
+- **Copy volume**: One title per block, no eyebrows or redundant subtitles; no tutorial/welcome copy; one-line notes only for consequences, cost, irreversibility, or visibility; ≤ 1 metadata line (≤ 3 items) per row/card; badges/dots/counts reflect real data; icon-only buttons are standard actions with names. Cover small text line-by-line—anything removable without losing meaning fails.
+- **Principles**: Match [Full-Page Examples](examples.md). No colored icon tiles, gradients, illustrations, or emoji; no nested cards; one separator type per block; app home opens on user work; one primary action per screen, no duplicate triggers, no dead controls, controls match data volume; quiet after-action feedback (undoable runs immediately + Undo toast, no celebration); empty/loading/error/unauthorized/offline/long-text/1,000+ states handled.
+- **Composition & craft**: Follow [Craft](foundations/craft.md) and [Composition & Spacing](foundations/composition.md), and run `scripts/check-ui.mjs`. Controls don't touch edges, inputs don't span full list rows, one alignment per group, one button-gap size per row, solid buttons keep ≥ `gap-stack`, icon-label gap is `gap-inline`, avatars/marks use [allowed sizes](components/avatar.md), and headings have more space above than below. Passing `check-ui` does not verify page structure or missing features.
+- **Surface & density**: Right density per surface (no marketing sizes in apps, no desktop sizes on touch). Web switches to `touch` on coarse pointers; macOS keeps native control sizes and applies desktop tokens only in custom content.
+- **Control heights**: Measured default button, input, list row, toolbar, and single-line Composer equal tokens (Web desktop: 32, 32, 36, 44, 44). Buttons have `0` vertical padding and line-height `1`.
+- **Hit targets**: Controls smaller than `hit-min` pad transparently (`::before` on Web; `.padding()` + `.contentShape()` after `.buttonStyle()` in SwiftUI) without enlarging visible bounds or overlapping neighbors.
+- **Layers & glass**: Content sits on opaque paper. SwiftUI bars/sidebars keep system glass; Web apps use opaque planes + 1px lines (marketing header only for light glass). No paragraphs on glass, no stacked glass; sidebars sit one step brighter than canvas.
+- **Color**: Monochrome base; `accent` follows `ink` (`on-accent` label); vermilion `brand` only on active AI; indigo `link` only on links/inline citations; status colors pair with icon or text; no hardcoded hex; app backgrounds are solid (no grids/dots/noise).
+- **Contrast**: Body text ≥ 4.5:1 and boundary-reliant controls ≥ 3:1 against their actual paper surface. Inputs use label + sunken fill + 1px `line`.
+- **Strokes & elevation**: Hairlines (`stroke-line`) and spacing group content; cards have no shadow; `shadow-float` only on menus, dialogs, floating panels, Composer; `shadow-control` only on segmented selection and switch thumb; no focus shadows; dashed strokes only on dropzones/placeholders.
+- **Typography**: Sans-serif for UI/AI; serif only for display/empty-state titles, Website & Docs, and prose; mono for code; type roles (`--type-*`, `.deernovaX`), Dynamic Type on iOS, tabular digits for aligned numbers.
+- **Weights**: Bold (`600`) only on true headings; group headers, chat names, toolbars, and timestamps stay regular weight via grayscale.
+- **Alignment**: Single-line controls vertically centered without padding/`top` hacks; icons centered to text, mixed text sizes baseline-aligned; two-line rows align plain icons to line 1 and `button-height-md` avatars to row center; 3+ line blocks align to line 1; right-aligned table numbers; empty states slightly above center; centered bounded content columns with independent pane scrolling and zero horizontal overflow.
+- **Spacing & radius**: 4pt grid; group gaps ≥ 2× intra-group gaps; component `*-radius` tokens with concentric nested radii; reading width ≤ `content-max`.
+- **Inputs**: Placeholders show format/examples, not sole instructions; fixed slot positions prevent text jump; right-aligned numbers; multiline top line aligns with single-line input.
+- **AI Composer**: Add/tools left, voice/send right; model/permissions/context in meta row below aligned right; disclaimer once on left of meta row; uniform button height with Send rightmost; attachments row above text; IME confirmation Enter never sends; disabled during upload; preserves draft on failure.
+- **AI process & approvals**: Thinking/tool rows collapse to muted gray lines; active AI ends with a running state; risky actions show an action-titled approval card with verbatim command (no "Always allow" for dangerous ops), collapsing to one line after decision; `@`/`/` popovers don't steal focus and insert atomic tags; streaming doesn't yank scrolled-up readers; stop/fail keeps partial output.
+- **Interaction**: ≤ 1 primary button per screen; verb-first labels; complete states (`fill-hover`, `fill-selected`, no hover darkening on selected, no hover shift/shadow, `@media (hover: hover)`); no jump on disable/load; click-opened menus close via Esc/outside/select and return focus, with full arrow-key nav; modal dialogs lock background scroll/input, return focus on close, and default-focus Cancel on destructive confirms.
+- **Feedback**: Inline over overlay; immediate execution + Undo toast for undoables; ≤ 1 toast and ≤ 1 page banner (+ 1 global status); success auto-dismisses, errors persist with cause, next step, and copyable code; opaque Web toasts; error pages keep sidebar/toolbar; no notification for currently viewed items, and notifications deep-link directly.
+- **Motion**: Open and close transitions (exit faster than entry); `ease-drawer` for drawers/sheets; reversible mid-flight; `duration-*` tokens; causal motion only; no idle loops; Reduce Motion degrades to cross-fade; stable scroll on tab/content switch.
+- **Focus**: Clean Tab order, Esc closes overlays; zero visual focus change (no ring, fill change, or browser outline); arrow-key selection in menus/suggestions uses `fill-hover`; hover actions appear on Tab focus; error styling remains visible.
+- **Accessibility**: Light and dark verified; no clipping at max Dynamic Type or 200% zoom; icon-only buttons have labels + real tooltips (not `title` attribute) on hover and keyboard focus; Reduce Transparency turns glass solid.
+- **Copy**: Second person ("you"); no exclamation marks or emoji; concrete action labels (no "OK"/"Learn more"); `…` on dialog-opening menu items; consistent naming; `"Saved"` for completed state; clear error cause + fix; Arabic numerals; realistic sample data.
+- **Exceptions**: Requested overrides stay scoped to their single class/modifier without affecting shared components, and are listed under Deviations from Spec.
 
-## 怎么汇报
+## Reporting
 
-每个问题写清楚：严重程度（阻塞 / 明显 / 细节）、位置（文件和行号，或页面上的位置）、对用户的影响、具体怎么改（用哪个 token 或哪段参考写法）。把亲眼确认或实际测量过的问题，和推测的问题分开写。
-
-审查不等于授权重做：只改被要求的范围，不顺手改动无关页面，也不提高项目的最低系统版本。
+For each finding, state: **severity** (blocker / major / minor), **location** (file/line or UI region), **user impact**, and **exact fix** (token or reference snippet). Separate verified/measured facts from inferred issues. Do not refactor unrelated pages or raise minimum OS versions.

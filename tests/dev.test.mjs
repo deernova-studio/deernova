@@ -36,7 +36,7 @@ test('Vite serves source files and sends updates over its live connection', asyn
   let server;
   let socket;
   try {
-    for (const path of ['apps', 'skills', 'packages/material', 'packages/page/package.json', 'package.json']) {
+    for (const path of ['apps', 'skills', 'skills-zh', 'packages/material', 'packages/page/package.json', 'package.json']) {
       await cp(join(ROOT, path), join(root, path), { recursive: true });
     }
     const sources = () => Promise.all(['apps', 'skills'].map(path => hashTree(join(root, path))));
@@ -76,7 +76,7 @@ test('Vite serves source files and sends updates over its live connection', asyn
     let tokensUrl;
 
     await t.test('renders both pages, shared assets and modules without writing source or dist', async () => {
-      for (const path of ['/', '/guide.html', '/page.html', '/material.html']) {
+      for (const path of ['/', '/guide.html', '/page.html', '/material.html', '/zh/', '/zh/guide.html', '/zh/page.html', '/zh/material.html']) {
         const html = await get(path);
         assert.match(html, /\/@vite\/client/);
         assert.doesNotMatch(html, /\{\{\w+\}\}/);
@@ -84,7 +84,8 @@ test('Vite serves source files and sends updates over its live connection', asyn
         assert.match(await get(tokensUrl, cssHeaders), /--canvas:\s*#f2f2f2/);
         for (const [, target] of html.matchAll(/(?:src|href)="([^"#]+)/g)) {
           if (/^(https?:|mailto:)/.test(target)) continue;
-          await get(target, target.endsWith('.css') ? cssHeaders : undefined);
+          const resolved = new URL(target, new URL(path, origin)).pathname;
+          await get(resolved, resolved.endsWith('.css') ? cssHeaders : undefined);
         }
       }
       assert.deepEqual(await sources(), before);

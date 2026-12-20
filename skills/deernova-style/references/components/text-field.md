@@ -1,78 +1,78 @@
-# 文本框
+# Text Field
 
-单行文字输入，配一个标签和一句说明。
+Single-line text input paired with a label and short help text.
 
-**需要提供**：标签（名词）、绑定的文本、可选的占位符（给示例，不要重复标签）、说明文字，校验失败时提供错误信息。
+**Provide**: noun label, bound value, optional example placeholder (never repeating the label), help text, and validation error message.
 
-## 尺寸
+## Sizes
 
 <!-- tokens:text-field -->
-| Token | 桌面<br>Web 应用、macOS 内容区 | 触控<br>iOS、iPadOS、Web 触屏 | 舒展<br>官网与文档 | 用途 |
+| Token | Desktop<br>Web App, macOS content area | Touch<br>iOS, iPadOS, Web Touch | Comfortable<br>Website & Docs | Usage |
 | --- | --- | --- | --- | --- |
-| `field-height` | 32 | 44 | 40 | 单行输入框和下拉选择的高度。 |
-| `field-padding-x` | 10 | 12 | 14 | 输入框左右内边距。 |
-| `field-font-size` | 14 | 17 | 15 | 输入文字字号。触控档不小于 16，避免浏览器放大页面。 |
-| `field-radius` | 6 | 8 | 8 | 输入框圆角。 |
-| `field-action-size` | 20 | 32 | 28 | 输入框内部图标按钮（清除、显示密码）的可见尺寸，四周离边缘相等；命中区用 hit-min 补足。 |
+| `field-height` | 32 | 44 | 40 | Height for single-line text fields and select inputs. |
+| `field-padding-x` | 10 | 12 | 14 | Horizontal padding inside text fields. |
+| `field-font-size` | 14 | 17 | 15 | Input text font size. At least 16 on touch to prevent browser auto-zoom. |
+| `field-radius` | 6 | 8 | 8 | Text field corner radius. |
+| `field-action-size` | 20 | 32 | 28 | Visual size of trailing icon actions inside fields (clear, reveal password), centered with equal edge insets; expand hit area to `hit-min`. |
 <!-- /tokens -->
 
-- 默认用 `surface-sunken` 浅底加一条 1px（`stroke-line`）`line` 浅线表示可输入区域。线是浅灰的，不用 `line-control` 这类深色边线。
-- 聚焦时外观不变：不换底色、不加阴影、不加描边或焦点环，闪烁的光标就是聚焦提示。鼠标点入和键盘进入都一样。
-- 出错时用 `danger-soft` 底色，说明文字换成 `danger` 色的错误信息，聚焦时也保持这个样子；错误信息要说清楚怎么改，不依赖一圈红边。
-- 标签在输入框上方，`callout` 字号、中粗、`ink-secondary`；说明在下方，`caption` 字号、常规字重、`ink-tertiary`。标签到输入框 `space-2`，输入框到说明 `space-1`：说明是这个框的补充，比标签贴得更近。
-- 只读（`readonly`）：去掉浅底，只留 1px `line`，文字仍是 `ink`、可以选中复制，和能输入的框一眼分开。常配一个复制按钮。
-- 禁用：整块降到 `opacity-disabled`，说明里写清为什么不能改。
-- 触屏上输入文字不小于 16px，避免浏览器在聚焦时放大页面（`field-font-size` 已经保证）。
-- 下拉选择和输入框同高，共用浅底和浅线，选项列表在它正下方展开；不用原生 `select`，写法见 [菜单与下拉](menu.md)。
+- Default: `surface-sunken` fill with a 1px (`stroke-line`) `line` border — never darker control lines like `line-control`.
+- Focus: no fill, shadow, border, or focus-ring change; the blinking caret is the focus indicator for both pointer and keyboard.
+- Error: `danger-soft` fill (kept on focus) and `danger` help text explaining how to fix it; never rely on a red border alone.
+- Label above in `callout` medium `ink-secondary` (`space-2` gap); help below in `caption` regular `ink-tertiary` (`space-1` gap, closer to the field).
+- Read-only (`readonly`): transparent fill, 1px `line` border, `ink` selectable text, often paired with a copy action.
+- Disabled: `opacity-disabled` across the whole field, with the reason in the help text.
+- Touch input font stays ≥16px (`field-font-size`) to prevent iOS auto-zoom.
+- Select controls match `field-height`, fill, and border; avoid native `<select>` (see [Menu & Select](menu.md)).
 
-整张表单怎么分组、校验和提交，见[表单](form.md)。
+For grouping, validation timing, and submission, see [Form](form.md).
 
-## 占位符
+## Placeholders
 
-- 写一个真实的例子或格式，例如「name@example.com」「2026-11-08」「搜索笔记」；不重复标签，不写「请输入……」。
-- 一句短语，不加句号；放不下时用省略号截断，不折行。输入的值放不下时也一样，不在字中间切断。
-- 颜色 `ink-tertiary`（在 `surface-sunken` 上也不低于 4.5:1），字号、字重、位置和输入后的文字完全相同，输入第一个字时文字不跳动。
-- 占位符一输入就消失，所以必须让用户记住的要求（格式、长度、是否必填）写在标签或下方说明里，不能只写在占位符里。
-- 搜索框没有标签时，占位符说清搜索范围（「搜索全部笔记」），同时给输入框一个 `aria-label`。
+- Give a concrete example or format (`name@example.com`, `2026-11-08`, `Search notes`); never repeat the label or write "Enter...".
+- Keep to one short phrase without a period; truncate with ellipsis on overflow.
+- Color `ink-tertiary` (≥4.5:1 on `surface-sunken`) with identical font size, weight, and baseline as entered text so typing causes zero shift.
+- Placeholders disappear on input; put required formats, length limits, or required hints in the label or help text.
+- Unlabeled search fields must state their scope in the placeholder (`Search all notes`) and set `aria-label`.
 
-## 内部布局
+## Internal Layout
 
-从左到右固定这个顺序，没有的部分直接省略：
+Fixed left-to-right order (omit unused slots):
 
-| 位置 | 内容 | 规格 |
+| Slot | Content | Spec |
 | --- | --- | --- |
-| 前置图标 | 搜索、链接、日历这类说明用途的图标 | `icon-size-md`，`ink-tertiary`，不可点 |
-| 前缀 | 固定的文字，例如「https://」「¥」 | `field-font-size`，`ink-tertiary` |
-| 输入文字 | 用户输入的内容或占位符 | `field-font-size`，`ink` |
-| 后缀 | 单位，例如「px」「天」「%」 | `field-font-size`，`ink-tertiary` |
-| 操作按钮 | 清除、显示密码、复制 | `field-action-size` 的图标按钮，最多两个 |
-| 快捷键提示 | 搜索框空着时显示「⌘K」 | `caption` 字号，`ink-tertiary`，输入后隐藏 |
+| Leading icon | Search, link, or calendar icon | `icon-size-md`, `ink-tertiary`, non-interactive |
+| Prefix | Fixed text (`https://`, `$`) | `field-font-size`, `ink-tertiary` |
+| Input | Value or placeholder | `field-font-size`, `ink` |
+| Suffix | Unit (`px`, `days`, `%`) | `field-font-size`, `ink-tertiary` |
+| Action buttons | Clear, reveal password, copy | `field-action-size` icon buttons, max 2 |
+| Shortcut hint | `⌘K` when search field is empty | `caption`, `ink-tertiary`, hidden once typing |
 
-- 左右内边距都是 `field-padding-x`；图标、前后缀、文字、按钮之间都是 `gap-inline`。有操作按钮时，右侧内边距改成按钮离上下边缘的距离，让按钮四周留白相等。
-- 清除按钮只在有内容时出现，占的位置提前留好，出现和消失都不改变文字区域的宽度。
-- 整个输入框都是点击区域：点到图标、前后缀或空白处，光标也进入文字。
-- 出错、禁用时整块一起变化：错误用 `danger-soft` 底，禁用整体降到 `opacity-disabled`；前后缀和图标跟着一起变，不单独变色。
+- Outer horizontal padding is `field-padding-x`; internal gaps are `gap-inline`. With trailing action buttons, match end padding to the button's vertical inset.
+- Reserve the clear button's slot (`visibility: hidden` when empty) so toggling it never shifts input text width.
+- Make the whole field wrapper focus the input on click.
+- Error and disabled states apply to the entire wrapper (icons and affixes included).
 
-## 对齐
+## Alignment
 
-- **垂直**：所有内容在 `field-height` 里垂直居中；输入文字行高 1.2，不用上下内边距去凑。前缀、文字、后缀字号相同，自然在同一基线上。占位符和输入后的文字位置一致。
-- **水平**：文字左对齐。金额、数量、百分比这类数字右对齐，用等宽数字（`tabular-nums`），单位作为后缀跟在右边；验证码这类固定长度的数字可以居中，用等宽数字和稍宽的字距。
-- **和外部对齐**：输入框文字的左边缘和上方标签、下方说明的左边缘不对齐也没关系，但同一表单里所有输入框的左边缘必须对齐；和按钮同排时，两者同高（都用桌面 32），按中线对齐。
-- **多行文本框**：第一行文字的位置和单行输入框一致（上内边距 =（`field-height` − 行高）÷ 2），行高 1.5；最少 3 行，随内容长高到最多 8 行后在内部滚动，只能纵向拖动调整大小。字数统计放在下方说明的右侧，`caption` 字号、`ink-tertiary`，接近上限时变 `warning`，超出时变 `danger`。
-- **宽度**：按预期内容定宽。表单里默认占满表单栏（不超过 `form-max`）；邮编、数量这类短内容可以窄一些，但不要窄到放不下占位符。
-- **设置行里直接改的短项**（名字、设备名）用 `is-inline`：平时和同组其他行的当前值一样，是右对齐的 `ink-secondary` 文字，没有框；悬停出现 `fill-hover` 底（高 `hit-min`，桌面 24，离行的上下边各 6；左右内边距 `space-1`，文字仍和别的行的值对齐）。点进去就在原位编辑，外观不变，光标就是提示，和别的输入框一样。不要在一列文字值中间放一个 300px 宽的实框，它比别的行重得多，字只占框的一小角。
+- **Vertical**: center contents inside `field-height` with `line-height: 1.2` (not vertical padding); matching font sizes align affixes and text on one baseline.
+- **Horizontal**: left-align text; right-align numbers, currency, and percentages with `tabular-nums` and trailing unit suffixes; fixed-length codes may center with `tabular-nums`.
+- **External**: align left edges of all inputs within a form; match height (`field-height`) and centerlines when pairing with an inline button.
+- **Textarea**: match single-line first-line baseline (`padding-top = (field-height - line-height) / 2`), `line-height: 1.5`, min 3 rows, auto-grow up to 8 rows before scrolling, vertical resize only. Place character counts on the right of the help row (`caption`, `ink-tertiary`, shifting to `warning` near limit and `danger` over).
+- **Width**: fill the form column by default (up to `form-max`); narrow only for short fixed values (ZIP codes, quantities), never narrower than the placeholder.
+- **Inline setting fields** (`is-inline`): render like neighboring row values (right-aligned `ink-secondary`, transparent border/fill), showing `fill-hover` on hover (`max(hit-min, row-height - space-2 * 2)` tall, `space-1` horizontal padding) and editing in place with no border box.
 
-## 浏览器自带的部分
+## Browser Defaults
 
-输入框里有几样东西是浏览器画的，默认和我们的样子不一致，统一这样处理：
+Override inconsistent native chrome uniformly:
 
-| 东西 | 处理 |
+| Control | Handling |
 | --- | --- |
-| 搜索框（`type="search"`）右侧的 ✕ | 隐藏，用我们自己的清除按钮 |
-| 数字框（`type="number"`）的上下箭头 | 隐藏；数字用 `inputmode` 调起数字键盘，增减用前后的按钮 |
-| 日期、时间框的日历和时钟图标 | 保留（它打开系统的选择器），淡到和前置图标一样 |
-| 浏览器自动填充（账号、地址）后的蓝色或黄色底 | 盖回 `surface-sunken` 底和 `ink` 文字 |
-| 长内容 | `text-overflow: ellipsis`，不聚焦时显示省略号 |
+| Search (`type="search"`) native `✕` | Hide; use our own clear button |
+| Number (`type="number"`) spin buttons | Hide; use `inputmode` and explicit stepper buttons |
+| Date/time picker icon | Keep native trigger; dim to match leading icons |
+| Browser autofill tint | Override back to `surface-sunken` fill and `ink` text |
+| Overflowing value | `text-overflow: ellipsis` when unfocused |
 
 ## Web
 
@@ -93,13 +93,13 @@
   text-overflow: ellipsis;
 }
 .dn-input::placeholder { color: var(--ink-tertiary); }
-/* 聚焦不改外观，光标就是提示。 */
+/* Focus keeps the same surface; the blinking caret is the cue. */
 .dn-input:focus { outline: none; }
 .dn-input[aria-invalid="true"] { background: var(--danger-soft); }
 .dn-input:disabled { opacity: var(--opacity-disabled); }
-/* 只读：去掉浅底，留一条线。 */
+/* Read-only: drop the sunken fill, keep the 1px line. */
 .dn-input[readonly], .dn-input-group:has(> input[readonly]) { background: transparent; }
-/* 浏览器自带的部分：搜索框的 ✕ 和数字框的箭头隐藏，日期框的图标变淡，自动填充的底色盖回去。 */
+/* Normalize browser chrome: hide search cancel and number spinners, dim date icon, override autofill. */
 :is(.dn-input, .dn-input-group > input)::-webkit-search-cancel-button, :is(.dn-input, .dn-input-group > input)::-webkit-search-decoration { appearance: none; }
 :is(.dn-input, .dn-input-group > input)[type="number"] { appearance: textfield; }
 :is(.dn-input, .dn-input-group > input)::-webkit-inner-spin-button, :is(.dn-input, .dn-input-group > input)::-webkit-outer-spin-button { appearance: none; margin: 0; }
@@ -162,7 +162,7 @@ textarea.dn-input {
   height: auto;
   min-height: calc(var(--field-font-size) * 1.5 * 3 + var(--field-height) - var(--field-font-size) * 1.5);
   max-height: calc(var(--field-font-size) * 1.5 * 8 + var(--field-height) - var(--field-font-size) * 1.5);
-  padding: calc((var(--field-height) - var(--field-font-size) * 1.5) / 2 - var(--stroke-line)) var(--field-padding-x); /* 减去边线，第一行和单行输入框对齐 */
+  padding: calc((var(--field-height) - var(--field-font-size) * 1.5) / 2 - var(--stroke-line)) var(--field-padding-x); /* subtract border so first line matches single-line inputs */
   line-height: 1.5;
   resize: vertical;
   field-sizing: content;
@@ -172,48 +172,48 @@ textarea.dn-input {
 ```html
 <div class="dn-row is-top">
   <div class="dn-field">
-    <label class="dn-field-label" for="email">邮箱</label>
+    <label class="dn-field-label" for="email">Email</label>
     <input class="dn-input" id="email" type="email" placeholder="name@example.com" aria-describedby="email-help">
-    <p class="dn-field-help" id="email-help">用于接收登录验证码。</p>
+    <p class="dn-field-help" id="email-help">Used for login verification codes.</p>
   </div>
   <div class="dn-field">
-    <label class="dn-field-label" for="name">昵称</label>
-    <input class="dn-input" id="name" value="林" aria-invalid="true" aria-describedby="name-help">
-    <p class="dn-field-help is-error" id="name-help">昵称至少需要 2 个字。</p>
+    <label class="dn-field-label" for="name">Display name</label>
+    <input class="dn-input" id="name" value="L" aria-invalid="true" aria-describedby="name-help">
+    <p class="dn-field-help is-error" id="name-help">Name must be at least 2 characters.</p>
   </div>
 </div>
 ```
 
-输入框内部：前置图标、前后缀、清除按钮和快捷键提示，以及多行文本框和字数统计。
+Internal slots (leading icon, affixes, clear button, shortcut hint) plus textarea with character count:
 
 ```html
 <div class="dn-form">
   <div class="dn-input-group">
     <svg class="dn-icon" aria-hidden="true"><use href="#dn-search"/></svg>
-    <input type="search" aria-label="搜索全部笔记" placeholder="搜索全部笔记">
+    <input type="search" aria-label="Search all notes" placeholder="Search all notes">
     <span class="dn-input-kbd" aria-hidden="true">⌘K</span>
   </div>
   <div class="dn-field">
-    <label class="dn-field-label" for="site">网址</label>
+    <label class="dn-field-label" for="site">Website</label>
     <div class="dn-input-group">
       <span class="dn-input-affix">https://</span>
       <input id="site" value="deernova.app/notes">
-      <button class="dn-input-action is-clear" type="button" aria-label="清除"><svg class="dn-icon" aria-hidden="true"><use href="#dn-close"/></svg></button>
+      <button class="dn-input-action is-clear" type="button" aria-label="Clear"><svg class="dn-icon" aria-hidden="true"><use href="#dn-close"/></svg></button>
     </div>
   </div>
   <div class="dn-field">
-    <label class="dn-field-label" for="budget">预算</label>
+    <label class="dn-field-label" for="budget">Budget</label>
     <div class="dn-input-group">
-      <span class="dn-input-affix">¥</span>
+      <span class="dn-input-affix">$</span>
       <input id="budget" class="is-number" inputmode="decimal" value="1,280.00">
-      <span class="dn-input-affix">/ 月</span>
+      <span class="dn-input-affix">/ mo</span>
     </div>
   </div>
   <div class="dn-field">
-    <label class="dn-field-label" for="bio">简介</label>
-    <textarea class="dn-input" id="bio" placeholder="一句话介绍你自己" aria-describedby="bio-help bio-count"></textarea>
+    <label class="dn-field-label" for="bio">Bio</label>
+    <textarea class="dn-input" id="bio" placeholder="One line about you" aria-describedby="bio-help bio-count"></textarea>
     <div class="dn-field-foot">
-      <p class="dn-field-help" id="bio-help">会显示在共享页面上。</p>
+      <p class="dn-field-help" id="bio-help">Shown on shared pages.</p>
       <span class="dn-field-count" id="bio-count">0 / 120</span>
     </div>
   </div>
@@ -224,25 +224,25 @@ textarea.dn-input {
 
 ```swift
 VStack(alignment: .leading, spacing: Deernova.space1) {
-    Text("邮箱").font(.deernovaCallout.weight(.medium)).foregroundStyle(.inkSecondary)
+    Text("Email").font(.deernovaCallout.weight(.medium)).foregroundStyle(.inkSecondary)
     TextField("name@example.com", text: $email)
-        .textFieldStyle(.roundedBorder)          // Mac；iOS 用自定义样式实现上面的规格
+        .textFieldStyle(.roundedBorder)          // Mac; on iOS use a custom style matching the spec above
         .textContentType(.emailAddress)
         .keyboardType(.emailAddress)             // iOS
-    Text(error ?? "用于接收登录验证码。")
+    Text(error ?? "Used for login verification codes.")
         .font(.caption)
         .foregroundStyle(error == nil ? .inkTertiary : .danger)
 }
 ```
 
-iOS 设置页这类表单，直接在 `Form` 里用 `TextField`，交给系统的分组样式，见 [分组列表](list.md)。
+In iOS settings forms, place `TextField` directly inside `Form` so it inherits native grouped styling (see [Grouped List](list.md)).
 
-## 不要
+## Don'ts
 
-- 只用占位符代替标签；把格式、长度这类要求只写在占位符里；占位符写「请输入……」。
-- 用上下内边距撑高输入框；让清除按钮出现时把文字挤动；数字左对齐导致小数点对不齐。
-- 出错时只把边框变红、不给说明。
-- 同一张表单里的输入框宽窄不一：默认都占满表单栏，只有邮编、数量这类短内容才收窄。
-- 只读的框和能输入的框长得一样。
-- 给输入框做激活态：聚焦时换底色、加阴影、加外框或焦点环。
-- 把多行输入塞进单行框（多行用 `textarea`、`TextField(axis: .vertical)` 或 [Composer](composer.md)）。
+- Replace labels with placeholders, hide required constraints inside placeholders, or write "Enter...".
+- Inflate field height with vertical padding, shift text width when the clear button toggles, or left-align numbers.
+- Show errors with only a red border and no message.
+- Vary input widths inconsistently in one form (fill the column unless the value is inherently short).
+- Make read-only inputs look editable.
+- Add focus fills, shadows, outlines, or focus rings.
+- Cram multi-line input into a single-line field (use `textarea`, `TextField(axis: .vertical)`, or [Composer](composer.md)).

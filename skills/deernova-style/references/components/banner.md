@@ -1,48 +1,36 @@
-# 横幅与轻提示
+# Banners & Toasts
 
-横幅是页面内的提示条，告诉用户一件需要知道的事，必要时附带一个解决动作，状态结束前一直在。轻提示（Toast）是浮在页面底部的一小条，确认刚完成的操作、给一次撤销的机会，或者报告一个没有别的地方可以显示的错误。什么时候用哪种，先看 [反馈与通知](../foundations/feedback.md)。
+Banners are persistent inline notices; toasts are bottom floating pills for confirmations, undo actions, or unanchored errors. See [feedback & notifications](../foundations/feedback.md).
 
-**需要提供**：横幅的语气（中性 / success / warning / danger）、标题（一句话说明状态）、正文（后果或解决办法）、可选的一个动作按钮、能不能关闭；轻提示的类型（确认 / 带动作 / 错误）、一句话、可选的一个动作。
+**Inputs**: banner tone (neutral / `success` / `warning` / `danger`), title, body, optional action and dismiss; toast mode (confirm / action / error), single sentence, optional single action.
 
-## 尺寸
+## Sizes
 
 <!-- tokens:banner -->
-| Token | 桌面<br>Web 应用、macOS 内容区 | 触控<br>iOS、iPadOS、Web 触屏 | 舒展<br>官网与文档 | 用途 |
+| Token | Desktop<br>Web App, macOS content area | Touch<br>iOS, iPadOS, Web Touch | Comfortable<br>Website & Docs | Usage |
 | --- | --- | --- | --- | --- |
-| `toast-height` | 36 | 40 | 40 | 轻提示胶囊的高度。 |
-| `banner-radius` | 10 | 12 | 12 | 横幅和贴在输入区上方的提示条的圆角。 |
+| `toast-height` | 36 | 40 | 40 | Toast pill height. |
+| `banner-radius` | 10 | 12 | 12 | Corner radius for banners and Composer-attached notice strips. |
 
-| Token | 值 | 用途 |
+| Token | Value | Usage |
 | --- | --- | --- |
-| `toast-max-width` | `420px` | 轻提示的最大宽度，文字超出时截断。 |
+| `toast-max-width` | `420px` | Max toast width; overflowing text truncates. |
 <!-- /tokens -->
 
-## 横幅
+## Banners
 
-- 中性横幅：`surface-raised` 底、`line` 描边、`ink-secondary` 图标。有语气的横幅：对应的 `-soft` 底、无描边、图标用语气色。文字始终是 `ink` 和 `ink-secondary`。
-- 圆角 `banner-radius`，内边距上下 `space-2`、左右 `space-3`，图标 `icon-size-md`；标题 `type-body` 半粗，正文 `callout`。状态图标见 [图标](../foundations/iconography.md)。
-- 动作按钮用小号次按钮，放在右侧，一个横幅最多一个。能关闭的横幅最右边是一个小号的关闭图标按钮。
-- 放在它影响的内容上方：页面级的在内容区顶部，和输入区有关的（额度将用完、网络断开）贴在 Composer 正上方，宽度和 Composer 一致，见 [Composer](composer.md)。
-- 状态结束（网络恢复、额度重置）时自动收起；用户关掉的横幅，同一件事不再出现。
+- Neutral: `surface-raised`, `line` border, `ink-secondary` icon. Toned: `-soft` fill, borderless, toned icon. Text uses `ink` / `ink-secondary`.
+- `banner-radius`, padding `space-2` × `space-3`, `icon-size-md` icon ([iconography](../foundations/iconography.md)), `type-body` semibold title, `callout` body, <= 1 small secondary trailing button + optional close icon button.
+- Place above affected content (page top or attached above [Composer](composer.md)). Auto-clear when resolved; persist dismissals.
 
-## 轻提示
+## Toasts
 
-- **样式**：一条胶囊，高 `toast-height`，`radius-full`，最宽 `toast-max-width`，文字放不下时截断。
-  - Web：`surface-raised` 底、1px `line` 描边、`shadow-float`，和弹出菜单一样是不透明的浮层；**不用玻璃**。
-  - SwiftUI（iOS、macOS）：系统玻璃胶囊（`glassEffect`）。
-  - 图标 `icon-size-md`：确认用 `success` 的对勾圆，错误用 `danger` 的叉号圆，其他用 `ink-secondary`；文字 `body` 中粗、`ink`，一句话，不超过 20 个字。
-- **三种**：
-  - **确认**：「已复制到剪贴板」，完成态，没有按钮，2 秒后消失。
-  - **带动作**：「已删除 3 条笔记」后面跟一个文字按钮「撤销」（`ink`、半粗），6 秒后消失；鼠标悬停或键盘焦点在上面时暂停计时。最多一个动作。
-  - **错误**：「移动失败：没有权限」，可以跟一个「重试」，最右边一个关闭按钮，**不自动消失**。只用于屏幕上没有位置显示的后台错误；能在原位显示的错误放在原位。
-- **位置**：
-  - Web 应用：内容区底部居中（不算侧边栏），离底边 `space-5`；页面有 Composer 时放在 Composer 上方 `space-3`。
-  - iOS：标签栏或底部工具栏上方，左右居中。macOS：窗口内容区底部居中。
-  - 官网与文档：视口底部居中。
-- **一次一个**：新的轻提示出现时，旧的立刻淡出，被替换的撤销机会随之结束；所以批量操作合并成一条（「已删除 3 条笔记」），不要连弹三条。同一句话重复出现时只重新计时。
-- **撤销**：操作立即生效，撤销把它恢复原样，并给一个确认「已恢复」。轻提示显示期间按 ⌘Z / Ctrl+Z 等于点「撤销」。
-- **动效**：出现时淡入并上移 8px（`duration-base`），消失时淡出（`duration-instant`），见 [动效](../foundations/motion.md)。
-- **读屏**：确认和带动作的用 `role="status"`，错误用 `role="alert"`；轻提示不抢焦点，所以它的动作在别处也必须能做到。
+- **Style**: `toast-height` pill (`radius-full`, max `toast-max-width`, ellipsis). Web: `surface-raised`, 1px `line`, `shadow-float` (**no glass**); SwiftUI: `glassEffect` capsule. `icon-size-md` icon (`success`/`danger`/`ink-secondary`), `body` medium `ink` line (<= 20 words).
+- **Modes**: **Confirm** (2s, no buttons); **Action** (6s, pauses on hover/focus, max 1 bold `ink` button like "Undo"); **Error** (persists until closed, optional "Retry", only when no inline slot exists).
+- **Placement**: bottom center of content area (`space-5` inset, or `space-3` above Composer); above tab/bottom bar on iOS; viewport bottom on website.
+- **One at a time**: new toast replaces previous immediately (batch bulk ops); duplicate text resets timer.
+- **Undo**: executes immediately; Undo restores and confirms; ⌘Z / Ctrl+Z triggers Undo while visible.
+- **Motion & A11y**: enter fade + 8px rise (`duration-base`), exit fade (`duration-instant`, [motion](../foundations/motion.md)). `role="status"` (`role="alert"` for errors), no focus steal; duplicate actions elsewhere in UI.
 
 ## Web
 
@@ -111,35 +99,35 @@
 <div class="dn-stack">
   <div class="dn-banner">
     <svg class="dn-icon" aria-hidden="true"><use href="#dn-info"/></svg>
-    <div class="dn-banner-text"><p class="dn-banner-title">新版本已就绪</p><p class="dn-banner-body">重新打开应用后生效，未保存的内容会自动保留。</p></div>
-    <button class="dn-button is-sm" type="button">重新打开</button>
-    <button class="dn-icon-button" type="button" aria-label="关闭"><svg class="dn-icon" aria-hidden="true"><use href="#dn-close"/></svg></button>
+    <div class="dn-banner-text"><p class="dn-banner-title">Update ready</p><p class="dn-banner-body">Relaunch the app to apply; unsaved edits are preserved.</p></div>
+    <button class="dn-button is-sm" type="button">Relaunch</button>
+    <button class="dn-icon-button" type="button" aria-label="Close"><svg class="dn-icon" aria-hidden="true"><use href="#dn-close"/></svg></button>
   </div>
   <div class="dn-banner is-warning">
     <svg class="dn-icon" aria-hidden="true"><use href="#dn-warning"/></svg>
-    <div class="dn-banner-text"><p class="dn-banner-title">本月 AI 次数还剩 10%</p><p class="dn-banner-body">用完后可以继续写笔记，AI 功能会在 11 月 1 日恢复。</p></div>
+    <div class="dn-banner-text"><p class="dn-banner-title">10% of monthly AI quota left</p><p class="dn-banner-body">You can keep writing notes; AI resets on November 1.</p></div>
   </div>
   <div class="dn-banner is-danger" role="alert">
     <svg class="dn-icon" aria-hidden="true"><use href="#dn-error"/></svg>
-    <div class="dn-banner-text"><p class="dn-banner-title">同步失败</p><p class="dn-banner-body">网络连接已断开，恢复后会自动重试。</p></div>
-    <button class="dn-button is-sm" type="button">立即重试</button>
+    <div class="dn-banner-text"><p class="dn-banner-title">Sync failed</p><p class="dn-banner-body">Connection lost; will retry automatically when back online.</p></div>
+    <button class="dn-button is-sm" type="button">Retry now</button>
   </div>
-  <div class="dn-toast is-success" role="status"><svg class="dn-icon" aria-hidden="true"><use href="#dn-success"/></svg><span class="dn-toast-text">已复制到剪贴板</span></div>
-  <div class="dn-toast" role="status"><svg class="dn-icon" aria-hidden="true"><use href="#dn-trash"/></svg><span class="dn-toast-text">已删除 3 条笔记</span><button class="dn-toast-action" type="button" aria-keyshortcuts="Meta+Z">撤销</button></div>
-  <div class="dn-toast is-danger" role="alert"><svg class="dn-icon" aria-hidden="true"><use href="#dn-error"/></svg><span class="dn-toast-text">移动失败：没有目标文件夹的权限</span><button class="dn-toast-action" type="button">重试</button><button class="dn-icon-button" type="button" aria-label="关闭"><svg class="dn-icon" aria-hidden="true"><use href="#dn-close"/></svg></button></div>
+  <div class="dn-toast is-success" role="status"><svg class="dn-icon" aria-hidden="true"><use href="#dn-success"/></svg><span class="dn-toast-text">Copied to clipboard</span></div>
+  <div class="dn-toast" role="status"><svg class="dn-icon" aria-hidden="true"><use href="#dn-trash"/></svg><span class="dn-toast-text">Deleted 3 notes</span><button class="dn-toast-action" type="button" aria-keyshortcuts="Meta+Z">Undo</button></div>
+  <div class="dn-toast is-danger" role="alert"><svg class="dn-icon" aria-hidden="true"><use href="#dn-error"/></svg><span class="dn-toast-text">Move failed: no permission for destination</span><button class="dn-toast-action" type="button">Retry</button><button class="dn-icon-button" type="button" aria-label="Close"><svg class="dn-icon" aria-hidden="true"><use href="#dn-close"/></svg></button></div>
 </div>
 ```
 
-全局状态（网络断开、正在重新连接）用中性横幅，图标换成 `spinner` 动效，放在内容区顶部或 Composer 上方：
+Global connection status banner with `spinner`:
 
 ```html
 <div class="dn-banner" role="status">
   <dn-loader name="spinner"></dn-loader>
-  <div class="dn-banner-text"><p class="dn-banner-title">正在重新连接…</p><p class="dn-banner-body">网络已断开，修改会在恢复后同步。</p></div>
+  <div class="dn-banner-text"><p class="dn-banner-title">Reconnecting…</p><p class="dn-banner-body">Offline; changes will sync once reconnected.</p></div>
 </div>
 ```
 
-真实页面里，轻提示放在一个 `.dn-toast-region` 里（`position: fixed`，底部居中），计时、悬停暂停和替换由脚本处理。
+Mount live toasts inside `.dn-toast-region` and handle timers/pause/replacement in JS.
 
 ## SwiftUI
 
@@ -147,8 +135,8 @@
 HStack(alignment: .top, spacing: Deernova.space2) {
     Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.warning)
     VStack(alignment: .leading, spacing: 2) {
-        Text("本月 AI 次数还剩 10%").font(.headline)
-        Text("用完后可以继续写笔记，AI 功能会在 11 月 1 日恢复。")
+        Text("10% of monthly AI quota left").font(.headline)
+        Text("You can keep writing notes; AI resets on November 1.")
             .font(.deernovaCallout).foregroundStyle(.inkSecondary)
     }
 }
@@ -156,23 +144,22 @@ HStack(alignment: .top, spacing: Deernova.space2) {
 .frame(maxWidth: .infinity, alignment: .leading)
 .background(.warningSoft, in: .rect(cornerRadius: Deernova.bannerRadius))
 
-// 轻提示：原生端用玻璃胶囊，放在 .overlay(alignment: .bottom) 里
+// Toast: glass capsule inside .overlay(alignment: .bottom)
 HStack(spacing: Deernova.space2) {
-    Label("已删除 3 条笔记", systemImage: "trash")
-    Button("撤销") { undo() }.fontWeight(.semibold)
+    Label("Deleted 3 notes", systemImage: "trash")
+    Button("Undo") { undo() }.fontWeight(.semibold)
 }
 .padding(.horizontal, Deernova.space4).frame(height: Deernova.toastHeight)
 .glassEffect(in: .capsule)
 .transition(.opacity.combined(with: .offset(y: 8)))
 ```
 
-撤销同时接入系统的 `UndoManager`，摇一摇和 ⌘Z 都能撤销。
+Connect `UndoManager` so shake and ⌘Z trigger undo.
 
-## 不要
+## Don'ts
 
-- 一个页面同时出现多条页面横幅（全局状态之外）；同时弹出好几条轻提示。
-- 用横幅打广告；错误信息只写「出错了」。
-- 轻提示里放需要用户处理的事情（那应该用横幅或弹窗）；放两个以上的按钮。
-- 能在原位显示的错误用轻提示报告；错误轻提示几秒后自己消失。
-- 可以撤销的操作先弹「确定要删除吗？」。
-- 在 Web 上给轻提示用玻璃或模糊；用黑底白字的胶囊。
+- Stack multiple page banners (beyond global status) or multiple toasts.
+- Put promotions in banners or vague "Something went wrong" errors.
+- Require user actions or put 2+ buttons inside a toast.
+- Auto-dismiss error toasts, toast inline errors, or modal-confirm undoable deletes.
+- Use glass/blur or inverted black pills on Web toasts.

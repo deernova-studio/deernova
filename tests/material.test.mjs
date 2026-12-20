@@ -12,28 +12,34 @@ const markdownFiles = async () => [join(MATERIAL_SKILL_DIR, 'SKILL.md'),
   ...(await readdir(join(MATERIAL_SKILL_DIR, 'references'))).map(name => join(MATERIAL_SKILL_DIR, 'references', name))];
 
 test('the material skill has the frontmatter agents use to find it and defers to style', async () => {
-  const text = await readFile(join(MATERIAL_SKILL_DIR, 'SKILL.md'), 'utf8');
-  const frontmatter = text.match(/^---\n([\s\S]*?)\n---\n/)?.[1];
-  assert.ok(frontmatter, 'missing frontmatter');
-  assert.match(frontmatter, /^name: deernova-material$/m);
-  const description = frontmatter.match(/^description: (.+)$/m)?.[1] ?? '';
-  assert.ok(description.length > 40 && description.length <= 1024, 'description must say when to use the skill and stay under 1024 characters');
-  for (const pkg of ['@deernova/material/icons', '@deernova/material/loaders', '@deernova/material/logos', 'deernova-style']) assert.ok(description.includes(pkg), `description names ${pkg}`);
+  for (const dir of [MATERIAL_SKILL_DIR, 'skills-zh/deernova-material']) {
+    const text = await readFile(join(dir, 'SKILL.md'), 'utf8');
+    const frontmatter = text.match(/^---\n([\s\S]*?)\n---\n/)?.[1];
+    assert.ok(frontmatter, `${dir}: missing frontmatter`);
+    assert.match(frontmatter, /^name: deernova-material$/m);
+    const description = frontmatter.match(/^description: (.+)$/m)?.[1] ?? '';
+    assert.ok(description.length > 40 && description.length <= 1024, `${dir}: description length`);
+    for (const pkg of ['@deernova/material/icons', '@deernova/material/loaders', '@deernova/material/logos', 'deernova-style']) assert.ok(description.includes(pkg), `${dir}: description names ${pkg}`);
+  }
 });
 
 test('the material skill is Markdown only, links every reference, and its links resolve', async () => {
-  assert.deepEqual((await readdir(MATERIAL_SKILL_DIR)).sort(), ['SKILL.md', 'references']);
-  const skill = await readFile(join(MATERIAL_SKILL_DIR, 'SKILL.md'), 'utf8');
-  for (const name of await readdir(join(MATERIAL_SKILL_DIR, 'references'))) {
-    assert.match(name, /\.md$/);
-    assert.ok(skill.includes(`](references/${name})`), `SKILL.md links ${name}`);
-  }
-  for (const file of await markdownFiles()) {
-    const text = await readFile(file, 'utf8');
-    assert.doesNotMatch(text, /^\s*--[a-z-]+\s*:/m, `${file} declares a CSS variable; tokens belong to deernova-style`);
-    for (const [, target] of text.matchAll(/\]\(([^)#\s]+)(?:#[^)]*)?\)/g)) {
-      if (/^https?:/.test(target)) continue;
-      await stat(join(dirname(file), target));
+  for (const dir of [MATERIAL_SKILL_DIR, 'skills-zh/deernova-material']) {
+    assert.deepEqual((await readdir(dir)).sort(), ['SKILL.md', 'references']);
+    const skill = await readFile(join(dir, 'SKILL.md'), 'utf8');
+    const files = [join(dir, 'SKILL.md')];
+    for (const name of await readdir(join(dir, 'references'))) {
+      assert.match(name, /\.md$/);
+      assert.ok(skill.includes(`](references/${name})`), `${dir}/SKILL.md links ${name}`);
+      files.push(join(dir, 'references', name));
+    }
+    for (const file of files) {
+      const text = await readFile(file, 'utf8');
+      assert.doesNotMatch(text, /^\s*--[a-z-]+\s*:/m, `${file} declares a CSS variable; tokens belong to deernova-style`);
+      for (const [, target] of text.matchAll(/\]\(([^)#\s]+)(?:#[^)]*)?\)/g)) {
+        if (/^https?:/.test(target)) continue;
+        await stat(join(dirname(file), target));
+      }
     }
   }
 });
@@ -79,7 +85,9 @@ test('the Material page shows the skill overview and its install commands', asyn
   const material = await readFile('dist/material.html', 'utf8');
   assert.match(material, /id="resources"/);
   assert.match(material, /npx @deernova\/material@latest install/);
-  assert.match(material, /和 Style 的分工/);
+  assert.match(material, /Division with Style/);
+  const materialZh = await readFile('dist/zh/material.html', 'utf8');
+  assert.match(materialZh, /和 Style 的分工/);
   const guide = await readFile('dist/guide.html', 'utf8');
   assert.match(guide, /href="material.html#package-icons"/, 'the style guide links icons to the Material page');
   assert.match(guide, /href="material.html#package-loaders"/, 'the style guide links loaders to the Material page');

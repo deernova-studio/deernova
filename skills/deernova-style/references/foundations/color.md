@@ -1,75 +1,73 @@
-# 颜色
+# Color
 
-以黑、白、灰为底，强调靠明暗对比。在这之上只有两种专色，像印刷里的专色一样各管一件事：朱砂 `brand` 表示 AI 正在做事，靛青 `link` 表示可以点过去的东西；再加表示结果的状态色。彩色只占很小的面积，每种只有一个意思。所有颜色都是语义 token，分浅色和深色两套主题，两套都验算过对比度。数值见 [设计变量](../tokens.md) 的「颜色」。
+Monochrome base (black, white, neutral gray) with luminance contrast, two single-purpose spot colors—vermilion `brand` (AI working) and indigo `link` (clickable targets)—and status colors. All tokens have light/dark contrast-verified values ([Tokens](../tokens.md)).
 
-## 三层
+## Three Layers
 
-1. **原始色板**（`gray-96`、`teal-27`……）：名字里的数字是 HSL 亮度。只在 `tokens.json` 里被引用，代码里不要直接用。
-2. **语义颜色**（`canvas`、`ink`、`line`……）：代码里只用这一层。同一个名字在浅色和深色主题下取不同的值。
-3. **组件**：组件说明里写的是语义颜色的组合，例如主按钮 = `accent` 底 + `on-accent` 字。
+1. **Primitives** (`gray-96`, `teal-27`…; number = HSL lightness): internal to `tokens.json`; never use in code.
+2. **Semantic** (`canvas`, `ink`, `line`…): only layer used in code; resolves per theme.
+3. **Component**: semantic pairings (e.g. primary button = `accent` + `on-accent`).
 
-灰阶全部是中性灰，不偏暖也不偏冷。
+All grays are pure neutral.
 
-## 纸面
+## Surfaces
 
-从下到上：窗口底色和 Web 应用的内容区 `canvas` → 侧边栏和卡片 `surface` → Composer、用户消息气泡、弹出层 `surface-raised`。普通输入框、代码块和展开的详情用 `surface-sunken`，表示“凹下去”，聚焦和下拉展开时也不变，见[文本框](../components/text-field.md)。
+Bottom to top: `canvas` (window, web app content) → `surface` (sidebar, cards) → `surface-raised` (Composer, user bubble, popovers). Plain inputs, code blocks, and expanded details use `surface-sunken` and stay sunken on focus/open ([Text Field](../components/text-field.md)).
 
-- 侧边栏比内容区亮一层（`surface` 在 `canvas` 上），两者之间一条 `stroke-line`。
-- 用户消息气泡比内容区亮一层（`surface-raised`），AI 回答直接排在内容区上，不加底色。
-- 相邻的两层纸面之间靠亮度差和 1px 线区分，不靠阴影。
-- 纸面都是纯色。不在 `canvas` 和 `surface` 上铺网格、点阵、噪点、纸纹或渐变来「增加质感」；产品自己的主视觉只放在登录页背景和官网首屏，见[接入自家品牌](brand.md)。
+- Sidebar (`surface`) is brighter than `canvas`, split by `stroke-line`.
+- User bubbles use `surface-raised`; AI replies sit directly on `canvas`.
+- Separate adjacent surfaces via luminance and 1px lines, not shadows.
+- Surfaces are solid—no grids, dots, noise, grain, or gradients. Brand art belongs only on sign-in and site hero ([Brand](brand.md)).
 
-## 文字
+## Text
 
-- 正文和标题用 `ink`，次要信息用 `ink-secondary`，占位符、时间戳、计数用 `ink-tertiary`。三者在四种纸面上都不低于 4.5:1。
-- 正文里的链接用 `link`，加一条 1px 下划线（`link` 的 40%，下偏移 3px），悬停时下划线变实。导航、侧边栏、菜单、面包屑这类界面里的跳转不是「链接」，仍用墨色、不加下划线。
-- 不要用透明度调文字的深浅，直接选对应的文字 token。
+- `ink` (body/headings), `ink-secondary` (metadata), `ink-tertiary` (placeholders, timestamps, counts); all >= 4.5:1 across all four surfaces.
+- Inline links: `link` + 1px underline (40% `link`, 3px offset), solid on hover. UI navigation (nav, sidebar, menus, breadcrumbs) uses ink without underlines.
+- Never fade text with `opacity`; pick the text token.
 
-## 线条
+## Lines
 
-分隔线和卡片描边用 `line`，属于装饰。需要明确边界的控件、拖拽条和链接下划线用 `line-control`，不低于 3:1。输入框用浅灰底加一条 `line` 浅线表示可输入区域，不用 `line-control` 这类深色边线围起来。
+`line` draws decorative dividers and card borders. `line-control` marks control edges, drag handles, and link underlines (>= 3:1). Inputs use light fill + `line` hairline, not dark `line-control` borders.
 
-## 强调
+## Accent
 
-- `accent` 等于 `ink`，用于主按钮填充和选中指示。主按钮上的文字用 `on-accent`：深色主题下它是黑色，不要写死白色。
-- 浅灰的强调底用 `accent-soft`，上面的文字用 `ink`。
-- 任何控件聚焦时都不换颜色，不画焦点环。
+- `accent` equals `ink` for primary buttons and active indicators; text is `on-accent` (black in dark mode—never hardcode white).
+- Soft emphasis: `accent-soft` fill + `ink` text.
+- Focus never changes color or adds focus rings.
 
-## 专色
+## Spot Colors
 
-**朱砂 `brand`：AI 正在做事。** 像纸上的一枚印章，少而醒目。令牌名虽然叫 `brand`，它的意思是「AI 正在做事」，不是产品的品牌色：给别的产品接入它自己的品牌色时不要填进这里，接法见[接入自家品牌](brand.md)。
+**Vermilion `brand`: AI is working.** Not a product brand slot ([Brand](brand.md)).
 
-- 用在：运行中的任务和步骤前面的加载动画，「生成中」「思考中」「正在运行 npm test」这一行字，AI 正在写的那一段末尾的光标，以及 Deernova 的标志。
-- AI 一停下来（做完、等你确认、出错、被停止），朱砂就消失，换成状态色或墨色。所以一屏里的朱砂越少，说明越没有东西在跑。
-- 不做按钮、不做大块底色、不用在用户自己的内容上。发送和停止按钮仍是墨色主按钮。`brand-soft` 只用来标出 AI 正在改写的那一段，少用。
+- Use for active loaders, status lines ("Generating", "Thinking", "Running npm test"), streaming cursors, and Deernova's mark.
+- Clears to status color or ink when AI stops.
+- Never on buttons, large fills, or user content (`brand-soft` sparingly for AI-edited text).
 
-**靛青 `link`：可以点过去的东西。** 像校对时的蓝笔批注。
+**Indigo `link`: Clickable targets.**
 
-- 用在：正文里的链接；正文和回答里的引用小块，产物、文件、@ 提及都用 `link` 字配 `link-soft` 底。
-- 不用在按钮、侧边栏当前项、选中的行和分段控件上：选中仍是 `fill-selected`，主按钮仍是墨色。
+- Use for inline links and inline references (artifacts, files, `@` mentions: `link` on `link-soft`).
+- Never on buttons, active sidebar items, selected rows, or segmented controls (use `fill-selected` and ink).
 
-## 状态色
+## Status Colors
 
-`success`（青绿）、`warning`（赭黄）、`danger`（莓红）、`info`（蓝），各自配一个 `-soft` 浅底，表示一件事的结果：
+`success` (cyan-green), `warning` (amber), `danger` (crimson), `info` (blue), with `-soft` fills, indicate outcomes only:
 
-- 用在状态标签、横幅，也用在状态图标上：完成的勾用 `success`，出错的叉和三角用 `danger`，需要注意的用 `warning`。不拿来装饰，不给普通图标上色。
-- 状态必须同时带图标或文字，不能只靠颜色区分。
-- `success` 特意偏青，和 `danger` 拉开距离，色弱用户也能分辨。
-- 网页的开关打开时是墨色轨道加 `on-accent` 圆钮，不用彩色；原生开关的圆钮由系统画、固定是白色，轨道用 `success`，深色主题下才看得清。
+- Use on status badges, banners, and status icons (`success` check, `danger` cross/triangle, `warning`); never decorative or on plain icons.
+- Always pair with icon or text. `success` leans cyan for color-blind distinction from `danger`.
+- Web switches: ink track + `on-accent` thumb; native switches: fixed white thumb on `success` track for dark-mode legibility.
 
-## 交互底色
+## Interactive Fills
 
-悬停用 `fill-hover`，选中用 `fill-selected`。它们是半透明的黑或白，叠在任何纸面上都成立，所以列表行、侧边栏项、次按钮、文字按钮都用它们，而不是另选一个灰色。选中要一眼看得出来：`fill-selected` 比悬停明显得多。每种元素在悬停、按下、选中时怎么变，见 [交互状态](states.md)。
+`fill-hover` and `fill-selected` are translucent black/white layers valid on any surface for list rows, sidebar items, secondary buttons, and text buttons (`fill-selected` clearly stronger; [States](states.md)).
 
-## 仅网页
+## Web Only
 
-`glass-fill`、`glass-stroke`、`shadow-glass` 只用于官网与文档的页眉。Web 应用不用玻璃；App 里一律用系统玻璃，不要用这些值自己画。
+`glass-fill`, `glass-stroke`, and `shadow-glass` apply only to Marketing & Docs headers. Web apps never use glass; native apps use system glass.
 
-## 不要
+## Don'ts
 
-- 在应用的底色、侧边栏、卡片上铺网格、点阵、噪点、纸纹这类底纹。
-- 在两种专色和状态色之外再加颜色；渐变；彩色的图标底块；给普通图标上色。
-- 把朱砂用在按钮、背景或静止的东西上；AI 已经停了，朱砂还留在屏幕上。唯一的例外是 Deernova 字标末尾的那个点，它是标志的一部分。
-- 把靛青用在主按钮、选中项或侧边栏当前项上；导航菜单里的跳转也染成靛青。
-- 写死十六进制颜色；用 `opacity` 把 `ink` 调淡当次要文字。
-- 只用颜色区分状态。
+- Patterns, textures, or gradients on app surfaces, sidebars, or cards.
+- Extra colors beyond the two spot colors and status colors; gradients; colored icon tiles; coloring plain icons.
+- Vermilion on buttons, backgrounds, or idle UI (except `deernova.` period).
+- Indigo on primary buttons, selected items, active sidebar items, or nav links.
+- Hardcoded hex values, `opacity` text dimming, or color-only status.

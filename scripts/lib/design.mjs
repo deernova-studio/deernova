@@ -1,53 +1,61 @@
-import { readdir } from 'node:fs/promises';
+import { readdir, stat } from 'node:fs/promises';
 import { join, posix } from 'node:path';
 import { read } from './files.mjs';
 
-// The skill folder is the single source of truth; the website and the npm package read from it.
+// The skill folder is the single source of truth; the website and npm packages read from it.
+// English lives in skills/ (default); Chinese Markdown mirrors live in skills-zh/.
 export const SKILL_DIR = 'skills/deernova-style';
+export const MATERIAL_SKILL_DIR = 'skills/deernova-material';
+export const skillDir = (name, lang = 'en') => (lang === 'zh' ? `skills-zh/${name}` : `skills/${name}`);
+export const pick = (obj, key, lang = 'en') => (lang === 'en' ? (obj?.[`${key}En`] ?? obj?.[key]) : obj?.[key]);
 
 export const readTokens = async root => JSON.parse(await read(join(root, SKILL_DIR, 'assets/tokens.json')));
-// The material skill documents the icons, loaders and logos; its name tables are generated from the packages.
-export const MATERIAL_SKILL_DIR = 'skills/deernova-material';
-
-// The icon and logo lists live with their packages; the material skill embeds generated tables from them.
 export const readIconManifest = async root => JSON.parse(await read(join(root, 'packages/material/icons/icons.json')));
 export const readLogoManifest = async root => JSON.parse(await read(join(root, 'packages/material/logos/logos.json')));
 
-export function renderLogoTables(manifest) {
+export function renderLogoTables(manifest, lang = 'en') {
   const out = [];
+  const head = lang === 'zh' ? '| id | 名字 | 指代 |' : '| id | Name | Represents |';
   for (const set of manifest.sets) {
-    out.push(`### ${set.title}（\`logos/${set.id}/\`）`, '');
+    const title = pick(set, 'title', lang);
+    out.push(lang === 'zh' ? `### ${title}（\`logos/${set.id}/\`）` : `### ${title} (\`logos/${set.id}/\`)`, '');
     for (const group of set.groups) {
-      out.push(`**${group.title}**`, '', '| id | 名字 | 指代 |', '| --- | --- | --- |');
-      for (const logo of group.logos) out.push(`| \`${logo.id}\` | ${cell(logo.name)} | ${logo.for ? cell(logo.for) : ''} |`);
+      out.push(`**${pick(group, 'title', lang)}**`, '', head, '| --- | --- | --- |');
+      for (const logo of group.logos) {
+        const displayName = pick(logo, 'name', lang);
+        const rep = pick(logo, 'for', lang);
+        out.push(`| \`${logo.id}\` | ${cell(displayName)} | ${rep ? cell(rep) : ''} |`);
+      }
       out.push('');
     }
   }
   return out.join('\n').trimEnd();
 }
 
-export function renderIconTables(manifest) {
+export function renderIconTables(manifest, lang = 'en') {
   const out = [];
+  const head = lang === 'zh' ? '| 名字 | 用途 | SF Symbols |' : '| Name | Purpose | SF Symbols |';
+  const custom = lang === 'zh' ? '自定义 Symbol（待导出）' : 'Custom symbol';
   for (const group of manifest.groups) {
-    out.push(`**${group.title}**`, '', '| 名字 | 用途 | SF Symbols |', '| --- | --- | --- |');
-    for (const icon of group.icons) out.push(`| \`${icon.name}\` | ${icon.label} | ${icon.sf ? `\`${icon.sf}\`` : '自定义 Symbol（待导出）'} |`);
+    out.push(`**${pick(group, 'title', lang)}**`, '', head, '| --- | --- | --- |');
+    for (const icon of group.icons) out.push(`| \`${icon.name}\` | ${pick(icon, 'label', lang)} | ${icon.sf ? `\`${icon.sf}\`` : custom} |`);
     out.push('');
   }
   return out.join('\n').trimEnd();
 }
 
-// Groups in the order they are documented. Palette and color are handled separately.
+// Groups in documentation order. Palette and color are handled separately.
 export const GROUPS = [
-  ['space', '间距'],
-  ['radius', '圆角'],
-  ['stroke', '线宽'],
-  ['line', '线形'],
-  ['shadow', '阴影'],
-  ['layer', '层级'],
-  ['motion', '动效'],
-  ['opacity', '不透明度'],
-  ['glass', '玻璃'],
-  ['layout', '布局']
+  ['space', 'Spacing', '间距'],
+  ['radius', 'Radius', '圆角'],
+  ['stroke', 'Stroke', '线宽'],
+  ['line', 'Line style', '线形'],
+  ['shadow', 'Shadow', '阴影'],
+  ['layer', 'Layer', '层级'],
+  ['motion', 'Motion', '动效'],
+  ['opacity', 'Opacity', '不透明度'],
+  ['glass', 'Glass', '玻璃'],
+  ['layout', 'Layout', '布局']
 ];
 
 const GENERATED = 'Generated from tokens.json by `npm run tokens`. Do not edit by hand.';
@@ -60,10 +68,15 @@ const camel = name => name.replace(/-([a-z0-9])/g, (_, c) => c.toUpperCase());
 export const densityIds = tokens => tokens.densities.map(density => density.id);
 
 // Every token that is not a color, in documentation order, tagged with its group.
-export function groupTokens(tokens) {
-  const groups = GROUPS.map(([key, title]) => ({ key, title, note: tokens[key].note, tokens: tokens[key].tokens }));
+export function groupTokens(tokens, lang = 'en') {
+  const groups = GROUPS.map(([key, titleEn, titleZh]) => ({
+    key,
+    title: lang === 'zh' ? titleZh : titleEn,
+    note: pick(tokens[key], 'note', lang),
+    tokens: tokens[key].tokens
+  }));
   for (const component of tokens.components) {
-    groups.push({ key: component.id, title: component.title, component, tokens: component.tokens });
+    groups.push({ key: component.id, title: pick(component, 'title', lang), component, tokens: component.tokens });
   }
   return groups;
 }
@@ -112,8 +125,6 @@ function themedDeclarations(tokens, theme) {
     lines.push(`--${token.name}: ${cssValue(tokens, isThemed(token) ? token.value[theme] : token.value)};`);
   }
   for (const token of tokens.shadow.tokens) lines.push(`--${token.name}: ${token.value[theme]};`);
-  // Light text on a dark ground reads heavier, so dark themes step every weight down. The shorthands are
-  // re-declared here so an element switched to dark with data-theme picks up the lighter weights too.
   const [regular] = tokens.type.weights;
   for (const weight of tokens.type.weights) lines.push(`--${weight.name}: ${theme === 'dark' ? weight.dark : weight.value};`);
   lines.push(`--weight-shift: ${theme === 'dark' ? regular.dark - regular.value : 0};`);
@@ -156,7 +167,7 @@ const block = (selector, lines, indent = '') =>
 export function renderTokensCss(tokens) {
   const [fallback] = densityIds(tokens);
   return [
-    `/* ${GENERATED}\n *\n * 主题：浅色是默认值；系统切到深色时自动换成深色。在 <html> 或任何元素上设置\n *   data-theme="light" / "dark" 可以强制指定，去掉属性就跟随系统。\n * 密度：默认 desktop（Web 应用）；触屏设备（pointer: coarse）自动换成 touch。在 <html> 或任何元素上设置\n *   data-density="desktop" / "touch" / "comfortable" 可以强制指定。\n */`,
+    `/* ${GENERATED}\n *\n * Theme: light by default; follows prefers-color-scheme: dark automatically.\n *   Set data-theme="light" | "dark" on <html> or any element to force a theme.\n * Density: desktop by default (web apps); coarse pointers switch to touch automatically.\n *   Set data-density="desktop" | "touch" | "comfortable" to force a density.\n */`,
     block(':root,\n[data-theme="light"]', ['color-scheme: light;', ...themedDeclarations(tokens, 'light')]),
     `@media (prefers-color-scheme: dark) {\n${block(':root:not([data-theme="light"])', ['color-scheme: dark;', ...themedDeclarations(tokens, 'dark')], '  ')}\n}`,
     block('[data-theme="dark"]', ['color-scheme: dark;', ...themedDeclarations(tokens, 'dark')]),
@@ -196,7 +207,7 @@ export function renderTailwindCss(tokens) {
     '--default-transition-duration: var(--duration-instant);',
     '--default-transition-timing-function: var(--ease-standard);');
   return [
-    `/* ${GENERATED}\n *\n * Tailwind CSS v4。在全局样式里依次引入：\n *   @import "tailwindcss";\n *   @import "./tokens.css";\n *   @import "./tailwind.css";\n * tokens.css 不要放进 @layer：它要覆盖 Tailwind 默认主题里同名的 --font-*、--radius-*。\n * 用法：bg-surface text-ink border-line、text-body、h-control-md px-button-x-md rounded-button、shadow-float。\n */`,
+    `/* ${GENERATED}\n *\n * Tailwind CSS v4. Import in order in your global stylesheet:\n *   @import "tailwindcss";\n *   @import "./tokens.css";\n *   @import "./tailwind.css";\n * Keep tokens.css outside @layer so it overrides Tailwind's default --font-* and --radius-* tokens.\n * Usage: bg-surface text-ink border-line, text-body, h-control-md px-button-x-md rounded-button, shadow-float.\n */`,
     block('@theme inline', lines).replace(/\n {2}\n/g, '\n\n'),
     ''
   ].join('\n\n');
@@ -216,7 +227,7 @@ const swiftNumber = value => {
   return match[2] === 'ms' ? +(parseFloat(match[1]) / 1000).toFixed(3) : parseFloat(match[1]);
 };
 
-// SwiftUI: colors adapt to the appearance; sizes are desktop on macOS and touch on iOS / iPadOS.
+// SwiftUI: colors adapt to appearance; sizes use desktop on macOS and touch on iOS / iPadOS.
 export function renderSwift(tokens) {
   const colors = tokens.color.tokens.filter(token => !webOnly(token));
   const swiftName = name => name === 'accent' ? 'brandAccent' : camel(name);
@@ -225,13 +236,13 @@ export function renderSwift(tokens) {
     if (alias) return `    public static let ${swiftName(token.name)} = ${swiftName(alias)}`;
     const [light, lightAlpha] = swiftColor(resolveColor(tokens, token.value.light));
     const [dark, darkAlpha] = swiftColor(resolveColor(tokens, token.value.dark));
-    return `    /// ${token.usage}\n    public static let ${swiftName(token.name)} = Color(deernovaLight: ${light}, ${lightAlpha}, dark: ${dark}, ${darkAlpha})`;
+    return `    /// ${pick(token, 'usage', 'en')}\n    public static let ${swiftName(token.name)} = Color(deernovaLight: ${light}, ${lightAlpha}, dark: ${dark}, ${darkAlpha})`;
   });
   const styleLines = colors.map(token => `    static var ${swiftName(token.name)}: Color { DeernovaColor.${swiftName(token.name)} }`);
 
   const staticLines = [];
   const densityLines = { desktop: [], touch: [] };
-  for (const group of groupTokens(tokens)) {
+  for (const group of groupTokens(tokens, 'en')) {
     for (const token of group.tokens) {
       if (webOnly(token) || token.swift === false || token.css === false) continue;
       if (isDensity(token)) {
@@ -242,16 +253,16 @@ export function renderSwift(tokens) {
       const number = swiftNumber(token.value);
       if (number === null) continue;
       const type = /ms$/.test(token.value) || group.key === 'opacity' ? 'Double' : 'CGFloat';
-      staticLines.push(`    /// ${token.usage}\n    public static let ${camel(token.name)}: ${type} = ${number}`);
+      staticLines.push(`    /// ${pick(token, 'usage', 'en')}\n    public static let ${camel(token.name)}: ${type} = ${number}`);
     }
   }
-  const fontLines = tokens.type.roles.map(role => `    /// ${role.usage}\n    static var deernova${role.name[0].toUpperCase()}${role.name.slice(1)}: Font {\n        #if os(macOS)\n        ${role.swiftui.macos}\n        #else\n        ${role.swiftui.ios}\n        #endif\n    }`);
+  const fontLines = tokens.type.roles.map(role => `    /// ${pick(role, 'usage', 'en')}\n    static var deernova${role.name[0].toUpperCase()}${role.name.slice(1)}: Font {\n        #if os(macOS)\n        ${role.swiftui.macos}\n        #else\n        ${role.swiftui.ios}\n        #endif\n    }`);
 
   return `// ${GENERATED}
 //
-// Deernova 的 SwiftUI 设计变量。把这个文件加进 App target 即可使用，不需要 Asset Catalog。
-// 颜色跟随浅色 / 深色外观；尺寸在 macOS 上是 desktop 密度，在 iOS 和 iPadOS 上是 touch 密度。
-// macOS 的侧边栏、工具栏、菜单用系统控件和系统尺寸；这里的尺寸用于自己画的内容区。
+// Deernova SwiftUI design tokens. Add this file to your App target — no Asset Catalog required.
+// Colors adapt to Light/Dark appearance; sizes use desktop density on macOS and touch density on iOS/iPadOS.
+// On macOS, use native system controls for sidebars, toolbars, and menus; use these tokens for custom content areas.
 
 import SwiftUI
 #if canImport(UIKit)
@@ -282,21 +293,21 @@ extension Color {
     }
 }
 
-/// 语义颜色。accent 命名为 brandAccent，避开系统的 accentColor。
+/// Semantic colors. \`accent\` is named \`brandAccent\` to avoid colliding with SwiftUI's \`accentColor\`.
 public enum DeernovaColor {
 ${colorLines.join('\n')}
 }
 
-/// 让 .foregroundStyle(.inkSecondary)、.background(.surface, in: …) 直接可用。
+/// Enables \`.foregroundStyle(.inkSecondary)\`, \`.background(.surface, in: ...)\`, etc.
 public extension ShapeStyle where Self == Color {
 ${styleLines.join('\n')}
 }
 
-/// 尺寸、间距、圆角、时长。
+/// Sizes, spacing, radii, and motion durations.
 public enum Deernova {
 ${staticLines.join('\n')}
 
-    // 按密度取值的尺寸：macOS 是 desktop（只用于自己画的内容区），iOS 和 iPadOS 是 touch。
+    // Density-scaled sizes: desktop on macOS (custom content areas), touch on iOS and iPadOS.
     #if os(macOS)
 ${densityLines.desktop.join('\n')}
     #else
@@ -304,7 +315,7 @@ ${densityLines.touch.join('\n')}
     #endif
 }
 
-/// 字体角色。iOS 上是文本样式，支持动态字体。
+/// Typography roles. Uses Dynamic Type text styles on iOS.
 public extension Font {
 ${fontLines.join('\n')}
 }
@@ -313,50 +324,63 @@ ${fontLines.join('\n')}
 
 // ---------- Markdown ----------
 
-const densityHeader = tokens => tokens.densities.map(density => `${density.name}<br>${density.scenes}`);
-export const showDensity = (token, value) => {
-  if (token.name.includes('radius') && value === 999) return '胶囊';
+const densityHeader = (tokens, lang = 'en') =>
+  tokens.densities.map(density => `${pick(density, 'name', lang)}<br>${pick(density, 'scenes', lang)}`);
+
+export const showDensity = (token, value, lang = 'en') => {
+  if (token.name.includes('radius') && value === 999) return lang === 'zh' ? '胶囊' : 'Pill';
   return String(value);
 };
 
-function densityTable(tokens, list, { usage = true } = {}) {
-  const out = [`| Token | ${densityHeader(tokens).join(' | ')} |${usage ? ' 用途 |' : ''}`, `| --- |${' --- |'.repeat(tokens.densities.length)}${usage ? ' --- |' : ''}`];
+function densityTable(tokens, list, { usage = true, lang = 'en' } = {}) {
+  const usageHead = lang === 'zh' ? ' 用途 |' : ' Usage |';
+  const out = [
+    `| Token | ${densityHeader(tokens, lang).join(' | ')} |${usage ? usageHead : ''}`,
+    `| --- |${' --- |'.repeat(tokens.densities.length)}${usage ? ' --- |' : ''}`
+  ];
   for (const token of list) {
-    const values = densityIds(tokens).map(id => showDensity(token, token.values[id]));
-    out.push(`| \`${token.name}\` | ${values.join(' | ')} |${usage ? ` ${cell(token.usage)} |` : ''}`);
+    const values = densityIds(tokens).map(id => showDensity(token, token.values[id], lang));
+    out.push(`| \`${token.name}\` | ${values.join(' | ')} |${usage ? ` ${cell(pick(token, 'usage', lang))} |` : ''}`);
   }
   return out;
 }
 
-function staticTable(list) {
-  const out = ['| Token | 值 | 用途 |', '| --- | --- | --- |'];
-  for (const token of list) out.push(`| \`${token.name}\` | \`${cell(token.value)}\` | ${cell(token.usage)}${webOnly(token) ? '（仅网页）' : ''} |`);
+function staticTable(list, lang = 'en') {
+  const out = [lang === 'zh' ? '| Token | 值 | 用途 |' : '| Token | Value | Usage |', '| --- | --- | --- |'];
+  const webNote = lang === 'zh' ? '（仅网页）' : ' (Web only)';
+  for (const token of list) out.push(`| \`${token.name}\` | \`${cell(token.value)}\` | ${cell(pick(token, 'usage', lang))}${webOnly(token) ? webNote : ''} |`);
   return out;
 }
 
 const link = (from, target, text) => `[${text}](${posix.relative(posix.dirname(from), target)})`;
 
-export function renderScenesTable(tokens, from) {
-  const density = id => tokens.densities.find(item => item.id === id).name;
-  const out = ['| 场景 | 密度 | 输入 | 怎么启用 | 读这里 |', '| --- | --- | --- | --- | --- |'];
+export function renderScenesTable(tokens, from, lang = 'en') {
+  const density = id => pick(tokens.densities.find(item => item.id === id), 'name', lang);
+  const baseDir = skillDir('deernova-style', lang);
+  const out = [
+    lang === 'zh' ? '| 场景 | 密度 | 输入 | 怎么启用 | 读这里 |' : '| Surface | Density | Input | How to enable | Reference |',
+    '| --- | --- | --- | --- | --- |'
+  ];
   for (const scene of tokens.scenes) {
-    const target = join(SKILL_DIR, scene.reference).split('\\').join('/');
-    out.push(`| ${scene.name} | ${density(scene.density)}（\`${scene.density}\`） | ${scene.input} | ${scene.apply} | ${link(from, target, scene.reference.replace(/^references\//, ''))} |`);
+    const target = join(baseDir, scene.reference).split('\\').join('/');
+    const densityLabel = lang === 'zh' ? `${density(scene.density)}（\`${scene.density}\`）` : `${density(scene.density)} (\`${scene.density}\`)`;
+    out.push(`| ${pick(scene, 'name', lang)} | ${densityLabel} | ${pick(scene, 'input', lang)} | ${pick(scene, 'apply', lang)} | ${link(from, target, scene.reference.replace(/^references\//, ''))} |`);
   }
   return out.join('\n');
 }
 
 // The handful of numbers every screen needs, per density: [label, { desktop, touch, comfortable }].
-export function summaryRows(tokens) {
-  const find = name => groupTokens(tokens).flatMap(group => group.tokens).find(token => token.name === name);
+export function summaryRows(tokens, lang = 'en') {
+  const find = name => groupTokens(tokens, lang).flatMap(group => group.tokens).find(token => token.name === name);
   const role = name => tokens.type.roles.find(item => item.name === name);
   const radius = id => {
     const value = find('button-radius').values[id];
-    return value === 999 ? '胶囊' : `圆角 ${value}`;
+    if (lang === 'zh') return value === 999 ? '胶囊' : `圆角 ${value}`;
+    return value === 999 ? 'pill' : `radius ${value}`;
   };
-  const rows = [
+  const rows = lang === 'zh' ? [
     ['正文', id => role('body').values[id].join(' / ')],
-    ['长文、AI 回答（衬线）', id => role('prose').values[id].join(' / ')],
+    ['长文、文章（衬线）', id => role('prose').values[id].join(' / ')],
     ['默认按钮（可见高度）', id => `${find('button-height-md').values[id]}，${radius(id)}`],
     ['小 / 大按钮', id => `${find('button-height-sm').values[id]} / ${find('button-height-lg').values[id]}`],
     ['最小点击区域', id => String(find('hit-min').values[id])],
@@ -365,38 +389,49 @@ export function summaryRows(tokens) {
     ['卡片：圆角 / 内边距', id => `${find('card-radius').values[id]} / ${find('card-padding-y').values[id]} × ${find('card-padding-x').values[id]}`],
     ['页面边距', id => String(find('page-margin').values[id])],
     ['侧边栏宽度', id => String(find('sidebar-width').values[id])]
+  ] : [
+    ['Body', id => role('body').values[id].join(' / ')],
+    ['Long-form prose (serif)', id => role('prose').values[id].join(' / ')],
+    ['Default button (visible height)', id => `${find('button-height-md').values[id]}, ${radius(id)}`],
+    ['Small / large button', id => `${find('button-height-sm').values[id]} / ${find('button-height-lg').values[id]}`],
+    ['Min hit target', id => String(find('hit-min').values[id])],
+    ['Input field', id => String(find('field-height').values[id])],
+    ['List row', id => String(find('row-height').values[id])],
+    ['Card: radius / padding', id => `${find('card-radius').values[id]} / ${find('card-padding-y').values[id]} × ${find('card-padding-x').values[id]}`],
+    ['Page margin', id => String(find('page-margin').values[id])],
+    ['Sidebar width', id => String(find('sidebar-width').values[id])]
   ];
   return rows.map(([label, value]) => [label, Object.fromEntries(densityIds(tokens).map(id => [id, value(id)]))]);
 }
 
 // The quick reference in SKILL.md.
-export function renderSummaryTable(tokens) {
+export function renderSummaryTable(tokens, lang = 'en') {
   const ids = densityIds(tokens);
-  const out = [`| | ${densityHeader(tokens).join(' | ')} |`, `| --- |${' --- |'.repeat(ids.length)}`];
-  for (const [label, values] of summaryRows(tokens)) out.push(`| ${label} | ${ids.map(id => values[id]).join(' | ')} |`);
+  const out = [`| | ${densityHeader(tokens, lang).join(' | ')} |`, `| --- |${' --- |'.repeat(ids.length)}`];
+  for (const [label, values] of summaryRows(tokens, lang)) out.push(`| ${label} | ${ids.map(id => values[id]).join(' | ')} |`);
   return out.join('\n');
 }
 
-export function renderComponentTable(tokens, id) {
+export function renderComponentTable(tokens, id, lang = 'en') {
   const component = tokens.components.find(item => item.id === id);
   if (!component) throw Error(`Unknown component ${id}`);
   const density = component.tokens.filter(isDensity);
   const fixed = component.tokens.filter(token => !isDensity(token));
-  const out = densityTable(tokens, density);
-  if (fixed.length) out.push('', ...staticTable(fixed));
+  const out = densityTable(tokens, density, { lang });
+  if (fixed.length) out.push('', ...staticTable(fixed, lang));
   return out.join('\n');
 }
 
 const BLOCK = /<!-- tokens:([\w-]+) -->\n[\s\S]*?<!-- \/tokens -->/g;
 
 // Hand-written Markdown can embed generated tables between <!-- tokens:name --> and <!-- /tokens -->.
-export function applyGeneratedBlocks(markdown, tokens, from, { icons, logos } = {}) {
+export function applyGeneratedBlocks(markdown, tokens, from, { icons, logos, lang = 'en' } = {}) {
   return markdown.replace(BLOCK, (_, name) => {
-    const body = name === 'icons' ? renderIconTables(icons)
-      : name === 'logos' ? renderLogoTables(logos)
-      : name === 'scenes' ? renderScenesTable(tokens, from)
-      : name === 'summary' ? renderSummaryTable(tokens)
-        : renderComponentTable(tokens, name);
+    const body = name === 'icons' ? renderIconTables(icons, lang)
+      : name === 'logos' ? renderLogoTables(logos, lang)
+      : name === 'scenes' ? renderScenesTable(tokens, from, lang)
+      : name === 'summary' ? renderSummaryTable(tokens, lang)
+        : renderComponentTable(tokens, name, lang);
     return `<!-- tokens:${name} -->\n${body}\n<!-- /tokens -->`;
   });
 }
@@ -414,26 +449,28 @@ export async function skillMarkdownFiles(root, dir = SKILL_DIR) {
   return files.sort();
 }
 
-export function renderTokensMarkdown(tokens) {
-  const from = `${SKILL_DIR}/references/tokens.md`;
-  const out = [
+export function renderTokensMarkdown(tokens, lang = 'en') {
+  const baseDir = skillDir('deernova-style', lang);
+  const from = `${baseDir}/references/tokens.md`;
+  const zh = lang === 'zh';
+  const out = zh ? [
     '# 设计变量',
     '',
-    '由 `assets/tokens.json` 生成（在 deernova 仓库里运行 `npm run tokens`），不要手改。同一份数据还生成了 `assets/tokens.css`（CSS 变量）、`assets/tailwind.css`（Tailwind v4 主题）和 `assets/DeernovaTokens.swift`（SwiftUI）。CSS 变量名和这里的 token 名一致，例如 `var(--ink)`、`var(--button-height-md)`。',
+    '由 `assets/tokens.json` 生成（运行 `npm run tokens`），不要手改。同一份数据还生成 `assets/tokens.css`、`assets/tailwind.css` 和 `assets/DeernovaTokens.swift`。CSS 变量名和 token 名一致，例如 `var(--ink)`、`var(--button-height-md)`。',
     '',
     '每个 token 的值只取决于两件事：**主题**（浅色 / 深色）和**密度**（桌面 / 触控 / 舒展）。token 名字里不出现平台，平台差异全部放在值里。',
     '',
     '## 场景与密度',
     '',
-    renderScenesTable(tokens, from),
+    renderScenesTable(tokens, from, lang),
     '',
     '| 密度 | 说明 |',
     '| --- | --- |',
-    ...tokens.densities.map(density => `| ${density.name}（\`${density.id}\`） | ${density.note} |`),
+    ...tokens.densities.map(density => `| ${pick(density, 'name', lang)}（\`${density.id}\`） | ${pick(density, 'note', lang)} |`),
     '',
     '## 原始色板',
     '',
-    tokens.palette.note,
+    pick(tokens.palette, 'note', lang),
     '',
     '| Token | 值 |',
     '| --- | --- |',
@@ -441,12 +478,43 @@ export function renderTokensMarkdown(tokens) {
     '',
     '## 颜色',
     '',
-    tokens.color.note,
-    '“= `ink`” 表示这个变量直接引用另一个语义颜色。',
+    pick(tokens.color, 'note', lang),
+    '“= `ink`” 表示直接引用另一个语义颜色。',
     '',
     '| Token | 浅色 | 深色 | 用途 |',
     '| --- | --- | --- | --- |'
+  ] : [
+    '# Design Tokens',
+    '',
+    'Generated from `assets/tokens.json` via `npm run tokens`. Do not edit by hand. The same source generates `assets/tokens.css`, `assets/tailwind.css`, and `assets/DeernovaTokens.swift`. CSS custom properties match token names (`var(--ink)`, `var(--button-height-md)`).',
+    '',
+    'Every token depends only on **theme** (light / dark) and **density** (desktop / touch / comfortable). Token names are platform-neutral; platform differences live in density values.',
+    '',
+    '## Surfaces & Densities',
+    '',
+    renderScenesTable(tokens, from, lang),
+    '',
+    '| Density | Description |',
+    '| --- | --- |',
+    ...tokens.densities.map(density => `| ${pick(density, 'name', lang)} (\`${density.id}\`) | ${pick(density, 'note', lang)} |`),
+    '',
+    '## Raw Palette',
+    '',
+    pick(tokens.palette, 'note', lang),
+    '',
+    '| Token | Value |',
+    '| --- | --- |',
+    ...tokens.palette.tokens.map(token => `| \`${token.name}\` | \`${token.value}\` |`),
+    '',
+    '## Semantic Colors',
+    '',
+    pick(tokens.color, 'note', lang),
+    '`= ink` means the token aliases another semantic color.',
+    '',
+    '| Token | Light | Dark | Usage |',
+    '| --- | --- | --- | --- |'
   ];
+
   const showColor = value => {
     const alias = aliasOf(value);
     if (!alias) return `\`${value}\``;
@@ -455,43 +523,62 @@ export function renderTokensMarkdown(tokens) {
   };
   for (const token of tokens.color.tokens) {
     const [light, dark] = ['light', 'dark'].map(theme => showColor(isThemed(token) ? token.value[theme] : token.value));
-    out.push(`| \`${token.name}\` | ${light} | ${dark} | ${cell(token.usage)} |`);
+    out.push(`| \`${token.name}\` | ${light} | ${dark} | ${cell(pick(token, 'usage', lang))} |`);
   }
 
-  out.push('', '## 字体', '', tokens.type.note, '', '| 字族 | CSS 变量 | 字体栈 |', '| --- | --- | --- |');
+  out.push(
+    '', zh ? '## 字体' : '## Typography', '', pick(tokens.type, 'note', lang), '',
+    zh ? '| 字族 | CSS 变量 | 字体栈 |' : '| Family | CSS Variable | Font Stack |', '| --- | --- | --- |'
+  );
   for (const [name, stack] of Object.entries(tokens.type.families)) out.push(`| ${name} | \`--font-${name}\` | \`${cell(stack)}\` |`);
-  out.push('', '### 字重', '', tokens.type.weightsNote, '', '| Token | 浅色 | 深色 | 用途 |', '| --- | --- | --- | --- |');
-  for (const weight of tokens.type.weights) out.push(`| \`${weight.name}\` | \`${weight.value}\` | \`${weight.dark}\` | ${cell(weight.usage)} |`);
-  out.push('', '### 字号角色', '',
-    '每个角色生成 `--type-<角色>`（`font` 简写，可以直接写 `font: var(--type-body)`）、`--type-<角色>-size` 和 `--type-<角色>-line`。表里是“字号 / 行高”。', '',
-    `| 角色 | 字族 | 字重 | ${densityHeader(tokens).join(' | ')} | SwiftUI（macOS / iOS） | 用途 |`,
-    `| --- | --- | --- |${' --- |'.repeat(tokens.densities.length)} --- | --- |`);
+  out.push(
+    '', zh ? '### 字重' : '### Weights', '', pick(tokens.type, 'weightsNote', lang), '',
+    zh ? '| Token | 浅色 | 深色 | 用途 |' : '| Token | Light | Dark | Usage |', '| --- | --- | --- | --- |'
+  );
+  for (const weight of tokens.type.weights) out.push(`| \`${weight.name}\` | \`${weight.value}\` | \`${weight.dark}\` | ${cell(pick(weight, 'usage', lang))} |`);
+  out.push(
+    '', zh ? '### 字号角色' : '### Type Roles', '',
+    zh
+      ? '每个角色生成 `--type-<角色>`（`font` 简写，可直接写 `font: var(--type-body)`）、`--type-<角色>-size` 和 `--type-<角色>-line`。表里是“字号 / 行高”。'
+      : 'Each role emits `--type-<role>` (`font` shorthand, e.g. `font: var(--type-body)`), `--type-<role>-size`, and `--type-<role>-line`. Values are `size / line-height`.',
+    '',
+    zh
+      ? `| 角色 | 字族 | 字重 | ${densityHeader(tokens, lang).join(' | ')} | SwiftUI（macOS / iOS） | 用途 |`
+      : `| Role | Family | Weight | ${densityHeader(tokens, lang).join(' | ')} | SwiftUI (macOS / iOS) | Usage |`,
+    `| --- | --- | --- |${' --- |'.repeat(tokens.densities.length)} --- | --- |`
+  );
   for (const role of tokens.type.roles) {
     const values = densityIds(tokens).map(id => role.values[id].join(' / '));
-    out.push(`| \`${role.name}\` | ${role.family} | ${role.weight} | ${values.join(' | ')} | \`${cell(role.swiftui.macos)}\` / \`${cell(role.swiftui.ios)}\` | ${cell(role.usage)} |`);
+    out.push(`| \`${role.name}\` | ${role.family} | ${role.weight} | ${values.join(' | ')} | \`${cell(role.swiftui.macos)}\` / \`${cell(role.swiftui.ios)}\` | ${cell(pick(role, 'usage', lang))} |`);
   }
 
-  for (const [key, title] of GROUPS) {
+  for (const [key, titleEn, titleZh] of GROUPS) {
     const group = tokens[key];
-    out.push('', `## ${title}`, '');
-    if (group.note) out.push(group.note, '');
+    out.push('', `## ${zh ? titleZh : titleEn}`, '');
+    const note = pick(group, 'note', lang);
+    if (note) out.push(note, '');
     if (key === 'shadow') {
-      out.push('| Token | 浅色 | 深色 | 用途 |', '| --- | --- | --- | --- |');
-      for (const token of group.tokens) out.push(`| \`${token.name}\` | \`${cell(token.value.light)}\` | \`${cell(token.value.dark)}\` | ${cell(token.usage)} |`);
+      out.push(zh ? '| Token | 浅色 | 深色 | 用途 |' : '| Token | Light | Dark | Usage |', '| --- | --- | --- | --- |');
+      for (const token of group.tokens) out.push(`| \`${token.name}\` | \`${cell(token.value.light)}\` | \`${cell(token.value.dark)}\` | ${cell(pick(token, 'usage', lang))} |`);
       continue;
     }
     const fixed = group.tokens.filter(token => !isDensity(token));
     const density = group.tokens.filter(isDensity);
-    if (fixed.length) out.push(...staticTable(fixed));
+    if (fixed.length) out.push(...staticTable(fixed, lang));
     if (fixed.length && density.length) out.push('');
-    if (density.length) out.push(...densityTable(tokens, density));
+    if (density.length) out.push(...densityTable(tokens, density, { lang }));
   }
 
-  out.push('', '## 组件尺寸', '', '按密度取值。每个组件的完整规格和写法见对应的组件说明。');
+  out.push('', zh ? '## 组件尺寸' : '## Component Sizes', '', zh ? '按密度取值。每个组件的完整规格和写法见对应的组件说明。' : 'Scaled by density. See each component spec for states, CSS, and SwiftUI.');
   for (const component of tokens.components) {
-    out.push('', `### ${component.title}`, '', `见 ${link(from, `${SKILL_DIR}/${component.reference}`, component.reference.replace(/^references\//, ''))}。`, '', renderComponentTable(tokens, component.id));
+    const refLink = link(from, `${baseDir}/${component.reference}`, component.reference.replace(/^references\//, ''));
+    out.push('', `### ${pick(component, 'title', lang)}`, '', zh ? `见 ${refLink}。` : `See ${refLink}.`, '', renderComponentTable(tokens, component.id, lang));
   }
   return out.join('\n') + '\n';
+}
+
+async function dirExists(path) {
+  try { return (await stat(path)).isDirectory(); } catch { return false; }
 }
 
 // Paths of generated files relative to the repository root, so callers can write or compare them.
@@ -500,18 +587,32 @@ export async function renderTokenOutputs(root, tokens) {
     [`${SKILL_DIR}/assets/tokens.css`]: renderTokensCss(tokens),
     [`${SKILL_DIR}/assets/tailwind.css`]: renderTailwindCss(tokens),
     [`${SKILL_DIR}/assets/DeernovaTokens.swift`]: renderSwift(tokens),
-    [`${SKILL_DIR}/references/tokens.md`]: renderTokensMarkdown(tokens)
+    [`${SKILL_DIR}/references/tokens.md`]: renderTokensMarkdown(tokens, 'en')
   };
-  for (const dir of [SKILL_DIR, MATERIAL_SKILL_DIR]) {
-    for (const file of await skillMarkdownFiles(root, dir)) {
-      if (dir === SKILL_DIR && file === 'references/tokens.md') continue;
-      const path = `${dir}/${file}`;
-      const source = await read(join(root, path));
-      if (!source.includes('<!-- tokens:')) continue;
-      outputs[path] = applyGeneratedBlocks(source, tokens, path, {
-        icons: source.includes('<!-- tokens:icons -->') ? await readIconManifest(root) : null,
-        logos: source.includes('<!-- tokens:logos -->') ? await readLogoManifest(root) : null
-      });
+  let iconsManifest = null;
+  let logosManifest = null;
+  const getIcons = async () => (iconsManifest ??= await readIconManifest(root));
+  const getLogos = async () => (logosManifest ??= await readLogoManifest(root));
+
+  for (const lang of ['en', 'zh']) {
+    const styleRoot = skillDir('deernova-style', lang);
+    const materialRoot = skillDir('deernova-material', lang);
+    if (lang === 'zh' && !(await dirExists(join(root, styleRoot)))) continue;
+    if (lang === 'zh') outputs[`${styleRoot}/references/tokens.md`] = renderTokensMarkdown(tokens, 'zh');
+
+    for (const dir of [styleRoot, materialRoot]) {
+      if (!(await dirExists(join(root, dir)))) continue;
+      for (const file of await skillMarkdownFiles(root, dir)) {
+        if (dir === styleRoot && file === 'references/tokens.md') continue;
+        const path = `${dir}/${file}`;
+        const source = await read(join(root, path));
+        if (!source.includes('<!-- tokens:')) continue;
+        outputs[path] = applyGeneratedBlocks(source, tokens, path, {
+          icons: source.includes('<!-- tokens:icons -->') ? await getIcons() : null,
+          logos: source.includes('<!-- tokens:logos -->') ? await getLogos() : null,
+          lang
+        });
+      }
     }
   }
   return outputs;

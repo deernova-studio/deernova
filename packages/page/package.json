@@ -13,7 +13,8 @@
   },
   "files": [
     "bin",
-    "skill"
+    "skill",
+    "skill-zh"
   ],
   "description": "Install the Deernova page layout skill into an existing repository"
 }

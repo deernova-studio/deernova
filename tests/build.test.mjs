@@ -23,7 +23,7 @@ test('each npm package carries its skill folder byte for byte and the shared ins
     const pkg = `packages/${skill.package}`;
     const { name, version } = JSON.parse(await readFile(`${pkg}/package.json`, 'utf8'));
     const manifest = JSON.parse(await readFile(`${pkg}/skill/manifest.json`, 'utf8'));
-    assert.deepEqual([manifest.name, manifest.package, manifest.version], [skill.name, name, version]);
+    assert.deepEqual([manifest.name, manifest.package, manifest.version, manifest.lang], [skill.name, name, version, 'en']);
     assert.equal(manifest.sourceHash, await hashTree(`${pkg}/skill`));
     const dir = `skills/${skill.name}`;
     const source = await files(dir);
@@ -31,6 +31,9 @@ test('each npm package carries its skill folder byte for byte and the shared ins
       assert.deepEqual(await readFile(join(pkg, 'skill', relative(dir, file))), await readFile(file), file);
     }
     assert.equal((await files(`${pkg}/skill`)).length, source.length + 1, 'only manifest.json is added');
+    const zhManifest = JSON.parse(await readFile(`${pkg}/skill-zh/manifest.json`, 'utf8'));
+    assert.deepEqual([zhManifest.name, zhManifest.package, zhManifest.version, zhManifest.lang], [skill.name, name, version, 'zh']);
+    assert.equal(zhManifest.sourceHash, await hashTree(`${pkg}/skill-zh`));
     assert.deepEqual(await readFile(`${pkg}/bin/cli.mjs`), cli, `${pkg} ships the shared installer`);
   }
   const { version } = JSON.parse(await readFile('package.json', 'utf8'));
@@ -40,7 +43,7 @@ test('each npm package carries its skill folder byte for byte and the shared ins
 test('builds leave sources alone, and website edits do not change the skill', async () => {
   const root = await mkdtemp(join(tmpdir(), 'deernova-build-'));
   try {
-    for (const path of ['skills', 'apps', 'packages/material', 'packages/style/package.json', 'packages/page/package.json', 'package.json']) await cp(resolve(path), join(root, path), { recursive: true });
+    for (const path of ['skills', 'skills-zh', 'apps', 'packages/material', 'packages/style/package.json', 'packages/page/package.json', 'package.json']) await cp(resolve(path), join(root, path), { recursive: true });
     const sources = async () => Promise.all(['skills', 'apps', 'packages/material/icons/src'].map(path => hashTree(join(root, path))));
     const before = await sources();
     const skill = await buildSkill({ root });
@@ -63,13 +66,16 @@ test('builds leave sources alone, and website edits do not change the skill', as
 });
 
 test('website pages are fully rendered and only reference files that exist', async () => {
-  const { PAGES } = await import('../scripts/build-site.mjs');
-  for (const page of PAGES.map(name => `${name}.html`)) {
-    const html = await readFile(join('dist', page), 'utf8');
+  const { SITE_FILES } = await import('../scripts/build-site.mjs');
+  for (const page of SITE_FILES) {
+    const file = join('dist', page);
+    const html = await readFile(file, 'utf8');
     assert.doesNotMatch(html, /\{\{\w+\}\}/, `${page} has an unfilled placeholder`);
     for (const [, target] of html.matchAll(/(?:src|href)="([^"#]+)/g)) {
       if (/^(https?:|mailto:)/.test(target)) continue;
-      await stat(join('dist', target === './' ? 'index.html' : target));
+      const baseDir = dirname(file);
+      const resolved = target.endsWith('/') ? join(baseDir, target, 'index.html') : join(baseDir, target);
+      await stat(resolved);
     }
     for (const [, id] of html.matchAll(/href="#([^"]+)"/g)) assert.match(html, new RegExp(`id="${id}"`), `${page} links to missing #${id}`);
   }

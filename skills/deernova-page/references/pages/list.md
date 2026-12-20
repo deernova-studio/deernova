@@ -1,41 +1,23 @@
-# 列表页
+# List
 
-应用里浏览一组同类条目、挑出一条来处理：任务、订单、联系人、文件、笔记、邮件。有两种排法：默认是**单栏列表**，点一行就地处理或打开它的[详情页](detail.md)；要一条接一条地读时（邮件、笔记、消息）用**列表加详情**，左边列表、右边当前这一条。条目有很多可比较的属性（大小、金额、负责人）时改用[表格](../../../deernova-style/references/components/table.md)，条目以图片为主时用[卡片页](cards.md)。
+Browse homogeneous items and act on one: tasks, orders, contacts, files, notes, emails. Default is a **single-column list** (act in place or open [detail](detail.md)); use **list + detail** (list left, active item right) for sequential reading like mail or notes. Use a [table](../../../deernova-style/references/components/table.md) to compare many attributes, or [cards](cards.md) for visual items.
 
-## 区块
+## Sections
 
-| 区块 | 放什么 | 必须 |
+| Section | Contents | Required |
 | --- | --- | --- |
-| 顶栏 | 当前范围的名字（「全部笔记」）、新建，最多再加一个视图切换 | 是 |
-| 筛选行 | 搜索框、一到三个最常用的筛选、排序。条目少于一屏时不要 | 否 |
-| 已生效的筛选 | 每个筛选一个标签，可以单独去掉，末尾「清除」 | 有筛选时 |
-| 列表 | 每行一个主文字加一个次要值（时间或状态），行高一致。按时间排序时可以分组（今天、本周、更早）；按截止日期排时过期的排在最前，日期用 `danger` 色 | 是 |
-| 行尾操作 | 每行最多一两个常用操作，悬停时才出现、触屏上常驻；其余放右键菜单 | 否 |
-| 详情 | 列表加详情时，右边是选中的那一条，正文不超过 `content-max` | 列表加详情时 |
+| Toolbar | Scope title ("All Notes"), create action, at most one view switcher | Yes |
+| Filter bar | Search, 1–3 filters, sort; omit when items fit on one screen | No |
+| Active filters | Removable filter chips ending with "Clear" | When filtered |
+| List | Title + one secondary value (time/status), uniform height; group by time, or put overdue items first in `danger` | Yes |
+| Row actions | 1–2 hover actions (always visible on touch); rest in context menu | No |
+| Detail | Right pane in list + detail, capped at `content-max` | List + detail |
 
-**单栏列表**（默认）
+- **Single-column (default)**: Centered up to `wide-max` with hairline dividers (no cards). Click opens detail or acts in place; checkboxes and trailing actions don't trigger open. Follows [flat list](../../../deernova-style/references/components/list.md): checkboxes, status icons, and trailing meta align to line 1; avatars/marks center on text; subtitle max 2 lines.
+- **List + detail**: `pane-width` resizable list; independent scroll; opens with first item selected and advances on delete.
+- **Shared**: Filter left, sort far right. Back navigation preserves filters, sort, scroll, and selection. Load more on scroll and always provide search.
 
-- 用在条目各自独立、找到一条就去处理的场合：任务、订单、联系人、文件、通知。
-- 列表在内容区里居中，宽不超过 `wide-max`；一行一条，行之间一条细线，不放进卡片。
-- 点一行打开详情页，或者就地完成（勾选任务、切换状态）；勾选框、行尾操作不触发打开。
-- 行比列表加详情里的更舒展：主文字一行，下面是灰色的所属（项目、客户）或备注，行尾是时间或金额。
-- 行用 style 的[平铺列表](../../../deernova-style/references/components/list.md#平铺列表)：整行可点，勾选框、状态图标、行尾的时间和操作都和主文字的第一行对齐，头像和标记和整块文字垂直居中，备注最多两行。
-
-**列表加详情**
-
-- 用在要连续读很多条的场合：邮件、笔记、消息、工单。
-- 列表栏宽 `pane-width`，可以拖动；列表和详情各自滚动，互不带动。
-- 打开时选中第一条，详情不空着；用户删掉当前这条后，选中下一条。
-
-**两种都要遵守**
-
-- 筛选减少条目，排序只改顺序，两者分开放：筛选在左，排序在筛选行最右边。
-- 从详情返回列表时，保留筛选、排序、滚动位置和选中项，不重新加载、不跳回顶部。
-- 条目多时按需加载，滚到底自动接上；用户要找某一条时，靠搜索，不靠一直往下翻。
-
-## 网页
-
-HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机浏览器见本节最后。
+## Web
 
 ```css
 .dn-rows-page { max-width: var(--wide-max); margin-inline: auto; }
@@ -76,7 +58,7 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
   .dn-split:not(.is-detail-open) .dn-split-detail { display: none; }
   .dn-split.is-detail-open .dn-split-list { display: none; }
 }
-/* 窄屏：筛选和排序收进「筛选」按钮，按钮上是已生效的数量；搜索和它在同一行 */
+/* Narrow screens: collapse filters/sort into a Filter button with active count on the search row */
 @media (max-width: 760px) {
   :is(.dn-rows-bar, .dn-filter-bar) { flex-wrap: nowrap; }
   :is(.dn-rows-bar, .dn-filter-bar) > .dn-input-group { flex: 1 1 0; width: auto; min-width: 0; }
@@ -85,36 +67,30 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 }
 ```
 
-单栏列表：在内容区里居中，一行一条、行之间一条细线；勾选就地完成，点标题打开详情页，「更多」悬停时才出现：
+Single-column list:
 
 ```html
 <div class="dn-app ex-page">
   <div class="dn-app-main">
     <header class="dn-toolbar">
-      <h2 class="dn-toolbar-title"><span>我的任务</span></h2>
-      <div class="dn-toolbar-actions"><button class="dn-icon-button" type="button" aria-label="新建任务"><svg class="dn-icon" aria-hidden="true"><use href="#dn-plus"/></svg></button></div>
+      <h2 class="dn-toolbar-title"><span>My Tasks</span></h2>
+      <div class="dn-toolbar-actions"><button class="dn-icon-button" type="button" aria-label="New task"><svg class="dn-icon" aria-hidden="true"><use href="#dn-plus"/></svg></button></div>
     </header>
     <div class="dn-app-content">
       <div class="dn-rows-page">
         <div class="dn-rows-bar">
-          <label class="dn-input-group"><svg class="dn-icon" aria-hidden="true"><use href="#dn-search"/></svg><input type="search" placeholder="搜索任务" aria-label="搜索任务"></label>
-          <button class="dn-button dn-filter-chip" type="button" aria-label="去掉筛选：未完成">未完成<svg class="dn-icon" aria-hidden="true"><use href="#dn-close"/></svg></button>
-          <button class="dn-button is-plain dn-filter-sort" type="button">截止日期<svg class="dn-icon" aria-hidden="true"><use href="#dn-chevron-down"/></svg></button>
-          <button class="dn-button dn-filter-toggle" type="button" aria-haspopup="menu" aria-label="筛选和排序，已生效 1 个筛选">筛选<span class="dn-badge" aria-hidden="true">1</span></button>
+          <label class="dn-input-group"><svg class="dn-icon" aria-hidden="true"><use href="#dn-search"/></svg><input type="search" placeholder="Search tasks" aria-label="Search tasks"></label>
+          <button class="dn-button dn-filter-chip" type="button" aria-label="Remove filter: Incomplete">Incomplete<svg class="dn-icon" aria-hidden="true"><use href="#dn-close"/></svg></button>
+          <button class="dn-button is-plain dn-filter-sort" type="button">Due date<svg class="dn-icon" aria-hidden="true"><use href="#dn-chevron-down"/></svg></button>
+          <button class="dn-button dn-filter-toggle" type="button" aria-haspopup="menu" aria-label="Filters and sort, 1 active">Filter<span class="dn-badge" aria-hidden="true">1</span></button>
         </div>
         <ul class="dn-rows">
-          <li class="dn-rows-group">已过期</li>
-          <li class="dn-rows-item"><span class="dn-choice-box"><input type="checkbox" aria-label="完成：支付超时复盘的改进上线"><svg class="dn-icon is-check" aria-hidden="true"><use href="#dn-check"/></svg></span><a class="dn-rows-text" href="#"><span class="dn-rows-title">支付超时复盘的改进上线</span><span class="dn-rows-detail">支付：重试间隔改成指数退避，失败三次以后转人工处理。上线前要和风控确认新的阈值，灰度期间每天看一次超时率，以及重复扣款的工单数量有没有下降。</span></a><span class="dn-rows-meta is-overdue">11月28日</span><button class="dn-icon-button dn-rows-actions" type="button" aria-label="更多" aria-haspopup="menu"><svg class="dn-icon" aria-hidden="true"><use href="#dn-more"/></svg></button></li>
-          <li class="dn-rows-group">今天</li>
-          <li class="dn-rows-item"><span class="dn-choice-box"><input type="checkbox" aria-label="完成：回复法务关于隐私条款的问题"><svg class="dn-icon is-check" aria-hidden="true"><use href="#dn-check"/></svg></span><a class="dn-rows-text" href="#"><span class="dn-rows-title">回复法务关于隐私条款的问题</span><span class="dn-rows-detail">官网改版</span></a><span class="dn-rows-meta">15:00</span><button class="dn-icon-button dn-rows-actions" type="button" aria-label="更多" aria-haspopup="menu"><svg class="dn-icon" aria-hidden="true"><use href="#dn-more"/></svg></button></li>
-          <li class="dn-rows-item"><span class="dn-choice-box"><input type="checkbox" aria-label="完成：设置页先出交互稿"><svg class="dn-icon is-check" aria-hidden="true"><use href="#dn-check"/></svg></span><a class="dn-rows-text" href="#"><span class="dn-rows-title">设置页先出交互稿</span><span class="dn-rows-detail">设置页改版</span></a><span class="dn-rows-meta">18:00</span><button class="dn-icon-button dn-rows-actions" type="button" aria-label="更多" aria-haspopup="menu"><svg class="dn-icon" aria-hidden="true"><use href="#dn-more"/></svg></button></li>
-          <li class="dn-rows-group">本周</li>
-          <li class="dn-rows-item"><span class="dn-choice-box"><input type="checkbox" aria-label="完成：约设计组过一遍侧边栏"><svg class="dn-icon is-check" aria-hidden="true"><use href="#dn-check"/></svg></span><a class="dn-rows-text" href="#"><span class="dn-rows-title">约设计组过一遍侧边栏</span><span class="dn-rows-detail">首页改版</span></a><span class="dn-rows-meta">周四</span><button class="dn-icon-button dn-rows-actions" type="button" aria-label="更多" aria-haspopup="menu"><svg class="dn-icon" aria-hidden="true"><use href="#dn-more"/></svg></button></li>
-          <li class="dn-rows-item"><span class="dn-choice-box"><input type="checkbox" aria-label="完成：评审新版定价页"><svg class="dn-icon is-check" aria-hidden="true"><use href="#dn-check"/></svg></span><a class="dn-rows-text" href="#"><span class="dn-rows-title">评审新版定价页</span><span class="dn-rows-detail">官网改版</span></a><span class="dn-rows-meta">周五</span><button class="dn-icon-button dn-rows-actions" type="button" aria-label="更多" aria-haspopup="menu"><svg class="dn-icon" aria-hidden="true"><use href="#dn-more"/></svg></button></li>
-          <li class="dn-rows-item"><span class="dn-choice-box"><input type="checkbox" aria-label="完成：写周报"><svg class="dn-icon is-check" aria-hidden="true"><use href="#dn-check"/></svg></span><a class="dn-rows-text" href="#"><span class="dn-rows-title">写周报</span><span class="dn-rows-detail">例行</span></a><span class="dn-rows-meta">周五</span><button class="dn-icon-button dn-rows-actions" type="button" aria-label="更多" aria-haspopup="menu"><svg class="dn-icon" aria-hidden="true"><use href="#dn-more"/></svg></button></li>
-          <li class="dn-rows-group">更晚</li>
-          <li class="dn-rows-item"><span class="dn-choice-box"><input type="checkbox" aria-label="完成：整理 2027 年第一季度计划"><svg class="dn-icon is-check" aria-hidden="true"><use href="#dn-check"/></svg></span><a class="dn-rows-text" href="#"><span class="dn-rows-title">整理 2027 年第一季度计划</span><span class="dn-rows-detail">计划</span></a><span class="dn-rows-meta">12月9日</span><button class="dn-icon-button dn-rows-actions" type="button" aria-label="更多" aria-haspopup="menu"><svg class="dn-icon" aria-hidden="true"><use href="#dn-more"/></svg></button></li>
-          <li class="dn-rows-item"><span class="dn-choice-box"><input type="checkbox" aria-label="完成：给新同事准备设计规范的介绍"><svg class="dn-icon is-check" aria-hidden="true"><use href="#dn-check"/></svg></span><a class="dn-rows-text" href="#"><span class="dn-rows-title">给新同事准备设计规范的介绍</span><span class="dn-rows-detail">设计规范</span></a><span class="dn-rows-meta">12月14日</span><button class="dn-icon-button dn-rows-actions" type="button" aria-label="更多" aria-haspopup="menu"><svg class="dn-icon" aria-hidden="true"><use href="#dn-more"/></svg></button></li>
+          <li class="dn-rows-group">Overdue</li>
+          <li class="dn-rows-item"><span class="dn-choice-box"><input type="checkbox" aria-label="Complete: Ship exponential backoff for payment retries"><svg class="dn-icon is-check" aria-hidden="true"><use href="#dn-check"/></svg></span><a class="dn-rows-text" href="#"><span class="dn-rows-title">Ship exponential backoff for payment retries</span><span class="dn-rows-detail">Payments: switch retry interval to exponential backoff and verify risk thresholds before rollout.</span></a><span class="dn-rows-meta is-overdue">Nov 28</span><button class="dn-icon-button dn-rows-actions" type="button" aria-label="More" aria-haspopup="menu"><svg class="dn-icon" aria-hidden="true"><use href="#dn-more"/></svg></button></li>
+          <li class="dn-rows-group">Today</li>
+          <li class="dn-rows-item"><span class="dn-choice-box"><input type="checkbox" aria-label="Complete: Draft settings interaction spec"><svg class="dn-icon is-check" aria-hidden="true"><use href="#dn-check"/></svg></span><a class="dn-rows-text" href="#"><span class="dn-rows-title">Draft settings interaction spec</span><span class="dn-rows-detail">Settings Redesign</span></a><span class="dn-rows-meta">18:00</span><button class="dn-icon-button dn-rows-actions" type="button" aria-label="More" aria-haspopup="menu"><svg class="dn-icon" aria-hidden="true"><use href="#dn-more"/></svg></button></li>
+          <li class="dn-rows-group">This Week</li>
+          <li class="dn-rows-item"><span class="dn-choice-box"><input type="checkbox" aria-label="Complete: Review new pricing page"><svg class="dn-icon is-check" aria-hidden="true"><use href="#dn-check"/></svg></span><a class="dn-rows-text" href="#"><span class="dn-rows-title">Review new pricing page</span><span class="dn-rows-detail">Website Redesign</span></a><span class="dn-rows-meta">Fri</span><button class="dn-icon-button dn-rows-actions" type="button" aria-label="More" aria-haspopup="menu"><svg class="dn-icon" aria-hidden="true"><use href="#dn-more"/></svg></button></li>
         </ul>
       </div>
     </div>
@@ -122,49 +98,36 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 </div>
 ```
 
-列表加详情：列表行是标题、时间加一行摘要；筛选和排序分开，已生效的筛选能单独去掉；详情的标题下面一行写所在的文件夹和修改时间：
+List + detail:
 
 ```html
 <div class="dn-app ex-page">
   <div class="dn-app-main">
     <header class="dn-toolbar">
-      <h2 class="dn-toolbar-title"><span>全部笔记</span></h2>
-      <div class="dn-toolbar-actions">
-        <button class="dn-icon-button" type="button" aria-label="新建笔记"><svg class="dn-icon" aria-hidden="true"><use href="#dn-plus"/></svg></button>
-      </div>
+      <h2 class="dn-toolbar-title"><span>All Notes</span></h2>
+      <div class="dn-toolbar-actions"><button class="dn-icon-button" type="button" aria-label="New note"><svg class="dn-icon" aria-hidden="true"><use href="#dn-plus"/></svg></button></div>
     </header>
     <div class="dn-split">
       <div class="dn-split-list">
         <div class="dn-filter-bar">
-          <label class="dn-input-group"><svg class="dn-icon" aria-hidden="true"><use href="#dn-search"/></svg><input type="search" placeholder="搜索" aria-label="搜索笔记"></label>
-          <button class="dn-button dn-filter-chip" type="button" aria-label="去掉筛选：工作">工作<svg class="dn-icon" aria-hidden="true"><use href="#dn-close"/></svg></button>
-          <button class="dn-button is-plain dn-filter-end dn-filter-sort" type="button">最近修改<svg class="dn-icon" aria-hidden="true"><use href="#dn-chevron-down"/></svg></button>
-          <button class="dn-button dn-filter-toggle" type="button" aria-haspopup="menu" aria-label="筛选和排序，已生效 1 个筛选">筛选<span class="dn-badge" aria-hidden="true">1</span></button>
+          <label class="dn-input-group"><svg class="dn-icon" aria-hidden="true"><use href="#dn-search"/></svg><input type="search" placeholder="Search" aria-label="Search notes"></label>
+          <button class="dn-button dn-filter-chip" type="button" aria-label="Remove filter: Work">Work<svg class="dn-icon" aria-hidden="true"><use href="#dn-close"/></svg></button>
+          <button class="dn-button is-plain dn-filter-end dn-filter-sort" type="button">Last edited<svg class="dn-icon" aria-hidden="true"><use href="#dn-chevron-down"/></svg></button>
+          <button class="dn-button dn-filter-toggle" type="button" aria-haspopup="menu" aria-label="Filters and sort, 1 active">Filter<span class="dn-badge" aria-hidden="true">1</span></button>
         </div>
         <div class="dn-split-scroll">
-          <p class="dn-split-group">今天</p>
-          <a class="dn-split-row" href="#" aria-current="true"><span class="dn-split-row-title">首页改版：第二轮反馈</span><span class="dn-split-row-meta">14:03</span><span class="dn-split-row-detail">导航层级是这轮反馈最集中的地方</span></a>
-          <a class="dn-split-row" href="#"><span class="dn-split-row-title">设计周会纪要</span><span class="dn-split-row-meta">09:30</span><span class="dn-split-row-detail">设置页先出交互稿，周五评审</span></a>
-          <p class="dn-split-group">本周</p>
-          <a class="dn-split-row" href="#"><span class="dn-split-row-title">给官网的三条修改意见</span><span class="dn-split-row-meta">周二</span><span class="dn-split-row-detail">首屏标题太长，按钮文字不具体</span></a>
-          <a class="dn-split-row" href="#"><span class="dn-split-row-title">支付超时复盘</span><span class="dn-split-row-meta">周一</span><span class="dn-split-row-detail">重试间隔从 2 秒改成指数退避</span></a>
-          <p class="dn-split-group">更早</p>
-          <a class="dn-split-row" href="#"><span class="dn-split-row-title">给受访者的问题清单</span><span class="dn-split-row-meta">11月26日</span><span class="dn-split-row-detail">七个问题，先问最近一次找不到东西的经历</span></a>
-          <a class="dn-split-row" href="#"><span class="dn-split-row-title">2027 年计划草稿</span><span class="dn-split-row-meta">11月24日</span><span class="dn-split-row-detail">第一季度只做三件事</span></a>
-          <a class="dn-split-row" href="#"><span class="dn-split-row-title">定价页的几种写法</span><span class="dn-split-row-meta">11月20日</span><span class="dn-split-row-detail">按人数收费还是按用量收费</span></a>
+          <p class="dn-split-group">Today</p>
+          <a class="dn-split-row" href="#" aria-current="true"><span class="dn-split-row-title">Home Redesign: Round 2 Feedback</span><span class="dn-split-row-meta">14:03</span><span class="dn-split-row-detail">Navigation hierarchy drew the most comments</span></a>
+          <a class="dn-split-row" href="#"><span class="dn-split-row-title">Design Weekly Notes</span><span class="dn-split-row-meta">09:30</span><span class="dn-split-row-detail">Draft settings flow first, review Friday</span></a>
+          <p class="dn-split-group">Earlier</p>
+          <a class="dn-split-row" href="#"><span class="dn-split-row-title">Three Edits for the Website</span><span class="dn-split-row-meta">Tue</span><span class="dn-split-row-detail">Hero title is too long; CTA copy is vague</span></a>
         </div>
       </div>
       <article class="dn-split-detail">
         <div>
-          <div class="dn-split-head"><h3>首页改版：第二轮反馈</h3><p>工作 · 今天 14:03 修改</p></div>
-          <p>导航层级是这轮反馈最集中的地方：七位受访者里有五位没找到「归档」。下一版把它移到侧边栏底部，和「回收站」放在一起。</p>
-          <p>其他几点：</p>
-          <ul>
-            <li>搜索的反馈都是正面的。两位提到希望能按文件夹筛选，先记下，不放进这一版。</li>
-            <li>三位觉得深色模式下的分隔线不够明显，看不出分组。</li>
-            <li>新建按钮的位置没有人提出问题。</li>
-          </ul>
-          <p>下周三前出第三版，周四再约两位受访者看一遍。</p>
+          <div class="dn-split-head"><h3>Home Redesign: Round 2 Feedback</h3><p>Work · Edited today 14:03</p></div>
+          <p>Navigation hierarchy drew the most comments: five of seven participants missed Archive. Next pass moves it to the bottom of the sidebar beside Trash.</p>
+          <ul><li>Search feedback was positive; folder filtering logged for later.</li><li>Dark-mode dividers need stronger contrast between groups.</li></ul>
         </div>
       </article>
     </div>
@@ -172,52 +135,49 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 </div>
 ```
 
-筛选后没有结果，和「一条都没有」分开写，并给出回去的路。搜索和筛选照常留着，用户看得到是哪个条件让它变空的；详情不放内容：
+Filtered empty state (distinct from "no items yet"):
 
 ```html
 <div class="dn-app ex-page">
   <div class="dn-app-main">
     <header class="dn-toolbar">
-      <h2 class="dn-toolbar-title"><span>全部笔记</span></h2>
-      <div class="dn-toolbar-actions"><button class="dn-icon-button" type="button" aria-label="新建笔记"><svg class="dn-icon" aria-hidden="true"><use href="#dn-plus"/></svg></button></div>
+      <h2 class="dn-toolbar-title"><span>All Notes</span></h2>
+      <div class="dn-toolbar-actions"><button class="dn-icon-button" type="button" aria-label="New note"><svg class="dn-icon" aria-hidden="true"><use href="#dn-plus"/></svg></button></div>
     </header>
     <div class="dn-split">
       <div class="dn-split-list">
         <div class="dn-filter-bar">
-          <label class="dn-input-group"><svg class="dn-icon" aria-hidden="true"><use href="#dn-search"/></svg><input type="search" value="季度预算" aria-label="搜索笔记"></label>
-          <button class="dn-button dn-filter-chip" type="button" aria-label="去掉筛选：工作">工作<svg class="dn-icon" aria-hidden="true"><use href="#dn-close"/></svg></button>
-          <button class="dn-button is-plain dn-filter-end dn-filter-sort" type="button">最近修改<svg class="dn-icon" aria-hidden="true"><use href="#dn-chevron-down"/></svg></button>
-          <button class="dn-button dn-filter-toggle" type="button" aria-haspopup="menu" aria-label="筛选和排序，已生效 1 个筛选">筛选<span class="dn-badge" aria-hidden="true">1</span></button>
+          <label class="dn-input-group"><svg class="dn-icon" aria-hidden="true"><use href="#dn-search"/></svg><input type="search" value="Q1 budget" aria-label="Search notes"></label>
+          <button class="dn-button dn-filter-chip" type="button" aria-label="Remove filter: Work">Work<svg class="dn-icon" aria-hidden="true"><use href="#dn-close"/></svg></button>
+          <button class="dn-button is-plain dn-filter-end dn-filter-sort" type="button">Last edited<svg class="dn-icon" aria-hidden="true"><use href="#dn-chevron-down"/></svg></button>
+          <button class="dn-button dn-filter-toggle" type="button" aria-haspopup="menu" aria-label="Filters and sort, 1 active">Filter<span class="dn-badge" aria-hidden="true">1</span></button>
         </div>
         <div class="dn-split-empty">
           <div class="dn-empty">
             <svg class="dn-icon" aria-hidden="true"><use href="#dn-search"/></svg>
-            <p class="dn-empty-title">没有符合条件的笔记</p>
-            <p class="dn-empty-body">「工作」里没有包含「季度预算」的笔记。</p>
-            <div class="dn-empty-actions"><button class="dn-button" type="button">清除筛选</button></div>
+            <p class="dn-empty-title">No matching notes</p>
+            <p class="dn-empty-body">Nothing in "Work" matches "Q1 budget".</p>
+            <div class="dn-empty-actions"><button class="dn-button" type="button">Clear filters</button></div>
           </div>
         </div>
       </div>
-      <div class="dn-split-detail is-empty"><p>没有选中的笔记</p></div>
+      <div class="dn-split-detail is-empty"><p>No note selected</p></div>
     </div>
   </div>
 </div>
 ```
 
-### 窄屏和手机浏览器
+### Narrow Screens & Mobile
 
-- 窄于 `breakpoint-md`：列表和详情变成两页，一次只显示一栏。默认显示列表；点一行后给 `.dn-split` 加 `is-detail-open` 显示详情，顶栏左边出现返回，返回时去掉，列表停在原来的位置。这一步要脚本切换，CSS 只负责显示哪一栏。
-- 窄于 `breakpoint-sm`：已生效的筛选和排序一起收进「筛选」按钮，按钮上显示已生效的筛选数量；搜索留在列表顶部，和这个按钮在同一行。
-- 行里的次要值不换行，空间不够时先截断主文字。
+- Below `breakpoint-md`: toggle `.dn-split.is-detail-open` to swap list/detail while preserving scroll; collapse chips/sort into "Filter" on `breakpoint-sm`.
+- Secondary meta never wraps; truncate title first.
 
-## Mac 应用
+## Mac App
 
-原生 macOS 应用，用 SwiftUI 和系统控件。和网页是同一个设计：区块、设计变量、组件和文案都相同，下面只写外壳的不同：窗口、材质、导航方式、系统控件和输入方式。尺寸见 style 的 [macOS](../../../deernova-style/references/scenes/macos.md)。
+Same sections, tokens, and copy as Web; only native shell differences below. Sizing: [macOS](../../../deernova-style/references/scenes/macos.md).
 
-- 单栏列表用两栏的 `NavigationSplitView`（系统侧边栏、列表），双击或回车打开详情：推入当前窗口，或用 ⌘ 双击在新窗口打开。
-- 列表加详情用三栏的 `NavigationSplitView`：系统侧边栏、列表栏、详情；列表用 `List(selection:)`，选中项由系统画出底色。
-- 搜索用 `.searchable` 放在工具栏，⌘F 聚焦；排序和筛选放进工具栏的菜单。
-- 新建在工具栏，⌘N；删除用 ⌫ 或右键菜单，删除后可以 ⌘Z 撤销。
+- Two-column `NavigationSplitView` for single-column (double-click/Return pushes; ⌘-double-click opens window); three-column with `List(selection:)` for list + detail.
+- Toolbar `.searchable` (`⌘F`), sort/filter menu, create (`⌘N`), delete (`⌫` / context menu with `⌘Z` undo).
 
 ```swift
 NavigationSplitView {
@@ -225,106 +185,80 @@ NavigationSplitView {
 } content: {
     List(notes, selection: $note) { NoteRow(note: $0) }
         .searchable(text: $query)
-        .toolbar { Menu("排序", systemImage: "arrow.up.arrow.down") { SortPicker() } }
-} detail: {
-    NoteDetail(note: note)
-}
+        .toolbar { Menu("Sort", systemImage: "arrow.up.arrow.down") { SortPicker() } }
+} detail: { NoteDetail(note: note) }
 ```
-
-三栏：系统侧边栏、列表栏、详情；选中的那一行一直标着：
 
 ```html
 <div class="ex-mac has-list">
-  <nav class="ex-mac-sidebar" aria-label="文件夹">
+  <nav class="ex-mac-sidebar" aria-label="Folders">
     <div class="ex-lights" aria-hidden="true"><i></i><i></i><i></i></div>
-    <a class="dn-sidebar-item" href="#" aria-current="page"><svg class="dn-icon" aria-hidden="true"><use href="#dn-document"/></svg><span class="dn-sidebar-label">全部笔记</span><span class="dn-sidebar-count">128</span></a>
-    <a class="dn-sidebar-item" href="#"><svg class="dn-icon" aria-hidden="true"><use href="#dn-folder"/></svg><span class="dn-sidebar-label">工作</span><span class="dn-sidebar-count">64</span></a>
-    <a class="dn-sidebar-item" href="#"><svg class="dn-icon" aria-hidden="true"><use href="#dn-folder"/></svg><span class="dn-sidebar-label">读书</span><span class="dn-sidebar-count">23</span></a>
-    <a class="dn-sidebar-item" href="#"><svg class="dn-icon" aria-hidden="true"><use href="#dn-folder"/></svg><span class="dn-sidebar-label">设计</span><span class="dn-sidebar-count">31</span></a>
-    <a class="dn-sidebar-item" href="#"><svg class="dn-icon" aria-hidden="true"><use href="#dn-folder"/></svg><span class="dn-sidebar-label">个人</span><span class="dn-sidebar-count">10</span></a>
+    <a class="dn-sidebar-item" href="#" aria-current="page"><svg class="dn-icon" aria-hidden="true"><use href="#dn-document"/></svg><span class="dn-sidebar-label">All Notes</span><span class="dn-sidebar-count">128</span></a>
+    <a class="dn-sidebar-item" href="#"><svg class="dn-icon" aria-hidden="true"><use href="#dn-folder"/></svg><span class="dn-sidebar-label">Work</span><span class="dn-sidebar-count">64</span></a>
   </nav>
   <div class="ex-mac-col">
-    <a class="dn-split-row" href="#" aria-current="true"><span class="dn-split-row-title">首页改版：第二轮反馈</span><span class="dn-split-row-meta">14:03</span><span class="dn-split-row-detail">导航层级是这轮反馈最集中的地方</span></a>
-    <a class="dn-split-row" href="#"><span class="dn-split-row-title">设计周会纪要</span><span class="dn-split-row-meta">09:30</span><span class="dn-split-row-detail">设置页先出交互稿，周五评审</span></a>
-    <a class="dn-split-row" href="#"><span class="dn-split-row-title">给官网的三条修改意见</span><span class="dn-split-row-meta">周二</span><span class="dn-split-row-detail">首屏标题太长，按钮文字不具体</span></a>
-    <a class="dn-split-row" href="#"><span class="dn-split-row-title">支付超时复盘</span><span class="dn-split-row-meta">周一</span><span class="dn-split-row-detail">重试间隔从 2 秒改成指数退避</span></a>
-    <a class="dn-split-row" href="#"><span class="dn-split-row-title">给受访者的问题清单</span><span class="dn-split-row-meta">11月26日</span><span class="dn-split-row-detail">七个问题，先问最近一次找不到东西的经历</span></a>
-    <a class="dn-split-row" href="#"><span class="dn-split-row-title">2027 年计划草稿</span><span class="dn-split-row-meta">11月24日</span><span class="dn-split-row-detail">第一季度只做三件事</span></a>
-    <a class="dn-split-row" href="#"><span class="dn-split-row-title">定价页的几种写法</span><span class="dn-split-row-meta">11月20日</span><span class="dn-split-row-detail">按人数收费还是按用量收费</span></a>
+    <a class="dn-split-row" href="#" aria-current="true"><span class="dn-split-row-title">Home Redesign: Round 2 Feedback</span><span class="dn-split-row-meta">14:03</span><span class="dn-split-row-detail">Navigation hierarchy drew the most comments</span></a>
+    <a class="dn-split-row" href="#"><span class="dn-split-row-title">Design Weekly Notes</span><span class="dn-split-row-meta">09:30</span><span class="dn-split-row-detail">Draft settings flow first, review Friday</span></a>
   </div>
   <div class="ex-mac-main">
-    <div class="ex-mac-bar"><div class="dn-glass dn-glass-group"><button class="dn-glass-button" type="button" aria-label="新建"><svg class="dn-icon" aria-hidden="true"><use href="#dn-plus"/></svg></button><button class="dn-glass-button" type="button" aria-label="搜索"><svg class="dn-icon" aria-hidden="true"><use href="#dn-search"/></svg></button></div></div>
+    <div class="ex-mac-bar"><div class="dn-glass dn-glass-group"><button class="dn-glass-button" type="button" aria-label="New"><svg class="dn-icon" aria-hidden="true"><use href="#dn-plus"/></svg></button><button class="dn-glass-button" type="button" aria-label="Search"><svg class="dn-icon" aria-hidden="true"><use href="#dn-search"/></svg></button></div></div>
     <div class="ex-mac-body dn-split-detail"><div>
-      <div class="dn-split-head"><h3>首页改版：第二轮反馈</h3><p>工作 · 今天 14:03 修改</p></div>
-      <p>导航层级是这轮反馈最集中的地方：七位受访者里有五位没找到「归档」。下一版把它移到侧边栏底部，和「回收站」放在一起。</p>
-      <p>其他几点：</p>
-      <ul><li>搜索的反馈都是正面的。两位提到希望能按文件夹筛选，先记下，不放进这一版。</li><li>三位觉得深色模式下的分隔线不够明显，看不出分组。</li><li>新建按钮的位置没有人提出问题。</li></ul>
-      <p>下周三前出第三版，周四再约两位受访者看一遍。</p>
+      <div class="dn-split-head"><h3>Home Redesign: Round 2 Feedback</h3><p>Work · Edited today 14:03</p></div>
+      <p>Navigation hierarchy drew the most comments: five of seven participants missed Archive.</p>
     </div></div>
   </div>
 </div>
 ```
 
-## iPhone 应用
+## iPhone App
 
-原生 iOS 应用，用 SwiftUI 和系统控件。和网页是同一个设计：区块、设计变量、组件和文案都相同，下面只写外壳的不同：窗口、材质、导航方式、系统控件和输入方式。iPad 按 Mac 应用的结构、触控的尺寸来做。
+Same sections, tokens, and copy as Web; only native shell differences below. iPad uses Mac structure with touch sizing.
 
-- `NavigationStack`：列表是第一页，点一行进入详情，返回后停在原来的位置。
-- 搜索栏在列表顶部，下拉时出现；筛选和排序放在右上角的菜单。
-- 左滑删除或归档，右滑标记；新建在右上角，或者底部的主按钮。
+- `NavigationStack` preserves scroll on back; pull-to-reveal `.searchable`; top-right filter/sort menu; swipe actions; top-right or bottom glass create button.
 
 ```swift
 NavigationStack {
     List(notes) { note in
         NavigationLink(value: note) { NoteRow(note: note) }
-            .swipeActions { Button("删除", role: .destructive) { delete(note) } }
+            .swipeActions { Button("Delete", role: .destructive) { delete(note) } }
     }
-    .navigationTitle("全部笔记")
-    .searchable(text: $query)
+    .navigationTitle("All Notes").searchable(text: $query)
     .navigationDestination(for: Note.self) { NoteDetail(note: $0) }
 }
 ```
-
-大标题、下拉出现的搜索、一行一条；新建在底部的玻璃按钮里：
 
 ```html
 <div class="ex-device">
   <div class="ex-phone" data-density="touch">
     <div class="ex-phone-status" aria-hidden="true"><span>9:41</span><span>100%</span></div>
     <div class="ex-phone-body">
-      <div class="ex-ios-nav"><span></span><button class="dn-icon-button" type="button" aria-label="排序和筛选"><svg class="dn-icon" aria-hidden="true"><use href="#dn-options"/></svg></button></div>
-      <h3 class="ex-ios-large">全部笔记</h3>
-      <label class="dn-input-group"><svg class="dn-icon" aria-hidden="true"><use href="#dn-search"/></svg><input type="search" placeholder="搜索" aria-label="搜索笔记"></label>
+      <div class="ex-ios-nav"><span></span><button class="dn-icon-button" type="button" aria-label="Sort and filter"><svg class="dn-icon" aria-hidden="true"><use href="#dn-options"/></svg></button></div>
+      <h3 class="ex-ios-large">All Notes</h3>
+      <label class="dn-input-group"><svg class="dn-icon" aria-hidden="true"><use href="#dn-search"/></svg><input type="search" placeholder="Search" aria-label="Search notes"></label>
       <div>
-        <a class="dn-split-row" href="#"><span class="dn-split-row-title">首页改版：第二轮反馈</span><span class="dn-split-row-meta">14:03</span><span class="dn-split-row-detail">导航层级是这轮反馈最集中的地方</span></a>
-        <a class="dn-split-row" href="#"><span class="dn-split-row-title">设计周会纪要</span><span class="dn-split-row-meta">09:30</span><span class="dn-split-row-detail">设置页先出交互稿，周五评审</span></a>
-        <a class="dn-split-row" href="#"><span class="dn-split-row-title">给官网的三条修改意见</span><span class="dn-split-row-meta">周二</span><span class="dn-split-row-detail">首屏标题太长，按钮文字不具体</span></a>
-        <a class="dn-split-row" href="#"><span class="dn-split-row-title">支付超时复盘</span><span class="dn-split-row-meta">周一</span><span class="dn-split-row-detail">重试间隔从 2 秒改成指数退避</span></a>
-        <a class="dn-split-row" href="#"><span class="dn-split-row-title">给受访者的问题清单</span><span class="dn-split-row-meta">11月26日</span><span class="dn-split-row-detail">七个问题，先问最近一次找不到东西的经历</span></a>
-        <a class="dn-split-row" href="#"><span class="dn-split-row-title">2027 年计划草稿</span><span class="dn-split-row-meta">11月24日</span><span class="dn-split-row-detail">第一季度只做三件事</span></a>
+        <a class="dn-split-row" href="#"><span class="dn-split-row-title">Home Redesign: Round 2 Feedback</span><span class="dn-split-row-meta">14:03</span><span class="dn-split-row-detail">Navigation hierarchy drew the most comments</span></a>
+        <a class="dn-split-row" href="#"><span class="dn-split-row-title">Design Weekly Notes</span><span class="dn-split-row-meta">09:30</span><span class="dn-split-row-detail">Draft settings flow first, review Friday</span></a>
       </div>
     </div>
-    <div class="ex-ios-dock"><span></span><button class="dn-glass dn-glass-button is-prominent" type="button" aria-label="新建笔记"><svg class="dn-icon" aria-hidden="true"><use href="#dn-plus"/></svg></button></div>
+    <div class="ex-ios-dock"><span></span><button class="dn-glass dn-glass-button is-prominent" type="button" aria-label="New note"><svg class="dn-icon" aria-hidden="true"><use href="#dn-plus"/></svg></button></div>
   </div>
 </div>
 ```
 
-## 状态
+## States
 
-| 情况 | 样子 |
+| State | Presentation |
 | --- | --- |
-| 一条都没有 | 列表位置放[空状态](../../../deernova-style/references/components/empty-state.md)：「还没有笔记」加「新建笔记」 |
-| 筛选后没有结果 | 列表位置写「没有符合条件的笔记」加「清除筛选」，和上一种分开写；搜索和筛选留着，详情不放内容 |
-| 加载中 | 和真实行同样高度的[骨架](../../../deernova-style/references/components/skeleton.md)，加载完位置不跳 |
-| 加载失败 | 列表位置一行「没有加载出来」加「重试」，顶栏和筛选照常可用 |
-| 条目被别人删除 | 详情显示「这条笔记已被删除」，列表里移除它，选中下一条 |
-| 标题很长 | 一行截断，详情里看全文 |
+| Empty | [Empty state](../../../deernova-style/references/components/empty-state.md): "No notes yet" + "New note" |
+| No filter results | "No matching notes" + "Clear filters"; keep search/filters visible, detail empty |
+| Loading | Row-height [skeleton](../../../deernova-style/references/components/skeleton.md) matching layout |
+| Load failed | Inline "Couldn't load items" + "Retry"; toolbar/filters stay active |
+| Deleted remotely | Detail shows "This note was deleted"; remove row and select next |
+| Long title | Single-line ellipsis in list; full title in detail |
 
-## 不要
+## Don'ts
 
-- 列表上方放统计卡片（「共 128 条」「本周新增 14」）；数量放在侧边栏计数里。
-- 每行塞进头像、标签、三个图标按钮和两行摘要；行尾常驻「编辑」「删除」，改成悬停或右键菜单。
-- 条目没几条也配全套搜索、筛选和排序。
-- 从详情返回后列表跳回顶部、筛选被清空。
-- 「没有结果」和「还没有内容」用同一句话。
-- 用户要找一条具体的记录时，只能无限往下滚，没有搜索。
+- Stat cards above the list (put counts in sidebar badges).
+- Crowding rows with avatars, tags, multiple icon buttons, or persistent Edit/Delete actions.
+- Full search/filter/sort bars for tiny lists, or clearing filters/scroll on back navigation.
+- Sharing copy between empty-list and empty-filter states, or infinite scroll without search.

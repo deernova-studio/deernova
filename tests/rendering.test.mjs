@@ -152,7 +152,7 @@ test('complete atlas failure settles explicitly and drawing without a deer is sa
 
 test('the homepage preloads every deer atlas', async () => {
   const html = await readFile('apps/website/index.html', 'utf8');
-  const preloaded = [...html.matchAll(/<link rel="preload" href="assets\/(milu-[^"]+)" as="image">/g)].map(match => match[1]);
+  const preloaded = [...html.matchAll(/<link rel="preload" href="(?:\{\{assetPrefix\}\})?assets\/(milu-[^"]+)" as="image">/g)].map(match => match[1]);
   assert.deepEqual(preloaded, ATLASES.map(atlas => atlas.src.pathname.split('/').pop()));
 });
 
@@ -180,14 +180,14 @@ async function mount(t, { reduced = false, search = '', rendererFactory = create
   images(t, () => 'ok');
   const screen = makeCanvas();
   const status = { hidden: true }, message = { textContent: '' };
-  const retry = Object.assign(new EventTarget(), { disabled: false, textContent: '重试' });
+  const retry = Object.assign(new EventTarget(), { disabled: false, textContent: 'Retry' });
   const stage = {
     getBoundingClientRect: screen.getBoundingClientRect,
     querySelector: selector => ({ canvas: screen, '[data-animation-status]': status,
       '[data-animation-message]': message, '[data-animation-retry]': retry })[selector]
   };
   const doc = Object.assign(new EventTarget(), {
-    createElement: makeCanvas, querySelector: () => stage, hidden: false, body: {}
+    createElement: makeCanvas, querySelector: () => stage, hidden: false, body: {}, documentElement: { lang: 'en' }
   });
   doc.activeElement = doc.body;
   globalFor(t, 'document', doc);
@@ -261,7 +261,7 @@ test('failed loading starts the scene, exposes a retry and recovers without rese
       }) });
       assert.equal(view.playback.playing(), true);
       assert.equal(view.status.hidden, false);
-      assert.equal(view.message.textContent, available ? '动画未完整加载' : '动画暂时无法加载');
+      assert.equal(view.message.textContent, available ? 'Animation partially loaded' : 'Animation failed to load');
       view.advance(100);
       const before = { ...view.playback.state };
       view.retry.dispatchEvent(new Event('click'));

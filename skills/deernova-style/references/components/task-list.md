@@ -1,30 +1,30 @@
-# 任务清单
+# Task List
 
-AI 或批量任务的计划和进度：一张描边卡片，每行一个任务，左边一个状态圈。放在对话里，随着进度原地更新，不重复发新的清单。
+Outlined plan and progress card for AI or batch tasks. Update it in place inside the thread rather than posting a new card per step.
 
-**需要提供**：任务列表（每项一句话，动词开头），每项的状态（待办 / 进行中 / 完成 / 失败）。
+**Provide**: verb-led task items and each item's status (`pending` / `running` / `done` / `failed`).
 
-## 尺寸
+## Sizes
 
 <!-- tokens:task-list -->
-| Token | 桌面<br>Web 应用、macOS 内容区 | 触控<br>iOS、iPadOS、Web 触屏 | 舒展<br>官网与文档 | 用途 |
+| Token | Desktop<br>Web App, macOS content area | Touch<br>iOS, iPadOS, Web Touch | Comfortable<br>Website & Docs | Usage |
 | --- | --- | --- | --- | --- |
-| `task-row-height` | 28 | 44 | 32 | 任务清单每一行的高度。 |
-| `task-glyph-size` | 16 | 20 | 18 | 左侧状态圈的直径。 |
+| `task-row-height` | 28 | 44 | 32 | Row height in task lists. |
+| `task-glyph-size` | 16 | 20 | 18 | Diameter of the leading status glyph. |
 <!-- /tokens -->
 
-- 卡片：无底色（直接在内容区上），1px `line` 描边，`card-radius`，内边距上下 `space-3`、左右 `card-padding-x`。
-- 每行高 `task-row-height`，文字 `type-body`、`ink`，状态圈和文字之间 `space-2`。一项写不下时折行，状态圈留在第一行。
-- 状态圈占一个 `task-glyph-size` 的方格，四种状态画出来的圆一样大：直径是方格的 17.5/24，线宽 1.75/24，和图标库里成功、失败图标的圆一致；不要用边框画满整个方格。
-  - 待办：`ink-tertiary` 虚线圆圈。
-  - 进行中：`spinner` 动效，朱砂 `brand` 色，大小同状态圈。同一时间只有一项在进行。曲线动效只放在对话末尾的运行状态行，清单里不放。
-  - 完成：`success` 的对勾圆圈，文字变 `ink-secondary`，不加删除线。
-  - 失败：`danger` 的叉号圆圈，后面跟一句原因。
-- 任务超过 8 项时，默认只显示进行中前后的几项，其余折叠成「还有 5 项」。
+- Card: no background fill, 1px `line` border, `card-radius`, padding `space-3` vertical and `card-padding-x` horizontal.
+- Row height `task-row-height`, text `type-body` in `ink`, `space-2` gap; wrapped labels keep the glyph aligned to the first line.
+- Status glyph fits a `task-glyph-size` square with uniform ring geometry (`17.5/24` diameter, `1.75/24` stroke, matching the icon set):
+  - Pending: dashed `ink-tertiary` circle.
+  - Running: `spinner` loader in `brand`, one active item at a time. (Reserve wave loaders for the thread status row.)
+  - Done: `success` check circle; label shifts to `ink-secondary` with no strikethrough.
+  - Failed: `danger` cross circle plus a short failure note.
+- Over 8 items: show the active item with its neighbors and collapse the rest ("5 more").
 
 ## Web
 
-用 `role="list"`，进行中的一项加 `aria-current="step"`，读屏能知道进度。
+Use `role="list"` and set `aria-current="step"` on the active item.
 
 ```css
 .dn-task-list {
@@ -35,7 +35,7 @@ AI 或批量任务的计划和进度：一张描边卡片，每行一个任务�
   border-radius: var(--card-radius);
   list-style: none;
 }
-/* 一项长到两行时，状态圈和第一行对齐；一行时行高仍是 task-row-height */
+/* Align glyph to the first line on wrap while keeping single-line rows at task-row-height */
 .dn-task { display: flex; align-items: flex-start; gap: var(--space-2); padding-block: calc((var(--task-row-height) - var(--type-body-line)) / 2); color: var(--ink); font: var(--type-body); overflow-wrap: anywhere; }
 .dn-task-glyph, .dn-task > dn-loader { flex: none; width: var(--task-glyph-size); height: var(--task-glyph-size); margin-top: calc((var(--type-body-line) - var(--task-glyph-size)) / 2); }
 span.dn-task-glyph { display: grid; place-items: center; }
@@ -49,11 +49,11 @@ span.dn-task-glyph::before { content: ""; box-sizing: border-box; width: calc(va
 ```
 
 ```html
-<ul class="dn-task-list" aria-label="任务">
-  <li class="dn-task is-done"><svg class="dn-task-glyph" aria-hidden="true"><use href="#dn-success"/></svg>读取现有规范和设计变量</li>
-  <li class="dn-task" aria-current="step"><dn-loader name="spinner"></dn-loader>按场景改写设计变量</li>
-  <li class="dn-task"><span class="dn-task-glyph" aria-hidden="true"></span>更新组件说明和参考写法</li>
-  <li class="dn-task is-failed"><svg class="dn-task-glyph" aria-hidden="true"><use href="#dn-error"/></svg>编译 Tailwind 主题<span class="dn-task-note">无法访问 npm</span></li>
+<ul class="dn-task-list" aria-label="Tasks">
+  <li class="dn-task is-done"><svg class="dn-task-glyph" aria-hidden="true"><use href="#dn-success"/></svg>Read existing specs and tokens</li>
+  <li class="dn-task" aria-current="step"><dn-loader name="spinner"></dn-loader>Update tokens by density</li>
+  <li class="dn-task"><span class="dn-task-glyph" aria-hidden="true"></span>Refresh component docs and examples</li>
+  <li class="dn-task is-failed"><svg class="dn-task-glyph" aria-hidden="true"><use href="#dn-error"/></svg>Build Tailwind theme<span class="dn-task-note">npm unreachable</span></li>
 </ul>
 ```
 
@@ -63,7 +63,7 @@ span.dn-task-glyph::before { content: ""; box-sizing: border-box; width: calc(va
 VStack(alignment: .leading, spacing: 0) {
     ForEach(tasks) { task in
         HStack(spacing: Deernova.space2) {
-            TaskGlyph(task.status)            // 虚线圈 / ProgressView / checkmark.circle / xmark.circle
+            TaskGlyph(task.status)            // dashed circle / ProgressView / checkmark.circle / xmark.circle
                 .frame(width: Deernova.taskGlyphSize, height: Deernova.taskGlyphSize)
             Text(task.title)
                 .foregroundStyle(task.status == .done ? .inkSecondary : .ink)
@@ -78,8 +78,8 @@ VStack(alignment: .leading, spacing: 0) {
 .overlay(RoundedRectangle(cornerRadius: Deernova.cardRadius).strokeBorder(.line, lineWidth: Deernova.strokeLine))
 ```
 
-## 不要
+## Don'ts
 
-- 每次进度变化都发一张新清单（原地更新）。
-- 用彩色区分待办和完成；给完成的任务加删除线。
-- 同时显示多个“进行中”。
+- Post a new task list on every progress update instead of updating in place.
+- Differentiate pending and done with colored text, or strike through completed items.
+- Mark multiple items as running at the same time.

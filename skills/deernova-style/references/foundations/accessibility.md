@@ -1,35 +1,35 @@
-# 无障碍
+# Accessibility
 
-## 对比度
+## Contrast
 
-- 每个文字 token 在它说明里注明的纸面上不低于 4.5:1，两套主题都验算过（`npm test` 会检查）。
-- 如果必须靠描边识别控件，该边界不低于 3:1。普通输入框采用标签、底色和输入内容共同标识，不强制添加深色边框。
-- 不要因为用了 token 就假定一定达标，要看它放在哪种纸面上。
+- Text tokens meet >= 4.5:1 on their documented surfaces in both themes (`npm test`).
+- Border-defined controls require >= 3:1; plain inputs rely on label, fill, and text (no dark border).
+- Verify each token-surface pair; never assume universal pass.
 
-## 只给读屏的文字
+## Screen-Reader-Only Text
 
-表格的操作列表头、只有图标的按钮旁边的补充说明，用 `.sr-only` 藏起来，读屏照样能读到：
+Hide table action headers or supplemental icon labels with `.sr-only`:
 
 ```css
 .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 ```
 
-## 点击区域
+## Hit Targets
 
-可见尺寸和点击区域是两回事：可见尺寸按组件的高度 token，点击区域不小于 `hit-min`（桌面档 24，触控档 44）。差的部分用透明的命中区补足，**不加大可见的控件**。
+Keep hit targets >= `hit-min` (24 desktop, 44 touch) transparently without enlarging visible controls (`height` token):
 
-- **Web**：给控件 `position: relative`，用 `::before` 伪元素把命中区撑到 `max(100%, var(--hit-min))`。不要在有背景的元素上加 padding：CSS 的 padding 在背景里面，会把可见的按钮一起撑大。写法见 [按钮](../components/button.md)。
-- **SwiftUI**：在 `.buttonStyle()` 之后加 `.padding()`（这时 padding 在背景外面，是透明的），再加 `.contentShape(.rect)`。
-- 相邻的两个控件，命中区不要重叠。
+- **Web**: `position: relative` + `::before` sized to `max(100%, var(--hit-min))`. Never pad backgrounded elements ([Button](../components/button.md)).
+- **SwiftUI**: `.padding()` after `.buttonStyle()`, then `.contentShape(.rect)`.
+- Adjacent hit targets never overlap.
 
-## 字号与缩放
+## Type Size & Zoom
 
-- iOS 全面支持动态字体，在最大字号下也不截断文字：允许换行，横排放不下就改成竖排（`ViewThatFits`）。
-- Web 在浏览器缩放到 200% 时，长中文、长英文和空数据都不溢出、不重叠。
+- iOS supports max Dynamic Type without clipping: wrap text or stack via `ViewThatFits`.
+- Web at 200% zoom shows zero overflow or overlap for long CJK/Latin strings and empty states.
 
-## 其他
+## Other
 
-- 只有图标的按钮必须有无障碍标签；用鼠标或触控板时出现的 [tooltip](../components/tooltip.md) 在键盘聚焦时也要显示，能用 Esc 关闭，指针移上去不消失。
-- 只靠颜色传达的信息，一律补上图标或文字。
-- 键盘能走通：Tab 顺序合理，Esc 能关闭弹层；聚焦的控件滚动到可见位置。控件聚焦时没有焦点环或别的样式（见[交互状态](states.md)）；菜单和建议列表里方向键移到的那一项铺 `fill-hover`；悬停才出现的操作在 Tab 进来时照样显示。
-- 开启「减弱动态效果」时只保留淡入淡出；开启「降低透明度」时玻璃换成实色纸面。
+- Label icon-only buttons; [tooltips](../components/tooltip.md) open on focus, dismiss on Esc, persist on hover.
+- Pair color cues with icons or text.
+- Full keyboard navigation: logical Tab order, Esc closes overlays, focused items scroll into view, zero focus ring or style shift ([States](states.md)), arrow-keyed menu/suggestion rows use `fill-hover`, hover actions show on Tab.
+- Reduce Motion: crossfade only. Reduce Transparency: opaque paper instead of glass.

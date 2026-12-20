@@ -1,25 +1,21 @@
-# 更新记录
+# Changelog
 
-产品每个版本改了什么。和[博客页](blog.md)不同，它不讲故事，按版本排，读者来查「我关心的那个问题修了没有」「这周多了什么」。
+Release-by-release record of what changed. Unlike the [Blog](blog.md), it skips storytelling and orders entries by version so readers can see what shipped or whether a bug is fixed.
 
-## 区块
+## Sections
 
-| 区块 | 放什么 | 必须 |
+| Section | Contents | Required |
 | --- | --- | --- |
-| 页眉 | 官网页眉，「更新记录」标为当前；写法同[主页](home.md) | 是 |
-| 标题 | 宋体「更新记录」，右边一个「订阅（RSS）」文字按钮 | 是 |
-| 版本 | 最新的在最上面。左边一栏版本号和日期，滚动时停在顶部；右边是这一版的内容 | 是 |
-| 每一版 | 一个宋体标题说最重要的那件事，一两句话，需要时一张截图；下面按「新增」「改进」「修复」分组，每条一行 | 是 |
-| 翻页 | 页面末尾「更早的版本」，每页有自己的地址 | 版本多时 |
+| Header | Site header with Changelog marked current; same as [Home](home.md) | Yes |
+| Heading | Display serif "Changelog" with a plain "Subscribe (RSS)" button on the right | Yes |
+| Releases | Newest first; sticky version + date rail on the left, release details on the right | Yes |
+| Release | Display serif highlight heading, 1–2 sentences, optional shot; Added / Improved / Fixed lists | Yes |
+| Pagination | "Older releases" link at the end with its own URL | When many releases |
 
-- 每一版有自己的锚点（`#v0.4.0`），版本号本身就是链接，可以直接分享。
-- 每条写用户看得到的变化（「深色主题里的字不再发虚」），不写内部说法（「重构渲染管线」）；能链到文档的就链过去。
-- 小版本只有修复时，不写标题和段落，只留分组列表。
-- 发版的同时更新这一页；一个停更的更新记录比没有更糟。
+- Anchor each release (`#v0.4.0`) from its version number and write user-visible outcomes (linking docs where useful), never internal refactor jargon.
+- Omit headings/paragraphs on fix-only patch releases; update this page every time you ship.
 
-## 网页
-
-HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机浏览器见本节最后。
+## Web
 
 ```css
 .dn-changelog { width: min(100% - 2 * var(--page-margin), 10em + var(--grid-gutter) + var(--content-max)); margin: 0 auto; padding: var(--space-12) 0; }
@@ -37,99 +33,57 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 .dn-release ul { margin: 0; padding-left: 1.2em; font: var(--type-body); }
 .dn-release li + li { margin-top: var(--space-1); }
 .dn-release > div > :first-child { margin-top: 0; }
-@media (max-width: 960px) {
-  .dn-release { grid-template-columns: minmax(0, 1fr); }
-  .dn-release-meta { position: static; display: flex; gap: var(--space-3); align-items: baseline; }
-}
+@media (max-width: 960px) { .dn-release { grid-template-columns: minmax(0, 1fr); } .dn-release-meta { position: static; display: flex; gap: var(--space-3); align-items: baseline; } }
 ```
 
-版本号和日期在左边停靠，右边一个标题说最重要的那件事；下面按新增、改进、修复分组，每条一行：
+Sticky version and date rail on the left; highlight heading and categorized lists on the right:
 
 ```html
 <div class="dn-site ex-page is-tall" data-density="comfortable">
-  <header class="dn-site-header">
-    <a class="dn-site-mark" href="#">acme</a>
-    <nav class="dn-site-nav" aria-label="主导航"><a href="#">文档</a><a href="#" aria-current="page">更新记录</a><a href="#">定价</a></nav>
-    <button class="dn-icon-button dn-site-menu" type="button" aria-label="菜单"><svg class="dn-icon" aria-hidden="true"><use href="#dn-sidebar"/></svg></button>
-  </header>
+  <header class="dn-site-header"><a class="dn-site-mark" href="#">acme</a><nav class="dn-site-nav" aria-label="Primary"><a href="#">Docs</a><a href="#" aria-current="page">Changelog</a><a href="#">Pricing</a></nav><button class="dn-icon-button dn-site-menu" type="button" aria-label="Menu"><svg class="dn-icon" aria-hidden="true"><use href="#dn-sidebar"/></svg></button></header>
   <main class="dn-changelog">
-    <div class="dn-changelog-head">
-      <h2>更新记录</h2>
-      <button class="dn-button is-plain is-sm" type="button">订阅（RSS）</button>
-    </div>
+    <div class="dn-changelog-head"><h2>Changelog</h2><button class="dn-button is-plain is-sm" type="button">Subscribe (RSS)</button></div>
     <section class="dn-release" id="ex-v0-4-0">
-      <div class="dn-release-meta"><a href="#ex-v0-4-0">0.4.0</a><time datetime="2026-11-14">11月14日</time></div>
+      <div class="dn-release-meta"><a href="#ex-v0-4-0">0.4.0</a><time datetime="2026-11-14">Nov 14</time></div>
       <div>
-        <h3>按钮按下时会轻轻一缩</h3>
-        <p>只缩底色，文字不动；松开时回弹。列表行和菜单不缩。</p>
-        <h4>新增</h4>
-        <ul><li>设置里多了「外观」一节，可以单独调深色主题的对比度。</li></ul>
-        <h4>改进</h4>
-        <ul><li>深色主题里的字不再发虚：三档字重各减 40。</li><li>官网标题的中文换成思源宋体。</li></ul>
-        <h4>修复</h4>
-        <ul><li>对话栏右侧比输入框多出 5 像素。</li></ul>
+        <h3>Buttons now compress softly on press</h3>
+        <p>Only the background scales while labels stay crisp, springing back on release. List rows and menus stay still.</p>
+        <h4>Added</h4><ul><li>Appearance settings now include a dark-mode contrast control.</li></ul>
+        <h4>Improved</h4><ul><li>Text stays crisp in dark mode with weight stepped down by 40.</li></ul>
+        <h4>Fixed</h4><ul><li>Chat pane extended 5px past the composer edge on the right.</li></ul>
       </div>
     </section>
     <section class="dn-release" id="ex-v0-3-16">
-      <div class="dn-release-meta"><a href="#ex-v0-3-16">0.3.16</a><time datetime="2026-11-09">11月9日</time></div>
-      <div>
-        <h4>修复</h4>
-        <ul><li>表单错误在深色主题里看不清。</li><li>侧边栏里的长标题会被截断到一半。</li></ul>
-      </div>
-    </section>
-    <section class="dn-release" id="ex-v0-3-12">
-      <div class="dn-release-meta"><a href="#ex-v0-3-12">0.3.12</a><time datetime="2026-10-30">10月30日</time></div>
-      <div>
-        <h3>笔记可以按标签筛选</h3>
-        <p>在侧边栏点一个标签，列表只留下带这个标签的笔记；再点一次回到全部。</p>
-        <h4>新增</h4>
-        <ul><li>标签可以改名，改完所有笔记里的标签一起变。</li><li>搜索结果里可以看到每条笔记的标签。</li></ul>
-      </div>
+      <div class="dn-release-meta"><a href="#ex-v0-3-16">0.3.16</a><time datetime="2026-11-09">Nov 9</time></div>
+      <div><h4>Fixed</h4><ul><li>Form errors had low contrast in dark mode.</li><li>Long sidebar titles clipped mid-line.</li></ul></div>
     </section>
   </main>
 </div>
 ```
 
-### 窄屏和手机浏览器
+### Narrow Viewports & Mobile Web
 
-- 窄于 `breakpoint-md`：左边的版本号和日期移到每一版标题的上方，不再停靠。
-- 截图占满正文宽度。
-
-手机上版本号和日期移到每一版的标题上方，不再停靠：
+Below `breakpoint-md`, version and date unstick inline above each release; screenshots fill the content column.
 
 ```html
-<div class="ex-device">
-  <div class="ex-phone" data-density="touch">
-    <div class="ex-phone-status" aria-hidden="true"><span>9:41</span><span>100%</span></div>
-    <div class="ex-phone-body is-web">
-      <div class="dn-site" data-density="comfortable">
-        <header class="dn-site-header"><a class="dn-site-mark" href="#">acme</a><nav class="dn-site-nav" aria-label="主导航"><a href="#">文档</a></nav><button class="dn-icon-button" type="button" aria-label="菜单"><svg class="dn-icon" aria-hidden="true"><use href="#dn-sidebar"/></svg></button></header>
-        <main class="dn-changelog">
-          <div class="dn-changelog-head"><h2>更新记录</h2><button class="dn-button is-plain is-sm" type="button">订阅（RSS）</button></div>
-          <section class="dn-release" id="ex-m-v040">
-            <div class="dn-release-meta"><a href="#ex-m-v040">0.4.0</a><time datetime="2026-11-14">11月14日</time></div>
-            <div><h3>按钮按下时会轻轻一缩</h3><p>只缩底色，文字不动；松开时回弹。</p><h4>修复</h4><ul><li>对话栏右侧比输入框多出 5 像素。</li></ul></div>
-          </section>
-        </main>
-      </div>
-    </div>
-  </div>
-</div>
+<div class="ex-device"><div class="ex-phone" data-density="touch"><div class="ex-phone-status" aria-hidden="true"><span>9:41</span><span>100%</span></div><div class="ex-phone-body is-web"><div class="dn-site" data-density="comfortable">
+  <header class="dn-site-header"><a class="dn-site-mark" href="#">acme</a><nav class="dn-site-nav" aria-label="Primary"><a href="#">Docs</a></nav><button class="dn-icon-button" type="button" aria-label="Menu"><svg class="dn-icon" aria-hidden="true"><use href="#dn-sidebar"/></svg></button></header>
+  <main class="dn-changelog">
+    <div class="dn-changelog-head"><h2>Changelog</h2><button class="dn-button is-plain is-sm" type="button">Subscribe (RSS)</button></div>
+    <section class="dn-release" id="ex-m-v040"><div class="dn-release-meta"><a href="#ex-m-v040">0.4.0</a><time datetime="2026-11-14">Nov 14</time></div><div><h3>Buttons now compress softly on press</h3><p>Only the background scales while labels stay crisp.</p><h4>Fixed</h4><ul><li>Chat pane extended 5px past the composer edge.</li></ul></div></section>
+  </main>
+</div></div></div></div>
 ```
 
-## 状态
+## States
 
-| 情况 | 样子 |
+| Case | Behavior |
 | --- | --- |
-| 还没有发过版 | 不上线这一页，页眉里不放入口 |
-| 某一版被撤回 | 保留这一版，标题后面加一个「已撤回」[标签](../../../deernova-style/references/components/tag.md)，一句话说明原因和替代的版本 |
-| 有安全修复 | 「修复」组里这一条写在最前面，说明影响范围和需要用户做什么 |
-| 从应用里的「有新版本」点进来 | 直接滚到对应版本 |
+| No releases / pulled | Hide page until first release; pulled entries stay with a "Pulled" [Tag](../../../deernova-style/references/components/tag.md), reason, and replacement |
+| Security / in-app jump | List security fixes first under Fixed with scope; in-app update links scroll straight to the matching anchor |
 
-## 不要
+## Don'ts
 
-- 用博客的写法写更新记录：长段的背景故事、「我们很高兴地宣布」。
-- 每一版都配一张大插画或彩色的「NEW」「FIX」徽标。
-- 条目写成内部说法：「优化性能」「若干问题修复」「重构渲染管线」。
-- 最旧的在最上面；版本没有锚点，没法直接链到某一版。
-- 只在应用里弹窗公告，官网上没有可以回看的地方。
+- Blog-style backstories, "We're thrilled to announce" intros, large release art, or colorful `NEW` / `FIX` badges.
+- Internal jargon ("Performance improvements", "Bug fixes", "Refactored renderer").
+- Oldest releases first, missing anchors, or in-app-only notices with no web archive.

@@ -1,9 +1,9 @@
 /* Generated from tokens.json by `npm run tokens`. Do not edit by hand.
  *
- * 主题：浅色是默认值；系统切到深色时自动换成深色。在 <html> 或任何元素上设置
- *   data-theme="light" / "dark" 可以强制指定，去掉属性就跟随系统。
- * 密度：默认 desktop（Web 应用）；触屏设备（pointer: coarse）自动换成 touch。在 <html> 或任何元素上设置
- *   data-density="desktop" / "touch" / "comfortable" 可以强制指定。
+ * Theme: light by default; follows prefers-color-scheme: dark automatically.
+ *   Set data-theme="light" | "dark" on <html> or any element to force a theme.
+ * Density: desktop by default (web apps); coarse pointers switch to touch automatically.
+ *   Set data-density="desktop" | "touch" | "comfortable" to force a density.
  */
 
 :root,

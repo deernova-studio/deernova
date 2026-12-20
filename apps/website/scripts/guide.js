@@ -70,9 +70,10 @@ function showOneAtATime() {
   const groupHeads = [...main.querySelectorAll(':scope > .doc-group')];
   const tocLinks = [...document.querySelectorAll('.toc a[href^="#"]')];
   const order = tocLinks.map(link => document.getElementById(link.hash.slice(1))).filter(el => el?.classList.contains('doc'));
+  const isZh = (document.documentElement?.lang || '').startsWith('zh');
   const pager = document.createElement('nav');
   pager.className = 'doc-pager';
-  pager.setAttribute('aria-label', '上一篇和下一篇');
+  pager.setAttribute('aria-label', isZh ? '上一篇和下一篇' : 'Previous and next');
   const siteTitle = document.title;
   const titleOf = doc => doc.querySelector('h1, h2')?.textContent.trim() ?? '';
   let current = null;
@@ -113,8 +114,8 @@ function showOneAtATime() {
       }
       const index = order.indexOf(doc);
       pager.replaceChildren(...[
-        index > 0 && pageLink(order[index - 1], '上一篇', 'is-prev'),
-        index >= 0 && index < order.length - 1 && pageLink(order[index + 1], '下一篇', 'is-next')
+        index > 0 && pageLink(order[index - 1], isZh ? '上一篇' : 'Previous', 'is-prev'),
+        index >= 0 && index < order.length - 1 && pageLink(order[index + 1], isZh ? '下一篇' : 'Next', 'is-next')
       ].filter(Boolean));
       doc.after(pager);
     }

@@ -24,12 +24,14 @@ test('the UI lint flags raw values, decoration and missing tokens', () => {
 });
 
 test('every page example passes the UI lint without errors', async () => {
-  for (const name of (await readdir(PAGES_DIR)).filter(file => file.endsWith('.md'))) {
-    const text = await readFile(join(PAGES_DIR, name), 'utf8');
-    const css = [...text.matchAll(/```css\n([\s\S]*?)```/g)].map(match => match[1]).join('\n');
-    const html = [...text.matchAll(/```html\n([\s\S]*?)```/g)].map(match => match[1]).join('\n');
-    const report = lintHtml(`<link rel="stylesheet" href="tokens.css"><style>${css}</style>${html}`);
-    const errors = report.findings.filter(rule => rule.level === 'error').map(rule => `${rule.what}: ${rule.hits.slice(0, 3).join(' | ')}`);
-    assert.deepEqual(errors, [], `${name} breaks the UI lint`);
+  for (const dir of [PAGES_DIR, 'skills-zh/deernova-page/references/pages']) {
+    for (const name of (await readdir(dir)).filter(file => file.endsWith('.md'))) {
+      const text = await readFile(join(dir, name), 'utf8');
+      const css = [...text.matchAll(/```css\n([\s\S]*?)```/g)].map(match => match[1]).join('\n');
+      const html = [...text.matchAll(/```html\n([\s\S]*?)```/g)].map(match => match[1]).join('\n');
+      const report = lintHtml(`<link rel="stylesheet" href="tokens.css"><style>${css}</style>${html}`);
+      const errors = report.findings.filter(rule => rule.level === 'error').map(rule => `${rule.what}: ${rule.hits.slice(0, 3).join(' | ')}`);
+      assert.deepEqual(errors, [], `${dir}/${name} breaks the UI lint`);
+    }
   }
 });

@@ -1,228 +1,205 @@
 ---
 name: deernova-style
-description: Deernova 的界面设计语言：黑白灰为底，朱砂只表示 AI 正在做事、靛青只给链接和引用，内容放在不透明纸面上，原生端的操作层用系统 Liquid Glass，Web 应用用不透明平面加 1px 线；界面和 AI 回答用无衬线，衬线只给大标题和长文；按场景（Web 应用、macOS、iOS、iPadOS、官网与文档）切换密度。在 Deernova 的应用或网站里新建、修改或审查界面时使用，包括颜色、字体、间距、圆角、线条、阴影、按钮、输入框、复选框单选滑块、表单、表格、头像、菜单与下拉选择、命令面板、侧边栏、顶栏、列表、卡片、弹窗、tooltip、加载与骨架、空状态与错误页、横幅与轻提示（撤销、报错）、通知（角标、通知中心、系统通知）、AI 对话、AI 输入框（附件、@ 提及、/ 命令、模型、发送）、思考与工具调用、权限确认与变更审批、AI 向用户提问（选项卡片）、建议提示、产物预览和任务清单，以及对应的 CSS、Tailwind 或 SwiftUI 实现。也包括给别的产品接入它自己的 logo、品牌色和吉祥物。只管外观，不改导航、路由、接口和业务规则。优化或改版现有页面时，先用 deernova-page 对照页面结构。
+description: Deernova UI design language: monochrome base with vermilion only for active AI work and indigo for links/citations; opaque paper for content, system Liquid Glass for native controls, opaque planes with 1px lines for Web apps; sans-serif UI, serif for display titles and prose; density-adapted for Web, macOS, iOS, iPadOS, and docs. Use when building or reviewing UI—colors, typography, spacing, radii, strokes, shadows, buttons, inputs, forms, tables, avatars, menus, command palettes, sidebars, toolbars, lists, cards, sheets, tooltips, loaders, empty states, toasts, notifications, AI chat, composers, mentions, tool calls, approvals, questions, artifacts, task lists, or brand integration in CSS, Tailwind, or SwiftUI. Visual appearance only; use deernova-page for layout structure.
 ---
 
-# Deernova 设计语言
+# Deernova Design Language
 
-纸一样的黑白界面，做简单好用的应用。
+Paper-like monochrome UI for focused, calm apps.
 
-Web 应用和 macOS 内容区（桌面档）的骨架和密度参照 Claude 桌面端（Code）：288 宽的侧边栏、44 高的顶栏、居中的对话栏、底部的输入区、可以并排打开的侧面板，正文 15/24。颜色、玻璃和衬线是 Deernova 自己的。
+Web apps and macOS content areas (`desktop`) follow Claude Desktop's proportions: 288 sidebar, 44 toolbar, centered thread, bottom composer, optional side panel, 15/24 body. Colors, glass rules, and serif accents are Deernova's own.
 
-这份 skill 是规范和数据，不是组件库：不需要安装任何包。用项目现有的技术栈和组件实现这些规则，缺的部分按这里的规格和参考写法补上。
+This skill provides specification and tokens—not a component library. No package install required; implement with your existing stack.
 
-## 管什么，不管什么
+## Scope
 
-这份 skill 只管界面长什么样，[deernova-page](../deernova-page/SKILL.md) 只管一页里的区块怎么排。下面这些是产品行为，不归它们管：
+This skill governs visual appearance; [deernova-page](../deernova-page/SKILL.md) governs page section layout. Product behavior is out of scope:
 
-- 默认打开哪一页、首页放什么；导航和菜单里有哪些项、什么顺序；路由和链接地址。
-- 接口和数据：要新字段、新接口才能画出来的列、统计、状态。
-- 业务规则：谁能做什么、状态怎么流转、什么时候通知谁。
-- 操作入口：新增或去掉一个按钮、菜单项、快捷键，或者把一种操作换成另一种（创建弹窗换成输入框）。
+- Default landing page, nav/menu items and order, routes, and URLs.
+- APIs and data fields required for columns, metrics, or statuses.
+- Business rules: permissions, state transitions, notification triggers.
+- Action entry points: adding/removing buttons, menu items, shortcuts, or swapping interaction models (e.g., modal vs. inline input).
 
-碰到这些，先按现状做，在汇报里单独列出「需要确认」：想改什么、为什么、不改会怎样，等人确认后再动。规范和产品现有的行为对不上时，以产品为准。
+When these arise, keep current behavior and list them under **Needs Confirmation** in your report. Where spec conflicts with existing product behavior, follow the product.
 
-**只在一处破例。** 用户要某个地方不按规范来（「登录页要磨砂」「这张表的操作要一直显示」）时：
+**One-off exceptions.** When a user requests an explicit exception ("blur the login page", "always show table row actions"):
 
-1. 先确认范围：哪一页、哪个元素、哪种状态。没说清楚的，默认只改提到的那一处，不改组件的公共样式，也不顺手改别的页面。
-2. 破例写在那一处自己的类名或修饰类上（`.dn-auth.is-brand`），不改 `tokens.css` 和组件共用的规则。
-3. 汇报里单独列「和规范不同的地方」：改了哪里、按规范本来是什么样、为什么改。
-4. 改完按[审查清单](references/review.md)看一遍用到同一个组件的其他页面，确认它们没有跟着变。
+1. Confirm scope (page, element, state). Default to the single mentioned instance—never alter shared component styles or unrelated pages.
+2. Scope the override to a local class or modifier (e.g., `.dn-auth.is-brand`); leave `tokens.css` and shared rules untouched.
+3. Report under **Deviations from Spec** (what changed, spec default, why).
+4. Verify sibling pages sharing the component via the [Review Checklist](references/review.md).
 
-## 硬规则
+## Hard Rules
 
-违反了一眼就看得出不对的几条。只读了这一页也要遵守，细节在后面链接的文件里。
+Non-negotiable rules—violating any breaks the system:
 
-1. **一屏一个主按钮**（墨色底）；其余是次按钮、文字按钮或图标按钮。按钮文字写具体的动作，不用「确定」「OK」。
-2. **颜色只有黑白灰加三种用途色**：朱砂只表示 AI 正在做事，靛青只给链接和引用，状态色只表示结果并带图标或文字。没有渐变、彩色图标底块、emoji 图标。应用里的底色都是纯色（`canvas`、`surface`），不铺网格、点阵、噪点、纸纹这类底纹；底纹只能是产品自己主视觉的一部分，出现在登录页背景和官网首屏。
-3. **加载只用现成的**：转圈、思考、搜索这些动效用 deernova-material 的 `dn-loader`，内容加载用[骨架](references/components/skeleton.md)。不自己画转圈，不写旋转的 `@keyframes`。
-4. **图标只用 deernova-material 的线性图标**，不手画 SVG，不混用别的图标库。
-5. **表格只有一个表头**，不在每组、每页前面再重复一行列名；行高 `table-row-height`（桌面 40）。只有名字下面真有一行说明时才用两行的 56，见[表格](references/components/table.md)。
-6. **控件高度来自令牌**：桌面按钮 32、输入框 32、列表行 36，上下内边距为 0，不靠内边距撑高；点击区域不够时补透明命中区，不把可见的控件做大。
-7. **头像和标记只用[几档尺寸](references/components/avatar.md)**，按旁边有几行字来选；不另写 40、48 这种边长。
-8. **按钮间距**：有底色的按钮和旁边的按钮至少隔 `gap-stack`（桌面 8）；按钮里图标和文字隔 `gap-inline`（6）。
-9. **聚焦没有样式**：不画焦点环，不换底色，并去掉浏览器默认的外圈。
-10. **卡片不加阴影，卡片里不套卡片**；一块内容只用一种分隔（细线、留白、底色三选一）。
-11. **Web 应用里没有玻璃和模糊**：操作层是不透明平面加 1px 线；玻璃只给 SwiftUI 的系统控件和官网页眉。
-12. **界面文字和 AI 回答用无衬线**，衬线只给页面大标题、空状态标题和长文；粗体只给真正的标题。
-13. **标题不配眉标和副标题**，不写「在这里输入…」这类说明，不用「·」把几项信息串成一行；应用首页不做成宣传页。
-14. **结果看得见就不再提示**：不弹「成功」；能撤销的不先确认，做完给「撤销」。浮层打开和关闭都有过程。
-15. **官网的尺寸不进应用**，桌面档的尺寸不直接搬到触屏。
-16. **别人的品牌只放进固定的几个位置**：logo、品牌色、吉祥物各放在哪见[接入自家品牌](references/foundations/brand.md)；不改朱砂 `brand` 的意思，不把整套界面换成对方的风格，不照搬 Deernova 自己的麋鹿和网点插画。
+1. **One primary button per screen** (`accent` fill); others are secondary, plain, or icon buttons. Label actions with specific verbs—never "OK" or "Confirm".
+2. **Monochrome + 3 semantic colors only**: vermilion `brand` only for active AI work; indigo `link` only for links/citations; status colors only for outcomes with icon or text. No gradients, colored icon tiles, or emoji icons. App backgrounds are solid (`canvas`, `surface`)—no grids, dots, noise, or paper textures (reserved for login art and website heroes).
+3. **Standard loaders only**: use `dn-loader` from deernova-material for spinners/thinking/search, and [Skeleton](references/components/skeleton.md) for content loading. Never hand-draw spinners or `@keyframes` rotations.
+4. **Linear icons from deernova-material only**: no custom inline `<svg>` icon paths or mixed icon libraries.
+5. **Single table header**: never repeat column headers per group/page; row height is `table-row-height` (40 desktop), or 56 only with a second subtitle line ([Table](references/components/table.md)).
+6. **Token-driven control heights**: desktop buttons 32, inputs 32, list rows 36, with `0` vertical padding. Grow hit targets via transparent hit areas—never inflate visible controls.
+7. **Fixed [Avatar & Mark](references/components/avatar.md) sizes**: choose by adjacent line count; never invent 40px or 48px boxes.
+8. **Button spacing**: solid buttons sit at least `gap-stack` (8 desktop) from adjacent buttons; icon-to-label gap inside buttons is `gap-inline` (6).
+9. **No focus styling**: no focus rings, background changes, or browser outlines on focus.
+10. **No card shadows or nested cards**: use one separator per block (hairline, whitespace, or fill—pick one).
+11. **No glass/blur in Web apps**: chrome uses opaque planes + 1px lines. Glass is only for SwiftUI system controls and the marketing header.
+12. **Sans-serif for UI and AI replies**: serif only for page/empty-state titles and long-form prose; bold (`600`) only for true headings.
+13. **No eyebrows, subtitles under block titles, or `·` metadata chains**: never write "Type here…" instructions or turn an app home into a marketing page.
+14. **Quiet feedback**: skip "Success" toasts when results are visible; undoable actions execute immediately with an "Undo" toast. Overlays animate both open and close.
+15. **Separate densities**: never put marketing sizes in apps or desktop sizes on touch screens.
+16. **Fixed slots for external brands**: place logos, brand colors, and mascots strictly per [Brand Integration](references/foundations/brand.md); never redefine vermilion `brand` or copy Deernova's elk/halftone art.
 
-## 总则
+## Principles
 
-AI 做出来的界面有一种一眼能认出的味道：每块都有小字分类和一句说明，标题前面配彩色图标底块，满屏卡片、徽标和统计数字，应用首页像宣传页，点什么都弹「成功」。Deernova 反过来：像一张纸，只有内容、墨和细线，外加两种专色点题，打开就能干活，安安静静。下面几条先于颜色、字体和尺寸。
+1. **Write less.** Communicate through titles, layout, and icons—not helper copy. One title per block, no eyebrow labels, no subtitles under section headings (only a single-line lede under the top page title stating what the page decides). Omit instructions; keep warnings to one sentence next to risky controls (cost, consequences, irreversibility, visibility). Skip filler slogans ("AI-powered", "seamless"); drop redundant labels ("Email:") and keep remaining labels dimmer than values. One title line + max 3 spaced metadata items per row (no `·`); empty states get title, one line, max two buttons. Check: cover small text line-by-line—delete anything whose removal loses no meaning. See [Writing](references/foundations/writing.md).
+2. **Paper, ink, hairlines, two spot colors.** Everything on screen is content, a control, or a 1px divider. Cut decorative icon tiles, glows, illustrations, emoji, and background textures. Build hierarchy with size, gray steps, and position. Limit each block to one separator type; never nest cards. Check: point to any element—if removing it loses no information, delete it.
+3. **Apps are tools, not landing pages.** Open directly into work (lists, editors, composer)—never hero sections, stat cards, feature promos, or centered landing columns. Check: a 3-second glance should show the user's own work first.
+4. **Every control earns its keep.** One primary action per screen; no duplicate triggers; match controls to actual data volume (no search/filter/pagination for 5 items; no select dropdown for 2 options; no tabs for 1 page). Never ship dead controls; prefer native controls. Check: click every control—each does distinct, real work.
+5. **Stay quiet.** Let results speak: no confirmation before undoable actions (offer "Undo" afterward), no celebratory animations, no focus-stealing popups during input/reading. See [Feedback & Notifications](references/foundations/feedback.md).
+6. **Design every state.** Cover empty, loading, error, unauthorized, offline, truncated long titles, and 1,000+ rows—each with a clear next step and realistic sample data (varied lengths, real dates/names).
+7. **Compare against [Full-Page Examples](references/examples.md).** Four Don't/Do pages (notes home, AI chat, settings, marketing home) show these principles in practice.
 
-1. **少写字。** 界面靠标题、布局和图标说话，不靠小字。用一个标题说清这一屏是什么，用一个主操作回答能做什么，其余交给位置、分组和图标。只管界面上的字，不管 AI 回答和用户自己的内容。
-   - 一块一个标题：标题上方不加小字分类，区块标题下方不配副标题；标题说不清，就改标题。只有整页最上面的标题（包括一个分类页、向导的一步）下面可以有一句导语，写这一页决定什么，不写功能介绍。
-   - 不写说明书：不写「在这里输入你的问题」「点击下方按钮开始」。说明只留给用户会犹豫的地方（后果、费用、不能撤销、谁能看到），一句话，紧挨着对应的控件。
-   - 不写套话：不写欢迎段落、口号、「智能」「一站式」「无缝」；徽标和数字只表达真实的状态和数据。
-   - 标签能省就省：邮箱、日期、金额这类格式自己会说话，不加「邮箱：」；留下的标签比值淡一档。
-   - 小字有限额：列表行和卡片一行标题，最多一行元信息（最多 3 项，各自分开、用间距隔开，不用「·」串起来）；说明最多一句；空状态只有标题、一句话和最多两个按钮。
-   - 例：页头不要「✦ NOTES / 你的笔记 / 在这里管理你的所有笔记」，只写「笔记」，右边一个新建图标按钮。
-   - 检查：逐行遮住小字，遮住后意思不变的就删。细则见 [文案](references/foundations/writing.md)。
-2. **纸、墨和线，两种专色点题。** 屏幕上的每样东西，要么是内容，要么是操作内容的控件，要么是分开它们的细线；彩色或渐变的图标底块、光晕、插画、emoji、装饰阴影、铺在底色上的网格点阵和噪点纹理都是装饰，不要。层次只靠字号、灰度和位置，不靠颜色、外框和徽标。颜色只用来传达意思，每种一个：朱砂表示 AI 正在做事，靛青表示可以点过去，状态色表示结果；一屏里的彩色加起来只有几处。一块内容只用一种分隔（细线、留白、底色三选一），卡片里不放卡片。
-   - 例：设置页不要一排带渐变图标底块的卡片、每张卡里再套一个「前往设置」框；改成一个分组列表，行之间一条细线，整行可点。
-   - 检查：指着一个元素问「去掉它，用户少知道了什么」，答不上来就删。
-3. **应用是工具，不是宣传页。** 打开就是工作本身：列表、编辑器或输入框。应用里不放大标题区、功能介绍卡片、一排统计卡片、插画和口号，不把所有东西居中排成一列；尺寸按场景，不按官网。
-   - 例：笔记应用首页不要「欢迎回来 👋」加四张统计卡片加「快速开始」卡片，直接是最近的笔记列表；AI 对话应用的新对话页只有一句问候、输入框和几条建议。
-   - 检查：截图给没见过它的人看三秒，他先看到的应该是自己的东西，不是产品在介绍自己。
-4. **每个控件都要干活。** 一屏一个主操作；同一个操作在一屏只出现一次；控件跟着数据量和真实需要来（5 条数据不加搜索、筛选和分页，两个选项不做下拉，一页内容不套标签页）；没接上功能的不放出来；能用平台自带的控件就不自己造。
-   - 例：「新建」不要同时出现在顶栏、侧边栏、列表上方和右下角浮动按钮，只留顶栏一个，加快捷键。
-   - 检查：把每个控件点一遍，每个都做了一件真实的事，而且没有两个在做同一件事。
-5. **安静。** 结果自己会说话：用户看得见结果时不再提示；能撤销的不先问，做完给「撤销」；不庆祝，动效只说明东西从哪来、到哪去。用户在输入或阅读时，不弹窗、不抢焦点、不挪布局。见 [反馈与通知](references/foundations/feedback.md)。
-   - 例：重命名后不弹「✅ 重命名成功！」；删除不先问「确定要删除吗？」，直接删，给一条「已删除」，旁边一个「撤销」。
-   - 检查：做完一件日常操作，屏幕上除了结果本身，什么都没多出来。
-6. **每种情况都有样子。** 不只画顺利的那一种：空、加载、出错、没有权限、离线、超长名字、上千条数据都要设计，每种都给出下一步，没有死胡同。用真实感的内容去试，不用三条一样长的假数据。
-   - 例：列表除了正常的样子，还要有空状态、和最终内容一样大的骨架、原位的「没有加载出来」加「重试」、一行截断的超长标题。
-   - 检查：把数据清空、灌到一千条、断网、换一个没有权限的账号，各看一次。
-7. **对照整页示例。** [整页示例](references/examples.md)里有四个「不要 / 改成」的整页：笔记首页、AI 对话、设置页、官网首页，每个都标出违反了哪几条。动手前先看一遍，做完拿自己的页面对照。
+## Core Rules
 
-## 核心规则
+1. **Paper for content, system glass for native chrome.** Place text, lists, cards, code, messages, and composers on opaque paper (`canvas` → `surface` → `surface-raised`; `surface-sunken` for code/expanded details). Use native Liquid Glass for SwiftUI navigation/bars; use opaque planes + 1px lines in Web apps (light glass only on marketing headers). Never place paragraphs on glass or stack glass on glass.
+2. **Monochrome base, purposeful color.** `accent` tracks `ink` (black-on-white in light, white-on-black in dark; label with `on-accent`, never hardcoded white). Vermilion `brand` marks active AI execution only; indigo `link` marks links and inline citations (artifacts, files, `@` mentions). Status colors (`success`, `warning`, `danger`, `info`) require an accompanying icon or label and never fill buttons or large surfaces. See [Color](references/foundations/color.md).
+3. **Hairlines for grouping, shadows for elevation.** Separate sections with 1px `line` (`stroke-line`). Reserve `shadow-float` for menus, dialogs, floating panels, and Composer.
+4. **Sans-serif UI, serif accents.** Use system sans (SF Pro / PingFang SC) for UI, AI replies, user messages, and toolbars; monospace (SF Mono) for code and tabular numbers. Use serif (New York; Source Han Serif via `--font-display` on marketing/docs) only for `display`, `title`, and `prose`.
+5. **Clean states, zero focus rings.** Hover uses `fill-hover`; pressed/selected uses `fill-selected` (selected items don't darken on hover). Inputs and custom dropdowns (`listbox` below trigger, never native `<select>`) use sunken fill + 1px `line`. Keyboard highlight in menus matches `fill-hover`. Scope hover to `@media (hover: hover)` with no layout shift. See [States](references/foundations/states.md).
+6. **Hierarchy via size and gray.** Reserve `600` weight for true headings (`display`, `title`, `headline`). Group headings, chat titles, descriptions, and timestamps stay regular weight using `ink-secondary` / `ink-tertiary`.
+7. **Token heights, separate hit targets.** Size visible controls with `button-height-*`, `field-height`, and `row-height` (never inherited line-height); expand hit areas transparently to `hit-min`.
+8. **Grouped spacing.** Use multiples of 4px: `gap-stack` inside groups, `gap-group` (≥2×) between groups, `space-4` between content blocks. Group with hairlines and tight gaps, not giant boxes.
+9. **Native controls on Apple, shared specs on Web.** Use SwiftUI system controls and sizing for navigation/toolbars/menus/forms/sheets, styling only colors and fonts; apply tokens to custom content views. On Web, follow component specs and [Web App](references/scenes/web.md).
+10. **Content-driven alignment.** Vertically center single-line controls; center-align icons to text, baseline-align mixed text sizes. In two-line rows, align plain icons to line 1 and `button-height-md` avatars/marks to the full row; in 3+ line blocks, align both to line 1. Center empty states slightly above middle; center content columns in available space (accounting for inner nav rails). See [Layout & Alignment](references/foundations/layout.md).
 
-具体的样式规则。
+## Surfaces
 
-1. **纸面承载内容，玻璃交给系统。** 文字、列表、卡片、代码、消息、输入区是内容，放在不透明的纸面上：`canvas` → `surface` → `surface-raised`，代码块和展开的详情用 `surface-sunken`。操作层按平台处理：**SwiftUI 端**（macOS、iOS、iPadOS）的侧边栏、工具栏、标签栏、浮动按钮直接用系统 Liquid Glass，这是原生端的优势，不要盖掉；**Web 应用**不模拟玻璃，操作层是不透明平面加 1px 分隔线；只有官网与文档的页眉可以用轻玻璃。玻璃上不放段落，内容不做成玻璃，玻璃不叠玻璃。
-2. **黑白灰为底，两种专色点题。** `accent` 就是墨色 `ink`：主按钮在浅色主题是黑底白字，在深色主题是白底黑字，文字用 `on-accent`，不要写死白色。朱砂 `brand` 只表示 AI 正在做事（运行中的加载动画、「生成中」这一行字），AI 停下来就消失；靛青 `link` 只给正文里的链接和引用小块（产物、文件、@ 提及）。状态色 `success`、`warning`、`danger`、`info` 表示结果，可以用在标签、横幅和状态图标上，必须同时带图标或文字。三者都不做按钮填充和大块底色，见 [颜色](references/foundations/color.md)。
-3. **细线分区，阴影表达层级。** 区块之间用 `line` 色的 1px 线分隔（`stroke-line`）。阴影只给菜单、弹窗、浮动面板和 Composer（`shadow-float`）。
-4. **无衬线做界面，衬线点题。** 界面文字、AI 回答、用户消息、标题栏都用系统无衬线（SF Pro）；代码和需要对齐的数字用等宽（SF Mono）。衬线（New York）只用在页面大标题和空状态标题（`display`、`title`）、官网与文档，以及文章类的长文阅读（`prose`）。中文统一落到苹方；只有官网和文档的标题用思源宋体（`--font-display`）。
-5. **激活不加装饰，聚焦没有样式。** 悬停 `fill-hover`，按下和选中 `fill-selected`，选中项悬停不再加深。输入框和下拉框是浅灰底加一条 1px `line` 浅线，下拉的选项列表自己画，在框的正下方展开，不用原生 `select`。聚焦没有样式（硬规则第 9 条）。菜单里方向键移到的那一项和鼠标悬停一样铺 `fill-hover`。悬停不位移，只写在 `@media (hover: hover)` 里，见 [交互状态](references/foundations/states.md)。
-6. **层次靠字号和灰度，少用粗体。** 600 只给真正的标题（`display`、`title`、`headline`）。分组标题、会话名、说明、时间戳用常规字重，靠 `ink-secondary`、`ink-tertiary` 和小一号的字区分层级。
-7. **控件高度由 token 决定，点击区域单独补。** 可见高度直接用 `button-height-*`、`field-height`、`row-height`，不让页面行高把它撑高；可见尺寸小于 `hit-min` 时，用透明的命中区补足。
-8. **间距成组。** 间距取 4 的倍数（4pt 网格说的是间距的取值，不是在背景上画格子）。组内用 `gap-stack`，组与组之间用 `gap-group`（至少 2 倍）；内容区里段落、工具调用、卡片之间 `space-4`。用细线和少量留白分组，不靠大块空白和外框。
-9. **原生端用系统控件，Web 端用同一套自绘组件。** SwiftUI 端的导航结构、侧边栏、工具栏、菜单、表单、弹窗直接用系统控件和系统尺寸，只通过颜色和字体让它们融入；自己画的内容区（对话、卡片、输入区、任务清单）用 token。Web 应用没有系统控件可借，按组件说明里的规格画，骨架见 [Web 应用](references/scenes/web.md)。
-10. **对齐按内容选。** 单行的控件和行在固定高度里垂直居中；图标和文字按中线，不同字号的文字按基线；两行条目里，不带底的小图标对齐第一行，头像和带框的标记用 `button-height-md` 在整行里居中；三行以上的内容，图标和头像对齐第一行；空状态放在略高于正中的位置。不用内边距或 `top` 微调去凑居中。内容栏限宽并在主内容区里居中，左边有分类栏时在剩下的区域里居中，见 [布局与对齐](references/foundations/layout.md)。
-
-## 场景
-
-所有尺寸都按场景取值。先确定你在做哪一种界面，再去读对应的场景说明。
+Pick your target surface first—all dimensional tokens scale by surface density.
 
 <!-- tokens:scenes -->
-| 场景 | 密度 | 输入 | 怎么启用 | 读这里 |
+| Surface | Density | Input | How to enable | Reference |
 | --- | --- | --- | --- | --- |
-| Web 应用 | 桌面（`desktop`） | 指针 | tokens.css 的默认值 | [scenes/web.md](references/scenes/web.md) |
-| Web 触屏 | 触控（`touch`） | 触摸 | `@media (pointer: coarse)` 自动切换 | [scenes/web.md](references/scenes/web.md) |
-| macOS | 桌面（`desktop`） | 指针 | 系统控件用系统尺寸；内容区用 `DeernovaTokens.swift` 的 `#if os(macOS)` | [scenes/macos.md](references/scenes/macos.md) |
-| iOS | 触控（`touch`） | 触摸 | `DeernovaTokens.swift` 的 `#else` | [scenes/ios.md](references/scenes/ios.md) |
-| iPadOS | 触控（`touch`） | 触摸和指针 | 同 iOS；分栏布局另见场景说明 | [scenes/ipados.md](references/scenes/ipados.md) |
-| 官网与文档 | 舒展（`comfortable`） | 指针 | 根元素加 `data-density="comfortable"` | [scenes/web-marketing.md](references/scenes/web-marketing.md) |
+| Web App | Desktop (`desktop`) | Pointer | Default in tokens.css | [scenes/web.md](references/scenes/web.md) |
+| Web Touch | Touch (`touch`) | Touch | Automatic via `@media (pointer: coarse)` | [scenes/web.md](references/scenes/web.md) |
+| macOS | Desktop (`desktop`) | Pointer | Native system sizing for controls; `#if os(macOS)` in `DeernovaTokens.swift` for content views | [scenes/macos.md](references/scenes/macos.md) |
+| iOS | Touch (`touch`) | Touch | `#else` branch in `DeernovaTokens.swift` | [scenes/ios.md](references/scenes/ios.md) |
+| iPadOS | Touch (`touch`) | Touch & pointer | Same as iOS; see scene guide for split-view layout | [scenes/ipados.md](references/scenes/ipados.md) |
+| Website & Docs | Comfortable (`comfortable`) | Pointer | Set `data-density="comfortable"` on root | [scenes/web-marketing.md](references/scenes/web-marketing.md) |
 <!-- /tokens -->
 
-后台、工具、编辑器、AI 对话这类应用界面，不论是不是网页，都不要用官网的尺寸。
+Never apply Website & Docs dimensions to apps, dashboards, or editors. See [SwiftUI Shared](references/scenes/swiftui.md) for cross-platform SwiftUI rules.
 
-macOS、iOS、iPadOS 共用的 SwiftUI 写法（系统版本、接入变量、字体、点击区域、玻璃、动效）见 [SwiftUI 共用](references/scenes/swiftui.md)。
+## What to Read
 
-## 读什么
-
-| 你在做 | 先读 |
+| Task | Read first |
 | --- | --- |
-| 任何界面 | 上面的硬规则、总则（和[整页示例](references/examples.md)）、核心规则，加上对应的场景说明 `references/scenes/` |
-| 优化、重做、改版一整页，或者觉得页面不好看 | 先读 [deernova-page](../deernova-page/SKILL.md) 里这种页面的文件，对照区块和栏宽，再回来改令牌和组件 |
-| 做完一个模块或一页，验收 | [精致度标准](references/foundations/craft.md)：逐条过，跑 `scripts/check-ui.mjs`（通过不等于做完，见下面工作流程的第 5 步） |
-| 几个组件放在一起：一排按钮、控件放进行里、区块节奏 | [组合与间距](references/foundations/composition.md) |
-| 改某个组件 | 下面的[按代码里的名字找](#按代码里的名字找) |
-| 改颜色、间距、动效这类样式 | 下面的[按样式问题找](#按样式问题找) |
-| 图标、加载动效、logo | 多大、什么颜色、放在哪里：[图标](references/foundations/iconography.md)和[加载状态](references/components/skeleton.md)；有哪些、叫什么、怎么引用：[deernova-material](../deernova-material/SKILL.md)。不手画图标、不自己写转圈（硬规则第 3、4 条） |
-| 给别的产品用这套规范，要带上它的 logo、品牌色或吉祥物 | [接入自家品牌](references/foundations/brand.md) |
-| 提示、报错、撤销、通知 | [反馈与通知](references/foundations/feedback.md)：先用里面的表选对方式，再读对应的组件 |
-| AI 功能：对话、输入框、工具调用、确认、提问 | [AI 交互](references/foundations/ai.md)：一轮回答的顺序、状态和原则，再读里面列出的组件 |
-| 需要具体数值 | [设计变量](references/tokens.md)；数据在 `assets/tokens.json` |
-| 接入变量 | CSS：`assets/tokens.css`；Tailwind v4：`assets/tailwind.css`；SwiftUI：`assets/DeernovaTokens.swift` |
-| 审查已有界面 | [审查清单](references/review.md) |
-| 先看原生端的玻璃效果 | `assets/screens/` 里的截图，各有浅色和深色 |
+| Any UI work | Hard Rules, Principles ([Full-Page Examples](references/examples.md)), Core Rules, plus `references/scenes/` |
+| Redesigning or fixing an ugly page | Start with [deernova-page](../deernova-page/SKILL.md) to verify sections and widths, then apply tokens/components |
+| Final polish & sign-off | [Craft](references/foundations/craft.md) and run `scripts/check-ui.mjs` (plus 3-width visual check; see Workflow #5) |
+| Multi-component rhythm & gaps | [Composition & Spacing](references/foundations/composition.md) |
+| Specific component | [Lookup by Code Name](#lookup-by-code-name) below |
+| Specific visual token/style | [Lookup by Style Issue](#lookup-by-style-issue) below |
+| Icons, loaders, logos | Sizing/color/placement: [Iconography](references/foundations/iconography.md), [Skeleton](references/components/skeleton.md); catalog/IDs: [deernova-material](../deernova-material/SKILL.md) |
+| Third-party logo, brand color, mascot | [Brand Integration](references/foundations/brand.md) |
+| Alerts, errors, undo, notifications | [Feedback & Notifications](references/foundations/feedback.md) |
+| AI chat, composer, tools, approvals | [AI Interaction](references/foundations/ai.md), then linked components |
+| Exact token values | [Design Tokens](references/tokens.md); source data in `assets/tokens.json` |
+| Token integration files | `assets/tokens.css`, `assets/tailwind.css`, `assets/DeernovaTokens.swift` |
+| Auditing an existing UI | [Review Checklist](references/review.md) |
+| Native Liquid Glass reference | `assets/screens/` (light and dark captures) |
 
-### 按代码里的名字找
+### Lookup by Code Name
 
-拿项目里的组件名、文件名或类名在这张表里搜。没有列出的名字，按它在页面上的作用找最接近的一行。
+Match your component, file, or class name (or pick the closest role):
 
-| 代码里常见的名字 | 读 |
+| Code names | Read |
 | --- | --- |
-| Toolbar、Header、TopBar、AppBar、TitleBar、Panel、Inspector、SplitView | [顶栏与侧面板](references/components/toolbar.md) |
-| Sidebar、SideNav、Nav、Navigation、NavRail | [侧边栏](references/components/sidebar.md) |
-| GlassButton、FloatingToolbar、TabBar、FAB、浮动按钮 | [玻璃操作层](references/components/glass-controls.md) |
-| Button、IconButton、ButtonGroup、CTA | [按钮](references/components/button.md) |
-| Input、TextField、TextArea、SearchField、SearchBar | [文本框](references/components/text-field.md) |
-| Checkbox、Radio、RadioGroup、Switch、Toggle、Slider | [选择控件](references/components/choice.md) |
-| SegmentedControl、ToggleGroup、ViewSwitcher、Tabs（切换视图） | [分段控件](references/components/segmented.md) |
-| Menu、DropdownMenu、ContextMenu、Select、Combobox、Picker | [菜单与下拉](references/components/menu.md) |
-| Form、Field、FormItem、Label、Validation、Settings 页的表单 | [表单](references/components/form.md) |
-| Card、Tile、GridItem | [卡片](references/components/card.md) |
-| List、ListItem、ListRow、Cell、Settings 页的分组、列表页的行 | [列表](references/components/list.md) |
-| Table、DataTable、DataGrid | [表格](references/components/table.md) |
-| Tag、Chip、Pill、StatusLabel、Badge（文字状态） | [标签](references/components/tag.md) |
-| Avatar、AvatarGroup、UserAvatar、ProfilePicture、Mark、WorkspaceIcon、AgentIcon | [头像与标记](references/components/avatar.md) |
-| CodeBlock、Pre、SyntaxHighlighter | [代码块](references/components/code-block.md) |
-| EmptyState、ErrorPage、NotFound、ErrorBoundary、Offline | [空状态与错误页](references/components/empty-state.md) |
-| Modal、Dialog、AlertDialog、Confirm、Sheet、Drawer、Popover | [弹窗、抽屉与 popover](references/components/sheet.md) |
-| CommandPalette、Command、QuickOpen、Spotlight、⌘K | [命令面板](references/components/command.md) |
-| Tooltip、HoverCard、Hint | [Tooltip 与悬停浮层](references/components/tooltip.md) |
-| Toast、Snackbar、Sonner、Banner、Alert、Callout、InlineMessage | [横幅与轻提示](references/components/banner.md) |
-| Notification、NotificationCenter、Inbox、Bell、Badge（数字角标） | [通知](references/components/notification.md) |
-| Skeleton、Spinner、Loader、Loading、Progress、Shimmer | [加载状态](references/components/skeleton.md) |
-| Suggestions、StarterPrompts、FollowUps、新对话首页 | [建议与新对话](references/components/suggestion.md) |
-| Composer、ChatInput、PromptInput、MessageInput、Attachment | [Composer（AI 输入框）](references/components/composer.md) |
-| Mention、SlashCommand、Autocomplete、@、/ 命令 | [提及与命令](references/components/mention.md) |
-| Message、ChatMessage、Bubble、Thread、Transcript、Citation | [消息](references/components/message.md) |
-| ToolCall、ToolUse、Reasoning、Thinking、Step、Activity | [思考、工具调用与执行步骤](references/components/step-row.md) |
-| Approval、PermissionPrompt、DiffReview、PlanReview | [确认与审批](references/components/approval.md) |
-| Question、AskUser、OptionCard、Choices | [AI 提问](references/components/question.md) |
-| TodoList、TaskList、Plan、Checklist | [任务清单](references/components/task-list.md) |
-| Artifact、Preview、Canvas、WebView、ImageOutput | [产物与预览](references/components/artifact.md) |
+| Toolbar, Header, TopBar, AppBar, TitleBar, Panel, Inspector, SplitView | [Toolbar & Inspector](references/components/toolbar.md) |
+| Sidebar, SideNav, Nav, Navigation, NavRail | [Sidebar](references/components/sidebar.md) |
+| GlassButton, FloatingToolbar, TabBar, FAB | [Glass Controls](references/components/glass-controls.md) |
+| Button, IconButton, ButtonGroup, CTA | [Button](references/components/button.md) |
+| Input, TextField, TextArea, SearchField, SearchBar | [Text Field](references/components/text-field.md) |
+| Checkbox, Radio, RadioGroup, Switch, Toggle, Slider | [Choice Controls](references/components/choice.md) |
+| SegmentedControl, ToggleGroup, ViewSwitcher, Tabs | [Segmented Control](references/components/segmented.md) |
+| Menu, DropdownMenu, ContextMenu, Select, Combobox, Picker | [Menu & Select](references/components/menu.md) |
+| Form, Field, FormItem, Label, Validation, Settings Form | [Form](references/components/form.md) |
+| Card, Tile, GridItem | [Card](references/components/card.md) |
+| List, ListItem, ListRow, Cell, Settings Group | [List](references/components/list.md) |
+| Table, DataTable, DataGrid | [Table](references/components/table.md) |
+| Tag, Chip, Pill, StatusLabel, Badge (status text) | [Tag](references/components/tag.md) |
+| Avatar, AvatarGroup, UserAvatar, ProfilePicture, Mark, WorkspaceIcon, AgentIcon | [Avatar & Mark](references/components/avatar.md) |
+| CodeBlock, Pre, SyntaxHighlighter | [Code Block](references/components/code-block.md) |
+| EmptyState, ErrorPage, NotFound, ErrorBoundary, Offline | [Empty State & Errors](references/components/empty-state.md) |
+| Modal, Dialog, AlertDialog, Confirm, Sheet, Drawer, Popover | [Sheet, Dialog & Popover](references/components/sheet.md) |
+| CommandPalette, Command, QuickOpen, Spotlight, ⌘K | [Command Palette](references/components/command.md) |
+| Tooltip, HoverCard, Hint | [Tooltip & Hover Card](references/components/tooltip.md) |
+| Toast, Snackbar, Sonner, Banner, Alert, Callout, InlineMessage | [Banner & Toast](references/components/banner.md) |
+| Notification, NotificationCenter, Inbox, Bell, Badge (count) | [Notification](references/components/notification.md) |
+| Skeleton, Spinner, Loader, Loading, Progress, Shimmer | [Loading & Skeleton](references/components/skeleton.md) |
+| Suggestions, StarterPrompts, FollowUps, NewChat | [Suggestions & New Chat](references/components/suggestion.md) |
+| Composer, ChatInput, PromptInput, MessageInput, Attachment | [Composer](references/components/composer.md) |
+| Mention, SlashCommand, Autocomplete, `@`, `/` | [Mentions & Commands](references/components/mention.md) |
+| Message, ChatMessage, Bubble, Thread, Transcript, Citation | [Message](references/components/message.md) |
+| ToolCall, ToolUse, Reasoning, Thinking, Step, Activity | [Thinking & Tool Calls](references/components/step-row.md) |
+| Approval, PermissionPrompt, DiffReview, PlanReview | [Approval & Confirmation](references/components/approval.md) |
+| Question, AskUser, OptionCard, Choices | [Question Card](references/components/question.md) |
+| TodoList, TaskList, Plan, Checklist | [Task List](references/components/task-list.md) |
+| Artifact, Preview, Canvas, WebView, ImageOutput | [Artifact & Preview](references/components/artifact.md) |
 
-每个组件文件的顺序都一样：开头一句用途和「需要提供」，有的接着是「先选对控件」，然后是「尺寸」（生成的尺寸表）、各自的行为和状态，最后三节固定是「Web」（参考 CSS 和 HTML）、「SwiftUI」、「不要」。只改一端时只读对应的那一节。AI 组件先读总纲 [AI 交互](references/foundations/ai.md)。
+Every component doc follows the same layout: purpose & required props, control selection (if applicable), `## Sizes` (generated table), behavior/states, then `## Web`, `## SwiftUI`, and `## Don'ts`. Read [AI Interaction](references/foundations/ai.md) before any AI component.
 
-### 按样式问题找
+### Lookup by Style Issue
 
-| 问题里的词 | 读 |
+| Keywords | Read |
 | --- | --- |
-| color、theme、dark mode、背景色、文字颜色、对比 | [颜色](references/foundations/color.md) |
-| hover、active、pressed、selected、focus、disabled | [交互状态](references/foundations/states.md) |
-| font、font-size、line-height、font-weight | [字体](references/foundations/typography.md) |
-| padding、margin、gap、留白 | [间距](references/foundations/spacing.md)；组件之间的距离见[组合与间距](references/foundations/composition.md) |
-| layout、align、center、max-width、scroll、栏宽 | [布局与对齐](references/foundations/layout.md) |
-| border-radius、圆角 | [圆角](references/foundations/radius.md) |
-| border、divider、分隔线 | [线条](references/foundations/stroke.md) |
-| shadow、z-index、层级 | [层级与阴影](references/foundations/elevation.md) |
-| blur、backdrop-filter、Liquid Glass、玻璃 | [玻璃](references/foundations/glass.md) |
-| animation、transition、easing、duration | [动效](references/foundations/motion.md) |
-| 提示方式：toast 还是 banner 还是弹窗 | [反馈与通知](references/foundations/feedback.md) |
-| AI 对话的整体流程 | [AI 交互](references/foundations/ai.md) |
-| icon、SF Symbol、logo | [图标](references/foundations/iconography.md)；名字和对应的 SF Symbol 见 [deernova-material](../deernova-material/SKILL.md) |
-| 按钮文字、标题、说明、报错怎么写 | [文案](references/foundations/writing.md) |
-| 别的产品的 logo、品牌色、吉祥物、品牌字体 | [接入自家品牌](references/foundations/brand.md) |
-| aria、键盘、读屏、对比度、减弱动态效果 | [无障碍](references/foundations/accessibility.md) |
+| color, theme, dark mode, background, contrast | [Color](references/foundations/color.md) |
+| hover, active, pressed, selected, focus, disabled | [States](references/foundations/states.md) |
+| font, font-size, line-height, font-weight | [Typography](references/foundations/typography.md) |
+| padding, margin, gap, spacing | [Spacing](references/foundations/spacing.md) & [Composition & Spacing](references/foundations/composition.md) |
+| layout, align, center, max-width, scroll | [Layout & Alignment](references/foundations/layout.md) |
+| border-radius, corner | [Radius](references/foundations/radius.md) |
+| border, divider, hairline | [Stroke](references/foundations/stroke.md) |
+| shadow, z-index, elevation | [Elevation & Shadow](references/foundations/elevation.md) |
+| blur, backdrop-filter, Liquid Glass | [Glass](references/foundations/glass.md) |
+| animation, transition, easing, duration | [Motion](references/foundations/motion.md) |
+| toast vs. banner vs. dialog | [Feedback & Notifications](references/foundations/feedback.md) |
+| AI conversation flow | [AI Interaction](references/foundations/ai.md) |
+| icon, SF Symbol, logo | [Iconography](references/foundations/iconography.md) & [deernova-material](../deernova-material/SKILL.md) |
+| button copy, titles, errors | [Writing](references/foundations/writing.md) |
+| external logo, brand color, mascot, brand font | [Brand Integration](references/foundations/brand.md) |
+| aria, keyboard, screen reader, reduce-motion | [Accessibility](references/foundations/accessibility.md) |
 
-## 工作流程
+## Workflow
 
-1. **先看项目。** 确认场景（上面的场景表）、最低系统版本、现有组件，以及颜色和样式怎么管理（CSS 变量、Tailwind 主题、Asset Catalog）。
-2. **先对照页面结构。** 改现有页面（包括用户只说「优化样式」「页面不好看」），或者新建整页时，先用 [deernova-page](../deernova-page/SKILL.md) 找到这种页面，对照它的区块表：有哪些区块、怎么排、各栏多宽、哪些不要放。结构不对时，换对令牌和组件页面照样廉价；先把结构改对，再动令牌和组件。区块表是参考，产品里原有的功能（创建弹窗、筛选、批量操作）不能因为套模板被改掉或去掉。
-3. **接入变量。** 把对应的生成文件接进项目现有的体系，用语义名引用（`ink`、`surface`、`button-height-md`），不要在代码里散落十六进制颜色和尺寸数字。
-4. **按组件实现。** 用上面的[按代码里的名字找](#按代码里的名字找)找到对应的组件说明，用项目的组件实现，并补齐需要的状态：默认、悬停或按下、选中、禁用、加载、空、错误。
-5. **检查。** 按总则每条的检查方法过一遍；浅色和深色两套主题；量一下默认按钮、输入框、列表行的实际高度，对照下面的[场景速查](#场景速查)；键盘焦点、点击区域、长文本和最大字号、减弱动态效果和降低透明度。审查时按 [审查清单](references/review.md) 逐项看。`scripts/check-ui.mjs` 通过不等于做完了：它只查渲染出来的问题（挤、溢出、间距不统一、头像档位、按钮里图标的间距），查不出页面结构对不对、栏宽比例合不合适、某个功能该不该在；这些要对照 deernova-page 的区块表，并在窄（约 390）、中（约 1280）、宽（约 2000）三个宽度下截图看。
-6. **汇报。** 说明做了什么、哪些没有验证、哪里没有照规范或模板做（用户要求的破例单独列，见[只在一处破例](#管什么不管什么)）。碰到上面「管什么，不管什么」列出的产品行为，单独列「需要确认」，不要自己改。不要因为这份 skill 就提高项目的最低系统版本、引入新的 UI 库或改动无关的页面。
+1. **Inspect the project.** Identify target surface, min OS version, existing components, and styling system (CSS vars, Tailwind, Asset Catalog).
+2. **Verify page structure first.** For page redesigns or new pages, match sections and column widths against [deernova-page](../deernova-page/SKILL.md) before tuning tokens—keep all existing product features intact.
+3. **Wire tokens.** Import the matching token file and use semantic names (`ink`, `surface`, `button-height-md`); eliminate raw hex colors and magic numbers.
+4. **Implement components.** Follow component specs for all states: default, hover/pressed, selected, disabled, loading, empty, error.
+5. **Verify.** Check Principles, both light/dark themes, measured heights against [Quick Reference](#quick-reference), keyboard nav, hit targets, long text/200% zoom, Reduce Motion/Transparency, and [Review Checklist](references/review.md). Passing `scripts/check-ui.mjs` is necessary but not sufficient—also inspect screenshots at ~390, ~1280, and ~2000px against `deernova-page`.
+6. **Report.** Summarize changes, unverified items, any [One-off exceptions](#scope), and **Needs Confirmation** product behaviors. Never raise min OS versions, add UI libraries, or touch unrelated pages.
 
-## 场景速查
+## Quick Reference
 
-检查时对照：量出来的实际尺寸应该等于这里的值。写代码时引用变量名，不要抄这里的数字。
+Use when measuring rendered output; reference token names in code, not raw numbers.
 
 <!-- tokens:summary -->
-| | 桌面<br>Web 应用、macOS 内容区 | 触控<br>iOS、iPadOS、Web 触屏 | 舒展<br>官网与文档 |
+| | Desktop<br>Web App, macOS content area | Touch<br>iOS, iPadOS, Web Touch | Comfortable<br>Website & Docs |
 | --- | --- | --- | --- |
-| 正文 | 15 / 24 | 17 / 23 | 15 / 24 |
-| 长文、AI 回答（衬线） | 16 / 26 | 17 / 26 | 17 / 28 |
-| 默认按钮（可见高度） | 32，圆角 6 | 36，胶囊 | 36，胶囊 |
-| 小 / 大按钮 | 28 / 36 | 30 / 46 | 32 / 44 |
-| 最小点击区域 | 24 | 44 | 24 |
-| 输入框 | 32 | 44 | 40 |
-| 列表行 | 36 | 44 | 40 |
-| 卡片：圆角 / 内边距 | 12 / 12 × 16 | 12 / 14 × 16 | 12 / 24 × 24 |
-| 页面边距 | 32 | 16 | 32 |
-| 侧边栏宽度 | 288 | 320 | 260 |
+| Body | 15 / 24 | 17 / 23 | 15 / 24 |
+| Long-form prose (serif) | 16 / 26 | 17 / 26 | 17 / 28 |
+| Default button (visible height) | 32, radius 6 | 36, pill | 36, pill |
+| Small / large button | 28 / 36 | 30 / 46 | 32 / 44 |
+| Min hit target | 24 | 44 | 24 |
+| Input field | 32 | 44 | 40 |
+| List row | 36 | 44 | 40 |
+| Card: radius / padding | 12 / 12 × 16 | 12 / 14 × 16 | 12 / 24 × 24 |
+| Page margin | 32 | 16 | 32 |
+| Sidebar width | 288 | 320 | 260 |
 <!-- /tokens -->
 
-所有数值都来自 `assets/tokens.json`，按密度生成在 `assets/tokens.css` 里；代码里的写法是 `var(--button-height-md)`、`Deernova.buttonHeightMd`。
+All values derive from `assets/tokens.json` into `assets/tokens.css` (`var(--button-height-md)`) and `Deernova.buttonHeightMd`.
 
-## 版本与更新
+## Version & Updates
 
-通过 `npx @deernova/style` 安装时，同一目录下的 `manifest.json` 记录版本和内容哈希；更新运行 `npx @deernova/style@latest update`。不要直接修改安装后的文件，规范的源文件在 deernova-style 仓库的 `skills/deernova-style/`。
+Installed via `npx @deernova/style` with version/hash tracked in `manifest.json`. Update with `npx @deernova/style@latest update`. Do not edit installed files directly; source lives at `skills/deernova-style/`.

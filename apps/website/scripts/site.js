@@ -1,7 +1,8 @@
 // Theme: auto follows the system; light and dark are remembered on this device.
 const root = document.documentElement;
+const isZh = (root?.lang || '').startsWith('zh');
 const THEMES = ['auto', 'light', 'dark'];
-const LABELS = { auto: '自动', light: '浅色', dark: '深色' };
+const LABELS = isZh ? { auto: '自动', light: '浅色', dark: '深色' } : { auto: 'Auto', light: 'Light', dark: 'Dark' };
 
 function readTheme() {
   try { return localStorage.getItem('deernova-theme') || 'auto'; } catch { return 'auto'; }
@@ -12,9 +13,9 @@ function applyTheme(theme) {
   else root.dataset.theme = theme;
   for (const label of document.querySelectorAll('[data-theme-label]')) label.textContent = LABELS[theme];
   for (const button of document.querySelectorAll('[data-theme-toggle]')) {
-    const label = `外观：${LABELS[theme]}。点按切换`;
+    const label = isZh ? `外观：${LABELS[theme]}。点按切换` : `Appearance: ${LABELS[theme]}. Click to switch`;
     button.setAttribute('aria-label', label);
-    button.dataset.tooltip = `外观：${LABELS[theme]}`;
+    button.dataset.tooltip = isZh ? `外观：${LABELS[theme]}` : `Appearance: ${LABELS[theme]}`;
   }
   try {
     if (theme === 'auto') localStorage.removeItem('deernova-theme');
@@ -40,12 +41,19 @@ for (const button of document.querySelectorAll('[data-copy]')) {
   button.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(button.dataset.copy);
-      label.textContent = '已复制';
+      label.textContent = isZh ? '已复制' : 'Copied';
     } catch {
-      label.textContent = '无法复制';
+      label.textContent = isZh ? '无法复制' : 'Failed';
     }
     clearTimeout(timer);
     timer = setTimeout(() => { label.textContent = idle; }, 1500);
+  });
+}
+
+// Keep the current section hash when switching between English and Chinese docs.
+for (const link of document.querySelectorAll('[data-lang-switch]')) {
+  link.addEventListener('click', () => {
+    if (location.hash) link.hash = location.hash;
   });
 }
 

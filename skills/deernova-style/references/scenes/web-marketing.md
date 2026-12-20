@@ -1,46 +1,46 @@
-# 官网与文档
+# Website & Docs
 
-官网、产品介绍页、文档和规范页这类以阅读为主的页面，用**舒展**密度（`comfortable`）：字号和留白更大，控件只用于少量导航。仍然只用黑白灰、细线分组、衬线标题。
+Reading-focused marketing sites, product landing pages, and documentation use **comfortable** density (`comfortable`): larger type and breathing room, minimal navigation controls, still monochrome with hairlines and serif display headings.
 
-应用界面（后台、工具、编辑器）不要用这套尺寸，见 [Web 应用](web.md)。
+Never use these dimensions inside apps—see [Web App](web.md).
 
-## 启用
+## Enabling
 
-在 `<html>` 上设置 `data-density="comfortable"`，整页的字号、按钮、间距 token 都会换成舒展的值。只有某一块是阅读页面时（例如应用里嵌的帮助文档），把属性加在那一块的容器上。
+Set `data-density="comfortable"` on `<html>` (or on a localized docs container inside an app).
 
-## 版式
+## Typography & Grid
 
-- 大标题、区块标题、文章标题用 `--font-display`：英文 New York，中文思源宋体，自托管子集，见[字体](../foundations/typography.md)。首屏标题可以再放大，用 `clamp()` 跟随宽度，但每页只有一个。
-- 首屏左对齐、不对称：文字在左，画面在右并出血到页面边缘。不要把标题、一句话和按钮居中堆成一列。
-- 首屏用这个产品最有特点的画面开场：它自己的插画或吉祥物，或者真实的界面截图。Deernova 官网用的是网点插画和麋鹿，那是 Deernova 自己的品牌，做别的产品时换成它自己的（见[接入自家品牌](../foundations/brand.md)）。不用抽象渐变、光斑、3D 图标、倾斜的设备外壳。
-- 正文 `type-body`，长文 `type-prose`，栏宽不超过 `content-max`。
-- 章节之间 `gap-group`（48），首屏上下留白 `space-16`。
-- 一页只用一套 12 栏网格，栏间距 `grid-gutter`；左右边距 `page-margin`，内容不超过 `wide-max`，两侧留白。见 [布局与对齐](../foundations/layout.md)。
+- Display, section, and article headings use `--font-display` (New York / subsetted Source Han Serif SC; [Typography](../foundations/typography.md)). Only one scaled `clamp()` hero title per page.
+- **Left-aligned asymmetric hero**: copy left, product art bleeding to the right edge—never a centered column of title + subtitle + buttons.
+- Open with the product's signature visual (its own illustration, mascot, or real UI screenshot). Swap Deernova's halftone/elk for the target product's brand ([Brand Integration](../foundations/brand.md)). No abstract gradients, glows, 3D icons, or tilted mockups.
+- Body uses `type-body`, long articles `type-prose`, max width `content-max`.
+- Section gap `gap-group` (48); hero vertical padding `space-16`.
+- Single 12-column grid (`grid-gutter`), `page-margin` edges, `wide-max` container ([Layout & Alignment](../foundations/layout.md)).
 
-## 文字
+## Copy
 
-官网最容易堆字。规则同 [文案](../foundations/writing.md) 的「少写字」，再加几条：
+Apply [Writing](../foundations/writing.md) plus marketing-specific limits:
 
-- **首屏**只有标题（最多两行）、一句话（最多两行）、一个主按钮和一个无底色按钮。不放标题上方的胶囊徽标、按钮下方的小字、头像墙和功能清单。
-- **每节**一个标题、一段话（最多三行）、一个画面或一个按钮。不是每节都要有小字分类；需要分类时只写名字（「定价」「更新记录」），不写编号（「01 / 功能」）。
-- **说法要具体**：标题写这个产品做什么，不写「重新定义」「下一代」这类口号。
-- **不编造**用户数、可用率、评价和客户标志；没有真实数据的区块整块不放。
+- **Hero**: title (≤ 2 lines), lede (≤ 2 lines), one primary button + one plain button. No top pill badges, micro-notes under CTAs, avatar walls, or feature checklists.
+- **Sections**: one heading, one paragraph (≤ 3 lines), one visual or button. Omit eyebrows unless needed for section labels (`"Pricing"`, `"Changelog"`—never `"01 / Features"`).
+- **Be concrete**: say what the product does, never `"Redefine"` or `"Next-gen"`.
+- **Never fabricate** user counts, uptime, ratings, or customer logos; omit blocks lacking real data.
 
-## 控件
+## Controls
 
-- 按钮是胶囊形（`button-radius`），大号 44 高。首屏只有一个实色的主按钮；第二个操作用无底色的 `is-plain` 按钮，不做两个并排的胶囊。
-- 主页的页眉是浮在首屏画面上的玻璃条，文档和文章页的页眉是贴边的一条线；都只放字标、几个链接和外观切换；图标按钮的点击区域是 `glass-button-size`（官网 36、触屏 44），悬停底色比它小一圈。
-- 文档页左侧可以有目录（`sidebar-width`），当前位置用 `fill-selected` 标出。窄于 `breakpoint-md` 时目录收起。
+- Pill buttons (`button-radius`), 44px large height. Hero pairs one solid primary button with one `is-plain` button—never two adjacent solid pills.
+- Marketing header is a light glass bar floating over the hero; docs headers are edge-anchored with a hairline. Both hold only the wordmark, a few links, and theme toggle; icon hit targets are `glass-button-size` (36 desktop, 44 touch) with a smaller hover pill.
+- Docs pages may add a left TOC (`sidebar-width`), marking active items with `fill-selected`, collapsing below `breakpoint-md`.
 
-## 动效
+## Motion
 
-品牌展示页可以有叙事动效（首页的麋鹿），但要能暂停、不妨碍阅读；减弱动态效果时保持静止。打字效果、滚动视差这类装饰只用一次，不要每个区块都动。
+Brand heroes (like the walking elk) may animate narratively when pausable, unobtrusive, and static under Reduce Motion. Use scroll/typing effects sparingly—at most once per page.
 
-插画默认是黑白的。颜色只能作为用户触发、几秒后自行褪回黑白的插画效果出现（首页点鹿后场景上色）；页眉、文字、按钮和链接始终用黑白设计变量，不跟着变色。
+Illustrations default to monochrome. Color appears only as a temporary user-triggered accent that fades back to monochrome (e.g., clicking the elk); header, text, buttons, and links always stay monochrome.
 
-## 不要
+## Don'ts
 
-- 居中堆叠的首屏：大标题、一句话、两个胶囊按钮排成一列，下面一张截图。这是最常见的模板长相。
-- 把这里的 44px 胶囊按钮和大字号搬进应用界面。
-- 为了“高级感”加渐变、常驻的彩色插画或大面积阴影；让颜色进入页眉、文字和按钮。
-- 把给 agent 或开发者看的安装说明放在首屏；放到页面末尾或单独的资源页。
+- Centered stacked heroes (title + sentence + two pills above a screenshot).
+- Copying 44px pills or display scales into app UIs.
+- Gradients, always-on colored art, heavy shadows, or colored headers/buttons.
+- Putting developer/agent install commands in the hero—place them at the page end or on a resource page.

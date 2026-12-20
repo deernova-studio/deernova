@@ -1,27 +1,22 @@
-# 定价
+# Pricing
 
-访客来这一页做一个决定：哪个版本适合我、要花多少钱、有没有坑。所有数字都要真实、可比、看得懂；这一页最怕的是让人觉得在被推销。
+Helps visitors decide which plan fits, what it costs, and what limits apply. Every figure must be real, comparable, and plain—never pushy.
 
-## 区块
+## Sections
 
-| 区块 | 放什么 | 必须 |
+| Section | Contents | Required |
 | --- | --- | --- |
-| 页眉 | 官网页眉，「定价」标为当前；写法同[主页](home.md) | 是 |
-| 标题 | 宋体标题，一句话说怎么收费（「个人免费，团队按人数」） | 是 |
-| 计费周期 | 「按月」「按年」的[分段控件](../../../deernova-style/references/components/segmented.md)，默认按年；按年省多少写在控件旁边，写金额不写百分比 | 有年付时 |
-| 方案 | 两到三个方案并排，等宽。每个：名字、一句适合谁、价格、一个按钮、四到六条最主要的区别 | 是 |
-| 对比表 | 方案下面一张[表格](../../../deernova-style/references/components/table.md)，按功能分组逐项对比，表头在滚动时固定 | 方案超过两个时 |
-| 常见问题 | 退款、发票、换方案、学生和团队优惠；每题一句话答完，用折叠 | 否 |
+| Header | Site header with Pricing marked current; same as [Home](home.md) | Yes |
+| Heading | Display serif title + 1-line billing summary ("Free for individuals, per-seat for teams.") | Yes |
+| Billing Cycle | Monthly / Yearly [Segmented](../../../deernova-style/references/components/segmented.md) defaulting to Yearly + exact savings amount beside it | When annual exists |
+| Plans | 2–3 equal-width cards: name, audience, price, 1 CTA, 4–6 concrete differences | Yes |
+| Comparison | Grouped feature [Table](../../../deernova-style/references/components/table.md) with sticky header | When 3+ plans |
+| FAQ | Accordion for refunds, invoicing, plan changes, and discounts (1 sentence each) | No |
 
-- **只推荐一个。** 推荐的方案用 1px `ink` 描边和一个[标签](../../../deernova-style/references/components/tag.md)「多数人选这个」，不放大、不加阴影、不换颜色。
-- **价格写清单位和付法。** 「¥18 / 人 / 月」是单位，「按年付 ¥216」是付法，分两行写；价格用等宽数字，几个方案的价格在同一条线上。
-- **每个方案一个按钮**，写具体动作：「免费开始」「开始 14 天试用」；企业版写「联系我们」，不写价格时说明按什么计算。
-- 方案里的区别写成具体的量（「无限笔记」「100 GB 附件」），不写「更多功能」「高级支持」。
-- 有免费版时，免费版的限制写在它自己的方案里，不藏到对比表最后。
+- **Recommend one plan only** via a 1px `ink` border and "Most popular" [Tag](../../../deernova-style/references/components/tag.md)—never scale, shadow, or tint it.
+- **Two lines for price & billing** (`$18 / seat / mo` and `$216 billed yearly`) in `tabular-nums`, aligned horizontally. Give each card one concrete button ("Start free", "Start 14-day trial", "Contact sales"), specific limits ("Unlimited notes", "100 GB files"), and list free-tier caps on the Free card itself.
 
-## 网页
-
-HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机浏览器见本节最后。
+## Web
 
 ```css
 .dn-pricing { width: min(100% - 2 * var(--page-margin), var(--wide-max)); margin: 0 auto; padding: var(--space-12) 0; }
@@ -60,144 +55,77 @@ HTML 和 CSS 的写法，Web 应用和官网都按这一节做。窄屏和手机
 .dn-faq summary .dn-icon { flex: none; color: var(--ink-tertiary); transition: transform var(--duration-base) var(--ease-standard); }
 .dn-faq details[open] summary .dn-icon { transform: rotate(90deg); }
 .dn-faq details p { margin: 0 0 var(--space-5); color: var(--ink-secondary); font: var(--type-body); }
-@media (max-width: 960px) {
-  .dn-plans { grid-template-columns: minmax(0, 1fr); }
-  .dn-plan.is-recommended { order: -1; }
-}
-@media (max-width: 760px) {
-  .dn-pricing-period { margin-left: 0; }
-  .dn-pricing-period > .dn-segmented { order: -1; }
-  .dn-compare { min-width: 0; }
-  .dn-compare col:first-child { width: 40%; }
-  .dn-compare :is(th, td) { padding-inline: var(--space-1); white-space: normal; }
-}
+@media (max-width: 960px) { .dn-plans { grid-template-columns: minmax(0, 1fr); } .dn-plan.is-recommended { order: -1; } }
+@media (max-width: 760px) { .dn-pricing-period { margin-left: 0; } .dn-pricing-period > .dn-segmented { order: -1; } .dn-compare { min-width: 0; } .dn-compare col:first-child { width: 40%; } .dn-compare :is(th, td) { padding-inline: var(--space-1); white-space: normal; } }
 ```
 
-三个等宽的方案，只有一个推荐，用描边和一个标签标出；价格的单位和付法分两行，区别写成具体的量：
+Equal plans, single `ink`-bordered recommendation, comparison table, and FAQ:
 
 ```html
 <div class="dn-site ex-page is-auto" data-density="comfortable">
-  <header class="dn-site-header">
-    <a class="dn-site-mark" href="#">acme</a>
-    <nav class="dn-site-nav" aria-label="主导航"><a href="#">文档</a><a href="#">更新记录</a><a href="#" aria-current="page">定价</a></nav>
-    <button class="dn-icon-button dn-site-menu" type="button" aria-label="菜单"><svg class="dn-icon" aria-hidden="true"><use href="#dn-sidebar"/></svg></button>
-  </header>
+  <header class="dn-site-header"><a class="dn-site-mark" href="#">acme</a><nav class="dn-site-nav" aria-label="Primary"><a href="#">Docs</a><a href="#">Changelog</a><a href="#" aria-current="page">Pricing</a></nav><button class="dn-icon-button dn-site-menu" type="button" aria-label="Menu"><svg class="dn-icon" aria-hidden="true"><use href="#dn-sidebar"/></svg></button></header>
   <main class="dn-pricing">
     <div class="dn-pricing-head">
-      <div>
-        <h2>定价</h2>
-        <p>个人免费，团队按人数。</p>
-      </div>
-      <div class="dn-pricing-period">
-        按年付省 ¥48
-        <div class="dn-segmented" role="group" aria-label="计费周期">
-          <button type="button" aria-pressed="false">按月</button>
-          <button type="button" aria-pressed="true">按年</button>
-        </div>
-      </div>
+      <div><h2>Pricing</h2><p>Free for individuals, per-seat for teams.</p></div>
+      <div class="dn-pricing-period">Save $48/yr<div class="dn-segmented" role="group" aria-label="Billing cycle"><button type="button" aria-pressed="false">Monthly</button><button type="button" aria-pressed="true">Yearly</button></div></div>
     </div>
     <div class="dn-plans">
-      <section class="dn-plan">
-        <h3 class="dn-plan-name">免费版</h3>
-        <p class="dn-plan-for">一个人，一台设备</p>
-        <p class="dn-plan-price">¥0</p>
-        <p class="dn-plan-billing">不需要绑定付款方式</p>
-        <button class="dn-button is-lg" type="button">免费开始</button>
-        <ul><li><svg class="dn-icon" aria-hidden="true"><use href="#dn-check"/></svg>500 条笔记</li><li><svg class="dn-icon" aria-hidden="true"><use href="#dn-check"/></svg>1 GB 附件</li><li><svg class="dn-icon" aria-hidden="true"><use href="#dn-check"/></svg>只在这台设备上</li></ul>
-      </section>
-      <section class="dn-plan is-recommended">
-        <h3 class="dn-plan-name">个人版<span class="dn-tag">多数人选这个</span></h3>
-        <p class="dn-plan-for">一个人，所有设备</p>
-        <p class="dn-plan-price">¥18 <small>/ 月</small></p>
-        <p class="dn-plan-billing">按年付 ¥216</p>
-        <button class="dn-button is-primary is-lg" type="button">开始 14 天试用</button>
-        <ul><li><svg class="dn-icon" aria-hidden="true"><use href="#dn-check"/></svg>无限笔记</li><li><svg class="dn-icon" aria-hidden="true"><use href="#dn-check"/></svg>100 GB 附件</li><li><svg class="dn-icon" aria-hidden="true"><use href="#dn-check"/></svg>iCloud 同步</li><li><svg class="dn-icon" aria-hidden="true"><use href="#dn-check"/></svg>版本历史 1 年</li></ul>
-      </section>
-      <section class="dn-plan">
-        <h3 class="dn-plan-name">团队版</h3>
-        <p class="dn-plan-for">3 人以上的团队</p>
-        <p class="dn-plan-price">¥30 <small>/ 人 / 月</small></p>
-        <p class="dn-plan-billing">按年付，每人 ¥360</p>
-        <button class="dn-button is-lg" type="button">开始 14 天试用</button>
-        <ul><li><svg class="dn-icon" aria-hidden="true"><use href="#dn-check"/></svg>个人版的全部</li><li><svg class="dn-icon" aria-hidden="true"><use href="#dn-check"/></svg>共享文件夹和权限</li><li><svg class="dn-icon" aria-hidden="true"><use href="#dn-check"/></svg>管理后台</li></ul>
-      </section>
+      <section class="dn-plan"><h3 class="dn-plan-name">Free</h3><p class="dn-plan-for">One person, one device</p><p class="dn-plan-price">$0</p><p class="dn-plan-billing">No card required</p><button class="dn-button is-lg" type="button">Start free</button><ul><li><svg class="dn-icon" aria-hidden="true"><use href="#dn-check"/></svg>500 notes</li><li><svg class="dn-icon" aria-hidden="true"><use href="#dn-check"/></svg>1 GB files</li></ul></section>
+      <section class="dn-plan is-recommended"><h3 class="dn-plan-name">Personal<span class="dn-tag">Most popular</span></h3><p class="dn-plan-for">One person, all devices</p><p class="dn-plan-price">$18 <small>/ mo</small></p><p class="dn-plan-billing">$216 billed yearly</p><button class="dn-button is-primary is-lg" type="button">Start 14-day trial</button><ul><li><svg class="dn-icon" aria-hidden="true"><use href="#dn-check"/></svg>Unlimited notes</li><li><svg class="dn-icon" aria-hidden="true"><use href="#dn-check"/></svg>100 GB files</li><li><svg class="dn-icon" aria-hidden="true"><use href="#dn-check"/></svg>iCloud sync &amp; 1-yr history</li></ul></section>
+      <section class="dn-plan"><h3 class="dn-plan-name">Team</h3><p class="dn-plan-for">Teams of 3 or more</p><p class="dn-plan-price">$30 <small>/ seat / mo</small></p><p class="dn-plan-billing">$360/seat billed yearly</p><button class="dn-button is-lg" type="button">Start 14-day trial</button><ul><li><svg class="dn-icon" aria-hidden="true"><use href="#dn-check"/></svg>Everything in Personal</li><li><svg class="dn-icon" aria-hidden="true"><use href="#dn-check"/></svg>Shared folders &amp; admin</li></ul></section>
     </div>
     <section class="dn-pricing-section">
-      <h3>方案对比</h3>
-      <div class="dn-compare-wrap">
-        <table class="dn-table dn-compare">
-          <colgroup><col><col><col><col></colgroup>
-          <thead><tr><th scope="col">功能</th><th scope="col">免费版</th><th scope="col">个人版</th><th scope="col">团队版</th></tr></thead>
-          <tbody>
-          <tr class="dn-compare-group"><th colspan="4" scope="colgroup">笔记</th></tr>
-          <tr><th scope="row">笔记数量</th><td>500 条</td><td>无限</td><td>无限</td></tr>
-          <tr><th scope="row">每人附件</th><td>1 GB</td><td>100 GB</td><td>100 GB</td></tr>
-          <tr><th scope="row">版本历史</th><td>30 天</td><td>1 年</td><td>1 年</td></tr>
-          <tr class="dn-compare-group"><th colspan="4" scope="colgroup">设备</th></tr>
-          <tr><th scope="row">多台设备同步</th><td class="is-none" aria-label="不包含">—</td><td><svg class="dn-icon" role="img" aria-label="包含"><use href="#dn-check"/></svg></td><td><svg class="dn-icon" role="img" aria-label="包含"><use href="#dn-check"/></svg></td></tr>
-          <tr><th scope="row">离线编辑</th><td><svg class="dn-icon" role="img" aria-label="包含"><use href="#dn-check"/></svg></td><td><svg class="dn-icon" role="img" aria-label="包含"><use href="#dn-check"/></svg></td><td><svg class="dn-icon" role="img" aria-label="包含"><use href="#dn-check"/></svg></td></tr>
-          <tr class="dn-compare-group"><th colspan="4" scope="colgroup">团队</th></tr>
-          <tr><th scope="row">共享文件夹和权限</th><td class="is-none" aria-label="不包含">—</td><td class="is-none" aria-label="不包含">—</td><td><svg class="dn-icon" role="img" aria-label="包含"><use href="#dn-check"/></svg></td></tr>
-          <tr><th scope="row">管理后台</th><td class="is-none" aria-label="不包含">—</td><td class="is-none" aria-label="不包含">—</td><td><svg class="dn-icon" role="img" aria-label="包含"><use href="#dn-check"/></svg></td></tr>
-          </tbody>
-        </table>
-      </div>
+      <h3>Compare plans</h3>
+      <div class="dn-compare-wrap"><table class="dn-table dn-compare">
+        <colgroup><col><col><col><col></colgroup>
+        <thead><tr><th scope="col">Feature</th><th scope="col">Free</th><th scope="col">Personal</th><th scope="col">Team</th></tr></thead>
+        <tbody>
+          <tr class="dn-compare-group"><th colspan="4" scope="colgroup">Notes</th></tr>
+          <tr><th scope="row">Notes</th><td>500</td><td>Unlimited</td><td>Unlimited</td></tr>
+          <tr><th scope="row">Files per seat</th><td>1 GB</td><td>100 GB</td><td>100 GB</td></tr>
+          <tr class="dn-compare-group"><th colspan="4" scope="colgroup">Sync &amp; Team</th></tr>
+          <tr><th scope="row">Multi-device sync</th><td class="is-none" aria-label="Not included">—</td><td><svg class="dn-icon" role="img" aria-label="Included"><use href="#dn-check"/></svg></td><td><svg class="dn-icon" role="img" aria-label="Included"><use href="#dn-check"/></svg></td></tr>
+          <tr><th scope="row">Shared folders</th><td class="is-none" aria-label="Not included">—</td><td class="is-none" aria-label="Not included">—</td><td><svg class="dn-icon" role="img" aria-label="Included"><use href="#dn-check"/></svg></td></tr>
+        </tbody>
+      </table></div>
     </section>
     <section class="dn-pricing-section">
-      <h3>常见问题</h3>
+      <h3>FAQ</h3>
       <div class="dn-faq">
-        <details open><summary>可以退款吗？<svg class="dn-icon" aria-hidden="true"><use href="#dn-chevron-right"/></svg></summary><p>付款后 14 天内可以全额退款，在「设置 › 账单」里申请。</p></details>
-        <details><summary>能开发票吗？<svg class="dn-icon" aria-hidden="true"><use href="#dn-chevron-right"/></svg></summary><p>可以。在账单页填好开票信息，每次付款后会自动开出。</p></details>
-        <details><summary>换方案怎么收费？<svg class="dn-icon" aria-hidden="true"><use href="#dn-chevron-right"/></svg></summary><p>升级立即生效，差价按剩下的天数算；降级从下一个周期开始。</p></details>
-        <details><summary>可以随时取消吗？<svg class="dn-icon" aria-hidden="true"><use href="#dn-chevron-right"/></svg></summary><p>可以。取消后用到这个周期结束，笔记一条都不会删除。</p></details>
+        <details open><summary>Can I get a refund?<svg class="dn-icon" aria-hidden="true"><use href="#dn-chevron-right"/></svg></summary><p>Yes—full refunds within 14 days under Settings › Billing.</p></details>
+        <details><summary>Can I cancel anytime?<svg class="dn-icon" aria-hidden="true"><use href="#dn-chevron-right"/></svg></summary><p>Yes. Access continues through the current period and no notes are deleted.</p></details>
       </div>
     </section>
   </main>
 </div>
 ```
 
-### 窄屏和手机浏览器
+### Narrow Viewports & Mobile Web
 
-- 窄于 `breakpoint-md`：方案竖排，推荐的方案排第一个；计费周期的控件固定在方案上方。
-- 对比表：三个方案时收窄列宽、格子里允许换行，第一列占 40%；方案更多放不下时，改成只比两个方案，用顶上的两个下拉选择切换要比哪两个。
-
-手机上方案竖排，推荐的方案排第一个：
+Below `breakpoint-md`, plans stack with the recommended card first and the billing toggle pinned above; for 3 plans the comparison table narrows and wraps cells (40% first column), or swaps to a 2-plan selector when 4+ plans exist.
 
 ```html
-<div class="ex-device">
-  <div class="ex-phone" data-density="touch">
-    <div class="ex-phone-status" aria-hidden="true"><span>9:41</span><span>100%</span></div>
-    <div class="ex-phone-body is-web">
-      <div class="dn-site" data-density="comfortable">
-        <header class="dn-site-header"><a class="dn-site-mark" href="#">acme</a><nav class="dn-site-nav" aria-label="主导航"><a href="#">文档</a></nav><button class="dn-icon-button dn-site-menu" type="button" aria-label="菜单"><svg class="dn-icon" aria-hidden="true"><use href="#dn-sidebar"/></svg></button></header>
-        <main class="dn-pricing">
-          <div class="dn-pricing-head"><div><h2>定价</h2><p>个人免费，团队按人数。</p></div>
-            <div class="dn-pricing-period"><div class="dn-segmented" role="group" aria-label="计费周期"><button type="button" aria-pressed="false">按月</button><button type="button" aria-pressed="true">按年</button></div>按年付省 ¥48</div></div>
-          <div class="dn-plans">
-            <section class="dn-plan is-recommended"><h3 class="dn-plan-name">个人版<span class="dn-tag">多数人选这个</span></h3><p class="dn-plan-for">一个人，所有设备</p><p class="dn-plan-price">¥18 <small>/ 月</small></p><p class="dn-plan-billing">按年付 ¥216</p><button class="dn-button is-primary is-lg" type="button">开始 14 天试用</button></section>
-            <section class="dn-plan"><h3 class="dn-plan-name">免费版</h3><p class="dn-plan-for">一个人，一台设备</p><p class="dn-plan-price">¥0</p><button class="dn-button is-lg" type="button">免费开始</button></section>
-          </div>
-        </main>
-      </div>
+<div class="ex-device"><div class="ex-phone" data-density="touch"><div class="ex-phone-status" aria-hidden="true"><span>9:41</span><span>100%</span></div><div class="ex-phone-body is-web"><div class="dn-site" data-density="comfortable">
+  <header class="dn-site-header"><a class="dn-site-mark" href="#">acme</a><nav class="dn-site-nav" aria-label="Primary"><a href="#">Docs</a></nav><button class="dn-icon-button dn-site-menu" type="button" aria-label="Menu"><svg class="dn-icon" aria-hidden="true"><use href="#dn-sidebar"/></svg></button></header>
+  <main class="dn-pricing">
+    <div class="dn-pricing-head"><div><h2>Pricing</h2><p>Free for individuals, per-seat for teams.</p></div><div class="dn-pricing-period"><div class="dn-segmented" role="group" aria-label="Billing cycle"><button type="button" aria-pressed="false">Monthly</button><button type="button" aria-pressed="true">Yearly</button></div>Save $48/yr</div></div>
+    <div class="dn-plans">
+      <section class="dn-plan is-recommended"><h3 class="dn-plan-name">Personal<span class="dn-tag">Most popular</span></h3><p class="dn-plan-for">One person, all devices</p><p class="dn-plan-price">$18 <small>/ mo</small></p><p class="dn-plan-billing">$216 billed yearly</p><button class="dn-button is-primary is-lg" type="button">Start 14-day trial</button></section>
+      <section class="dn-plan"><h3 class="dn-plan-name">Free</h3><p class="dn-plan-for">One person, one device</p><p class="dn-plan-price">$0</p><button class="dn-button is-lg" type="button">Start free</button></section>
     </div>
-  </div>
-</div>
+  </main>
+</div></div></div></div>
 ```
 
-## 状态
+## States
 
-| 情况 | 样子 |
+| Case | Behavior |
 | --- | --- |
-| 已登录的用户 | 当前方案的按钮换成「当前方案」并禁用，其他方案写「升级」或「降级」 |
-| 不同地区 | 按访问地区显示本地货币和是否含税（「含税价」），旁边可以切换 |
-| 优惠活动 | 原价和活动价都写清，写明截止日期；没有活动时不放划掉的原价 |
-| 价格调整 | 新价格生效前在这一页顶部一条[横幅](../../../deernova-style/references/components/banner.md)说明日期和已订阅用户受不受影响 |
+| Signed-in / region | Disable current plan ("Current plan") and label others Upgrade/Downgrade; show local currency + tax note with switcher |
+| Promo / price change | Show real regular + promo prices with end date; announce price changes via top [Banner](../../../deernova-style/references/components/banner.md) with effective date |
 
-## 不要
+## Don'ts
 
-- 三个方案里两个都标「推荐」；推荐的方案放大一圈、加阴影或换成彩色。
-- 价格只写「¥18」，不写单位和付法；按年付时只显示折算后的月价，不写一次要付多少。
-- 用划掉的「原价」制造优惠感；没有截止日期的「限时优惠」。
-- 区别写成「更多功能」「高级支持」「优先体验」这类说不清的词。
-- 免费版的限制藏在对比表最后一行，或者要点进去才看得到。
-- 每个方案配一个图标或插画；价格下面一行「最受欢迎！」「性价比之王」这类口号。
+- Recommending multiple plans, scaling/shadowing/tinting the recommended card, or adding per-plan icons and hype taglines.
+- Bare prices missing units or annual totals; fake strikethrough prices or undated promos.
+- Vague bullets ("More features", "Priority support") or hiding free-plan limits in table footnotes.

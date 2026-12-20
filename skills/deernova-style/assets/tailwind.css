@@ -1,11 +1,11 @@
 /* Generated from tokens.json by `npm run tokens`. Do not edit by hand.
  *
- * Tailwind CSS v4。在全局样式里依次引入：
+ * Tailwind CSS v4. Import in order in your global stylesheet:
  *   @import "tailwindcss";
  *   @import "./tokens.css";
  *   @import "./tailwind.css";
- * tokens.css 不要放进 @layer：它要覆盖 Tailwind 默认主题里同名的 --font-*、--radius-*。
- * 用法：bg-surface text-ink border-line、text-body、h-control-md px-button-x-md rounded-button、shadow-float。
+ * Keep tokens.css outside @layer so it overrides Tailwind's default --font-* and --radius-* tokens.
+ * Usage: bg-surface text-ink border-line, text-body, h-control-md px-button-x-md rounded-button, shadow-float.
  */
 
 @theme inline {
