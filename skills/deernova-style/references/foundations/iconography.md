@@ -22,7 +22,7 @@ Full icon, loader, and logo catalogs, SF Symbol mappings, and import syntax live
 
 ## Rules
 
-- Default to `ink-secondary`; use `ink` for selected states and primary actions. Only three exceptions take color: status icons (`success`, `warning`, `error`, `info`), active AI icons (`brand`), and citation chips (`link`).
+- Default to `ink-secondary`; use `ink` for selected states and primary actions. Only three exceptions take color: status icons (`success`, `warning`, `danger`, `info`), active AI icons (`brand`), and citation chips (`link`).
 - On native, pair 13pt text with `.medium` SF Symbols; use filled variants for status icons.
 - Never wrap icons in colored fills or circles; place them only beside what they represent, never as filler.
 - Icon-only buttons must have an accessible label (`aria-label`, or SwiftUI `Button("Search", systemImage:)` with `.labelStyle(.iconOnly)`). Hide icons next to visible labels from screen readers.

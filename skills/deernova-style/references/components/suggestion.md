@@ -7,9 +7,6 @@ AI-suggested next steps: **starter suggestions** on the new-thread home and **fo
 ## Sizes
 
 <!-- tokens:suggestion -->
-| Token | Desktop<br>Web App, macOS content area | Touch<br>iOS, iPadOS, Web Touch | Comfortable<br>Website & Docs | Usage |
-| --- | --- | --- | --- | --- |
-
 | Token | Value | Usage |
 | --- | --- | --- |
 | `suggestion-max-width` | `260px` | Max width for starter suggestion buttons. |

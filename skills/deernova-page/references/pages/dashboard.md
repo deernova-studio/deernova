@@ -220,6 +220,6 @@ ScrollView {
 
 - Walls of colored stat cards with icons/trend arrows, or 8+ headline KPIs.
 - Bare numbers without baseline comparison, units, or timeframe.
-- Pie charts, gauges, 3D charts, or any pie with more than 3 slices.
+- Gauges, 3D charts, or pies with more than 3 slices.
 - Multi-color series + separate legends, or red/green good/bad coloring.
 - Filler charts unrelated to the core question, or gradient fills, shadows, and entry animations.

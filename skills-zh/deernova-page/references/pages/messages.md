@@ -15,7 +15,7 @@
 | 输入框 | 底部附件、图片、文字、发送（回车发送、⇧回车换行） | 是 |
 
 - **靠深浅分双方。** 对方 `surface-raised`、自己 `fill-selected`，均用 `ink` 字，不用彩泡。
-- **头像只在每组末条。** 同人连发间距 `2`，换人拉到 `space-3`。
+- **头像只在每组末条。** 同人连发间距 `2px`，换人拉到 `space-3`。
 - **不每条挂时间。** 间隔超 15 分钟居中插时间，悬停气泡看具体时刻。
 - **已读只标末条。** 不每条挂对勾；对方关回执时只写「已送达」。
 - **陌生人先走请求。** 未关注者不进主列表，拒绝不通知对方。
@@ -76,7 +76,7 @@
         <a class="dn-dm-row" href="#"><span class="dn-entry-avatar" aria-hidden="true">设</span><span class="dn-dm-name">设计组（5 人）</span><span class="dn-dm-time">周一</span><span class="dn-dm-last">陈澈：我先把侧边栏的稿子放上来</span></a>
       </nav>
       <section class="dn-dm-chat" aria-label="和周舟的对话">
-        <header class="dn-dm-head"><span class="dn-entry-avatar" aria-hidden="true">周</span><div><b>周舟</b><span>@zhouzhou · 你们互相关注</span></div><button class="dn-icon-button" type="button" aria-label="对话设置"><svg class="dn-icon" aria-hidden="true"><use href="#dn-more"/></svg></button></header>
+        <header class="dn-dm-head"><span class="dn-entry-avatar" aria-hidden="true">周</span><div><b>周舟</b><span>@zhouzhou，你们互相关注</span></div><button class="dn-icon-button" type="button" aria-label="对话设置"><svg class="dn-icon" aria-hidden="true"><use href="#dn-more"/></svg></button></header>
         <div class="dn-dm-scroll">
           <span class="dn-dm-when">今天 13:58</span>
           <div class="dn-msg"><span class="is-spacer"></span><div class="dn-bubble">评审前能先聊十分钟吗？</div></div>

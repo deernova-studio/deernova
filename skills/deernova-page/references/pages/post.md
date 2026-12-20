@@ -16,7 +16,7 @@ Focused single-post view: the post itself, any ancestor chain above it, and repl
 
 - **Vertical line shows parent chains.** A 2px `line` connector links avatars down—never creeping nested indentation.
 - **Scale up the focused post.** One step above `type-body`, with full timestamp (`Nov 18, 14:02`) shown only here.
-- **Clickable counts.** Semibold "24 Replies · 8 Reposts · 132 Likes" row opens lists.
+- **Clickable counts.** A semibold counts row ("24 Replies", "8 Reposts", "132 Likes", separated by space) opens each list.
 - **Highlight the author.** Neutral "Author" tag beside their name; threads with author replies sort first.
 - **Land on the focused post.** Scroll ancestors above the viewport on open so readers scroll up only for context.
 

@@ -22,7 +22,7 @@
 
 ## 规则
 
-- 默认用 `ink-secondary`，选中态与主操作用 `ink`。仅三类情况用彩色：状态图标（`success`、`warning`、`error`、`info`）、运行中的 AI 图标（朱砂 `brand`）、引用块内图标（靛青 `link`）。
+- 默认用 `ink-secondary`，选中态与主操作用 `ink`。仅三类情况用彩色：状态图标（`success`、`warning`、`danger`、`info`）、运行中的 AI 图标（朱砂 `brand`）、引用块内图标（靛青 `link`）。
 - 原生 13pt 字旁的 SF Symbol 用 `.medium`；状态图标用实心。
 - 不加彩色底块或圆框；仅放在对应对象旁，不用于占位填空。
 - 纯图标按钮必须提供无障碍标签（`aria-label` 或 SwiftUI `Button("搜索", systemImage:)` + `.labelStyle(.iconOnly)`）；旁边有文字时对读屏隐藏。

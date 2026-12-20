@@ -125,7 +125,7 @@
       </div>
       <article class="dn-split-detail">
         <div>
-          <div class="dn-split-head"><h3>首页改版：第二轮反馈</h3><p>工作 · 今天 14:03 修改</p></div>
+          <div class="dn-split-head"><h3>首页改版：第二轮反馈</h3><p>工作，今天 14:03 修改</p></div>
           <p>导航层级是这轮反馈最集中的地方：七位受访者里有五位没找到「归档」。下一版把它移到侧边栏底部，和「回收站」放在一起。</p>
           <ul><li>搜索反馈正面；按文件夹筛选先记下，不放这一版。</li><li>三位觉得深色模式下的分隔线不够明显。</li></ul>
         </div>
@@ -203,7 +203,7 @@ NavigationSplitView {
   <div class="ex-mac-main">
     <div class="ex-mac-bar"><div class="dn-glass dn-glass-group"><button class="dn-glass-button" type="button" aria-label="新建"><svg class="dn-icon" aria-hidden="true"><use href="#dn-plus"/></svg></button><button class="dn-glass-button" type="button" aria-label="搜索"><svg class="dn-icon" aria-hidden="true"><use href="#dn-search"/></svg></button></div></div>
     <div class="ex-mac-body dn-split-detail"><div>
-      <div class="dn-split-head"><h3>首页改版：第二轮反馈</h3><p>工作 · 今天 14:03 修改</p></div>
+      <div class="dn-split-head"><h3>首页改版：第二轮反馈</h3><p>工作，今天 14:03 修改</p></div>
       <p>导航层级是这轮反馈最集中的地方：七位受访者里有五位没找到「归档」。</p>
     </div></div>
   </div>

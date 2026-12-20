@@ -7,7 +7,7 @@ The product site's landing page. Visitors decide in seconds what the product is,
 | Section | Contents | Required |
 | --- | --- | --- |
 | Header | Wordmark (home link), 3–4 top links (Docs, Changelog, Pricing), optional theme toggle; floating glass pill over hero | Yes |
-| Hero | Left: display serif title (max 2 lines), 1-line lede (max 2 lines), 1 primary + 1 plain button. Right: signature visual bleeding top/right | Yes |
+| Hero | Left: display serif title (max 2 lines), lede (max 2 lines), 1 primary + 1 plain button. Right: signature visual bleeding top/right | Yes |
 | Product Shot | Unframed UI screenshot below hero, wider than prose, cropped at bottom by next section | Yes |
 | Features | Up to 3 sections: heading, short paragraph (max 3 lines), 1 visual | No |
 | Proof | Genuine user work or updates—omit if none | No |

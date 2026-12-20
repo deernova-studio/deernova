@@ -51,7 +51,7 @@ Inline card when AI pauses for user sign-off: **permission request** (command, w
 - Auto-scroll only when at thread bottom; otherwise show "1 pending confirmation" on scroll-to-bottom.
 - Status switches to "Waiting for confirmation" (`waiting` icon); Composer Stop declines all and stops.
 - Background threads show an `ink` dot in sidebar and notify when permitted.
-- Keyboard: Tab through actions (primary last); empty Composer maps ⌘-Return to primary and Esc to decline (after overlays, see [Composer](composer.md#keyboard-and-ime)). No countdowns.
+- Keyboard: Tab through actions (primary last); empty Composer maps ⌘-Return to primary and Esc to decline (after overlays, see [Composer](composer.md#keyboard--ime)). No countdowns.
 
 ## Web
 

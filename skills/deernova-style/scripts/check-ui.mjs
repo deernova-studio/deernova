@@ -91,9 +91,12 @@ function inspectPage() {
     if (rows.every(row => getComputedStyle(row).display === 'table-row')) continue;
     if (rows.some((row, i) => i && rect(row).top < rect(rows[i - 1]).bottom - 1)) continue; // chips in a line, not stacked rows
     const pairs = rows.map(row => {
-      const leaves = [...row.querySelectorAll('*')].filter(el => visible(el) && (el.matches(CONTROL) || (!el.children.length && el.textContent.trim()) || el.matches('svg')));
+      // A painted empty element (an unread dot) is a trailing item too.
+      const leaves = [...row.querySelectorAll('*')].filter(el => visible(el) && (el.matches(CONTROL) || (!el.children.length && (el.textContent.trim() || painted(el))) || el.matches('svg')));
       // An icon inside a button (one shown only on hover, say) stands for the button around it.
-      return [row, leaves.map(el => el.parentElement?.closest(CONTROL) ?? el).sort((a, b) => rect(b).right - rect(a).right)[0]];
+      const last = leaves.map(el => el.parentElement?.closest(CONTROL) ?? el).sort((a, b) => rect(b).right - rect(a).right)[0];
+      // A row whose text runs as bare text has only its leading icon as an element; that is not a trailing item.
+      return [row, last && rect(last).right > rect(row).left + rect(row).width / 2 ? last : null];
     }).filter(([, el]) => el);
     const trailing = pairs.map(([, el]) => el);
     if (trailing.length < 3) continue;
@@ -106,11 +109,15 @@ function inspectPage() {
     const atEnd = pairs.filter(([row, el]) => !wrapped(el) && rect(row).right - (parseFloat(getComputedStyle(row).paddingRight) || 0) - rect(el).right <= 24).length;
     const width = rect(group).width;
     // An unpainted field (a value edited in place) lines up by its text, not by its padding box.
-    const rights = trailing.map(el => rect(el).right - (!painted(el) && el.matches(FIELD) ? parseFloat(getComputedStyle(el).paddingRight) || 0 : 0));
+    // Icon-sized items (a status icon, an unread dot, the More button that replaces them on hover) share a centre line, not a right edge.
+    const iconSized = trailing.every(el => rect(el).width <= 32 && rect(el).height <= 32);
+    const rights = iconSized
+      ? trailing.map(el => (rect(el).left + rect(el).right) / 2)
+      : trailing.map(el => rect(el).right - (!painted(el) && el.matches(FIELD) ? parseFloat(getComputedStyle(el).paddingRight) || 0 : 0));
     const wide = trailing.filter(el => painted(el) && rect(el).width > width * 0.35).length; // a value edited in place is text, not a box
     const narrow = trailing.filter(el => rect(el).width < width * 0.2).length;
     if (!atEnd && !(wide && narrow)) continue;
-    if (Math.max(...rights) - Math.min(...rights) > 4 || (wide && narrow)) add('mixed-align', 'warning', `同一组 ${rows.length} 行的行尾对齐不一致：${wide && narrow ? '宽输入框和靠右的短值混在一组' : `右边缘相差 ${Math.round(Math.max(...rights) - Math.min(...rights))}px`}`, group);
+    if (Math.max(...rights) - Math.min(...rights) > 4 || (wide && narrow)) add('mixed-align', 'warning', `同一组 ${rows.length} 行的行尾对齐不一致：${wide && narrow ? '宽输入框和靠右的短值混在一组' : `${iconSized ? '图标中线' : '右边缘'}相差 ${Math.round(Math.max(...rights) - Math.min(...rights))}px`}`, group);
   }
 
   // Headings: more space above than below.
@@ -124,7 +131,8 @@ function inspectPage() {
   }
 
   // Gaps between buttons laid out in one row.
-  const gaps = { text: new Map(), icon: new Map() };
+  // Keyed by kind and by the density the row sits in: touch spaces icon buttons wider than desktop on purpose.
+  const gaps = new Map();
   for (const parent of new Set(all('button, a.dn-button, [role="button"]').map(el => el.parentElement))) {
     // The segments of a segmented control or tab list are one control with its own inner spacing, not a row of buttons.
     // So is a group of pressed / not-pressed toggles (「预览 / JSON」).
@@ -152,10 +160,13 @@ function inspectPage() {
       const kind = texts === 2 ? 'text' : 'icon';
       const gap = Math.round(b.left - a.right);
       if (gap > 32 || buttons[i - 1].matches('.is-apart')) continue; // pushed apart on purpose (a spacer between groups, an is-apart button), not a gap inside a row
-      gaps[kind].set(gap, (gaps[kind].get(gap) ?? 0) + 1);
+      const key = `${kind}|${getComputedStyle(parent).getPropertyValue('--gap-tight').trim()}`;
+      if (!gaps.has(key)) gaps.set(key, new Map());
+      gaps.get(key).set(gap, (gaps.get(key).get(gap) ?? 0) + 1);
     }
   }
-  for (const [kind, map] of Object.entries(gaps)) {
+  for (const [key, map] of gaps) {
+    const kind = key.split('|')[0];
     if (map.size > 1) add('button-gaps', 'warning', `${kind === 'text' ? '一排文字按钮' : '图标按钮组'}的间距有 ${map.size} 种：${[...map].sort((a, b) => a[0] - b[0]).map(([gap, n]) => `${gap}px×${n}`).join('、')}`);
   }
 

@@ -40,7 +40,7 @@ AI 自己动手做多分钟任务（改代码、整理文件、调研出报告�
 | 新建 | 顶部输入框 | 顶栏「新建目标」打开配置[弹窗](../../../deernova-style/references/components/sheet.md) |
 | 分组 | 等你处理、进行中、已完成 | 产品真实状态：「等你处理」「运行中」「等下次运行」「已暂停」「已归档」（无已完成，等待不入进行中） |
 | 排序收起 | 固定三组 | 「等你处理」第一；每组可收起（「已归档」默认收起）；空组隐藏 |
-| 第二行 | 步骤或结果 | 上次结果与下次时间（「上次 09:00 发现 2 个问题 · 下次 明天 09:00」） |
+| 第二行 | 步骤或结果 | 上次结果与下次时间（「上次 09:00 发现 2 个问题，下次明天 09:00」） |
 | 过程栏 | 交代、计划、步骤 | 不放长说明；按运行一次一段折叠（标题为时间与结果） |
 | 说明位置 | 过程栏顶部 | 工作区「目标信息」标签加右上角「编辑」 |
 | 顶栏 | 进度与停止 | 状态与下次运行时间、「立即运行」「暂停」「更多」 |
@@ -204,7 +204,7 @@ handle.addEventListener('keydown', e => {
   <div class="dn-app-content"><div class="dn-agent-home">
     <details class="dn-agent-group" open><summary class="dn-rows-group">等你处理<svg class="dn-icon" aria-hidden="true"><use href="#dn-chevron-down"/></svg><span class="dn-agent-count">1</span></summary><ul class="dn-rows"><li class="dn-rows-item"><svg class="dn-icon dn-agent-state is-waiting" aria-label="等你确认"><use href="#dn-waiting"/></svg><a class="dn-rows-text" href="#"><span class="dn-rows-title">每天检查线上报错</span><span class="dn-rows-detail">等你确认：重启 payment-worker 的 2 个实例</span></a><span class="dn-rows-meta">09:04</span></li></ul></details>
     <details class="dn-agent-group" open><summary class="dn-rows-group">运行中<svg class="dn-icon" aria-hidden="true"><use href="#dn-chevron-down"/></svg><span class="dn-agent-count">1</span></summary><ul class="dn-rows"><li class="dn-rows-item"><dn-loader class="dn-agent-state" name="spinner" aria-label="运行中"></dn-loader><a class="dn-rows-text" href="#"><span class="dn-rows-title">跟进第一季度招聘目标</span><span class="dn-rows-detail">正在读取本周的面试反馈</span></a><span class="dn-rows-meta">已用 3 分钟</span></li></ul></details>
-    <details class="dn-agent-group" open><summary class="dn-rows-group">等下次运行<svg class="dn-icon" aria-hidden="true"><use href="#dn-chevron-down"/></svg><span class="dn-agent-count">1</span></summary><ul class="dn-rows"><li class="dn-rows-item"><svg class="dn-icon dn-agent-state is-idle" aria-label="等下次运行"><use href="#dn-history"/></svg><a class="dn-rows-text" href="#"><span class="dn-rows-title">每周一整理周报</span><span class="dn-rows-detail">上次 周一 10:00 写好 3 页 · 下次 下周一 10:00</span></a><span class="dn-rows-meta">周一</span></li></ul></details>
+    <details class="dn-agent-group" open><summary class="dn-rows-group">等下次运行<svg class="dn-icon" aria-hidden="true"><use href="#dn-chevron-down"/></svg><span class="dn-agent-count">1</span></summary><ul class="dn-rows"><li class="dn-rows-item"><svg class="dn-icon dn-agent-state is-idle" aria-label="等下次运行"><use href="#dn-history"/></svg><a class="dn-rows-text" href="#"><span class="dn-rows-title">每周一整理周报</span><span class="dn-rows-detail">上次周一 10:00 写好 3 页，下次下周一 10:00</span></a><span class="dn-rows-meta">周一</span></li></ul></details>
     <details class="dn-agent-group" open><summary class="dn-rows-group">已暂停<svg class="dn-icon" aria-hidden="true"><use href="#dn-chevron-down"/></svg><span class="dn-agent-count">1</span></summary><ul class="dn-rows"><li class="dn-rows-item"><svg class="dn-icon dn-agent-state is-idle" aria-label="已暂停"><use href="#dn-pause"/></svg><a class="dn-rows-text" href="#"><span class="dn-rows-title">同步客户工单到表格</span><span class="dn-rows-detail">已暂停，不会自动运行：工单系统的授权过期了</span></a><span class="dn-rows-meta">11 月 30 日</span></li></ul></details>
     <details class="dn-agent-group"><summary class="dn-rows-group">已归档<svg class="dn-icon" aria-hidden="true"><use href="#dn-chevron-down"/></svg><span class="dn-agent-count">6</span></summary><ul class="dn-rows"><li class="dn-rows-item"><svg class="dn-icon dn-agent-state is-idle" aria-label="已归档"><use href="#dn-folder"/></svg><a class="dn-rows-text" href="#"><span class="dn-rows-title">年底活动值班</span><span class="dn-rows-detail">11 月 12 日归档</span></a></li></ul></details>
   </div></div>
@@ -218,7 +218,7 @@ handle.addEventListener('keydown', e => {
   <header class="dn-toolbar">
     <button class="dn-button is-plain" type="button"><svg class="dn-icon" aria-hidden="true"><use href="#dn-chevron-left"/></svg>目标</button>
     <h2 class="dn-toolbar-title"><span>每天检查线上报错</span></h2>
-    <span class="dn-agent-progress">等下次运行 · 明天 09:00</span>
+    <span class="dn-agent-progress">等下次运行：明天 09:00</span>
     <div class="dn-toolbar-actions"><button class="dn-button" type="button"><svg class="dn-icon" aria-hidden="true"><use href="#dn-play"/></svg>立即运行</button><button class="dn-button" type="button"><svg class="dn-icon" aria-hidden="true"><use href="#dn-pause"/></svg>暂停</button><button class="dn-icon-button" type="button" aria-label="更多" aria-haspopup="menu"><svg class="dn-icon" aria-hidden="true"><use href="#dn-more"/></svg></button></div>
   </header>
   <div class="dn-agent">

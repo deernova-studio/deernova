@@ -80,8 +80,8 @@
 | --- | --- | --- | --- |
 | `canvas` | `gray-95` `#f2f2f2` | `gray-9` `#171717` | 窗口底色、Web 应用的内容区、分组列表的底色。最底层的纸面。 |
 | `surface` | `gray-98` `#fafafa` | `gray-11` `#1c1c1c` | 卡片、侧边栏（比内容区亮一层）。 |
-| `surface-raised` | `gray-100` `#ffffff` | `gray-15` `#252525` | 输入框、Composer、用户消息气泡、分组列表、弹出层。最亮的纸面。 |
-| `surface-sunken` | `gray-92` `#ebebeb` | `gray-7` `#111111` | 代码块、展开的步骤详情。凹下去的纸面。 |
+| `surface-raised` | `gray-100` `#ffffff` | `gray-15` `#252525` | Composer、用户消息气泡、分组列表、弹出层。最亮的纸面。 |
+| `surface-sunken` | `gray-92` `#ebebeb` | `gray-7` `#111111` | 输入框、代码块、展开的步骤详情。凹下去的纸面。 |
 | `ink` | `gray-9` `#171717` | `gray-93` `#ededed` | 正文与标题，在四种纸面上不低于 13:1。 |
 | `ink-secondary` | `gray-32` `#525252` | `gray-64` `#a3a3a3` | 次要文字、说明、列表的值、未选中的图标，在四种纸面上不低于 6:1。 |
 | `ink-tertiary` | `gray-40` `#666666` | `gray-55` `#8c8c8c` | 占位符、时间戳、计数、分组标题，在四种纸面上不低于 4.5:1。 |
@@ -137,7 +137,7 @@
 | 角色 | 字族 | 字重 | 桌面<br>Web 应用、macOS 内容区 | 触控<br>iOS、iPadOS、Web 触屏 | 舒展<br>官网与文档 | SwiftUI（macOS / iOS） | 用途 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `display` | display | 600 | 26 / 32 | 30 / 36 | 44 / 52 | `.system(size: 26, weight: .semibold, design: .serif)` / `.system(.largeTitle, design: .serif).weight(.semibold)` | 空状态、引导页、页面的大标题（衬线）。每屏最多一个。 |
-| `title` | display | 600 | 20 / 28 | 20 / 25 | 24 / 32 | `.system(size: 18, weight: .semibold, design: .serif)` / `.system(.title3, design: .serif).weight(.semibold)` | 文章标题、弹窗标题（衬线）。 |
+| `title` | display | 600 | 20 / 28 | 20 / 25 | 24 / 32 | `.system(size: 20, weight: .semibold, design: .serif)` / `.system(.title3, design: .serif).weight(.semibold)` | 文章标题、弹窗标题（衬线）。 |
 | `headline` | sans | 600 | 15 / 22 | 17 / 22 | 16 / 24 | `.system(size: 15, weight: .semibold)` / `.headline` | 区块标题、卡片标题、横幅标题、列表行标题。 |
 | `body` | sans | 400 | 15 / 24 | 17 / 23 | 15 / 24 | `.system(size: 15)` / `.body` | 界面正文、AI 回答、用户消息、列表、表单。 |
 | `prose` | serif | 400 | 16 / 26 | 17 / 26 | 17 / 28 | `.system(size: 16, design: .serif)` / `.system(.body, design: .serif)` | 文章、文档这类长文阅读（衬线）。AI 回答不用它。 |
@@ -212,7 +212,7 @@
 
 | Token | 浅色 | 深色 | 用途 |
 | --- | --- | --- | --- |
-| `shadow-control` | `0 1px 1px rgba(0, 0, 0, 0.05)` | `0 1px 1px rgba(0, 0, 0, 0.30)` | 第 1 层：次按钮、分段控件的选中块，一点点厚度。 |
+| `shadow-control` | `0 1px 1px rgba(0, 0, 0, 0.05)` | `0 1px 1px rgba(0, 0, 0, 0.30)` | 第 1 层：分段控件的选中块、开关和滑块的圆钮，一点点厚度。 |
 | `shadow-float` | `0 1px 2px rgba(0, 0, 0, 0.05), 0 6px 20px rgba(0, 0, 0, 0.08)` | `0 1px 2px rgba(0, 0, 0, 0.40), 0 6px 20px rgba(0, 0, 0, 0.45)` | 第 2 层：Composer、弹出菜单、弹窗、浮动面板。 |
 | `shadow-glass` | `0 4px 14px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.70)` | `0 4px 14px rgba(0, 0, 0, 0.40), inset 0 1px 0 rgba(255, 255, 255, 0.10)` | 仅网页：模拟玻璃的阴影和顶部高光。App 里系统玻璃自带阴影。 |
 
@@ -592,9 +592,6 @@
 
 见 [components/form.md](components/form.md)。
 
-| Token | 桌面<br>Web 应用、macOS 内容区 | 触控<br>iOS、iPadOS、Web 触屏 | 舒展<br>官网与文档 | 用途 |
-| --- | --- | --- | --- | --- |
-
 | Token | 值 | 用途 |
 | --- | --- | --- |
 | `form-label-width` | `160px` | 标签在左的表单里标签栏的宽度。 |
@@ -636,9 +633,6 @@
 ### 建议与新对话
 
 见 [components/suggestion.md](components/suggestion.md)。
-
-| Token | 桌面<br>Web 应用、macOS 内容区 | 触控<br>iOS、iPadOS、Web 触屏 | 舒展<br>官网与文档 | 用途 |
-| --- | --- | --- | --- | --- |
 
 | Token | 值 | 用途 |
 | --- | --- | --- |

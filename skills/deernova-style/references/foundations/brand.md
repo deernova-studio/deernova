@@ -4,7 +4,7 @@ Deernova is the skeleton; the target brand enters only fixed slots. Surfaces, in
 
 ## Two Brands
 
-- **Deernova:** Moose, stipple art, lowercase serif `deernova.` with vermilion period; "Acme", "Mountain Studio", `example.com` are placeholders. Replace all—never reuse the moose.
+- **Deernova:** Elk, halftone art, lowercase serif `deernova.` with vermilion period; "Acme", "Hillside Studio", `example.com` are placeholders. Replace all—never reuse the moose.
 - **Target brand:** Logo, color, mascot, and name go only in the slots below—never swap the whole UI to legacy radii, fonts, colored sidebars, or full-bleed art.
 
 ## Non-Negotiable
@@ -79,7 +79,7 @@ WindowGroup {
 
 ## Don'ts
 
-- Reuse Deernova's moose, stipple art, `deernova.`, or placeholder names.
+- Reuse Deernova's elk, halftone art, `deernova.`, or placeholder names.
 - Restyle UI with old radii, colored sidebars, full-bleed art, or brand body fonts.
 - Put brand color into `brand`, links, status colors, large fills, or gradients.
 - Put mascots in lists, chat, loaders, or AI avatars, or invent missing logos/mascots.

@@ -130,7 +130,7 @@ List { ForEach(versionsByDay) { day in Section(day.title) { ForEach(day.versions
 | New doc | Single "Created" row; Restore disabled |
 | Heavy diff | Marks changed paragraphs with a left bar; click to inspect word-level diff |
 | Past retention | Free keeps 30 days; footer row "Older versions require Team plan" without locking the list |
-| Restore failed / Deleted child | Banner ("Network disconnected, not restored" + Retry); deleted subpages append "(deleted)" to Trash |
+| Restore failed / Deleted child | Banner ("Network disconnected, not restored" + Retry); deleted subpages are labeled "(deleted)" and stay in Trash |
 
 ## Don'ts
 

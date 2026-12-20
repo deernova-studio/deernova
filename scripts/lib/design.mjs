@@ -417,8 +417,9 @@ export function renderComponentTable(tokens, id, lang = 'en') {
   if (!component) throw Error(`Unknown component ${id}`);
   const density = component.tokens.filter(isDensity);
   const fixed = component.tokens.filter(token => !isDensity(token));
-  const out = densityTable(tokens, density, { lang });
-  if (fixed.length) out.push('', ...staticTable(fixed, lang));
+  // A component may have only fixed tokens (forms, suggestions): skip the empty density table.
+  const out = density.length ? densityTable(tokens, density, { lang }) : [];
+  if (fixed.length) out.push(...(out.length ? [''] : []), ...staticTable(fixed, lang));
   return out.join('\n');
 }
 

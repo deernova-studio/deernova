@@ -31,7 +31,7 @@
 | `button-radius-sm` | 4 | 胶囊 | 胶囊 | 小按钮的圆角。 |
 <!-- /tokens -->
 
-- **高度与内边距**：上下内边距 0，行高 1，最小宽 `2 × 高度`；带图标左右各减 `space-1 / 2`（2px）；可见高度小于 `hit-min` 用 `::before` 补足到 44。
+- **高度与内边距**：上下内边距 0，行高 1，最小宽 `2 × 高度`；带图标左右各减 `space-1 / 2`（2px）；可见高度小于 `hit-min` 用 `::before` 补足到 `hit-min`（桌面 24，触屏 44）。
 - **按位置选**：`is-sm` 用于列表行和卡片角（旁配 `dn-icon-button.is-sm`）；默认（`button-height-md`）用于页面/卡片/顶栏（与输入框同排取 `field-height`）；`is-lg` 用于空状态/引导页（触屏底部加 `is-block` 通栏）；系统栏用原生或[玻璃操作层](glass-controls.md)。
 
 触控尺寸见 `assets/screens/iphone-button-sizes-light.png`。

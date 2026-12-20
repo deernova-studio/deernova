@@ -19,7 +19,7 @@ The table below covers **one-off tasks**. For recurring scheduled agents, see [L
 | --- | --- | --- |
 | New Task | Top composer (project + model below) for one-line tasks; toolbar "New" [sheet](../../../deernova-style/references/components/sheet.md) for multi-field config | Yes |
 | Task List | [Single-column list](list.md) grouped by Needs Attention, Running, Done; status icon, title, step/outcome | Yes |
-| Toolbar | Title, concrete progress ("Step 3 of 4 · 2m 14s"), and always-visible "Stop" button while running | Yes |
+| Toolbar | Title, concrete progress ("Step 3 of 4, 2m 14s elapsed"), and always-visible "Stop" button while running | Yes |
 | Log Pane | Left resizable pane (`clamp(300px, 30%, 440px)`): prompt, [plan](../../../deernova-style/references/components/task-list.md), collapsible [steps](../../../deernova-style/references/components/step-row.md) | Yes |
 | Approval | Inline [approval card](../../../deernova-style/references/components/approval.md) at log bottom showing exact command | When needed |
 | Follow-up | Bottom composer in log; mid-run notes apply on the next step | Yes |
@@ -40,7 +40,7 @@ Recurring scheduled agents keep the two-layer structure with these differences:
 | Creation | Top composer | Toolbar "New goal" [sheet](../../../deernova-style/references/components/sheet.md) |
 | Groups | Waiting, Running, Done | Real product states: Needs Attention, Running, Scheduled, Paused, Archived (never "Done"; Scheduled ≠ Running) |
 | Group order | Fixed | Needs Attention first; collapsible headers ("Archived" collapsed); hide empty groups |
-| Row detail | Current step/outcome | Last outcome + next run ("Last 09:00 found 2 issues · Next tomorrow 09:00") |
+| Row detail | Current step/outcome | Last outcome + next run ("Last run 09:00 found 2 issues; next run tomorrow 09:00") |
 | Log pane | Prompt, plan, steps | Omit long static prompt; collapsible per-run headers (time + outcome) |
 | Goal info | Top of log | Workspace "Goal info" tab (prompt, cadence, model, permissions, workspace) + "Edit" |
 | Toolbar | Progress + Stop | Status + next run, "Run now", "Pause", "More" |
@@ -129,7 +129,7 @@ Task detail (left log paused at approval card; right workspace showing files and
   <header class="dn-toolbar">
     <button class="dn-button is-plain" type="button"><svg class="dn-icon" aria-hidden="true"><use href="#dn-chevron-left"/></svg>Tasks</button>
     <h2 class="dn-toolbar-title"><span>Add dark theme to settings</span></h2>
-    <span class="dn-agent-progress">Step 3 of 4 · 2m 14s</span>
+    <span class="dn-agent-progress">Step 3 of 4, 2m 14s elapsed</span>
     <div class="dn-toolbar-actions"><button class="dn-button is-plain dn-agent-open-work" type="button"><svg class="dn-icon" aria-hidden="true"><use href="#dn-changes"/></svg>Changes 2</button><button class="dn-button" type="button"><svg class="dn-icon" aria-hidden="true"><use href="#dn-stop-circle"/></svg>Stop</button></div>
   </header>
   <div class="dn-agent">
@@ -204,7 +204,7 @@ Long-running agents list (toolbar creation, collapsible status groups):
   <div class="dn-app-content"><div class="dn-agent-home">
     <details class="dn-agent-group" open><summary class="dn-rows-group">Needs Attention<svg class="dn-icon" aria-hidden="true"><use href="#dn-chevron-down"/></svg><span class="dn-agent-count">1</span></summary><ul class="dn-rows"><li class="dn-rows-item"><svg class="dn-icon dn-agent-state is-waiting" aria-label="Waiting"><use href="#dn-waiting"/></svg><a class="dn-rows-text" href="#"><span class="dn-rows-title">Daily production error check</span><span class="dn-rows-detail">Approval needed: restart 2 payment-worker instances</span></a><span class="dn-rows-meta">09:04</span></li></ul></details>
     <details class="dn-agent-group" open><summary class="dn-rows-group">Running<svg class="dn-icon" aria-hidden="true"><use href="#dn-chevron-down"/></svg><span class="dn-agent-count">1</span></summary><ul class="dn-rows"><li class="dn-rows-item"><dn-loader class="dn-agent-state" name="spinner" aria-label="Running"></dn-loader><a class="dn-rows-text" href="#"><span class="dn-rows-title">Track Q1 hiring goal</span><span class="dn-rows-detail">Reading interview notes</span></a><span class="dn-rows-meta">3m elapsed</span></li></ul></details>
-    <details class="dn-agent-group" open><summary class="dn-rows-group">Scheduled<svg class="dn-icon" aria-hidden="true"><use href="#dn-chevron-down"/></svg><span class="dn-agent-count">1</span></summary><ul class="dn-rows"><li class="dn-rows-item"><svg class="dn-icon dn-agent-state is-idle" aria-label="Scheduled"><use href="#dn-history"/></svg><a class="dn-rows-text" href="#"><span class="dn-rows-title">Monday weekly digest</span><span class="dn-rows-detail">Last Mon 10:00 wrote 3 pages · Next Mon 10:00</span></a><span class="dn-rows-meta">Mon</span></li></ul></details>
+    <details class="dn-agent-group" open><summary class="dn-rows-group">Scheduled<svg class="dn-icon" aria-hidden="true"><use href="#dn-chevron-down"/></svg><span class="dn-agent-count">1</span></summary><ul class="dn-rows"><li class="dn-rows-item"><svg class="dn-icon dn-agent-state is-idle" aria-label="Scheduled"><use href="#dn-history"/></svg><a class="dn-rows-text" href="#"><span class="dn-rows-title">Monday weekly digest</span><span class="dn-rows-detail">Last Mon 10:00 wrote 3 pages; next run Mon 10:00</span></a><span class="dn-rows-meta">Mon</span></li></ul></details>
     <details class="dn-agent-group" open><summary class="dn-rows-group">Paused<svg class="dn-icon" aria-hidden="true"><use href="#dn-chevron-down"/></svg><span class="dn-agent-count">1</span></summary><ul class="dn-rows"><li class="dn-rows-item"><svg class="dn-icon dn-agent-state is-idle" aria-label="Paused"><use href="#dn-pause"/></svg><a class="dn-rows-text" href="#"><span class="dn-rows-title">Sync support tickets</span><span class="dn-rows-detail">Paused, won't auto-run: authorization expired</span></a><span class="dn-rows-meta">Nov 30</span></li></ul></details>
     <details class="dn-agent-group"><summary class="dn-rows-group">Archived<svg class="dn-icon" aria-hidden="true"><use href="#dn-chevron-down"/></svg><span class="dn-agent-count">6</span></summary><ul class="dn-rows"><li class="dn-rows-item"><svg class="dn-icon dn-agent-state is-idle" aria-label="Archived"><use href="#dn-folder"/></svg><a class="dn-rows-text" href="#"><span class="dn-rows-title">Holiday on-call monitor</span><span class="dn-rows-detail">Archived Nov 12</span></a></li></ul></details>
   </div></div>
@@ -218,7 +218,7 @@ Long-running agent detail (per-run collapsible log, left-aligned text report in 
   <header class="dn-toolbar">
     <button class="dn-button is-plain" type="button"><svg class="dn-icon" aria-hidden="true"><use href="#dn-chevron-left"/></svg>Goals</button>
     <h2 class="dn-toolbar-title"><span>Daily production error check</span></h2>
-    <span class="dn-agent-progress">Scheduled · Tomorrow 09:00</span>
+    <span class="dn-agent-progress">Scheduled for tomorrow 09:00</span>
     <div class="dn-toolbar-actions"><button class="dn-button" type="button"><svg class="dn-icon" aria-hidden="true"><use href="#dn-play"/></svg>Run now</button><button class="dn-button" type="button"><svg class="dn-icon" aria-hidden="true"><use href="#dn-pause"/></svg>Pause</button><button class="dn-icon-button" type="button" aria-label="More" aria-haspopup="menu"><svg class="dn-icon" aria-hidden="true"><use href="#dn-more"/></svg></button></div>
   </header>
   <div class="dn-agent">

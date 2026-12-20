@@ -7,9 +7,6 @@ Organizes [text fields](text-field.md), [choices](choice.md), and [select menus]
 ## Sizes
 
 <!-- tokens:form -->
-| Token | Desktop<br>Web App, macOS content area | Touch<br>iOS, iPadOS, Web Touch | Comfortable<br>Website & Docs | Usage |
-| --- | --- | --- | --- | --- |
-
 | Token | Value | Usage |
 | --- | --- | --- |
 | `form-label-width` | `160px` | Label column width in horizontal-label forms. |

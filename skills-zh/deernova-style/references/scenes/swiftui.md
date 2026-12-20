@@ -39,7 +39,7 @@ Toggle("iCloud 同步", isOn: $sync)
 | 角色 | macOS | iOS / iPadOS |
 | --- | --- | --- |
 | `display` | `.system(size: 26, weight: .semibold, design: .serif)` | `.system(.largeTitle, design: .serif).weight(.semibold)` |
-| `title` | `.system(size: 18, weight: .semibold, design: .serif)` | `.system(.title3, design: .serif).weight(.semibold)` |
+| `title` | `.system(size: 20, weight: .semibold, design: .serif)` | `.system(.title3, design: .serif).weight(.semibold)` |
 | `headline` | `.system(size: 15, weight: .semibold)` | `.headline` |
 | `body`（界面正文、AI 回答） | `.system(size: 15)` 加 `.lineSpacing(6)` | `.body` |
 | `prose`（文章长文） | `.system(size: 16, design: .serif)` | `.system(.body, design: .serif)` 加 `.lineSpacing(6)` |

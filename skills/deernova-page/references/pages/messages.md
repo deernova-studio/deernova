@@ -15,7 +15,7 @@ Direct human-to-human messaging: thread list on the left, active chat on the rig
 | Composer | Bottom bar: attachment, media, text, send (`Return` sends, `⇧Return` newline) | Yes |
 
 - **Tone separates speakers, not color.** Incoming `surface-raised`, outgoing `fill-selected`, both `ink` text—never colored split palettes.
-- **Avatar on the last message of a burst.** Same-sender runs sit `2` apart; speaker changes open to `space-3`.
+- **Avatar on the last message of a burst.** Same-sender runs sit `2px` apart; speaker changes open to `space-3`.
 - **Timestamps on gaps, not every bubble.** Centered divider after 15+ min pauses; exact time on bubble hover.
 - **One trailing read state.** Never stamp checkmarks per bubble; show "Delivered" when receipts are off.
 - **Filter strangers into Requests.** Non-followers stay out of the main list until accepted; declining sends no notice.
@@ -76,7 +76,7 @@ Avatars follow [Feed](feed.md); composer follows [Composer](../../../deernova-st
         <a class="dn-dm-row" href="#"><span class="dn-entry-avatar" aria-hidden="true">D</span><span class="dn-dm-name">Design (5)</span><span class="dn-dm-time">Mon</span><span class="dn-dm-last">Evan Cole: Dropped the sidebar mockups in</span></a>
       </nav>
       <section class="dn-dm-chat" aria-label="Chat with Alex Chen">
-        <header class="dn-dm-head"><span class="dn-entry-avatar" aria-hidden="true">A</span><div><b>Alex Chen</b><span>@alexchen · Mutual</span></div><button class="dn-icon-button" type="button" aria-label="Conversation settings"><svg class="dn-icon" aria-hidden="true"><use href="#dn-more"/></svg></button></header>
+        <header class="dn-dm-head"><span class="dn-entry-avatar" aria-hidden="true">A</span><div><b>Alex Chen</b><span>@alexchen, you follow each other</span></div><button class="dn-icon-button" type="button" aria-label="Conversation settings"><svg class="dn-icon" aria-hidden="true"><use href="#dn-more"/></svg></button></header>
         <div class="dn-dm-scroll">
           <span class="dn-dm-when">Today 13:58</span>
           <div class="dn-msg"><span class="is-spacer"></span><div class="dn-bubble">Got ten minutes before the review?</div></div>

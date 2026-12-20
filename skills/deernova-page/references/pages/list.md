@@ -125,7 +125,7 @@ List + detail:
       </div>
       <article class="dn-split-detail">
         <div>
-          <div class="dn-split-head"><h3>Home Redesign: Round 2 Feedback</h3><p>Work · Edited today 14:03</p></div>
+          <div class="dn-split-head"><h3>Home Redesign: Round 2 Feedback</h3><p>Work, edited today 14:03</p></div>
           <p>Navigation hierarchy drew the most comments: five of seven participants missed Archive. Next pass moves it to the bottom of the sidebar beside Trash.</p>
           <ul><li>Search feedback was positive; folder filtering logged for later.</li><li>Dark-mode dividers need stronger contrast between groups.</li></ul>
         </div>
@@ -203,7 +203,7 @@ NavigationSplitView {
   <div class="ex-mac-main">
     <div class="ex-mac-bar"><div class="dn-glass dn-glass-group"><button class="dn-glass-button" type="button" aria-label="New"><svg class="dn-icon" aria-hidden="true"><use href="#dn-plus"/></svg></button><button class="dn-glass-button" type="button" aria-label="Search"><svg class="dn-icon" aria-hidden="true"><use href="#dn-search"/></svg></button></div></div>
     <div class="ex-mac-body dn-split-detail"><div>
-      <div class="dn-split-head"><h3>Home Redesign: Round 2 Feedback</h3><p>Work · Edited today 14:03</p></div>
+      <div class="dn-split-head"><h3>Home Redesign: Round 2 Feedback</h3><p>Work, edited today 14:03</p></div>
       <p>Navigation hierarchy drew the most comments: five of seven participants missed Archive.</p>
     </div></div>
   </div>

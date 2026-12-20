@@ -12,7 +12,7 @@ Documents are composed of blocks (paragraph, heading, to-do, callout, toggle, qu
 | Empty prompt | Muted "Type / to insert" shown only on the focused empty line | Yes |
 | Selection | Esc or marquee drag highlights whole blocks with `fill-selected` for batch actions | Yes |
 
-- **Margin handles, full keyboard.** Handles align to line 1 without shifting text. Markdown prefixes convert inline (`#`, `[]`, `>`, `"`, `` ``` ``); ⌘⇧↑↓ moves; Tab nests; type dictates spacing (double Enter adds an empty block).
+- **Margin handles, full keyboard.** Handles align to line 1 without shifting text. Markdown prefixes convert inline (`#`, `[]`, `>`, `"`, `` ``` ``); ⌘⇧↑↓ moves; Tab nests; spacing comes from block type; extra Enters only create empty blocks.
 - **Semantic color only.** Selection uses `fill-selected`. Callouts have three tones only—default (`surface-sunken`), warning (`warning-soft`), danger (`danger-soft`)—with stroke icons (`info`, `warning`, `error`), never emoji.
 - **Lossless converts & quiet embeds.** Conversions keep text and children (omitting invalid targets); pasted URLs show a domain card until Expand Preview is clicked.
 

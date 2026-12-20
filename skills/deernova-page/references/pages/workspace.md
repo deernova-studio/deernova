@@ -23,7 +23,7 @@ Shell for document apps: nested page tree on the left, active page on the right,
 
 ```css
 .dn-workspace { display: flex; align-items: center; gap: var(--space-2); min-height: var(--row-height); padding: 0 var(--row-padding-x); border: 0; border-radius: var(--row-radius); background: none; color: var(--ink); font: var(--weight-semibold) var(--type-callout-size)/1.2 var(--font-sans); text-align: left; cursor: pointer; }
-.dn-workspace > .dn-icon { width: var(--icon-size-sm); height: var(--icon-size-sm); margin-inline-start: calc(var(--gap-inline) - var(--space-2)); color: var(--ink-tertiary); } /* 名字后面的箭头只隔 gap-inline */
+.dn-workspace > .dn-icon { width: var(--icon-size-sm); height: var(--icon-size-sm); margin-inline-start: calc(var(--gap-inline) - var(--space-2)); color: var(--ink-tertiary); } /* the chevron after the name sits only gap-inline away */
 .dn-tree, .dn-tree ul { margin: 0; padding: 0; list-style: none; }
 .dn-tree ul { padding-left: var(--space-4); }
 .dn-tree-row { display: flex; align-items: center; gap: 2px; min-height: var(--row-height); padding: 0 var(--space-1); border-radius: var(--row-radius); }

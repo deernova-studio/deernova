@@ -98,7 +98,7 @@ Source table with processing bar, issues, and right-hand detail + retrieval test
 
 ### Narrow & Mobile Web
 
-- Keep search + "Issues only" only; collapse rows to icon + title + status; tapping pushes detail + retrieval test; "Add" hides local folder linking on mobile web.
+- Filter bar keeps only search and "Issues only"; collapse rows to icon + title + status; tapping pushes detail + retrieval test; "Add" hides local folder linking on mobile web.
 
 ## Mac App
 

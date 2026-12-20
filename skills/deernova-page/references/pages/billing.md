@@ -140,7 +140,7 @@ Native macOS shell (SwiftUI). Shares sections, tokens, and copy with Web; sizing
 
 ```swift
 Form {
-    Section { LabeledContent("Plan", value: "Team, annual"); LabeledContent("Next charge", value: "Jan 1, 2027 · $3,600") }
+    Section { LabeledContent("Plan", value: "Team, annual"); LabeledContent("Next charge", value: "$3,600 on Jan 1, 2027") }
     Section("Usage") { LabeledContent("Seats") { ProgressView(value: 8, total: 10) { EmptyView() } currentValueLabel: { Text("8 / 10") } } }
     Section { if purchasedThroughAppStore { Button("Manage in App Store") { showManageSubscriptions = true } } else { Link("Manage payment & invoices on Web", destination: billingURL) } }
 }.formStyle(.grouped).manageSubscriptionsSheet(isPresented: $showManageSubscriptions)

@@ -31,7 +31,7 @@ Buttons trigger actions. Max one primary button (`accent`: black on light, white
 | `button-radius-sm` | 4 | Pill | Pill | Corner radius for small buttons. |
 <!-- /tokens -->
 
-- **Geometry**: zero vertical padding, `line-height: 1`, `min-width: 2 × height`, icon buttons trim `space-1 / 2` horizontal padding, and `::before` expands hit targets to `hit-min` (44px) without scaling visuals.
+- **Geometry**: zero vertical padding, `line-height: 1`, `min-width: 2 × height`, icon buttons trim `space-1 / 2` horizontal padding, and `::before` expands hit targets to `hit-min` (24 desktop, 44 touch) without scaling visuals.
 - **By context**: `is-sm` in list rows/card corners (pair with `dn-icon-button.is-sm`); default (`button-height-md`) in cards/toolbars/topbars (match `field-height` beside inputs); `is-lg` (+ `is-block` on touch CTA) in empty states/onboarding; native or [glass controls](glass-controls.md) in system bars.
 
 See `assets/screens/iphone-button-sizes-light.png` for touch proportions.

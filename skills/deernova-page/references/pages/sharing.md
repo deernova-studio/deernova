@@ -39,7 +39,7 @@ Popover from top-right **Share**: current reach, invites, inherited permissions,
 .dn-access-general > .dn-select:first-of-type { justify-self: start; }
 .dn-access-general > p { padding-left: var(--field-padding-x); }
 .dn-access > .dn-list > .dn-list-row { padding-inline: 0; }
-/* The panel opens under the toolbar's 分享 button, over the page it shares. */
+/* The panel opens under the toolbar's Share button, over the page it shares. */
 .dn-sharing-host { position: relative; }
 .dn-sharing-host > .dn-access { position: absolute; top: calc(var(--toolbar-height) + var(--space-1)); right: var(--space-3); z-index: var(--z-overlay); }
 .dn-sharing-scrim, .dn-access-system { display: none; }

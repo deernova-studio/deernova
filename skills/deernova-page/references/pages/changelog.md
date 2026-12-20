@@ -85,5 +85,5 @@ Below `breakpoint-md`, version and date unstick inline above each release; scree
 ## Don'ts
 
 - Blog-style backstories, "We're thrilled to announce" intros, large release art, or colorful `NEW` / `FIX` badges.
-- Internal jargon ("Performance improvements", "Bug fixes", "Refactored renderer").
+- Vague or internal wording ("Performance improvements", "Bug fixes", "Refactored renderer").
 - Oldest releases first, missing anchors, or in-app-only notices with no web archive.

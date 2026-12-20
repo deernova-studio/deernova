@@ -11,7 +11,7 @@ What goes on each page, in what order, and what stays out.
 
 1. **Layout only, never change the product.** Arrange existing features only; default routes, nav order, APIs, business rules, and adding/removing actions are out of scope (list open questions under "Needs Confirmation"; see [deernova-style](../deernova-style/SKILL.md)).
 2. **"Required" applies only when the feature exists.** Omit missing features rather than inventing endpoints or stats; preserve existing product controls even if omitted in templates.
-3. **Separate rules from examples.** Tables, bolded rules, and Don'ts are rules; Web/Mac/iPhone snippets show one valid layout—adapt to real data and replace placeholders ("Acme", "Mountain Studio", `example.com`) and Deernova brand assets via [Brand Integration](../deernova-style/references/foundations/brand.md).
+3. **Separate rules from examples.** Tables, bolded rules, and Don'ts are rules; Web/Mac/iPhone snippets show one valid layout—adapt to real data and replace placeholders ("Acme", "Hillside Studio", `example.com`) and Deernova brand assets via [Brand Integration](../deernova-style/references/foundations/brand.md).
 
 ## Division with deernova-style
 

@@ -25,7 +25,7 @@ Web app shell: [Sidebar](sidebar.md) on the left, content column in the middle (
 ```css
 .dn-app { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; height: 100dvh; background: var(--canvas); color: var(--ink); }
 .dn-app > .dn-app-main:only-child { grid-column: 1 / -1; }
-.dn-app > .dn-sidebar + .dn-app-main { grid-column: 2; } /* stays in the wide column when the sidebar is hidden on narrow screens */
+.dn-app > .dn-app-main { grid-column: 2; } /* always the wide column, with or without a sidebar, so a side panel lands in the third */
 .dn-app-main { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
 .dn-app-content { flex: 1; min-height: 0; overflow: auto; scrollbar-gutter: stable both-edges; padding: var(--space-6) calc(var(--page-margin) + var(--space-3)); }
 

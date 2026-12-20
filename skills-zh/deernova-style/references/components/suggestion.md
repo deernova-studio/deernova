@@ -7,9 +7,6 @@ AI 给出的下一步：新对话首页的**起始建议**，以及回答之后�
 ## 尺寸
 
 <!-- tokens:suggestion -->
-| Token | 桌面<br>Web 应用、macOS 内容区 | 触控<br>iOS、iPadOS、Web 触屏 | 舒展<br>官网与文档 | 用途 |
-| --- | --- | --- | --- | --- |
-
 | Token | 值 | 用途 |
 | --- | --- | --- |
 | `suggestion-max-width` | `260px` | 起始建议按钮的最大宽度。 |

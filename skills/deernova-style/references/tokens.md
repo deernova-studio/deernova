@@ -80,8 +80,8 @@ Semantic colors resolved per theme. Use only these names in code.
 | --- | --- | --- | --- |
 | `canvas` | `gray-95` `#f2f2f2` | `gray-9` `#171717` | Window background, web app content area, grouped list backdrop. Lowest paper surface. |
 | `surface` | `gray-98` `#fafafa` | `gray-11` `#1c1c1c` | Cards and sidebars (one step lighter than canvas). |
-| `surface-raised` | `gray-100` `#ffffff` | `gray-15` `#252525` | Text fields, Composer, user message bubbles, grouped lists, popovers. Brightest paper surface. |
-| `surface-sunken` | `gray-92` `#ebebeb` | `gray-7` `#111111` | Code blocks, expanded step details. Recessed paper surface. |
+| `surface-raised` | `gray-100` `#ffffff` | `gray-15` `#252525` | Composer, user message bubbles, grouped lists, popovers. Brightest paper surface. |
+| `surface-sunken` | `gray-92` `#ebebeb` | `gray-7` `#111111` | Text fields, code blocks, expanded step details. Recessed paper surface. |
 | `ink` | `gray-9` `#171717` | `gray-93` `#ededed` | Body text and headings; at least 13:1 contrast on all four paper surfaces. |
 | `ink-secondary` | `gray-32` `#525252` | `gray-64` `#a3a3a3` | Secondary copy, descriptions, list values, unselected icons; at least 6:1 contrast on all four paper surfaces. |
 | `ink-tertiary` | `gray-40` `#666666` | `gray-55` `#8c8c8c` | Placeholders, timestamps, counts, section headers; at least 4.5:1 contrast on all four paper surfaces. |
@@ -137,7 +137,7 @@ Each role emits `--type-<role>` (`font` shorthand, e.g. `font: var(--type-body)`
 | Role | Family | Weight | Desktop<br>Web App, macOS content area | Touch<br>iOS, iPadOS, Web Touch | Comfortable<br>Website & Docs | SwiftUI (macOS / iOS) | Usage |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `display` | display | 600 | 26 / 32 | 30 / 36 | 44 / 52 | `.system(size: 26, weight: .semibold, design: .serif)` / `.system(.largeTitle, design: .serif).weight(.semibold)` | Empty states, onboarding, primary page titles (serif). At most one per screen. |
-| `title` | display | 600 | 20 / 28 | 20 / 25 | 24 / 32 | `.system(size: 18, weight: .semibold, design: .serif)` / `.system(.title3, design: .serif).weight(.semibold)` | Article titles, sheet titles (serif). |
+| `title` | display | 600 | 20 / 28 | 20 / 25 | 24 / 32 | `.system(size: 20, weight: .semibold, design: .serif)` / `.system(.title3, design: .serif).weight(.semibold)` | Article titles, sheet titles (serif). |
 | `headline` | sans | 600 | 15 / 22 | 17 / 22 | 16 / 24 | `.system(size: 15, weight: .semibold)` / `.headline` | Section headers, card titles, banner titles, list row titles. |
 | `body` | sans | 400 | 15 / 24 | 17 / 23 | 15 / 24 | `.system(size: 15)` / `.body` | UI body copy, AI replies, user messages, lists, forms. |
 | `prose` | serif | 400 | 16 / 26 | 17 / 26 | 17 / 28 | `.system(size: 16, design: .serif)` / `.system(.body, design: .serif)` | Long-form reading such as articles and docs (serif). Not used for AI replies. |
@@ -212,7 +212,7 @@ Shadows express elevation, not active decoration; text fields never gain shadows
 
 | Token | Light | Dark | Usage |
 | --- | --- | --- | --- |
-| `shadow-control` | `0 1px 1px rgba(0, 0, 0, 0.05)` | `0 1px 1px rgba(0, 0, 0, 0.30)` | Elevation 1: subtle lift for secondary buttons and active segmented items. |
+| `shadow-control` | `0 1px 1px rgba(0, 0, 0, 0.05)` | `0 1px 1px rgba(0, 0, 0, 0.30)` | Elevation 1: subtle lift for the active segmented item and switch and slider knobs. |
 | `shadow-float` | `0 1px 2px rgba(0, 0, 0, 0.05), 0 6px 20px rgba(0, 0, 0, 0.08)` | `0 1px 2px rgba(0, 0, 0, 0.40), 0 6px 20px rgba(0, 0, 0, 0.45)` | Elevation 2: Composer, popup menus, sheets, floating panels. |
 | `shadow-glass` | `0 4px 14px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.70)` | `0 4px 14px rgba(0, 0, 0, 0.40), inset 0 1px 0 rgba(255, 255, 255, 0.10)` | Web only: simulated glass shadow and top highlight. Native apps use system glass elevation. |
 
@@ -592,9 +592,6 @@ See [components/choice.md](components/choice.md).
 
 See [components/form.md](components/form.md).
 
-| Token | Desktop<br>Web App, macOS content area | Touch<br>iOS, iPadOS, Web Touch | Comfortable<br>Website & Docs | Usage |
-| --- | --- | --- | --- | --- |
-
 | Token | Value | Usage |
 | --- | --- | --- |
 | `form-label-width` | `160px` | Label column width in horizontal-label forms. |
@@ -636,9 +633,6 @@ See [components/skeleton.md](components/skeleton.md).
 ### Suggestions & New Chat
 
 See [components/suggestion.md](components/suggestion.md).
-
-| Token | Desktop<br>Web App, macOS content area | Touch<br>iOS, iPadOS, Web Touch | Comfortable<br>Website & Docs | Usage |
-| --- | --- | --- | --- | --- |
 
 | Token | Value | Usage |
 | --- | --- | --- |

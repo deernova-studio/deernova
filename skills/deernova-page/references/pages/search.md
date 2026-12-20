@@ -61,7 +61,7 @@ Full-page global search so users see at a glance whether a match exists, where i
           </div>
           <div class="dn-results-section" role="group" aria-labelledby="ex-results-tasks">
             <p class="dn-results-group" id="ex-results-tasks">Tasks</p>
-            <a class="dn-result" href="#" role="option"><svg class="dn-icon" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-result-title">Wireframe <mark>settings</mark> page<small>Settings Redesign</small></span><span class="dn-result-snippet">Lin Yi · Due Nov 21</span></a>
+            <a class="dn-result" href="#" role="option"><svg class="dn-icon" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-result-title">Wireframe <mark>settings</mark> page<small>Settings Redesign</small></span><span class="dn-result-snippet">Lin Yi, due Nov 21</span></a>
           </div>
         </div>
       </div>
@@ -94,7 +94,7 @@ ResultsView(query: query, scope: scope).searchable(text: $query, placement: .too
       <li class="dn-results-group" role="presentation">Notes</li>
       <li><a class="dn-result" href="#" role="option" aria-selected="true"><svg class="dn-icon" aria-hidden="true"><use href="#dn-document"/></svg><span class="dn-result-title"><mark>Settings</mark> Redesign: Account Group</span><span class="dn-result-snippet">Explain what happens when iCloud sync is off.</span></a></li>
       <li class="dn-results-group" role="presentation">Tasks</li>
-      <li><a class="dn-result" href="#" role="option"><svg class="dn-icon" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-result-title">Wireframe <mark>settings</mark> page</span><span class="dn-result-snippet">Lin Yi · Due Nov 21</span></a></li>
+      <li><a class="dn-result" href="#" role="option"><svg class="dn-icon" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-result-title">Wireframe <mark>settings</mark> page</span><span class="dn-result-snippet">Lin Yi, due Nov 21</span></a></li>
     </ul>
   </div>
 </div>
@@ -125,7 +125,7 @@ NavigationStack {
         <li class="dn-results-group" role="presentation">Notes</li>
         <li><a class="dn-result" href="#" role="option" aria-selected="true"><svg class="dn-icon" aria-hidden="true"><use href="#dn-document"/></svg><span class="dn-result-title"><mark>Settings</mark> Redesign: Account Group</span><span class="dn-result-snippet">Explain what happens when iCloud sync is off.</span></a></li>
         <li class="dn-results-group" role="presentation">Tasks</li>
-        <li><a class="dn-result" href="#" role="option"><svg class="dn-icon" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-result-title">Wireframe <mark>settings</mark> page</span><span class="dn-result-snippet">Lin Yi · Due Nov 21</span></a></li>
+        <li><a class="dn-result" href="#" role="option"><svg class="dn-icon" aria-hidden="true"><use href="#dn-check"/></svg><span class="dn-result-title">Wireframe <mark>settings</mark> page</span><span class="dn-result-snippet">Lin Yi, due Nov 21</span></a></li>
       </ul>
     </div>
   </div>

@@ -118,7 +118,7 @@ Organize work by progress across columns: To Do, In Progress, In Review, Done. U
 
 ### Narrow Screens & Mobile
 
-- Snap one column per viewport (next column edge peeking); hide column headers for `is-plain` [panel tabs](../../../deernova-style/references/components/toolbar.md) with counts, collapse view switcher into More, and add a "Move to…" menu alongside edge-scroll drag.
+- Snap one column per viewport (next column edge peeking); hide column headers and put `is-plain` [panel tabs](../../../deernova-style/references/components/toolbar.md) with counts under the toolbar, collapse view switcher into More, and add a "Move to…" menu alongside edge-scroll drag.
 
 ## Mac App
 

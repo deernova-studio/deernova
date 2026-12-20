@@ -39,9 +39,9 @@ public enum DeernovaColor {
     public static let canvas = Color(deernovaLight: 0xF2F2F2, 1, dark: 0x171717, 1)
     /// Cards and sidebars (one step lighter than canvas).
     public static let surface = Color(deernovaLight: 0xFAFAFA, 1, dark: 0x1C1C1C, 1)
-    /// Text fields, Composer, user message bubbles, grouped lists, popovers. Brightest paper surface.
+    /// Composer, user message bubbles, grouped lists, popovers. Brightest paper surface.
     public static let surfaceRaised = Color(deernovaLight: 0xFFFFFF, 1, dark: 0x252525, 1)
-    /// Code blocks, expanded step details. Recessed paper surface.
+    /// Text fields, code blocks, expanded step details. Recessed paper surface.
     public static let surfaceSunken = Color(deernovaLight: 0xEBEBEB, 1, dark: 0x111111, 1)
     /// Body text and headings; at least 13:1 contrast on all four paper surfaces.
     public static let ink = Color(deernovaLight: 0x171717, 1, dark: 0xEDEDED, 1)
@@ -446,7 +446,7 @@ public extension Font {
     /// Article titles, sheet titles (serif).
     static var deernovaTitle: Font {
         #if os(macOS)
-        .system(size: 18, weight: .semibold, design: .serif)
+        .system(size: 20, weight: .semibold, design: .serif)
         #else
         .system(.title3, design: .serif).weight(.semibold)
         #endif

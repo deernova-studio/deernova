@@ -16,7 +16,7 @@ See what is scheduled, spot open slots, and book events. Opens to the current we
 
 - **Week view is default**: All views share one block language (title + start time only; details live in popover; sub-30m events stay single-line).
 - **No per-calendar colors**: Solid for accepted events, outlined for personal/overlaid, dashed for unconfirmed invites; filter via checkboxes.
-- **Ink for "now", red only for conflicts/overdue**: Dim past events above the line, split overlapping blocks side by side, and tint weekends/off-hours with `surface-sunken`.
+- **Ink for "now"; `warning` for conflicts, `danger` for overdue**: Dim past events above the line, split overlapping blocks side by side, and tint weekends/off-hours with `surface-sunken`.
 - **Drag empty slots to create**: Releasing opens a [sheet](../../../deernova-style/references/components/sheet.md) popover for title (`Return` saves; "More options" opens full form).
 
 ## Web

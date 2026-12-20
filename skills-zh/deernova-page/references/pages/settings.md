@@ -55,7 +55,7 @@
       <div class="dn-settings-main">
         <h2>账户</h2>
         <ul class="dn-list">
-          <li class="dn-list-row has-lead"><span class="dn-avatar is-lg" aria-hidden="true">林</span><span class="dn-item-text"><span class="dn-item-title">林一</span><span class="dn-item-detail">lin@example.com · 个人版</span></span><span class="dn-list-control"><button class="dn-button is-sm" type="button">更换头像</button></span></li>
+          <li class="dn-list-row has-lead"><span class="dn-avatar is-lg" aria-hidden="true">林</span><span class="dn-item-text"><span class="dn-item-title">林一</span><span class="dn-item-detail">lin@example.com，个人版</span></span><span class="dn-list-control"><button class="dn-button is-sm" type="button">更换头像</button></span></li>
         </ul>
         <section class="dn-list-section">
           <h3 class="dn-list-header">个人资料</h3>

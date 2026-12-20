@@ -14,7 +14,7 @@ Find a preference, see its side effects, and save changes immediately.
 | Destructive actions | Final standalone group (`dn-list-row is-action`); Sign Out needs no prompt, Delete adds `is-danger` and confirms | When applicable |
 
 - **Immediate save**: Toggles, radios, and selects save on change; short text edits inline (`dn-input is-inline`) on blur; verified fields (email, password) push to a subpage.
-- **Factual trailing values**: Show "Appearance  System ›" and real state ("On · Authenticator app", "Changed 3 months ago", "Last synced: 2m ago"); use chevrons to drill down rather than expanding inline.
+- **Factual trailing values**: Show "Appearance  System ›" and real state ("On, Authenticator app", "Changed 3 months ago", "Last synced: 2m ago"); use chevrons to drill down rather than expanding inline.
 - **Centered `form-max` column**: Complete each category (Account includes Profile, Security, Sign Out, Delete); use noun labels, not questions.
 
 ## Web
@@ -55,7 +55,7 @@ Find a preference, see its side effects, and save changes immediately.
       <div class="dn-settings-main">
         <h2>Account</h2>
         <ul class="dn-list">
-          <li class="dn-list-row has-lead"><span class="dn-avatar is-lg" aria-hidden="true">M</span><span class="dn-item-text"><span class="dn-item-title">Maya Lin</span><span class="dn-item-detail">maya@example.com · Personal</span></span><span class="dn-list-control"><button class="dn-button is-sm" type="button">Change avatar</button></span></li>
+          <li class="dn-list-row has-lead"><span class="dn-avatar is-lg" aria-hidden="true">M</span><span class="dn-item-text"><span class="dn-item-title">Maya Lin</span><span class="dn-item-detail">maya@example.com, Personal plan</span></span><span class="dn-list-control"><button class="dn-button is-sm" type="button">Change avatar</button></span></li>
         </ul>
         <section class="dn-list-section">
           <h3 class="dn-list-header">Profile</h3>
@@ -68,7 +68,7 @@ Find a preference, see its side effects, and save changes immediately.
           <h3 class="dn-list-header">Sign-in &amp; Security</h3>
           <ul class="dn-list">
             <li><a class="dn-list-row" href="#">Password<span class="dn-list-value">Changed 3 months ago</span><svg class="dn-icon dn-chevron" aria-hidden="true"><use href="#dn-chevron-right"/></svg></a></li>
-            <li><a class="dn-list-row" href="#">Two-factor authentication<span class="dn-list-value">On · Authenticator app</span><svg class="dn-icon dn-chevron" aria-hidden="true"><use href="#dn-chevron-right"/></svg></a></li>
+            <li><a class="dn-list-row" href="#">Two-factor authentication<span class="dn-list-value">On, Authenticator app</span><svg class="dn-icon dn-chevron" aria-hidden="true"><use href="#dn-chevron-right"/></svg></a></li>
           </ul>
         </section>
         <section class="dn-list-section">

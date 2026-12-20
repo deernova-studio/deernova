@@ -25,7 +25,7 @@ Reserve color for immediate brand recognition (marketing lists, required OAuth b
 `logos/file/` badges match the dog-eared `file` shape (color fill + white text, or monochrome outline).
 
 - **By extension:** match the "Represents" column (`.pptx`→`ppt`, `.yaml`→`json`, `.py`→`code`); fallback `file`.
-- **Min `icon-size-md`:** use `file`/`image` icons at `icon-size-sm`.
+- **At least `icon-size-md`:** below that, use the `file`/`image` icons.
 - **Mono vs. color:** monochrome in attachment bars/lists/approvals; color in artifact cards/file grids (never mixed).
 - **Format, not app:** use `app` logos for apps like PowerPoint.
 - Hide (`aria-hidden="true"`) when extension is shown; else alt text names format ("PDF file").
@@ -114,7 +114,7 @@ Label { Text("Claude") } icon: { Image("claude").resizable().scaledToFit().frame
 | id | Name | Represents |
 | --- | --- | --- |
 | `deepseek` | DeepSeek |  |
-| `qwen` | Qwen | Qwen |
+| `qwen` | Qwen |  |
 | `alibabacloud` | Alibaba Cloud |  |
 | `bailian` | Alibaba Cloud Bailian |  |
 | `modelscope` | ModelScope |  |
@@ -127,13 +127,13 @@ Label { Text("Claude") } icon: { Image("claude").resizable().scaledToFit().frame
 | `volcengine` | Volcengine |  |
 | `hunyuan` | Tencent Hunyuan |  |
 | `yuanbao` | Tencent Yuanbao |  |
-| `wenxin` | ERNIE | ERNIE |
+| `wenxin` | ERNIE |  |
 | `spark` | iFlytek Spark |  |
 | `minimax` | MiniMax |  |
 | `stepfun` | StepFun | Step |
 | `baichuan` | Baichuan |  |
 | `yi` | 01.AI | Yi |
-| `internlm` | InternLM | InternLM |
+| `internlm` | InternLM |  |
 | `sensenova` | SenseNova |  |
 | `tiangong` | Tiangong / Skywork |  |
 | `xiaomimimo` | Xiaomi MiMo |  |
@@ -176,7 +176,7 @@ Label { Text("Claude") } icon: { Image("claude").resizable().scaledToFit().frame
 | `devin` | Devin |  |
 | `manus` | Manus |  |
 | `dify` | Dify |  |
-| `coze` | Coze | Coze |
+| `coze` | Coze |  |
 | `n8n` | n8n |  |
 | `langchain` | LangChain |  |
 | `llamaindex` | LlamaIndex |  |
@@ -266,18 +266,18 @@ Label { Text("Claude") } icon: { Image("claude").resizable().scaledToFit().frame
 | `docker` | Docker |  |
 | `vercel` | Vercel |  |
 | `xcode` | Xcode |  |
-| `dingtalk` | DingTalk | DingTalk |
+| `dingtalk` | DingTalk |  |
 | `feishu` | Feishu / Lark | Lark |
-| `wecom` | WeCom | WeCom |
+| `wecom` | WeCom |  |
 | `tencent-meeting` | Tencent Meeting |  |
 
 **Chinese apps**
 
 | id | Name | Represents |
 | --- | --- | --- |
-| `wechat` | WeChat | WeChat |
+| `wechat` | WeChat |  |
 | `qq` | QQ |  |
-| `alipay` | Alipay | Alipay |
+| `alipay` | Alipay |  |
 | `taobao` | Taobao |  |
 | `tmall` | Tmall |  |
 | `jd` | JD.com |  |
@@ -298,7 +298,7 @@ Label { Text("Claude") } icon: { Image("claude").resizable().scaledToFit().frame
 | `qq-music` | QQ Music |  |
 | `netease-cloud-music` | NetEase Cloud Music |  |
 | `weread` | WeRead |  |
-| `capcut` | CapCut | CapCut |
+| `capcut` | CapCut |  |
 | `trip` | Trip.com |  |
 | `baidu` | Baidu |  |
 | `tencent` | Tencent |  |
