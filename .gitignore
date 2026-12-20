@@ -3,9 +3,12 @@ dist/
 releases/*.tgz
 releases/*.tgz.sha256
 packages/style/skill/
+packages/style/skill-zh/
 packages/page/skill/
+packages/page/skill-zh/
 packages/page/bin/
 packages/material/skill/
+packages/material/skill-zh/
 packages/material/bin/
 .DS_Store
 .venv/
@@ -13,3 +16,4 @@ __pycache__/
 .cache/
 .one/
 .one-run-*/
+.claude/
