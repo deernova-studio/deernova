@@ -78,7 +78,11 @@ test('website pages are fully rendered and only reference files that exist', asy
       await stat(resolved);
     }
     for (const [, id] of html.matchAll(/href="#([^"]+)"/g)) assert.match(html, new RegExp(`id="${id}"`), `${page} links to missing #${id}`);
+    assert.match(html, /<link rel="canonical" href="https:\/\/deernova\.me\//, `${page} missing canonical URL`);
+    assert.match(html, /<meta property="og:image" content="https:\/\/deernova\.me\/assets\/og-image\.png">/, `${page} missing og:image`);
+    assert.match(html, /<meta name="twitter:card" content="summary_large_image">/, `${page} missing twitter:card`);
   }
+  await stat('dist/assets/og-image.png');
   for (const file of await files('dist/scripts')) {
     const source = await readFile(file, 'utf8');
     for (const [, target] of source.matchAll(/\bfrom\s+['"](\.[^'"]+)['"]/g)) {

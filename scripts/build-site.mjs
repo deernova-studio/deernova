@@ -10,6 +10,8 @@ import { renderLab, renderNativeLab, renderPageLab } from './lib/lab.mjs';
 import { staleTokenOutputs } from './tokens.mjs';
 
 const SITE = 'apps/website';
+const SITE_ORIGIN = 'https://deernova.me';
+const OG_IMAGE_URL = `${SITE_ORIGIN}/assets/og-image.png`;
 // Skill files the website serves as downloads, next to tokens.css.
 export const SHARED_ASSETS = ['tokens.css', 'tokens.json', 'tailwind.css', 'DeernovaTokens.swift'];
 // Template page basenames; each renders to English at root and Chinese under zh/.
@@ -107,6 +109,50 @@ function siteCopy(lang, page) {
   };
 }
 
+function socialMeta(lang, page, copy) {
+  const zh = lang === 'zh';
+  const path = page === 'index' ? (zh ? '/zh/' : '/') : (zh ? `/zh/${page}.html` : `/${page}.html`);
+  const url = `${SITE_ORIGIN}${path}`;
+  const titles = zh ? {
+    index: 'Deernova UI — 写给 AI 编程工具的纸墨界面设计语言',
+    guide: 'Deernova Style — 界面设计规范与设计变量',
+    page: 'Deernova Page — 页面布局与区块结构规范',
+    material: 'Deernova Material — 线性图标、AI 加载动效与 SVG Logo',
+  } : {
+    index: 'Deernova UI — Paper-and-ink UI skills for AI coding agents',
+    guide: 'Deernova Style — Design tokens & UI spec for AI agents',
+    page: 'Deernova Page — Page layouts & architecture for AI agents',
+    material: 'Deernova Material — Stroke icons, AI loaders & SVG logos',
+  };
+  const descKey = { index: 'indexDesc', guide: 'guideDesc', page: 'pageDesc', material: 'materialDesc' }[page];
+  const title = titles[page] || 'Deernova UI';
+  const desc = copy[descKey] || copy.indexDesc;
+  const alt = zh
+    ? '默认 AI 生成界面与使用 Deernova 设计规范生成的纸墨极简界面对比图。'
+    : 'Default AI-generated interface compared side-by-side with a calm monochrome paper-and-ink UI built using Deernova skills.';
+  const locale = zh ? 'zh_CN' : 'en_US';
+  return [
+    `  <link rel="canonical" href="${url}">`,
+    `  <meta property="og:type" content="website">`,
+    `  <meta property="og:site_name" content="Deernova">`,
+    `  <meta property="og:locale" content="${locale}">`,
+    `  <meta property="og:url" content="${url}">`,
+    `  <meta property="og:title" content="${title}">`,
+    `  <meta property="og:description" content="${desc}">`,
+    `  <meta property="og:image" content="${OG_IMAGE_URL}">`,
+    `  <meta property="og:image:type" content="image/png">`,
+    `  <meta property="og:image:width" content="1280">`,
+    `  <meta property="og:image:height" content="640">`,
+    `  <meta property="og:image:alt" content="${alt}">`,
+    `  <meta name="twitter:card" content="summary_large_image">`,
+    `  <meta name="twitter:site" content="@ruixingshi">`,
+    `  <meta name="twitter:title" content="${title}">`,
+    `  <meta name="twitter:description" content="${desc}">`,
+    `  <meta name="twitter:image" content="${OG_IMAGE_URL}">`,
+    `  <meta name="twitter:image:alt" content="${alt}">`,
+  ].join('\n');
+}
+
 // The dev server and static build share the same renderer. Each {{placeholder}} is filled only when a page uses it.
 export async function renderSiteHtml(html, { root = ROOT, lang = 'en', page = 'index' } = {}) {
   if (!/\{\{\w+\}\}/.test(html)) return html;
@@ -114,7 +160,8 @@ export async function renderSiteHtml(html, { root = ROOT, lang = 'en', page = 'i
   const assetPrefix = lang === 'zh' ? '../' : '';
   const has = key => html.includes(`{{${key}}}`);
   const icons = has('iconSprite') ? (await readIcons(root)).icons : [];
-  const values = { ...siteCopy(lang, page) };
+  const copy = siteCopy(lang, page);
+  const values = { ...copy, socialMeta: socialMeta(lang, page, copy) };
   if (has('docs')) Object.assign(values, await renderGuide(root, { lang, assetPrefix }));
   if (has('pageDocs') || has('pageMark')) Object.assign(values, await renderPageGuide(root, { lang, assetPrefix }));
   if (has('materialDocs') || has('materialMark')) Object.assign(values, await renderMaterialGuide(root, { lang, assetPrefix }));
