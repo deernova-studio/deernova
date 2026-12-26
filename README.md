@@ -1,10 +1,27 @@
+<div align="center">
+
 # Deernova
+
+**Paper-and-ink UI skills for AI coding agents — monochrome-first, zero runtime dependencies.**
+
+[Style](packages/style/README.md) (`@deernova/style`) · [Page](packages/page/README.md) (`@deernova/page`) · [Material](packages/material/README.md) (`@deernova/material`) · [Live Website](https://deernova.me)
 
 **English** · [简体中文](README.zh-CN.md)
 
-A monochrome-first design system packaged as skills for AI coding agents — not another component library.
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-171717.svg" alt="License: MIT" height="20" /></a>
+  <a href="https://www.npmjs.com/package/@deernova/style"><img src="https://img.shields.io/npm/v/%40deernova%2Fstyle?label=%40deernova%2Fstyle&color=ab3e26" alt="npm @deernova/style" height="20" /></a>
+  <a href="#why-deernova"><img src="https://img.shields.io/badge/Runtime_Deps-0-1f6b66.svg" alt="Runtime Deps: 0" height="20" /></a>
+  <a href="package.json"><img src="https://img.shields.io/badge/Node.js-22%2B-525252.svg" alt="Node.js 22+" height="20" /></a>
+  <a href="https://deernova.me/guide.html"><img src="https://img.shields.io/badge/Platforms-Web%20%C2%B7%20macOS%20%C2%B7%20iOS%20%C2%B7%20iPadOS-2d5aa0.svg" alt="Platforms: Web, macOS, iOS, iPadOS" height="20" /></a>
+  <a href="https://deernova.me/zh/"><img src="https://img.shields.io/badge/Docs-EN%20%2F%20%E4%B8%AD%E6%96%87-525252.svg" alt="Docs: EN / 中文" height="20" /></a>
+</p>
 
-[Website](https://deernova.me) · [中文官网](https://deernova.me/zh/) · [Style Spec](https://deernova.me/guide.html) · [Page Layouts](https://deernova.me/page.html) · [Material](https://deernova.me/material.html) · [MIT License](LICENSE)
+[Why Deernova](#why-deernova) · [Packages](#packages) · [Quick Start](#quick-start) · [Structure](#repository-structure) · [Development](#local-development) · [Style Spec](https://deernova.me/guide.html)
+
+</div>
+
+---
 
 <p align="center">
   <img src="docs/preview-compare.png" alt="AI agent workspace built from the same prompt: default AI output vs. Deernova UI skills" width="100%" />
@@ -22,6 +39,13 @@ Deernova goes the other way. It is the open-source design foundation built for [
 - **Surface-aware adaptation** — native **Liquid Glass** and system controls on macOS, iOS, and iPadOS (`DeernovaTokens.swift` + SF Symbols mapping); crisp opaque surfaces with `1px` dividers on Web.
 - **Purposeful typography & density** — system sans-serif for UI and AI responses, serif only for display titles and long-form prose; desktop density benchmarked against Claude Desktop (Code), touch density for iOS/iPadOS, and comfortable density for websites and docs.
 - **Bilingual skills & website (EN / 中文)** — Every skill, token table, and interactive page at [deernova.me](https://deernova.me) ships in both English (default) and Simplified Chinese (`--lang zh` / [deernova.me/zh/](https://deernova.me/zh/)).
+
+| | Default AI Output | Traditional UI Libraries | **Deernova** |
+| :--- | :--- | :--- | :--- |
+| **Dependencies** | Ad-hoc styles & drift across turns | Heavy runtime packages & framework lock-in | **Zero runtime dependencies** (`@deernova/style` & `@deernova/page`) |
+| **Visual Restraint** | Purple gradients, nested cards, fake KPI strips | Generic SaaS defaults | **Paper, ink & 1px hairlines** — vermilion only while AI is working |
+| **Cross-Platform** | Web-only snippets | Single-framework components | **Web (CSS / Tailwind v4) + native Apple (SwiftUI + Liquid Glass)** |
+| **Verification** | Visual guesswork | Manual spot checks | **Built-in `check-ui` headless audit** + strict token lint |
 
 ## Packages
 
@@ -119,7 +143,7 @@ VStack(alignment: .leading, spacing: DeernovaSpacing.space3) {
 npm run check:ui -- http://localhost:3000
 ```
 
-It automatically flags common AI-UI defects: raw non-token colors, low text/control contrast, wrong avatar sizes, tight icon-to-label gaps, filled primary buttons crowded next to siblings, misaligned controls, and unexpected horizontal overflow.
+It checks both themes and flags common AI-UI defects: colors outside the tokens, gradients, blur, raw shadows, low text contrast, cards inside cards, competing primary buttons, emoji, hand-made spinners, wrong avatar sizes, tight icon-to-label gaps, crowded or misaligned controls, and horizontal overflow. It cannot judge page structure or missing features.
 
 </details>
 

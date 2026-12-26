@@ -1,10 +1,27 @@
+<div align="center">
+
 # Deernova
+
+**写给 AI 编程工具的纸墨界面设计语言 —— 黑白灰克制美学、零运行时依赖。**
+
+[Style 规范](packages/style/README.md)（`@deernova/style`） · [Page 布局](packages/page/README.md)（`@deernova/page`） · [Material 素材](packages/material/README.zh-CN.md)（`@deernova/material`） · [中文官网](https://deernova.me/zh/)
 
 [English](README.md) · **简体中文**
 
-Deernova Studio 的开源界面设计底座——一套写给 AI 编程 agent 读的设计语言，不是组件库。
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-171717.svg" alt="License: MIT" height="20" /></a>
+  <a href="https://www.npmjs.com/package/@deernova/style"><img src="https://img.shields.io/npm/v/%40deernova%2Fstyle?label=%40deernova%2Fstyle&color=ab3e26" alt="npm @deernova/style" height="20" /></a>
+  <a href="#这是什么"><img src="https://img.shields.io/badge/%E8%BF%90%E8%A1%8C%E6%97%B6%E4%BE%9D%E8%B5%96-0-1f6b66.svg" alt="运行时依赖: 0" height="20" /></a>
+  <a href="package.json"><img src="https://img.shields.io/badge/Node.js-22%2B-525252.svg" alt="Node.js 22+" height="20" /></a>
+  <a href="https://deernova.me/zh/guide.html"><img src="https://img.shields.io/badge/%E5%B9%B3%E5%8F%B0-Web%20%C2%B7%20macOS%20%C2%B7%20iOS%20%C2%B7%20iPadOS-2d5aa0.svg" alt="平台: Web, macOS, iOS, iPadOS" height="20" /></a>
+  <a href="https://deernova.me/"><img src="https://img.shields.io/badge/%E6%96%87%E6%A1%A3-EN%20%2F%20%E4%B8%AD%E6%96%87-525252.svg" alt="文档: EN / 中文" height="20" /></a>
+</p>
 
-[中文官网](https://deernova.me/zh/) · [English Site](https://deernova.me) · [Style 规范](https://deernova.me/zh/guide.html) · [Page 布局](https://deernova.me/zh/page.html) · [Material 素材](https://deernova.me/zh/material.html) · [MIT 许可](LICENSE)
+[这是什么](#这是什么) · [三个包](#三个包) · [在项目里使用](#在项目里使用) · [仓库结构](#仓库里有什么) · [本地开发](#修改规范与本地开发) · [在线规范](https://deernova.me/zh/guide.html)
+
+</div>
+
+---
 
 <p align="center">
   <img src="docs/preview-compare.png" alt="同一段需求用和不用 Deernova 生成的 AI 工作区对比" width="100%" />
@@ -21,6 +38,13 @@ Deernova Studio 的开源界面设计底座——一套写给 AI 编程 agent �
 - **支持接入自家品牌色**：内置 [接入自家品牌指南](skills-zh/deernova-style/references/foundations/brand.md)，团队可在保留纸墨克制骨架的前提下替换品牌强调色。
 - **按平台原生落地**：macOS / iOS / iPadOS 使用系统 **Liquid Glass** 与原生控件（附 `DeernovaTokens.swift` 与 SF Symbols 映射），Web 应用使用不透明纸面加 `1px` 线。
 - **双语规范与双语官网**：三套 skill、token 表与 [deernova.me](https://deernova.me/zh/) 全部支持英文（默认）和简体中文（`--lang zh`）。
+
+| | 默认 AI 生成输出 | 传统 UI 组件库 | **Deernova** |
+| :--- | :--- | :--- | :--- |
+| **项目依赖** | 样式零散，多轮对话后风格漂移 | 重型运行时包与框架强绑定 | **零运行时依赖**（`@deernova/style` 与 `@deernova/page`） |
+| **视觉克制度** | 紫色渐变、卡片套卡片、装饰 KPI 条 | 通用后台模板感 | **纸面、墨色与 1px 细线** —— 朱砂只在 AI 干活时出现 |
+| **跨端能力** | 仅 Web 端零散片段 | 单一前端框架组件 | **Web（CSS / Tailwind v4）+ Apple 原生（SwiftUI + Liquid Glass）** |
+| **质量验收** | 肉眼凭感觉看 | 人工逐页抽查 | **内置 `check-ui` 无头视觉验收** + 严格变量检查 |
 
 ## 三个包
 
